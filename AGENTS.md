@@ -486,4 +486,5 @@ availability bootstrap:
 
 ## Not built yet
 
-- Nothing tracked here right now.
+- ALIBI, the fourth app (murder-mystery placement puzzle). The spec is
+  `docs/alibi.md`: rules, solver tiers, generator, packs, build order.

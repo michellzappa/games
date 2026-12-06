@@ -153,7 +153,10 @@ enum AlibiGenerator {
             var pool: [Clue] = [.inRoom(room)]
             for other in 0..<floor.roomCount where other != room { pool.append(.notInRoom(other)) }
             if let kind = floor.furniture[cell], !kind.blocks { pool.append(.onFurniture(kind)) }
-            for kind in Set(floor.neighbors(cell).compactMap { floor.furniture[$0] }) {
+            // Furniture order, never Set order: a Set iterates in a different
+            // order in every process, which would change the case a seed makes.
+            let beside = floor.neighbors(cell).compactMap { floor.furniture[$0] }
+            for kind in Furniture.allCases where beside.contains(kind) {
                 pool.append(.besideFurniture(kind))
             }
             if floor.windows.contains(cell: cell) { pool.append(.byWindow) }

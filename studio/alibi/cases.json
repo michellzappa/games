@@ -1,0 +1,728 @@
+[
+  {
+    "furniture" : [
+      null,
+      null,
+      "bookcase",
+      null,
+      "chair",
+      "rug",
+      "rug",
+      null,
+      null,
+      "chair",
+      "bench",
+      null,
+      "chair",
+      null,
+      "rug",
+      null,
+      null,
+      null,
+      "rug",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "id" : "cottage.v1\/0",
+    "murderer" : 4,
+    "people" : [
+      {
+        "cell" : 7,
+        "clues" : [
+          "Finn was next to a bookcase."
+        ],
+        "name" : "Finn"
+      },
+      {
+        "cell" : 14,
+        "clues" : [
+          "Gwen was standing on a rug."
+        ],
+        "name" : "Gwen"
+      },
+      {
+        "cell" : 23,
+        "clues" : [
+          "Cleo was not in the pantry.",
+          "Cleo was next to a rug."
+        ],
+        "name" : "Cleo"
+      },
+      {
+        "cell" : 16,
+        "clues" : [
+          "Jude was not in the pantry."
+        ],
+        "name" : "Jude"
+      },
+      {
+        "cell" : 0,
+        "clues" : [
+          "Ivy was in a corner of the house.",
+          "Ivy was in the parlour."
+        ],
+        "name" : "Ivy"
+      }
+    ],
+    "roomNames" : [
+      "Pantry",
+      "Parlour",
+      "Kitchen",
+      "Study"
+    ],
+    "rooms" : [
+      1,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      0,
+      3,
+      3,
+      3,
+      0,
+      3,
+      3,
+      3,
+      3,
+      0,
+      0,
+      0,
+      3,
+      3
+    ],
+    "size" : 5,
+    "title" : "Cottage 1",
+    "victim" : 0,
+    "windows" : [
+      1,
+      2,
+      4,
+      5,
+      19
+    ]
+  },
+  {
+    "furniture" : [
+      "table",
+      null,
+      "rug",
+      "chair",
+      "desk",
+      null,
+      null,
+      null,
+      null,
+      "rug",
+      null,
+      "plant",
+      "bench",
+      "chair",
+      null,
+      null,
+      null,
+      null,
+      null,
+      "bookcase",
+      null,
+      null,
+      "desk",
+      "chair",
+      null
+    ],
+    "id" : "cottage.v1\/1",
+    "murderer" : 3,
+    "people" : [
+      {
+        "cell" : 13,
+        "clues" : [
+          "Edie was sitting on a chair."
+        ],
+        "name" : "Edie"
+      },
+      {
+        "cell" : 9,
+        "clues" : [
+          "Cleo was not on the porch."
+        ],
+        "name" : "Cleo"
+      },
+      {
+        "cell" : 2,
+        "clues" : [
+          "Ivy was in the kitchen."
+        ],
+        "name" : "Ivy"
+      },
+      {
+        "cell" : 20,
+        "clues" : [
+          "Gwen was in a corner of the house.",
+          "Gwen was on the porch."
+        ],
+        "name" : "Gwen"
+      },
+      {
+        "cell" : 16,
+        "clues" : [
+          "Finn was next to a plant."
+        ],
+        "name" : "Finn"
+      }
+    ],
+    "roomNames" : [
+      "Porch",
+      "Study",
+      "Kitchen",
+      "Bedroom"
+    ],
+    "rooms" : [
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      3,
+      3,
+      3,
+      1,
+      0,
+      0,
+      0,
+      3,
+      1,
+      0,
+      0,
+      3,
+      3,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "size" : 5,
+    "title" : "Cottage 2",
+    "victim" : 4,
+    "windows" : [
+      2,
+      5,
+      15,
+      19,
+      23
+    ]
+  },
+  {
+    "furniture" : [
+      null,
+      null,
+      "chair",
+      null,
+      null,
+      null,
+      "rug",
+      "bench",
+      null,
+      "chair",
+      null,
+      "chair",
+      null,
+      "bench",
+      null,
+      null,
+      null,
+      "plant",
+      null,
+      "rug",
+      null,
+      null,
+      "rug",
+      null,
+      null,
+      null,
+      "table",
+      "sofa",
+      null,
+      "table",
+      "stove",
+      null,
+      null,
+      "sofa",
+      null,
+      null
+    ],
+    "id" : "manor.v1\/0",
+    "murderer" : 4,
+    "people" : [
+      {
+        "cell" : 33,
+        "clues" : [
+          "Jasper was next to a sofa."
+        ],
+        "name" : "Jasper"
+      },
+      {
+        "cell" : 25,
+        "clues" : [
+          "Agnes was next to a table."
+        ],
+        "name" : "Agnes"
+      },
+      {
+        "cell" : 23,
+        "clues" : [
+          "Basil was next to a rug.",
+          "Basil was in the same room as Hugo."
+        ],
+        "name" : "Basil"
+      },
+      {
+        "cell" : 10,
+        "clues" : [
+          "Hugo was not in the drawing room."
+        ],
+        "name" : "Hugo"
+      },
+      {
+        "cell" : 12,
+        "clues" : [
+          "Dorian was next to a rug."
+        ],
+        "name" : "Dorian"
+      },
+      {
+        "cell" : 2,
+        "clues" : [
+          "Clara was sitting on a chair.",
+          "Clara was further west than Hugo."
+        ],
+        "name" : "Clara"
+      }
+    ],
+    "roomNames" : [
+      "Gallery",
+      "Drawing room",
+      "Conservatory",
+      "Kitchen",
+      "Dining room"
+    ],
+    "rooms" : [
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      0,
+      0,
+      0,
+      2,
+      4,
+      4,
+      3,
+      0,
+      0,
+      1,
+      1,
+      4,
+      3,
+      0,
+      0,
+      1,
+      1,
+      4,
+      3,
+      3,
+      3,
+      1,
+      1,
+      4,
+      3,
+      3,
+      3,
+      1,
+      1,
+      4
+    ],
+    "size" : 6,
+    "title" : "Manor 1",
+    "victim" : 1,
+    "windows" : [
+      0,
+      11,
+      18
+    ]
+  },
+  {
+    "furniture" : [
+      "table",
+      "table",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "stove",
+      "bench",
+      "chair",
+      "desk",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "rug",
+      "plant",
+      null,
+      "chair",
+      null,
+      "table",
+      "bench",
+      null,
+      "rug",
+      "bench",
+      "plant",
+      null,
+      null,
+      null
+    ],
+    "id" : "manor.v1\/1",
+    "murderer" : 5,
+    "people" : [
+      {
+        "cell" : 16,
+        "clues" : [
+          "Iris was next to a rug."
+        ],
+        "name" : "Iris"
+      },
+      {
+        "cell" : 26,
+        "clues" : [
+          "Greta was further west than Felix."
+        ],
+        "name" : "Greta"
+      },
+      {
+        "cell" : 31,
+        "clues" : [
+          "Clara was in the gallery."
+        ],
+        "name" : "Clara"
+      },
+      {
+        "cell" : 9,
+        "clues" : [
+          "Felix and Clara were in different rooms."
+        ],
+        "name" : "Felix"
+      },
+      {
+        "cell" : 5,
+        "clues" : [
+          "Esme was in a corner of the house."
+        ],
+        "name" : "Esme"
+      },
+      {
+        "cell" : 18,
+        "clues" : [
+          "Basil was by a window."
+        ],
+        "name" : "Basil"
+      }
+    ],
+    "roomNames" : [
+      "Kitchen",
+      "Gallery",
+      "Conservatory",
+      "Dining room",
+      "Library"
+    ],
+    "rooms" : [
+      3,
+      3,
+      4,
+      4,
+      0,
+      2,
+      3,
+      4,
+      4,
+      0,
+      0,
+      2,
+      3,
+      4,
+      4,
+      0,
+      0,
+      2,
+      3,
+      4,
+      4,
+      0,
+      0,
+      2,
+      3,
+      3,
+      3,
+      0,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "size" : 6,
+    "title" : "Manor 2",
+    "victim" : 1,
+    "windows" : [
+      4,
+      5,
+      12,
+      18
+    ]
+  },
+  {
+    "furniture" : [
+      "chair",
+      null,
+      null,
+      null,
+      null,
+      "table",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "table",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "plant",
+      "rug",
+      "plant",
+      null,
+      null,
+      null,
+      "plant",
+      null,
+      null,
+      null,
+      "piano",
+      null,
+      null,
+      null,
+      "bench",
+      null,
+      null,
+      null,
+      "chair",
+      "rug",
+      null,
+      "bed",
+      "bath",
+      null,
+      "bookcase",
+      null,
+      "bookcase",
+      null,
+      null,
+      null,
+      null,
+      "bench",
+      "table",
+      null,
+      "chair",
+      null,
+      null,
+      "rug",
+      null,
+      null,
+      "table",
+      "bookcase",
+      "bookcase",
+      "chair"
+    ],
+    "id" : "hotel.v1\/0",
+    "murderer" : 1,
+    "people" : [
+      {
+        "cell" : 9,
+        "clues" : [
+          "Celine was on the terrace.",
+          "Celine was further north than Elsa."
+        ],
+        "name" : "Celine"
+      },
+      {
+        "cell" : 21,
+        "clues" : [
+          "Elsa was next to a plant."
+        ],
+        "name" : "Elsa"
+      },
+      {
+        "cell" : 3,
+        "clues" : [
+          "Frank was further north than Celine."
+        ],
+        "name" : "Frank"
+      },
+      {
+        "cell" : 40,
+        "clues" : [
+          "Gloria was next to a bed."
+        ],
+        "name" : "Gloria"
+      },
+      {
+        "cell" : 58,
+        "clues" : [
+          "Boris was in the lobby."
+        ],
+        "name" : "Boris"
+      },
+      {
+        "cell" : 39,
+        "clues" : [
+          "Henri was standing on a rug."
+        ],
+        "name" : "Henri"
+      },
+      {
+        "cell" : 28,
+        "clues" : [
+          "Dmitri was next to a plant.",
+          "Dmitri was in the same room as Ines."
+        ],
+        "name" : "Dmitri"
+      },
+      {
+        "cell" : 54,
+        "clues" : [
+          "Ines and Gloria were in different rooms."
+        ],
+        "name" : "Ines"
+      }
+    ],
+    "roomNames" : [
+      "Suite",
+      "Bar",
+      "Terrace",
+      "Kitchen",
+      "Lobby",
+      "Spa",
+      "Reading room"
+    ],
+    "rooms" : [
+      2,
+      2,
+      5,
+      5,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      5,
+      5,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      5,
+      5,
+      5,
+      5,
+      5,
+      1,
+      2,
+      2,
+      5,
+      5,
+      6,
+      5,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      6,
+      6,
+      6,
+      6,
+      0,
+      0,
+      0,
+      3,
+      6,
+      6,
+      6,
+      6,
+      0,
+      4,
+      3,
+      3,
+      3,
+      6,
+      6,
+      6,
+      4,
+      4,
+      4,
+      3,
+      3,
+      6,
+      6,
+      6
+    ],
+    "size" : 8,
+    "title" : "Grand Hotel 1",
+    "victim" : 2,
+    "windows" : [
+      7,
+      16,
+      23,
+      31,
+      40,
+      48,
+      58,
+      59,
+      60,
+      63
+    ]
+  }
+]

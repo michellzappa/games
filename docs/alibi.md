@@ -346,3 +346,15 @@ Phases 1 to 3, 2026-12-06:
 - Not built yet: tutorial, explainer, Play Style, settings, leaderboards,
   telemetry product, support purchase, alternate icons, `appstore/alibi/`
   (phases 5 and 6).
+
+## 14. Pixel art study (2026-12-06)
+
+`studio/alibi/` draws cases as top-down pixel art with depth: a back wall
+above the top row and short walls where rooms meet. The art is four sheets
+from Codex image generation (floors, walls, furniture, people, prompts in
+`studio/alibi/sheets/*.txt`); the board is composed from the case grid, so
+it is the same picture for the same seed. See `studio/alibi/README.md`.
+
+Not in the app yet. Bringing it in means baking the cut tiles into an asset
+atlas and adding a pixel board view next to `AlibiBoardView`, with the
+tray, conflicts and hints on top.

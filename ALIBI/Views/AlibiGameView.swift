@@ -43,6 +43,8 @@ private struct AlibiPlayView: View {
     @State private var recorded = false
     @State private var newBest = false
     @State private var noHint = false
+    @State private var showRules = false
+    @AppStorage("alibiHasSeenRules") private var hasSeenRules = false
     @AppStorage("hapticsEnabled") private var hapticsEnabled = true
 
     private var alibi: AlibiCase { game.alibi }
@@ -79,6 +81,15 @@ private struct AlibiPlayView: View {
             GameAudio.shared.play(.completion)
             newBest = AlibiProgress.shared.record(level: game.level, centiseconds: game.centiseconds, stars: game.stars)
         }
+        .sheet(isPresented: $showRules) {
+            AlibiRulesView(alibi: alibi) {
+                hasSeenRules = true
+                showRules = false
+            }
+        }
+        .onAppear {
+            if !hasSeenRules { showRules = true }
+        }
         .confirmationDialog("Leave this case?", isPresented: $showExitConfirm, titleVisibility: .visible) {
             Button("Leave", role: .destructive, action: onExit)
             Button("Keep playing", role: .cancel) {}
@@ -107,6 +118,9 @@ private struct AlibiPlayView: View {
                 }
             }
             Spacer()
+            Button { showRules = true } label: { Image(systemName: "questionmark") }
+                .buttonStyle(.game(.quiet, tint: .second, size: .icon))
+                .accessibilityLabel("How to play")
             Button { game.undo() } label: { Image(systemName: "arrow.uturn.backward") }
                 .buttonStyle(.game(.quiet, tint: .second, size: .icon))
                 .disabled(!game.canUndo)

@@ -5,6 +5,7 @@ struct AlibiTitleView: View {
     let onPlay: (AlibiLevel) -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @State private var showRules = false
     private let progress = AlibiProgress.shared
     private var today: AlibiLevel { .daily() }
 
@@ -22,6 +23,9 @@ struct AlibiTitleView: View {
             }
         }
         .background(Appearance.shared.gameBackground)
+        .sheet(isPresented: $showRules) {
+            AlibiRulesView { showRules = false }
+        }
     }
 
     private var content: some View {
@@ -73,6 +77,9 @@ struct AlibiTitleView: View {
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
                 }
+
+                Button { showRules = true } label: { Label("How to play", systemImage: "questionmark.circle") }
+                    .buttonStyle(.game(.quiet, size: .compact))
             }
             .padding(.bottom, 20)
         }

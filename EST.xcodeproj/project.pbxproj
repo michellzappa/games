@@ -92,6 +92,7 @@
 		CD4687EB304273B6B1437C80 /* SEEPPlayStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B13F6A0ED7D87CF0CB62F7D0 /* SEEPPlayStyleView.swift */; };
 		D34FDECEED56D89B003A2503 /* DIGLeaderboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E15618FFDD63071FA90BB9E9 /* DIGLeaderboard.swift */; };
 		D455D64693145D8727C9C13E /* ESTLeaderboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF5BB501A834D29F5AC96B7B /* ESTLeaderboardView.swift */; };
+		D9941EB3C14498228C72DD53 /* AlibiRulesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A04DF5357D18241EBAFB75DB /* AlibiRulesView.swift */; };
 		E098F3D6429EF8218C641740 /* ESTLeaderboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD9B8C15E0FAE232F72B6B9 /* ESTLeaderboard.swift */; };
 		E755D31CE0B809F5A275FD04 /* FloodPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B6B332E699B04FDF33FEC32 /* FloodPalette.swift */; };
 		ED2AB539A54A33320E3B2357 /* MineGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F22A5D90228A916C695D8DD /* MineGame.swift */; };
@@ -207,6 +208,7 @@
 		9512910976F522D084670220 /* SEEPLeaderboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPLeaderboardView.swift; sourceTree = "<group>"; };
 		9BD4BD80BED4CEF44FCE3563 /* GameShell */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GameShell; path = Packages/GameShell; sourceTree = SOURCE_ROOT; };
 		9E0BC01E75D8440A6BF497C8 /* ALIBI.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ALIBI.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A04DF5357D18241EBAFB75DB /* AlibiRulesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiRulesView.swift; sourceTree = "<group>"; };
 		A05FD8C31FB384CB9A02C591 /* ClaimRace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaimRace.swift; sourceTree = "<group>"; };
 		A1489530B83C16567BA4D3A2 /* AlibiGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiGameView.swift; sourceTree = "<group>"; };
 		A3347B508AE62480F0DDCBE7 /* FloodGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloodGame.swift; sourceTree = "<group>"; };
@@ -551,6 +553,7 @@
 			children = (
 				1253CBA9688F58935A2C8025 /* AlibiBoardView.swift */,
 				A1489530B83C16567BA4D3A2 /* AlibiGameView.swift */,
+				A04DF5357D18241EBAFB75DB /* AlibiRulesView.swift */,
 				5386FDCDD5B098592D8BEDD5 /* AlibiTitleView.swift */,
 			);
 			path = Views;
@@ -941,6 +944,7 @@
 				BDB1E81D30E127E9844939AE /* AlibiGenerator.swift in Sources */,
 				C612AEA69F51B565700D10AE /* AlibiPacks.swift in Sources */,
 				8B11D29AA4CD5E95C2CA039A /* AlibiRules.swift in Sources */,
+				D9941EB3C14498228C72DD53 /* AlibiRulesView.swift in Sources */,
 				6EBC7FE425548D00A89DF164 /* AlibiSolver.swift in Sources */,
 				30ADAEAE97DD8C7E46EBB183 /* AlibiTheme.swift in Sources */,
 				EE99D73A4CA1D4C8B40A76F6 /* AlibiTitleView.swift in Sources */,

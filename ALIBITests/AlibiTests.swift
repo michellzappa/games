@@ -1,0 +1,98 @@
+import XCTest
+@testable import ALIBI
+
+/// The case rules, the solver and the generator. Every case is seeded, so
+/// a failure reproduces exactly.
+final class AlibiTests: XCTestCase {
+    /// A 4 by 4 house: four 2 by 2 rooms, a table at the top left.
+    private func smallCase(clues: [[Clue]], victim: Int = 0, solution: [Int] = [1, 7, 8, 14]) -> AlibiCase {
+        let rooms = [0, 0, 1, 1,
+                     0, 0, 1, 1,
+                     2, 2, 3, 3,
+                     2, 2, 3, 3]
+        var furniture = [Furniture?](repeating: nil, count: 16)
+        furniture[0] = .table
+        furniture[5] = .chair
+        let floor = Floor(size: 4, rooms: rooms, furniture: furniture, windows: .cell(3),
+                          roomNames: ["Kitchen", "Study", "Hall", "Porch"],
+                          roomPrepositions: ["in", "in", "in", "on"])
+        return AlibiCase(floor: floor, names: ["Ada", "Bram", "Cleo", "Dev"], victim: victim, clues: clues, solution: solution)
+    }
+
+    func testConflictsNameTheBrokenRule() {
+        let alibi = smallCase(clues: [[.inRoom(0)], [.byWindow], [], []])
+        // Ada on the table, Bram in Ada's row, away from the window.
+        let conflicts = AlibiRules.conflicts(in: alibi, placement: [0, 2, nil, nil])
+        XCTAssertTrue(conflicts.contains(.init(person: 0, kind: .blocked(.table))))
+        XCTAssertTrue(conflicts.contains(.init(person: 0, kind: .sharedRow(1))))
+        XCTAssertTrue(conflicts.contains(.init(person: 1, kind: .clue(.byWindow))))
+    }
+
+    func testMurderRuleNeedsExactlyTwoInTheVictimsRoom() {
+        let alibi = smallCase(clues: [[], [], [], []])
+        // Ada (victim) and Bram both in the kitchen, the rest elsewhere.
+        XCTAssertTrue(AlibiRules.conflicts(in: alibi, placement: [1, 4, 11, 14]).isEmpty)
+        XCTAssertEqual(AlibiRules.accused(in: alibi, placement: [1, 4, 11, 14]), 1)
+        // Nobody with the victim.
+        XCTAssertTrue(AlibiRules.conflicts(in: alibi, placement: [1, 7, 8, 14]).contains(.init(person: 0, kind: .murderRule)))
+    }
+
+    func testRoomPhraseUsesThePreposition() {
+        let alibi = smallCase(clues: [[.inRoom(3)], [], [], []])
+        XCTAssertEqual(alibi.text(.inRoom(3), of: 0), "Ada was on the porch.")
+    }
+
+    func testLastInLinePlacesTheOnlyCandidate() {
+        // Only Bram may stand in the two right-hand columns: the others are kept out.
+        let alibi = smallCase(clues: [[.inRoom(0)], [], [.inRoom(2)], [.notInRoom(1), .notInRoom(3)]])
+        let solver = AlibiSolver(alibi)
+        var domains = solver.start
+        while let step = solver.deduce(domains, maxTier: 1), step.rule == .clueFilter {
+            solver.apply(step, to: &domains)
+        }
+        let step = solver.deduce(domains, maxTier: 1)
+        XCTAssertEqual(step?.rule, .lastInLine)
+        XCTAssertEqual(step?.subject, 1)
+    }
+
+    func testGeneratedCasesSolveToOneAnswer() {
+        for pack in AlibiPack.allCases {
+            let count = pack == .hotel ? 3 : 6
+            for index in 0..<count {
+                let alibi = AlibiLevel.pack(pack, index: index).makeCase()
+                let solver = AlibiSolver(alibi)
+                let report = solver.solve(maxTier: pack.spec.maxTier)
+                XCTAssertTrue(report.solved, "\(pack) \(index) does not solve")
+                XCTAssertEqual(report.domains.map(\.trailingZeroBitCount), alibi.solution, "\(pack) \(index)")
+                XCTAssertEqual(solver.countSolutions(limit: 2), 1, "\(pack) \(index) is not unique")
+                XCTAssertTrue(AlibiRules.conflicts(in: alibi, placement: alibi.solution).isEmpty)
+                XCTAssertEqual(AlibiRules.accused(in: alibi, placement: alibi.solution), alibi.murderer)
+                XCTAssertTrue(alibi.clues.allSatisfy { (1...AlibiGenerator.maxCluesPerPerson).contains($0.count) })
+            }
+        }
+    }
+
+    func testALevelIsASeed() {
+        XCTAssertEqual(AlibiLevel.pack(.manor, index: 4).makeCase(), AlibiLevel.pack(.manor, index: 4).makeCase())
+        XCTAssertNotEqual(AlibiLevel.pack(.manor, index: 4).makeCase(), AlibiLevel.pack(.manor, index: 5).makeCase())
+    }
+
+    func testHintsSolveACase() {
+        let level = AlibiLevel.pack(.manor, index: 0)
+        let game = AlibiGame(level: level, alibi: level.makeCase())
+        var guardCount = 0
+        while game.phase == .placing, guardCount < 100 {
+            guardCount += 1
+            XCTAssertTrue(game.requestHint())
+            XCTAssertTrue(game.requestHint())
+            let hint = try! XCTUnwrap(game.hint)
+            game.place(hint.person, at: hint.cell)
+        }
+        XCTAssertEqual(game.phase, .accusing)
+        let wrong = (0..<game.alibi.people).first { $0 != game.alibi.victim && $0 != game.alibi.murderer }!
+        XCTAssertFalse(game.accuse(wrong))
+        XCTAssertTrue(game.accuse(game.alibi.murderer))
+        XCTAssertEqual(game.phase, .solved)
+        XCTAssertEqual(game.stars, 1)
+    }
+}

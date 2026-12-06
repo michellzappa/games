@@ -484,7 +484,28 @@ availability bootstrap:
   mainland. China requires a government ISBN for a game that carries an in-app
   purchase, and EST carries the support purchase.
 
+## ALIBI
+
+The fourth app, a murder-mystery placement puzzle. `ALIBI/` mirrors
+`DIG/`. Build with `-scheme ALIBI`; `ALIBITests` is its unit target. The spec
+and progress log is `docs/alibi.md`.
+
+- `AlibiRules` is the one judge of a placement (conflicts, the murder rule,
+  the accusation). `AlibiSolver` is the one source for hints, difficulty
+  tiers and generator checks. Do not restate a rule or a clue in a view;
+  clue text comes from `Clue.text`.
+- Cell sets are `UInt64` masks, so a board is at most 8 by 8.
+- A case is a seed: `Seed.level(pack: pack.storeID, index:)`. Changing a
+  theme, the clue list, the generator or a pack's spec changes every case
+  players have seen: bump `AlibiPack.generatorVersion` instead, which renames
+  every pack id and the daily salt.
+- 8 by 8 generation can take a second. Build a case off the main actor, as
+  `AlibiGameView` does.
+- A local type check without Xcode: emit `GridKit` and `GameShell` modules
+  with `xcrun swiftc -emit-module` against the iphonesimulator SDK, then
+  `swiftc -typecheck -I <dir>` the `ALIBI` sources.
+
 ## Not built yet
 
-- ALIBI, the fourth app (murder-mystery placement puzzle). The spec is
-  `docs/alibi.md`: rules, solver tiers, generator, packs, build order.
+- ALIBI phases 5 and 6: tutorial, explainer, Play Style, settings,
+  leaderboards, telemetry, support purchase, App Store listing.

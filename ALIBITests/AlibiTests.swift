@@ -37,6 +37,19 @@ final class AlibiTests: XCTestCase {
         XCTAssertTrue(AlibiRules.conflicts(in: alibi, placement: [1, 7, 8, 14]).contains(.init(person: 0, kind: .murderRule)))
     }
 
+    func testEveryRoomGetsOneLabelInsideIt() {
+        for pack in AlibiPack.allCases {
+            let floor = AlibiLevel.pack(pack, index: 0).makeCase().floor
+            let anchors = floor.labelAnchors()
+            XCTAssertEqual(anchors.map(\.room), Array(0..<floor.roomCount))
+            for anchor in anchors {
+                for step in 0..<anchor.width {
+                    XCTAssertEqual(floor.rooms[anchor.cell + step], anchor.room, "\(pack) room \(anchor.room)")
+                }
+            }
+        }
+    }
+
     func testRoomPhraseUsesThePreposition() {
         let alibi = smallCase(clues: [[.inRoom(3)], [], [], []])
         XCTAssertEqual(alibi.text(.inRoom(3), of: 0), "Ada was on the porch.")

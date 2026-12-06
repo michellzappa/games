@@ -1,0 +1,95 @@
+import GameShell
+import SwiftUI
+
+/// The rules, what the clue words mean on the plan, and the furniture of
+/// this house. Opens by itself before the first case, and from the
+/// question mark in a case or on the title screen.
+struct AlibiRulesView: View {
+    /// The house in play, or nil for every kind of furniture.
+    var alibi: AlibiCase?
+    let onClose: () -> Void
+
+    private var furniture: [Furniture] {
+        guard let alibi else { return Furniture.allCases }
+        let present = Set(alibi.floor.furniture.compactMap { $0 })
+        return Furniture.allCases.filter { present.contains($0) }
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 22) {
+                    section("The goal") {
+                        line("Put every person on the plan so that every clue is true. Then name the killer.")
+                    }
+                    section("The rules") {
+                        line("Each row holds exactly one person. So does each column.")
+                        line("Nobody stands on dark furniture: tables, plants, bookcases and the like. People can stand on chairs, sofas, beds, rugs and benches.")
+                        line("Every clue is true.")
+                        line("The victim was alone with the murderer. Their room holds exactly two people.")
+                    }
+                    section("Reading the clues") {
+                        line("North is the top of the plan. West is the left.")
+                        line("Next to means the cell directly above, below, left or right. Diagonals do not count.")
+                        line("Diagonally next to means the two cells touch at a corner.")
+                        line("By a window means a cell on the outer wall with a blue window mark.")
+                        line("A corner of the house is one of the four corner cells.")
+                        line("Alone in the room means nobody else is in that room.")
+                        line("Each room has its name in its top row and its own colour.")
+                    }
+                    section(alibi == nil ? "Furniture" : "Furniture in this house") {
+                        ForEach(furniture, id: \.self) { kind in
+                            HStack(spacing: 12) {
+                                Image(systemName: kind.symbol)
+                                    .font(.system(size: 20, weight: .semibold))
+                                    .foregroundStyle(Color.black.opacity(kind.blocks ? 0.62 : 0.3))
+                                    .frame(width: 40, height: 40)
+                                    .background(AlibiPalette.room(0), in: RoundedRectangle(cornerRadius: 6))
+                                Text(kind.name).font(.body.weight(.semibold))
+                                Spacer()
+                                Text(kind.blocks ? "Nobody stands here" : "Someone can stand here")
+                                    .font(.footnote)
+                                    .foregroundStyle(kind.blocks ? GameAccent.danger.color : .secondary)
+                            }
+                        }
+                        HStack(spacing: 12) {
+                            Rectangle()
+                                .fill(AlibiPalette.window)
+                                .frame(width: 24, height: 5)
+                                .frame(width: 40, height: 40)
+                                .background(AlibiPalette.room(0), in: RoundedRectangle(cornerRadius: 6))
+                            Text("Window").font(.body.weight(.semibold))
+                            Spacer()
+                        }
+                    }
+                    section("Playing") {
+                        line("Tap a person, then a cell. Tap a person on the plan to pick them up again.")
+                        line("Tap an empty cell to cross it out. Hold a cell to clear it.")
+                        line("The bulb gives a hint in two steps: first the reason, then the cell.")
+                    }
+                }
+                .padding(20)
+            }
+            .navigationTitle("How to play")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done", action: onClose)
+                }
+            }
+        }
+    }
+
+    private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(title).font(.title3.weight(.bold))
+            content()
+        }
+    }
+
+    private func line(_ text: String) -> some View {
+        Text(text)
+            .font(.body)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+}

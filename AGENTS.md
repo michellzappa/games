@@ -499,6 +499,10 @@ and progress log is `docs/alibi.md`.
   theme, the clue list, the generator or a pack's spec changes every case
   players have seen: bump `AlibiPack.generatorVersion` instead, which renames
   every pack id and the daily salt.
+- The generator must never draw from a `Set` or `Dictionary` in iteration
+  order: Swift seeds hashing per process, so the same seed made a different
+  case on every launch (caught by `testALevelIsASeed`). Iterate
+  `Furniture.allCases` or sort first.
 - 8 by 8 generation can take a second. Build a case off the main actor, as
   `AlibiGameView` does.
 - A local type check without Xcode: emit `GridKit` and `GameShell` modules

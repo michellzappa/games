@@ -65,7 +65,32 @@ struct AlibiBoardView: View {
         ) { (position: GridBoardView<AlibiCellView>.Position, side: CGFloat) -> AlibiCellView in
             AlibiCellView(game: game, index: position.row * floor.size + position.column, side: side)
         }
+        .overlay { roomLabels }
         .aspectRatio(1, contentMode: .fit)
+    }
+
+    /// Room names, drawn above the cells so a name can run across the
+    /// cells of its room. The layout is the same `GridLayout` the board uses.
+    private var roomLabels: some View {
+        GeometryReader { proxy in
+            let layout = GridLayout.fitting(columns: floor.size, rows: floor.size, gap: 0, in: proxy.size)
+            let origin = layout.origin(centeredIn: proxy.size)
+            ForEach(floor.labelAnchors(), id: \.room) { anchor in
+                let frame = layout.frame(row: floor.row(anchor.cell), column: floor.column(anchor.cell), origin: origin)
+                Text(floor.roomNames[anchor.room].uppercased())
+                    .font(.system(size: max(7, layout.side * 0.17), weight: .heavy, design: .rounded))
+                    .tracking(0.5)
+                    .foregroundStyle(Color.black.opacity(0.7))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .padding(.horizontal, 3)
+                    .background(AlibiPalette.room(anchor.room).opacity(0.85), in: Capsule())
+                    .frame(width: frame.width * CGFloat(anchor.width) - layout.side * 0.12, alignment: .leading)
+                    .offset(x: frame.minX + layout.side * 0.08, y: frame.minY + layout.side * 0.07)
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
 
@@ -84,7 +109,8 @@ struct AlibiCellView: View {
             AlibiPalette.room(room)
             if let kind = floor.furniture[index] {
                 Image(systemName: kind.symbol)
-                    .font(.system(size: side * 0.42, weight: .semibold))
+                    .font(.system(size: side * 0.38, weight: .semibold))
+                    .offset(y: side * 0.08)
                     .foregroundStyle(Color.black.opacity(kind.blocks ? 0.62 : 0.3))
                     .accessibilityLabel(kind.rawValue)
             }

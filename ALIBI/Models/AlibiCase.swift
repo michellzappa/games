@@ -60,6 +60,9 @@ enum Furniture: String, CaseIterable, Codable, Hashable {
         }
     }
 
+    /// "Chair", for the legend.
+    var name: String { rawValue.prefix(1).uppercased() + rawValue.dropFirst() }
+
     var symbol: String {
         switch self {
         case .table: "table.furniture.fill"
@@ -134,6 +137,30 @@ struct Floor: Equatable {
     }
 
     var roomCount: Int { roomNames.count }
+
+    /// Where each room's name goes: the first row of the room, at the
+    /// start of its longest run of cells in that row, and how many cells
+    /// wide the label may be. A row with a run of two or more wins over an
+    /// earlier row with a single cell.
+    func labelAnchors() -> [(room: Int, cell: Int, width: Int)] {
+        (0..<roomCount).map { room in
+            var fallback: (Int, Int)?
+            for r in 0..<size {
+                var best: (start: Int, length: Int)?
+                var c = 0
+                while c < size {
+                    guard rooms[r * size + c] == room else { c += 1; continue }
+                    let start = c
+                    while c < size, rooms[r * size + c] == room { c += 1 }
+                    if best == nil || c - start > best!.length { best = (start, c - start) }
+                }
+                guard let best else { continue }
+                if best.length >= 2 { return (room, r * size + best.start, best.length) }
+                if fallback == nil { fallback = (r * size + best.start, 1) }
+            }
+            return (room, fallback!.0, fallback!.1)
+        }
+    }
 
     func row(_ cell: Int) -> Int { cell / size }
     func column(_ cell: Int) -> Int { cell % size }

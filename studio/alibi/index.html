@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALIBI pixel studio</title>
+<style>
+  :root { color-scheme: light dark; font-family: ui-rounded, -apple-system, system-ui, sans-serif; }
+  body { margin: 0; padding: 20px; background: #1d1b26; color: #eee; }
+  h1 { font-size: 20px; margin: 0 0 12px; letter-spacing: 4px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 16px; font-size: 14px; }
+  .bar label { display: flex; gap: 6px; align-items: center; }
+  select, input[type=range] { font: inherit; }
+  .main { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+  .clues { max-width: 420px; font-size: 14px; line-height: 1.4; }
+  .clue-row { display: flex; gap: 10px; padding: 8px; margin-bottom: 6px; background: #2a2735; border-radius: 10px; }
+  .clue-row canvas { flex: none; }
+  .victim { color: #ff7a7a; font-size: 11px; font-weight: 800; margin-left: 6px; }
+  .note { color: #aaa; font-size: 13px; max-width: 900px; }
+  .sheets { display: none; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
+  .sheets.on { display: flex; }
+  .sheets figure { margin: 0; font-size: 12px; color: #aaa; }
+</style>
+</head>
+<body>
+<h1>ALIBI · pixel studio</h1>
+<div class="bar">
+  <label>Case <select id="case"></select></label>
+  <label><input type="checkbox" id="solved" checked> People placed</label>
+  <label><input type="checkbox" id="labels" checked> Room names</label>
+  <label><input type="checkbox" id="grid"> Grid</label>
+  <label><input type="checkbox" id="depth" checked> Walls with depth</label>
+  <label><input type="checkbox" id="raw"> Show source sheets</label>
+  <label>Zoom <input type="range" id="zoom" min="2" max="6" step="1" value="3"></label>
+</div>
+<div class="main">
+  <canvas id="board"></canvas>
+  <div class="clues" id="clues"></div>
+</div>
+<p class="note">
+  The board is built from the case grid alone: floor per room, a back wall above the top row, a short wall
+  wherever a room meets another room to its north, thin walls on the sides, then furniture and people drawn
+  row by row so lower sprites overlap higher ones. The art comes from four sheets that Codex generated
+  (sheets/*.png); this page cuts each sheet cell into a 32 by 32 tile by taking the most common middle colour
+  of every block, and turns magenta into transparency. Same case, same picture, every time.
+</p>
+<div class="sheets" id="sheets"></div>
+
+<script>
+const ART = 32;          // art pixels per tile
+const CELL = 256;        // sheet pixels per cell
+const BLOCK = CELL / ART;
+
+// Sheet cell indices (row-major, 4 by 4). Keep in step with the prompts in sheets/*.txt.
+const FLOOR = { checker: 0, terracotta: 1, oak: 2, walnut: 3, redCarpet: 4, blueCarpet: 5, greenCarpet: 6,
+  flagstone: 7, marble: 8, bathTiles: 9, grass: 10, deck: 11, stone: 12, ballroom: 13, lino: 14, brick: 15 };
+const WALL = { cream: 0, greenDamask: 1, redDamask: 2, bluePlaster: 3, floral: 4, panelling: 5, stone: 6,
+  kitchenTile: 7, pink: 8, teal: 9, brick: 10, plaster: 11, creamWindow: 12, panellingWindow: 13,
+  stoneWindow: 14, plasterWindow: 15 };
+const WINDOW_OF = { cream: 'creamWindow', panelling: 'panellingWindow', stone: 'stoneWindow', brick: 'stoneWindow' };
+const FURNITURE = { table: 0, bookcase: 1, plant: 2, piano: 3, stove: 4, bath: 5, desk: 6, chair: 7,
+  sofa: 8, bed: 9, rug: 10, bench: 11 };
+const LYING = 14;
+
+// Room name -> [floor, wall]. Rooms not listed fall back to oak and plaster.
+const ROOMS = {
+  'Kitchen': ['checker', 'kitchenTile'], 'Parlour': ['redCarpet', 'redDamask'], 'Bedroom': ['blueCarpet', 'floral'],
+  'Study': ['walnut', 'panelling'], 'Pantry': ['stone', 'stone'], 'Porch': ['deck', 'brick'],
+  'Library': ['greenCarpet', 'panelling'], 'Dining room': ['oak', 'greenDamask'], 'Drawing room': ['redCarpet', 'cream'],
+  'Conservatory': ['flagstone', 'teal'], 'Gallery': ['ballroom', 'bluePlaster'],
+  'Lobby': ['marble', 'cream'], 'Bar': ['walnut', 'redDamask'], 'Ballroom': ['ballroom', 'pink'],
+  'Suite': ['blueCarpet', 'floral'], 'Spa': ['bathTiles', 'teal'], 'Reading room': ['greenCarpet', 'panelling'],
+  'Lounge': ['redCarpet', 'greenDamask'], 'Terrace': ['brick', 'brick'],
+};
+
+const PERSON_COLOURS = n => Array.from({ length: n }, (_, i) => `hsl(${Math.round(360 * i / n)} 55% 62%)`);
+
+// ---- Loading and cutting the sheets -------------------------------------------------------
+
+function loadImage(src) {
+  return new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = src; });
+}
+
+/** Cuts a 4x4 sheet into 16 tiles of ART x ART. Each art pixel is the colour that most often
+ *  appears in the middle of its 8x8 block, which snaps soft model output onto a clean grid. */
+function cutSheet(img, keyMagenta) {
+  const c = document.createElement('canvas');
+  c.width = img.width; c.height = img.height;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(img, 0, 0);
+  const src = g.getImageData(0, 0, img.width, img.height).data;
+  const scale = img.width / 1024;
+  const tiles = [];
+  for (let t = 0; t < 16; t++) {
+    const ox = (t % 4) * CELL * scale, oy = Math.floor(t / 4) * CELL * scale;
+    const tile = document.createElement('canvas');
+    tile.width = tile.height = ART;
+    const tg = tile.getContext('2d');
+    const out = tg.createImageData(ART, ART);
+    for (let y = 0; y < ART; y++) for (let x = 0; x < ART; x++) {
+      const counts = new Map();
+      let best = null, bestN = 0;
+      for (let dy = 2; dy < 6; dy++) for (let dx = 2; dx < 6; dx++) {
+        const px = Math.floor(ox + (x * BLOCK + dx) * scale), py = Math.floor(oy + (y * BLOCK + dy) * scale);
+        const i = (py * img.width + px) * 4;
+        // Quantise to 5 bits per channel so near-equal colours vote together.
+        const key = (src[i] >> 3) << 10 | (src[i + 1] >> 3) << 5 | (src[i + 2] >> 3);
+        const n = (counts.get(key)?.n ?? 0) + 1;
+        counts.set(key, { n, r: src[i], g: src[i + 1], b: src[i + 2] });
+        if (n > bestN) { bestN = n; best = counts.get(key); }
+      }
+      const o = (y * ART + x) * 4;
+      const magenta = best.r > 200 && best.g < 90 && best.b > 200;
+      out.data[o] = best.r; out.data[o + 1] = best.g; out.data[o + 2] = best.b;
+      out.data[o + 3] = keyMagenta && magenta ? 0 : 255;
+    }
+    tg.putImageData(out, 0, 0);
+    tiles.push(tile);
+  }
+  return tiles;
+}
+
+// ---- Drawing a case -----------------------------------------------------------------------
+
+const BACK = ART;        // height of the back wall band above row 0
+const SIDE = 4;          // thickness of side walls and wall caps, in art pixels
+const INNER = 14;        // height of an interior north wall drawn into a cell
+
+function roomArt(name) { return ROOMS[name] ?? ['oak', 'plaster']; }
+
+function drawCase(kase, art, opts) {
+  const n = kase.size;
+  const W = n * ART + 2 * SIDE, H = BACK + n * ART + SIDE;
+  const canvas = document.getElementById('board');
+  canvas.width = W; canvas.height = H;
+  canvas.style.width = W * opts.zoom + 'px';
+  canvas.style.height = H * opts.zoom + 'px';
+  const g = canvas.getContext('2d');
+  g.imageSmoothingEnabled = false;
+  g.clearRect(0, 0, W, H);
+  const X = c => SIDE + (c % n) * ART;
+  const Y = c => BACK + Math.floor(c / n) * ART;
+  const room = c => kase.rooms[c];
+  const windows = new Set(kase.windows);
+  const capColour = sampleCap(art.walls[WALL.panelling]);
+
+  // Floors.
+  for (let c = 0; c < n * n; c++) {
+    g.drawImage(art.floors[FLOOR[roomArt(kase.roomNames[room(c)])[0]]], X(c), Y(c));
+  }
+
+  // Back wall above the top row, one segment per column in that column's room paper.
+  for (let col = 0; col < n; col++) {
+    const wall = roomArt(kase.roomNames[room(col)])[1];
+    const key = windows.has(col) && WINDOW_OF[wall] ? WINDOW_OF[wall] : (windows.has(col) ? 'plasterWindow' : wall);
+    g.drawImage(art.walls[WALL[key]], X(col), 0);
+  }
+
+  // Interior walls where a room meets another room to its north: the wall face of the lower room.
+  if (opts.depth) {
+    for (let c = n; c < n * n; c++) {
+      if (room(c) === room(c - n)) continue;
+      const tile = art.walls[WALL[roomArt(kase.roomNames[room(c)])[1]]];
+      // Cap (top 8 rows) then the bottom of the face with the skirting, squeezed to INNER rows.
+      g.drawImage(tile, 0, 0, ART, 8, X(c), Y(c), ART, 8);
+      g.drawImage(tile, 0, ART - (INNER - 8), ART, INNER - 8, X(c), Y(c) + 8, ART, INNER - 8);
+    }
+  } else {
+    g.fillStyle = capColour;
+    for (let c = n; c < n * n; c++) if (room(c) !== room(c - n)) g.fillRect(X(c), Y(c) - 2, ART, SIDE);
+  }
+
+  // Walls between rooms side by side, seen from above as a cap strip.
+  g.fillStyle = capColour;
+  for (let c = 0; c < n * n; c++) {
+    if (c % n > 0 && room(c) !== room(c - 1)) g.fillRect(X(c) - SIDE / 2, Y(c) - (opts.depth ? 0 : 2), SIDE, ART + 2);
+  }
+  // Outer walls: left, right, bottom, with windows as pale glass.
+  g.fillRect(0, BACK - 6, SIDE, n * ART + 6 + SIDE);
+  g.fillRect(W - SIDE, BACK - 6, SIDE, n * ART + 6 + SIDE);
+  g.fillRect(0, H - SIDE, W, SIDE);
+  g.fillStyle = '#a9d8f0';
+  for (const c of windows) {
+    const r = Math.floor(c / n), col = c % n;
+    if (col === 0) g.fillRect(1, Y(c) + 8, SIDE - 2, ART - 16);
+    if (col === n - 1) g.fillRect(W - SIDE + 1, Y(c) + 8, SIDE - 2, ART - 16);
+    if (r === n - 1) g.fillRect(X(c) + 8, H - SIDE + 1, ART - 16, SIDE - 2);
+  }
+
+  // Sprites, row by row, so a lower sprite overlaps the one above it.
+  const people = opts.solved ? kase.people : [];
+  const at = new Map(people.map((p, i) => [p.cell, i]));
+  const colours = PERSON_COLOURS(kase.people.length);
+  for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) {
+    const c = r * n + col;
+    const kind = kase.furniture[c];
+    if (kind != null && FURNITURE[kind] != null) {
+      const lift = kind === 'rug' ? 0 : 3;
+      g.drawImage(art.furniture[FURNITURE[kind]], X(c), Y(c) - lift);
+    }
+    if (at.has(c)) {
+      const p = at.get(c);
+      const isVictim = p === kase.victim;
+      const sprite = isVictim ? art.people[LYING] : art.people[spriteFor(kase, p)];
+      if (!isVictim) {
+        g.fillStyle = 'rgba(0,0,0,0.28)';
+        g.beginPath(); g.ellipse(X(c) + ART / 2, Y(c) + ART - 5, 9, 3, 0, 0, Math.PI * 2); g.fill();
+      }
+      g.drawImage(sprite, X(c), Y(c) - (isVictim ? 0 : 8));
+      badge(g, kase.people[p].name[0], colours[p], X(c) + ART - 9, Y(c) + ART - 9);
+    }
+  }
+
+  if (opts.labels) {
+    for (const [roomIndex, cell] of labelAnchors(kase)) {
+      g.font = 'bold 7px ui-rounded, system-ui, sans-serif';
+      const text = kase.roomNames[roomIndex].toUpperCase();
+      const w = g.measureText(text).width + 4;
+      g.fillStyle = 'rgba(20,16,28,0.72)';
+      g.fillRect(X(cell) + 2, Y(cell) + (opts.depth && cell >= n ? INNER : 1), w, 9);
+      g.fillStyle = '#f3ead8';
+      g.fillText(text, X(cell) + 4, Y(cell) + (opts.depth && cell >= n ? INNER : 1) + 7);
+    }
+  }
+
+  if (opts.grid) {
+    g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 0.5;
+    for (let i = 0; i <= n; i++) {
+      g.beginPath(); g.moveTo(SIDE + i * ART, BACK); g.lineTo(SIDE + i * ART, BACK + n * ART); g.stroke();
+      g.beginPath(); g.moveTo(SIDE, BACK + i * ART); g.lineTo(SIDE + n * ART, BACK + i * ART); g.stroke();
+    }
+  }
+}
+
+/** The same sprite for the same name in every case: the theme's name list order. */
+function spriteFor(kase, person) {
+  const letter = kase.people[person].name.charCodeAt(0) - 65;
+  return Math.max(0, Math.min(13, letter));
+}
+
+function badge(g, letter, colour, x, y) {
+  g.fillStyle = colour;
+  g.beginPath(); g.arc(x + 4, y + 4, 4.5, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#fff'; g.lineWidth = 1; g.stroke();
+  g.fillStyle = '#fff'; g.font = 'bold 6px ui-rounded, system-ui, sans-serif';
+  g.textAlign = 'center'; g.fillText(letter, x + 4, y + 6.2); g.textAlign = 'left';
+}
+
+function sampleCap(wallTile) {
+  const d = wallTile.getContext('2d').getImageData(ART / 2, 2, 1, 1).data;
+  return `rgb(${d[0]},${d[1]},${d[2]})`;
+}
+
+/** First row of each room, start of its longest run (as Floor.labelAnchors in the app). */
+function labelAnchors(kase) {
+  const n = kase.size, rooms = new Set(kase.rooms), out = [];
+  for (const room of [...rooms].sort((a, b) => a - b)) {
+    let fallback = null, found = null;
+    for (let r = 0; r < n && !found; r++) {
+      let best = null;
+      for (let c = 0; c < n;) {
+        if (kase.rooms[r * n + c] !== room) { c++; continue; }
+        const s = c; while (c < n && kase.rooms[r * n + c] === room) c++;
+        if (!best || c - s > best[1]) best = [s, c - s];
+      }
+      if (!best) continue;
+      if (best[1] >= 2) found = r * n + best[0];
+      else if (fallback == null) fallback = r * n + best[0];
+    }
+    out.push([room, found ?? fallback]);
+  }
+  return out;
+}
+
+function renderClues(kase, art) {
+  const box = document.getElementById('clues');
+  box.innerHTML = '';
+  const colours = PERSON_COLOURS(kase.people.length);
+  kase.people.forEach((p, i) => {
+    const row = document.createElement('div');
+    row.className = 'clue-row';
+    const c = document.createElement('canvas');
+    c.width = c.height = ART; c.style.width = c.style.height = '48px';
+    const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+    g.drawImage(i === kase.victim ? art.people[LYING] : art.people[spriteFor(kase, i)], 0, 0);
+    const text = document.createElement('div');
+    text.innerHTML = `<b style="color:${colours[i]}">${p.name}</b>${i === kase.victim ? '<span class="victim">VICTIM</span>' : ''}<br>` +
+      p.clues.map(t => `<span>${t}</span>`).join('<br>');
+    row.append(c, text);
+    box.append(row);
+  });
+}
+
+async function main() {
+  const [cases, floors, walls, furniture, people] = await Promise.all([
+    fetch('cases.json').then(r => r.json()),
+    loadImage('sheets/floors.png'), loadImage('sheets/walls.png'),
+    loadImage('sheets/furniture.png'), loadImage('sheets/people.png'),
+  ]);
+  const art = {
+    floors: cutSheet(floors, false), walls: cutSheet(walls, false),
+    furniture: cutSheet(furniture, true), people: cutSheet(people, true),
+  };
+  const sheetBox = document.getElementById('sheets');
+  for (const [name, img] of [['floors', floors], ['walls', walls], ['furniture', furniture], ['people', people]]) {
+    const f = document.createElement('figure');
+    img.style.width = '320px';
+    f.append(img, Object.assign(document.createElement('figcaption'), { textContent: name }));
+    sheetBox.append(f);
+  }
+  const pick = document.getElementById('case');
+  cases.forEach((k, i) => pick.append(new Option(k.title, i)));
+  const query = new URLSearchParams(location.search);
+  if (query.has('case')) pick.value = query.get('case');
+  if (query.has('raw')) document.getElementById('raw').checked = true;
+  const ids = ['case', 'solved', 'labels', 'grid', 'depth', 'zoom', 'raw'];
+  const redraw = () => {
+    const kase = cases[+pick.value];
+    drawCase(kase, art, {
+      solved: solved.checked, labels: labels.checked, grid: grid.checked, depth: depth.checked, zoom: +zoom.value,
+    });
+    renderClues(kase, art);
+    sheetBox.classList.toggle('on', raw.checked);
+  };
+  ids.forEach(id => document.getElementById(id).addEventListener('input', redraw));
+  redraw();
+}
+main();
+</script>
+</body>
+</html>

@@ -155,21 +155,53 @@ function drawCase(kase, art, opts) {
     tile(art.floors[FLOOR[roomArt(kase.roomNames[room(c)])[0]]], X(c), Y(c));
   }
 
-  // Back wall above the top row, one segment per column in that column's room paper.
-  for (let col = 0; col < n; col++) {
-    const wall = roomArt(kase.roomNames[room(col)])[1];
-    const key = windows.has(col) && WINDOW_OF[wall] ? WINDOW_OF[wall] : (windows.has(col) ? 'plasterWindow' : wall);
-    tile(art.walls[WALL[key]], X(col), 0);
+  // A wall face is three bands drawn as one continuous run: a shared wooden cap, the room's
+  // paper, a shared skirting. Each band repeats the middle of a sheet cell, so the dark
+  // seams at the edges of the sheet cells never reach the board.
+  const band = (img, y0, y1, x, y, w, h) => {
+    const sx = RES * 0.25, sw = RES * 0.5, step = ART / 2;
+    for (let dx = 0; dx < w; dx += step) {
+      const part = Math.min(step, w - dx);
+      g.drawImage(img, sx, y0 * RES, sw * part / step, (y1 - y0) * RES, x + dx, y, part, h);
+    }
+  };
+  const trim = art.walls[WALL.panelling];
+  const wallRun = (x, y, w, h, paperName) => {
+    const paper = art.walls[WALL[paperName]];
+    band(trim, 0.03, 0.22, x, y, w, 7);
+    band(paper, 0.3, 0.86, x, y + 7, w, h - 10);
+    band(trim, 0.9, 0.99, x, y + h - 3, w, 3);
+  };
+  const runs = (cells) => {           // consecutive cells of one room, left to right
+    const out = [];
+    for (const c of cells) {
+      const last = out[out.length - 1];
+      if (last && room(last.at(-1)) === room(c) && last.at(-1) + 1 === c) last.push(c); else out.push([c]);
+    }
+    return out;
+  };
+  const post = (x, y, h) => { g.fillStyle = capColour; g.fillRect(x - SIDE / 2, y, SIDE, h); };
+  const windowArt = art.walls[WALL.creamWindow];
+  const drawWindow = (x, y, h) => {
+    // The frame and glass from the window tile, without the paper around it.
+    const sx = 0.31 * RES, sy = 0.36 * RES, sw = 0.38 * RES, sh = 0.4 * RES;
+    const w = ART * 0.38, wh = Math.min(h - 12, w * sh / sw);
+    g.drawImage(windowArt, sx, sy, sw, sh, x + (ART - w) / 2, y + 9, w, wh);
+  };
+
+  // Back wall above the top row: one run per room, posts where rooms meet, windows on top.
+  for (const run of runs([...Array(n).keys()])) {
+    wallRun(X(run[0]), 0, run.length * ART, BACK, roomArt(kase.roomNames[room(run[0])])[1]);
+    if (run[0] > 0) post(X(run[0]), 0, BACK);
   }
+  for (let col = 0; col < n; col++) if (windows.has(col)) drawWindow(X(col), 0, BACK);
 
   // Interior walls where a room meets another room to its north: the wall face of the lower room.
   if (opts.depth) {
-    for (let c = n; c < n * n; c++) {
-      if (room(c) === room(c - n)) continue;
-      const wall = art.walls[WALL[roomArt(kase.roomNames[room(c)])[1]]];
-      // Cap (top quarter) then the bottom of the face with the skirting: INNER units in all.
-      g.drawImage(wall, 0, 0, RES, 8 * k, X(c), Y(c), ART, 8);
-      g.drawImage(wall, 0, (ART - (INNER - 8)) * k, RES, (INNER - 8) * k, X(c), Y(c) + 8, ART, INNER - 8);
+    for (let r = 1; r < n; r++) {
+      const cells = [];
+      for (let col = 0; col < n; col++) { const c = r * n + col; if (room(c) !== room(c - n)) cells.push(c); }
+      for (const run of runs(cells)) wallRun(X(run[0]), Y(run[0]), run.length * ART, INNER, roomArt(kase.roomNames[room(run[0])])[1]);
     }
   } else {
     g.fillStyle = capColour;

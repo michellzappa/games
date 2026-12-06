@@ -26,6 +26,12 @@ Then open http://localhost:8765. `?case=4` opens a case directly.
   most common colour in the middle of its block, which snaps the model's
   soft pixels onto a clean grid. Magenta becomes transparent.
 
+Two detail levels: `Detail` picks 64 px (the `*-hd.png` sheets, prompts
+`*-hd.txt`) or 32 px (the first sheets). A sheet with no hd version is cut
+at 64 px from the first sheet. Only `people-hd.png` exists so far: the other
+three hd runs stopped when the Codex workspace ran out of credits. Redraw
+one with `scripts/alibi-art.sh <sheet>-hd`.
+
 The cell order inside each sheet is fixed in `index.html` (`FLOOR`, `WALL`,
 `FURNITURE`). A prompt that reorders a sheet must change those tables too.
 Room names map to a floor and a wallpaper in `ROOMS`.

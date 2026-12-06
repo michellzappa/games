@@ -31,8 +31,9 @@
   <label><input type="checkbox" id="labels" checked> Room names</label>
   <label><input type="checkbox" id="grid"> Grid</label>
   <label><input type="checkbox" id="depth" checked> Walls with depth</label>
+  <label>Detail <select id="detail"><option value="64">64 px (hd sheets)</option><option value="32">32 px (first sheets)</option></select></label>
   <label><input type="checkbox" id="raw"> Show source sheets</label>
-  <label>Zoom <input type="range" id="zoom" min="2" max="6" step="1" value="3"></label>
+  <label>Zoom <input type="range" id="zoom" min="2" max="8" step="1" value="4"></label>
 </div>
 <div class="main">
   <canvas id="board"></canvas>
@@ -48,9 +49,8 @@
 <div class="sheets" id="sheets"></div>
 
 <script>
-const ART = 32;          // art pixels per tile
-const CELL = 256;        // sheet pixels per cell
-const BLOCK = CELL / ART;
+const ART = 32;          // layout unit: one tile is 32 units wide on the board
+let RES = 64;            // art pixels per tile in the sheet set in use (32 or 64)
 
 // Sheet cell indices (row-major, 4 by 4). Keep in step with the prompts in sheets/*.txt.
 const FLOOR = { checker: 0, terracotta: 1, oak: 2, walnut: 3, redCarpet: 4, blueCarpet: 5, greenCarpet: 6,
@@ -82,27 +82,29 @@ function loadImage(src) {
   return new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = src; });
 }
 
-/** Cuts a 4x4 sheet into 16 tiles of ART x ART. Each art pixel is the colour that most often
- *  appears in the middle of its 8x8 block, which snaps soft model output onto a clean grid. */
-function cutSheet(img, keyMagenta) {
+/** Cuts a 4x4 sheet into 16 tiles of RES x RES art pixels. Each art pixel is the colour that
+ *  most often appears in the middle of its block, which snaps soft model output onto a clean grid. */
+function cutSheet(img, keyMagenta, res) {
   const c = document.createElement('canvas');
   c.width = img.width; c.height = img.height;
   const g = c.getContext('2d', { willReadFrequently: true });
   g.drawImage(img, 0, 0);
   const src = g.getImageData(0, 0, img.width, img.height).data;
-  const scale = img.width / 1024;
+  const cellPx = img.width / 4, block = cellPx / res;
+  const taps = [0.3, 0.43, 0.57, 0.7];
   const tiles = [];
   for (let t = 0; t < 16; t++) {
-    const ox = (t % 4) * CELL * scale, oy = Math.floor(t / 4) * CELL * scale;
+    const ox = (t % 4) * cellPx, oy = Math.floor(t / 4) * cellPx;
     const tile = document.createElement('canvas');
-    tile.width = tile.height = ART;
+    tile.width = tile.height = res;
     const tg = tile.getContext('2d');
-    const out = tg.createImageData(ART, ART);
-    for (let y = 0; y < ART; y++) for (let x = 0; x < ART; x++) {
+    const out = tg.createImageData(res, res);
+    for (let y = 0; y < res; y++) for (let x = 0; x < res; x++) {
       const counts = new Map();
       let best = null, bestN = 0;
-      for (let dy = 2; dy < 6; dy++) for (let dx = 2; dx < 6; dx++) {
-        const px = Math.floor(ox + (x * BLOCK + dx) * scale), py = Math.floor(oy + (y * BLOCK + dy) * scale);
+      for (const fy of taps) for (const fx of taps) {
+        const px = Math.min(img.width - 1, Math.floor(ox + (x + fx) * block));
+        const py = Math.min(img.height - 1, Math.floor(oy + (y + fy) * block));
         const i = (py * img.width + px) * 4;
         // Quantise to 5 bits per channel so near-equal colours vote together.
         const key = (src[i] >> 3) << 10 | (src[i + 1] >> 3) << 5 | (src[i + 2] >> 3);
@@ -110,7 +112,7 @@ function cutSheet(img, keyMagenta) {
         counts.set(key, { n, r: src[i], g: src[i + 1], b: src[i + 2] });
         if (n > bestN) { bestN = n; best = counts.get(key); }
       }
-      const o = (y * ART + x) * 4;
+      const o = (y * res + x) * 4;
       const magenta = best.r > 200 && best.g < 90 && best.b > 200;
       out.data[o] = best.r; out.data[o + 1] = best.g; out.data[o + 2] = best.b;
       out.data[o + 3] = keyMagenta && magenta ? 0 : 255;
@@ -133,38 +135,41 @@ function drawCase(kase, art, opts) {
   const n = kase.size;
   const W = n * ART + 2 * SIDE, H = BACK + n * ART + SIDE;
   const canvas = document.getElementById('board');
-  canvas.width = W; canvas.height = H;
+  const k = RES / ART;     // canvas pixels per layout unit, so a tile keeps every art pixel
+  canvas.width = W * k; canvas.height = H * k;
   canvas.style.width = W * opts.zoom + 'px';
   canvas.style.height = H * opts.zoom + 'px';
   const g = canvas.getContext('2d');
+  g.setTransform(k, 0, 0, k, 0, 0);
   g.imageSmoothingEnabled = false;
   g.clearRect(0, 0, W, H);
+  const tile = (img, x, y) => g.drawImage(img, x, y, ART, ART);
   const X = c => SIDE + (c % n) * ART;
   const Y = c => BACK + Math.floor(c / n) * ART;
   const room = c => kase.rooms[c];
   const windows = new Set(kase.windows);
-  const capColour = sampleCap(art.walls[WALL.panelling]);
+  const capColour = sampleCap(art.walls[WALL.panelling], RES);
 
   // Floors.
   for (let c = 0; c < n * n; c++) {
-    g.drawImage(art.floors[FLOOR[roomArt(kase.roomNames[room(c)])[0]]], X(c), Y(c));
+    tile(art.floors[FLOOR[roomArt(kase.roomNames[room(c)])[0]]], X(c), Y(c));
   }
 
   // Back wall above the top row, one segment per column in that column's room paper.
   for (let col = 0; col < n; col++) {
     const wall = roomArt(kase.roomNames[room(col)])[1];
     const key = windows.has(col) && WINDOW_OF[wall] ? WINDOW_OF[wall] : (windows.has(col) ? 'plasterWindow' : wall);
-    g.drawImage(art.walls[WALL[key]], X(col), 0);
+    tile(art.walls[WALL[key]], X(col), 0);
   }
 
   // Interior walls where a room meets another room to its north: the wall face of the lower room.
   if (opts.depth) {
     for (let c = n; c < n * n; c++) {
       if (room(c) === room(c - n)) continue;
-      const tile = art.walls[WALL[roomArt(kase.roomNames[room(c)])[1]]];
-      // Cap (top 8 rows) then the bottom of the face with the skirting, squeezed to INNER rows.
-      g.drawImage(tile, 0, 0, ART, 8, X(c), Y(c), ART, 8);
-      g.drawImage(tile, 0, ART - (INNER - 8), ART, INNER - 8, X(c), Y(c) + 8, ART, INNER - 8);
+      const wall = art.walls[WALL[roomArt(kase.roomNames[room(c)])[1]]];
+      // Cap (top quarter) then the bottom of the face with the skirting: INNER units in all.
+      g.drawImage(wall, 0, 0, RES, 8 * k, X(c), Y(c), ART, 8);
+      g.drawImage(wall, 0, (ART - (INNER - 8)) * k, RES, (INNER - 8) * k, X(c), Y(c) + 8, ART, INNER - 8);
     }
   } else {
     g.fillStyle = capColour;
@@ -197,7 +202,7 @@ function drawCase(kase, art, opts) {
     const kind = kase.furniture[c];
     if (kind != null && FURNITURE[kind] != null) {
       const lift = kind === 'rug' ? 0 : 3;
-      g.drawImage(art.furniture[FURNITURE[kind]], X(c), Y(c) - lift);
+      tile(art.furniture[FURNITURE[kind]], X(c), Y(c) - lift);
     }
     if (at.has(c)) {
       const p = at.get(c);
@@ -207,7 +212,7 @@ function drawCase(kase, art, opts) {
         g.fillStyle = 'rgba(0,0,0,0.28)';
         g.beginPath(); g.ellipse(X(c) + ART / 2, Y(c) + ART - 5, 9, 3, 0, 0, Math.PI * 2); g.fill();
       }
-      g.drawImage(sprite, X(c), Y(c) - (isVictim ? 0 : 8));
+      tile(sprite, X(c), Y(c) - (isVictim ? 0 : 8));
       badge(g, kase.people[p].name[0], colours[p], X(c) + ART - 9, Y(c) + ART - 9);
     }
   }
@@ -247,8 +252,8 @@ function badge(g, letter, colour, x, y) {
   g.textAlign = 'center'; g.fillText(letter, x + 4, y + 6.2); g.textAlign = 'left';
 }
 
-function sampleCap(wallTile) {
-  const d = wallTile.getContext('2d').getImageData(ART / 2, 2, 1, 1).data;
+function sampleCap(wallTile, res) {
+  const d = wallTile.getContext('2d').getImageData(res / 2, res / 16, 1, 1).data;
   return `rgb(${d[0]},${d[1]},${d[2]})`;
 }
 
@@ -281,7 +286,7 @@ function renderClues(kase, art) {
     const row = document.createElement('div');
     row.className = 'clue-row';
     const c = document.createElement('canvas');
-    c.width = c.height = ART; c.style.width = c.style.height = '48px';
+    c.width = c.height = RES; c.style.width = c.style.height = '48px';
     const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
     g.drawImage(i === kase.victim ? art.people[LYING] : art.people[spriteFor(kase, i)], 0, 0);
     const text = document.createElement('div');
@@ -292,35 +297,43 @@ function renderClues(kase, art) {
   });
 }
 
-async function main() {
-  const [cases, floors, walls, furniture, people] = await Promise.all([
-    fetch('cases.json').then(r => r.json()),
-    loadImage('sheets/floors.png'), loadImage('sheets/walls.png'),
-    loadImage('sheets/furniture.png'), loadImage('sheets/people.png'),
-  ]);
-  const art = {
-    floors: cutSheet(floors, false), walls: cutSheet(walls, false),
-    furniture: cutSheet(furniture, true), people: cutSheet(people, true),
+async function loadSet(suffix, res) {
+  const names = ['floors', 'walls', 'furniture', 'people'];
+  // A sheet without an hd version falls back to the first one, cut at the finer size.
+  const imgs = await Promise.all(names.map(n => loadImage(`sheets/${n}${suffix}.png`).catch(() => loadImage(`sheets/${n}.png`))));
+  return {
+    imgs: Object.fromEntries(names.map((n, i) => [n, imgs[i]])),
+    floors: cutSheet(imgs[0], false, res), walls: cutSheet(imgs[1], false, res),
+    furniture: cutSheet(imgs[2], true, res), people: cutSheet(imgs[3], true, res),
   };
+}
+
+async function main() {
+  const cases = await fetch('cases.json').then(r => r.json());
+  const sets = { 64: await loadSet('-hd', 64), 32: await loadSet('', 32) };
   const sheetBox = document.getElementById('sheets');
-  for (const [name, img] of [['floors', floors], ['walls', walls], ['furniture', furniture], ['people', people]]) {
-    const f = document.createElement('figure');
-    img.style.width = '320px';
-    f.append(img, Object.assign(document.createElement('figcaption'), { textContent: name }));
-    sheetBox.append(f);
-  }
   const pick = document.getElementById('case');
   cases.forEach((k, i) => pick.append(new Option(k.title, i)));
   const query = new URLSearchParams(location.search);
   if (query.has('case')) pick.value = query.get('case');
   if (query.has('raw')) document.getElementById('raw').checked = true;
-  const ids = ['case', 'solved', 'labels', 'grid', 'depth', 'zoom', 'raw'];
+  if (query.has('detail')) document.getElementById('detail').value = query.get('detail');
+  const ids = ['case', 'solved', 'labels', 'grid', 'depth', 'zoom', 'raw', 'detail'];
   const redraw = () => {
+    RES = +detail.value;
+    const art = sets[RES];
     const kase = cases[+pick.value];
     drawCase(kase, art, {
       solved: solved.checked, labels: labels.checked, grid: grid.checked, depth: depth.checked, zoom: +zoom.value,
     });
     renderClues(kase, art);
+    sheetBox.innerHTML = '';
+    for (const [name, img] of Object.entries(art.imgs)) {
+      const f = document.createElement('figure');
+      const copy = img.cloneNode(); copy.style.width = '320px';
+      f.append(copy, Object.assign(document.createElement('figcaption'), { textContent: name }));
+      sheetBox.append(f);
+    }
     sheetBox.classList.toggle('on', raw.checked);
   };
   ids.forEach(id => document.getElementById(id).addEventListener('input', redraw));

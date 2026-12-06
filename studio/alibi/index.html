@@ -150,9 +150,11 @@ function drawCase(kase, art, opts) {
   const windows = new Set(kase.windows);
   const capColour = sampleCap(art.walls[WALL.panelling], RES);
 
-  // Floors.
+  // Floors: each floor repeats its own period, anchored to the board, so a room reads as one
+  // surface instead of a stamp per cell.
   for (let c = 0; c < n * n; c++) {
-    tile(art.floors[FLOOR[roomArt(kase.roomNames[room(c)])[0]]], X(c), Y(c));
+    g.fillStyle = floorPattern(g, art.floors[FLOOR[roomArt(kase.roomNames[room(c)])[0]]], k);
+    g.fillRect(X(c), Y(c), ART, ART);
   }
 
   // A wall face is three bands drawn as one continuous run: a shared wooden cap, the room's
@@ -233,8 +235,8 @@ function drawCase(kase, art, opts) {
     const c = r * n + col;
     const kind = kase.furniture[c];
     if (kind != null && FURNITURE[kind] != null) {
-      const lift = kind === 'rug' ? 0 : 3;
-      tile(art.furniture[FURNITURE[kind]], X(c), Y(c) - lift);
+      if (kind === 'rug') g.drawImage(rugArt(k), X(c) + 2, Y(c) + 5, ART - 4, ART - 8);
+      else tile(art.furniture[FURNITURE[kind]], X(c), Y(c) - 3);
     }
     if (at.has(c)) {
       const p = at.get(c);
@@ -250,14 +252,17 @@ function drawCase(kase, art, opts) {
   }
 
   if (opts.labels) {
-    for (const [roomIndex, cell] of labelAnchors(kase)) {
-      g.font = 'bold 7px ui-rounded, system-ui, sans-serif';
-      const text = kase.roomNames[roomIndex].toUpperCase();
-      const w = g.measureText(text).width + 4;
-      g.fillStyle = 'rgba(20,16,28,0.72)';
-      g.fillRect(X(cell) + 2, Y(cell) + (opts.depth && cell >= n ? INNER : 1), w, 9);
+    g.font = 'bold 6px ui-rounded, system-ui, sans-serif';
+    const solvedAt = new Set(kase.people.map(p => p.cell));
+    const busy = c => solvedAt.has(c) || (kase.furniture[c] != null);
+    for (const spot of labelSpots(kase, windows, busy, opts.depth, g)) {
+      const { text, x, y, w } = spot;
+      g.fillStyle = '#3b2416';
+      g.fillRect(x - 1, y - 1, w + 2, 10);
+      g.fillStyle = '#7a4a2a';
+      g.fillRect(x, y, w, 8);
       g.fillStyle = '#f3ead8';
-      g.fillText(text, X(cell) + 4, Y(cell) + (opts.depth && cell >= n ? INNER : 1) + 7);
+      g.fillText(text, x + 3, y + 6.2);
     }
   }
 
@@ -289,25 +294,105 @@ function sampleCap(wallTile, res) {
   return `rgb(${d[0]},${d[1]},${d[2]})`;
 }
 
-/** First row of each room, start of its longest run (as Floor.labelAnchors in the app). */
-function labelAnchors(kase) {
-  const n = kase.size, rooms = new Set(kase.rooms), out = [];
-  for (const room of [...rooms].sort((a, b) => a - b)) {
-    let fallback = null, found = null;
-    for (let r = 0; r < n && !found; r++) {
-      let best = null;
-      for (let c = 0; c < n;) {
-        if (kase.rooms[r * n + c] !== room) { c++; continue; }
-        const s = c; while (c < n && kase.rooms[r * n + c] === room) c++;
-        if (!best || c - s > best[1]) best = [s, c - s];
+/** A room name sits on a small plaque where it covers nothing: on the room's own north wall
+ *  over cells with no person or furniture, else on an empty stretch of its floor. Cells are
+ *  judged with the solution placed, so a label does not move when people are shown. */
+function labelSpots(kase, windows, busy, depth, g) {
+  const n = kase.size, out = [];
+  const X = c => SIDE + (c % n) * ART, Y = c => BACK + Math.floor(c / n) * ART;
+  for (const room of [...new Set(kase.rooms)].sort((a, b) => a - b)) {
+    const text = kase.roomNames[room].toUpperCase();
+    const w = Math.ceil(g.measureText(text).width) + 6;
+    const cells = [...kase.rooms.keys()].filter(c => kase.rooms[c] === room);
+    const top = Math.min(...cells.map(c => Math.floor(c / n)));
+    const candidates = [];
+    // Stretches of consecutive cells in one row that pass the test, as [first, length].
+    const stretches = (row, ok) => {
+      const found = [];
+      for (let col = 0; col < n;) {
+        const c = row * n + col;
+        if (kase.rooms[c] !== room || !ok(c)) { col++; continue; }
+        const s = col; while (col < n && kase.rooms[row * n + col] === room && ok(row * n + col)) col++;
+        found.push([row * n + s, col - s]);
       }
-      if (!best) continue;
-      if (best[1] >= 2) found = r * n + best[0];
-      else if (fallback == null) fallback = r * n + best[0];
+      return found;
+    };
+    // 1. The north wall: the back wall for row 0, the interior wall face otherwise.
+    if (top === 0 || depth) {
+      for (const [c, len] of stretches(top, c => !(top > 0 && busy(c)) && !(top === 0 && windows.has(c)))) {
+        candidates.push({ len, x: X(c) + 2, y: top === 0 ? 10 : Y(c) + 3 });
+      }
     }
-    out.push([room, found ?? fallback]);
+    // 2. An empty stretch of floor, top rows first.
+    for (let row = top; row < n; row++) {
+      for (const [c, len] of stretches(row, c => !busy(c))) {
+        candidates.push({ len, x: X(c) + 2, y: Y(c) + (depth && row === top && row > 0 ? INNER + 2 : 3) });
+      }
+    }
+    const fit = candidates.find(s => s.len * ART - 4 >= w) ?? candidates.sort((a, b) => b.len - a.len)[0];
+    if (fit) out.push({ text, x: fit.x, y: fit.y, w });
   }
   return out;
+}
+
+const periodCache = new Map();
+/** The repeat of a floor tile: the smallest shift, in art pixels, that maps the tile onto
+ *  itself along each axis. A sheet tile is not seamless, but its pattern repeats inside it. */
+function floorPattern(g, tile, k) {
+  let entry = periodCache.get(tile);
+  if (!entry) {
+    const res = tile.width, d = tile.getContext('2d').getImageData(0, 0, res, res).data;
+    const at = (x, y, ch) => d[(y * res + x) * 4 + ch];
+    const err = (px, py) => {
+      let sum = 0, count = 0;
+      for (let y = 2; y + py < res - 2; y += 1) for (let x = 2; x + px < res - 2; x += 1) {
+        for (let ch = 0; ch < 3; ch++) sum += Math.abs(at(x, y, ch) - at(x + px, y + py, ch));
+        count++;
+      }
+      return sum / count;
+    };
+    const best = axis => {
+      const scores = [];
+      for (let p = Math.round(res / 8); p <= Math.round(res * 0.75); p++) scores.push([p, axis ? err(0, p) : err(p, 0)]);
+      const min = Math.min(...scores.map(s => s[1]));
+      return scores.find(s => s[1] <= min * 1.2 + 2)[0];
+    };
+    const px = best(0), py = best(1);
+    const crop = document.createElement('canvas');
+    crop.width = px; crop.height = py;
+    crop.getContext('2d').drawImage(tile, Math.round((res - px) / 2), Math.round((res - py) / 2), px, py, 0, 0, px, py);
+    entry = { crop };
+    periodCache.set(tile, entry);
+  }
+  const pattern = g.createPattern(entry.crop, 'repeat');
+  pattern.setTransform(new DOMMatrix().scale(1 / k));
+  return pattern;
+}
+
+const rugCache = new Map();
+/** A flat runner drawn at art resolution: fringe, dark border, cream band, red field with a
+ *  small diamond. The sheet's round rug read as a pizza from above. */
+function rugArt(k) {
+  if (rugCache.has(k)) return rugCache.get(k);
+  const w = (ART - 4) * k, h = (ART - 8) * k;
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  const u = Math.max(1, Math.round(k));
+  g.fillStyle = '#e8dcc0';                                   // fringe
+  for (let y = 2 * u; y < h - 2 * u; y += 2 * u) { g.fillRect(0, y, 2 * u, u); g.fillRect(w - 2 * u, y, 2 * u, u); }
+  g.fillStyle = '#3d2a3a'; g.fillRect(2 * u, 0, w - 4 * u, h);          // border
+  g.fillStyle = '#d8c39a'; g.fillRect(3 * u, u, w - 6 * u, h - 2 * u);  // cream band
+  g.fillStyle = '#8e2f2f'; g.fillRect(5 * u, 3 * u, w - 10 * u, h - 6 * u); // field
+  g.fillStyle = '#6b2027';
+  for (let y = 4 * u; y < h - 4 * u; y += 2 * u) for (let x = 6 * u + (y / u % 4 ? u : 0); x < w - 6 * u; x += 4 * u) g.fillRect(x, y, u, u);
+  const cx = Math.round(w / 2 / u) * u, cy = Math.round(h / 2 / u) * u, r = Math.round(h / 4 / u) * u;
+  g.fillStyle = '#d8b25a';
+  for (let dy = -r; dy <= r; dy += u) { const half = r - Math.abs(dy); g.fillRect(cx - half, cy + dy, 2 * half + u, u); }
+  g.fillStyle = '#8e2f2f';
+  const r2 = r - 2 * u;
+  for (let dy = -r2; dy <= r2; dy += u) { const half = r2 - Math.abs(dy); g.fillRect(cx - half, cy + dy, 2 * half + u, u); }
+  rugCache.set(k, c);
+  return c;
 }
 
 function renderClues(kase, art) {

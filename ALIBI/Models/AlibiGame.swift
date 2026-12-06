@@ -1,0 +1,231 @@
+import Foundation
+import Observation
+
+/// One case in play: where the player put each person, the crossed-out
+/// cells, undo, the clock, hints and the accusation. Rules live in
+/// `AlibiRules` and `AlibiSolver`; this type only keeps the run.
+@Observable
+final class AlibiGame {
+    enum Phase: Equatable {
+        case placing
+        /// Every person stands and no rule breaks: name the killer.
+        case accusing
+        case solved
+    }
+
+    /// A hint in two steps: first the reason and the person, then the cell.
+    struct Hint: Equatable {
+        let person: Int
+        let cell: Int
+        let text: String
+        var showsCell = false
+    }
+
+    let level: AlibiLevel
+    let alibi: AlibiCase
+
+    private(set) var placement: [Int?]
+    private(set) var crosses: CellMask = 0
+    var selected: Int?
+    private(set) var phase: Phase = .placing
+    private(set) var hint: Hint?
+    private(set) var hintUsed = false
+    private(set) var wrongAccusations = 0
+    private(set) var accusationMessage: String?
+    /// Changes on every move, for sound and haptics.
+    private(set) var moveToken = 0
+
+    private var history: [([Int?], CellMask)] = []
+    private var startInstant: ContinuousClock.Instant?
+    private var endInstant: ContinuousClock.Instant?
+
+    init(level: AlibiLevel, alibi: AlibiCase) {
+        self.level = level
+        self.alibi = alibi
+        placement = Array(repeating: nil, count: alibi.people)
+    }
+
+    // MARK: Reading the board
+
+    var conflicts: [AlibiRules.Conflict] {
+        AlibiRules.conflicts(in: alibi, placement: placement)
+    }
+
+    var conflictPeople: Set<Int> { Set(conflicts.map(\.person)) }
+
+    /// The first broken rule, in one line.
+    var conflictText: String? {
+        conflicts.first.map { AlibiRules.text($0, in: alibi) }
+    }
+
+    func occupant(of cell: Int) -> Int? {
+        placement.firstIndex(of: cell)
+    }
+
+    var canUndo: Bool { !history.isEmpty && phase == .placing }
+
+    func elapsed(now: ContinuousClock.Instant = .now) -> TimeInterval {
+        guard let startInstant else { return 0 }
+        let end = endInstant ?? now
+        let duration = end - startInstant
+        return Double(duration.components.seconds) + Double(duration.components.attoseconds) / 1e18
+    }
+
+    var centiseconds: Int { Int((elapsed() * 100).rounded()) }
+
+    /// 3 with no hint and no wrong accusation; one less for each.
+    var stars: Int {
+        max(1, 3 - (hintUsed ? 1 : 0) - (wrongAccusations > 0 ? 1 : 0))
+    }
+
+    // MARK: Moves
+
+    /// With a person selected, a tap puts them there (or takes them off,
+    /// on their own cell). With nobody selected, a tap on a person selects
+    /// them and a tap on an empty cell crosses it out or clears the cross.
+    func tap(_ cell: Int) {
+        guard phase == .placing else { return }
+        if let person = selected {
+            if placement[person] == cell {
+                remove(person)
+            } else {
+                place(person, at: cell)
+            }
+            selected = nil
+        } else if let person = occupant(of: cell) {
+            selected = person
+        } else {
+            record()
+            crosses ^= .cell(cell)
+            moveToken += 1
+        }
+    }
+
+    /// Clears a cell: the person goes back to the tray, a cross goes away.
+    func clear(_ cell: Int) {
+        guard phase == .placing else { return }
+        if let person = occupant(of: cell) {
+            remove(person)
+        } else if crosses.contains(cell: cell) {
+            record()
+            crosses &= ~CellMask.cell(cell)
+            moveToken += 1
+        }
+    }
+
+    func select(_ person: Int) {
+        guard phase == .placing else { return }
+        selected = selected == person ? nil : person
+    }
+
+    func place(_ person: Int, at cell: Int) {
+        guard phase == .placing else { return }
+        record()
+        if let other = occupant(of: cell), other != person { placement[other] = nil }
+        placement[person] = cell
+        crosses &= ~CellMask.cell(cell)
+        if startInstant == nil { startInstant = .now }
+        afterMove()
+    }
+
+    func remove(_ person: Int) {
+        guard phase == .placing, placement[person] != nil else { return }
+        record()
+        placement[person] = nil
+        afterMove()
+    }
+
+    func undo() {
+        guard canUndo, let last = history.popLast() else { return }
+        (placement, crosses) = last
+        hint = nil
+        moveToken += 1
+    }
+
+    /// Clears the board. The clock and the hint count stay.
+    func restart() {
+        guard phase == .placing else { return }
+        record()
+        placement = Array(repeating: nil, count: alibi.people)
+        crosses = 0
+        hint = nil
+        moveToken += 1
+    }
+
+    private func record() {
+        history.append((placement, crosses))
+    }
+
+    private func afterMove() {
+        hint = nil
+        moveToken += 1
+        if !placement.contains(nil), conflicts.isEmpty {
+            phase = .accusing
+            selected = nil
+        }
+    }
+
+    // MARK: Accusation
+
+    /// True when the suspect is the murderer. A wrong name costs a star
+    /// and sets the line that says why.
+    @discardableResult
+    func accuse(_ suspect: Int) -> Bool {
+        guard phase == .accusing else { return false }
+        if AlibiRules.accused(in: alibi, placement: placement) == suspect {
+            endInstant = .now
+            phase = .solved
+            accusationMessage = nil
+            return true
+        }
+        wrongAccusations += 1
+        accusationMessage = AlibiRules.wrongAccusationText(suspect, in: alibi, placement: placement)
+        return false
+    }
+
+    // MARK: Hints
+
+    /// The first tap shows the reason and the person; the second shows the
+    /// cell. Returns false when nothing is left to hint.
+    @discardableResult
+    func requestHint() -> Bool {
+        guard phase == .placing else { return false }
+        if var current = hint, !current.showsCell {
+            current.showsCell = true
+            hint = current
+            return true
+        }
+        guard let next = nextHint() else { return false }
+        hint = next
+        hintUsed = true
+        return true
+    }
+
+    /// A broken rule on the board comes first. Otherwise the solver runs
+    /// from the start, and the first step that rules out where someone
+    /// stands, or leaves someone one cell the player has not used, is the
+    /// hint.
+    private func nextHint() -> Hint? {
+        if let conflict = conflicts.first, let cell = placement[conflict.person] {
+            return Hint(person: conflict.person, cell: cell, text: AlibiRules.text(conflict, in: alibi))
+        }
+        let solver = AlibiSolver(alibi)
+        var domains = solver.start
+        while let step = solver.deduce(domains) {
+            solver.apply(step, to: &domains)
+            for p in 0..<alibi.people {
+                if let cell = placement[p], !domains[p].contains(cell: cell) {
+                    return Hint(person: p, cell: cell, text: solver.text(step) + " \(alibi.names[p]) cannot stand where they are.")
+                }
+            }
+            for p in 0..<alibi.people where domains[p].nonzeroBitCount == 1 {
+                let cell = domains[p].trailingZeroBitCount
+                if placement[p] != cell {
+                    return Hint(person: p, cell: cell, text: solver.text(step))
+                }
+            }
+            if solver.isSolved(domains) { break }
+        }
+        return nil
+    }
+}

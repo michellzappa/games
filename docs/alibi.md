@@ -1,6 +1,7 @@
 # ALIBI spec
 
-Status: spec, not built. Written 2026-12-06.
+Status: phases 1 to 3 built on 2026-12-06 (model, solver, generator, playable
+board with three packs and the daily). Progress is in section 13.
 
 ALIBI is the fourth app on the shared shell, after EST, SEEP and DIG. It is
 a murder-mystery placement puzzle: put every person in the house on the
@@ -24,7 +25,7 @@ ALIBI is our own.
 | Telemetry product | `alibi` (new entry in `PRODUCTS` in `telemetry/worker.js`) |
 | Daily salt | `Seed.daily(salt: "alibi")` |
 | Devices | iPhone and iPad (`TARGETED_DEVICE_FAMILY: 1,2`) |
-| App Store name | open: `ALIBI` alone is almost certainly taken. Use the EST pattern, for example `ALIBI - Who Was Where`. |
+| App Store name | `ALIBI - Who Was Where` (MZ, 2026-12-06) |
 
 ALIBI lives in this monorepo. It reuses `GameShell` and `GridKit` and adds
 no new package.
@@ -316,3 +317,32 @@ schemes. One commit per phase.
 - Create the app record and set Pricing and Availability in the web UI
   (the two steps the API cannot do).
 - Accept or change the defaults in §11.
+
+## 13. Progress
+
+Phases 1 to 3, 2026-12-06:
+
+- `AlibiCase` (floor, clues, text), `AlibiRules` (conflicts, murder rule,
+  accusation), `AlibiSolver` (the eight rules in three tiers, the text for
+  each step, `countSolutions`), `AlibiTheme` (cottage, manor, grand hotel),
+  `AlibiGenerator`, `AlibiPacks` (packs, levels, daily, progress),
+  `AlibiGame` (one run). `ALIBITests` covers conflicts, the murder rule, one
+  solver rule, uniqueness of generated cases, seeds, and a full solve by
+  hints alone. CI runs it.
+- Generator choices that differ from section 4. Clues are added against
+  tier 1 and 2 only, then the drop pass runs at the pack's full tier: tier 3
+  during the add step took seconds. The what-if rule tries only people with
+  four cells or fewer, fewest first.
+- Generation time on an M-series laptop, optimized build, 30 cases each:
+  Cottage 2 ms median, Manor 21 ms median and 108 ms worst, Grand Hotel
+  255 ms median and 1 s worst. The case builds off the main actor behind a
+  "Setting the scene" spinner. Generated cases measured: 0 of 90 with more
+  than one answer; Grand Hotel needs tier 3 in 19 of 30.
+- The board: tap a person (tray or clue row), then a cell. Tap an empty cell
+  to cross it out; hold a cell to clear it. Drag from the tray is not built:
+  it needs a drop API on `GridBoardView`.
+- Furniture uses SF Symbols for now. The icon is a placeholder drawn by a
+  script. Both are replaced before the store.
+- Not built yet: tutorial, explainer, Play Style, settings, leaderboards,
+  telemetry product, support purchase, alternate icons, `appstore/alibi/`
+  (phases 5 and 6).

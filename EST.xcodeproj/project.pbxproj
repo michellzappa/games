@@ -219,6 +219,7 @@
 		BF39AF1CDD050E76CBB74253 /* SEEPLeaderboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9512910976F522D084670220 /* SEEPLeaderboardView.swift */; };
 		BFD33A1C37E8ED0B93E5493F /* alibi-space-floor-04.png in Resources */ = {isa = PBXBuildFile; fileRef = 56C41E6DEA91D65669221E40 /* alibi-space-floor-04.png */; };
 		C0290DD8C6EFC4102D7CB85C /* ScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D87CE635A9747BED943DB1F1 /* ScreenshotTests.swift */; };
+		C073087A4AAEBA72BAA6436C /* ScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FC641940424830C4BA59E77 /* ScreenshotTests.swift */; };
 		C1E0E3F792E8EA3B2DC7E97E /* alibi-tomb-people.png in Resources */ = {isa = PBXBuildFile; fileRef = 35B5E02F1C198179DB70F9E9 /* alibi-tomb-people.png */; };
 		C1E9D5E107524CCE49239FFB /* alibi-west-floor-12.png in Resources */ = {isa = PBXBuildFile; fileRef = A6FF0549F08DB5E747EEF066 /* alibi-west-floor-12.png */; };
 		C1F19D8CE34378769F33552D /* AlibiBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1253CBA9688F58935A2C8025 /* AlibiBoardView.swift */; };
@@ -302,6 +303,13 @@
 			remoteGlobalIDString = 5588DC9F0D158AC0C978EB6E;
 			remoteInfo = EST;
 		};
+		2D8B3FF6673B39ADA69F1A79 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A008AEFD6655C9CF1835AB14 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9A63710614A44C2E28D3861D;
+			remoteInfo = ALIBI;
+		};
 		6362EF4A922EF88BBFF58297 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = A008AEFD6655C9CF1835AB14 /* Project object */;
@@ -384,6 +392,7 @@
 		2EA2E5B9742C9121435986EB /* alibi-space-floor-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-14.png"; sourceTree = "<group>"; };
 		315EDDEAAD8AC89CBE742294 /* EST.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = EST.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3316F55E34BFC354AAC733CC /* alibi-space-floor-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-09.png"; sourceTree = "<group>"; };
+		335B7B9DE23E8D0D4EF2A107 /* ALIBIUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ALIBIUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		349C9476D1BC4C722BC68964 /* MineBoard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineBoard.swift; sourceTree = "<group>"; };
 		352108CCFEEBBEB6D0201A7F /* alibi-space-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-03.png"; sourceTree = "<group>"; };
 		35B5E02F1C198179DB70F9E9 /* alibi-tomb-people.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-people.png"; sourceTree = "<group>"; };
@@ -465,6 +474,7 @@
 		7AFD7FA129A2C5461E6695CA /* alibi-space-floor-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-01.png"; sourceTree = "<group>"; };
 		7BDF48B5B7CE9B7FF13E9CFB /* alibi-west-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-03.png"; sourceTree = "<group>"; };
 		7F02BA8AC44B573528AA6140 /* MathVisualizerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MathVisualizerView.swift; sourceTree = "<group>"; };
+		7FC641940424830C4BA59E77 /* ScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotTests.swift; sourceTree = "<group>"; };
 		801992911A81E1DBE1EED74E /* SEEPApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPApp.swift; sourceTree = "<group>"; };
 		80B867331E11E88464EB3640 /* alibi-tomb-floor-08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-08.png"; sourceTree = "<group>"; };
 		817B29FE4EE661618D75FC2E /* alibi-neon-floor-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-11.png"; sourceTree = "<group>"; };
@@ -744,6 +754,14 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
+		2BD882CEAD87CBCA8710EEBD /* ALIBIUITests */ = {
+			isa = PBXGroup;
+			children = (
+				7FC641940424830C4BA59E77 /* ScreenshotTests.swift */,
+			);
+			path = ALIBIUITests;
+			sourceTree = "<group>";
+		};
 		2E2DB43C271B4724AD92761D /* ESTUITests */ = {
 			isa = PBXGroup;
 			children = (
@@ -833,6 +851,7 @@
 			children = (
 				9E0BC01E75D8440A6BF497C8 /* ALIBI.app */,
 				C4F3C8ABB85E185D99F6C7E7 /* ALIBITests.xctest */,
+				335B7B9DE23E8D0D4EF2A107 /* ALIBIUITests.xctest */,
 				A8FC7F684428CCA85471E1AF /* DIG.app */,
 				D72225A8288A37F468D1AA35 /* DIGUITests.xctest */,
 				315EDDEAAD8AC89CBE742294 /* EST.app */,
@@ -1166,6 +1185,7 @@
 			children = (
 				09D338B58F30EB7D3B4A1064 /* ALIBI */,
 				5C942DB615C694D69CE49DAA /* ALIBITests */,
+				2BD882CEAD87CBCA8710EEBD /* ALIBIUITests */,
 				7E303CDB3A50471879C1C543 /* DIG */,
 				41EC4B1A6861A0FA8EEBD4C0 /* DIGUITests */,
 				23CC4356B0E650C000976EC9 /* EST */,
@@ -1363,6 +1383,24 @@
 			productReference = C4F3C8ABB85E185D99F6C7E7 /* ALIBITests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		EE0AB1429A959EC32DC6CDFA /* ALIBIUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8CCEFD025EC52D3CC5EBD71E /* Build configuration list for PBXNativeTarget "ALIBIUITests" */;
+			buildPhases = (
+				B8A820D9C1BCC0522E42FE96 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C178FA776505F2594D1E7542 /* PBXTargetDependency */,
+			);
+			name = ALIBIUITests;
+			packageProductDependencies = (
+			);
+			productName = ALIBIUITests;
+			productReference = 335B7B9DE23E8D0D4EF2A107 /* ALIBIUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		F5A87F3CB0F05EBADACA38AB /* SEEP */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 24C3FF71AADF421D0FE661BF /* Build configuration list for PBXNativeTarget "SEEP" */;
@@ -1422,6 +1460,10 @@
 						ProvisioningStyle = Automatic;
 						TestTargetID = 9A63710614A44C2E28D3861D;
 					};
+					EE0AB1429A959EC32DC6CDFA = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 9A63710614A44C2E28D3861D;
+					};
 					F5A87F3CB0F05EBADACA38AB = {
 						ProvisioningStyle = Automatic;
 					};
@@ -1453,6 +1495,7 @@
 				E6184340D9ABBDB7B0680924 /* ALIBITests */,
 				36044B3F268C266FABBD7370 /* SEEPUITests */,
 				9973433E7DFC97F779B207BC /* DIGUITests */,
+				EE0AB1429A959EC32DC6CDFA /* ALIBIUITests */,
 				E5A720E62EDB5B9AB9C21F0C /* ESTTests */,
 			);
 		};
@@ -1797,6 +1840,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B8A820D9C1BCC0522E42FE96 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C073087A4AAEBA72BAA6436C /* ScreenshotTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C781C66C1917223F6A3B2805 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1847,6 +1898,11 @@
 			isa = PBXTargetDependency;
 			target = F5A87F3CB0F05EBADACA38AB /* SEEP */;
 			targetProxy = 6362EF4A922EF88BBFF58297 /* PBXContainerItemProxy */;
+		};
+		C178FA776505F2594D1E7542 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9A63710614A44C2E28D3861D /* ALIBI */;
+			targetProxy = 2D8B3FF6673B39ADA69F1A79 /* PBXContainerItemProxy */;
 		};
 		E519070C88360D14C420D5BD /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -1981,13 +2037,30 @@
 			};
 			name = Release;
 		};
+		514C76A0E6D53CE6C3AE8401 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.centaur-labs.alibi.uitests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ALIBI;
+			};
+			name = Debug;
+		};
 		55A4C40F75BE40A3A52236A9 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = ALIBI/ALIBI.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 22;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_ALIBIFeedbackEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/feedback";
 				INFOPLIST_KEY_ALIBITelemetryEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/batches";
@@ -2084,6 +2157,23 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "com.centaur-labs.est";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9E50B5CA9974104E10312072 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.centaur-labs.alibi.uitests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ALIBI;
 			};
 			name = Release;
 		};
@@ -2352,7 +2442,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = ALIBI/ALIBI.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 22;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_ALIBIFeedbackEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/feedback";
 				INFOPLIST_KEY_ALIBITelemetryEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/batches";
@@ -2443,6 +2533,15 @@
 			buildConfigurations = (
 				D704FC1743748D2FFC0D3087 /* Debug */,
 				27B62F3895FC37FE7005E970 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8CCEFD025EC52D3CC5EBD71E /* Build configuration list for PBXNativeTarget "ALIBIUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				514C76A0E6D53CE6C3AE8401 /* Debug */,
+				9E50B5CA9974104E10312072 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

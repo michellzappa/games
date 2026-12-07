@@ -223,6 +223,19 @@ targets:
         GENERATE_INFOPLIST_FILE: true
         TEST_TARGET_NAME: DIG
 
+  ALIBIUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: ALIBIUITests
+    dependencies:
+      - target: ALIBI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.centaur-labs.alibi.uitests
+        GENERATE_INFOPLIST_FILE: true
+        TEST_TARGET_NAME: ALIBI
+
   ESTTests:
     type: bundle.unit-test
     platform: iOS
@@ -304,6 +317,7 @@ schemes:
       config: Debug
       targets:
         - ALIBITests
+        - ALIBIUITests
     profile:
       config: Release
     analyze:

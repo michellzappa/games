@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Store studio</title>
+<style>
+  :root { font-family: -apple-system, system-ui, sans-serif; color-scheme: light; }
+  body { margin: 0; padding: 20px 24px 60px; background: #f2f2f4; color: #111; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: #777; margin: 28px 0 10px; }
+  .lede { color: #666; font-size: 13px; margin: 0 0 16px; max-width: 780px; line-height: 1.45; }
+  .bar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; position: sticky; top: 0;
+    background: #f2f2f4ee; backdrop-filter: blur(8px); padding: 10px 0; z-index: 5; }
+  .bar label { display: flex; gap: 6px; align-items: center; }
+  select, input, button { font: inherit; font-size: 13px; }
+  button { padding: 6px 12px; border-radius: 8px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+  button.primary { background: #111; color: #fff; border-color: #111; }
+  .status { font-size: 12px; color: #666; }
+  .warn { color: #b34030; }
+
+  /* App Store search result, at the size the store shows it on an iPhone. */
+  .search { width: 390px; background: #fff; border-radius: 22px; padding: 16px; box-shadow: 0 4px 20px rgba(0,0,0,.06); }
+  .search .field { background: #eee; border-radius: 10px; padding: 8px 12px; font-size: 15px; color: #555; margin-bottom: 14px; }
+  .search .row { display: flex; gap: 12px; align-items: center; }
+  .search .icon { width: 62px; height: 62px; border-radius: 14px; border: .5px solid rgba(0,0,0,.12); image-rendering: pixelated; }
+  .search .meta { flex: 1; min-width: 0; }
+  .search .name { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .search .sub { font-size: 13px; color: #888; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .search .get { background: #eef0f4; color: #0a63d8; font-weight: 700; border-radius: 99px; padding: 5px 18px; font-size: 14px; }
+  .search .shots { display: flex; gap: 8px; margin-top: 12px; }
+  .search .shots .thumb { flex: none; border-radius: 10px; overflow: hidden; border: .5px solid rgba(0,0,0,.1); }
+  .counts { font-size: 12px; color: #666; margin-top: 10px; line-height: 1.6; }
+
+  .panels { display: flex; gap: 18px; overflow-x: auto; padding-bottom: 10px; align-items: flex-start; }
+  .panel { flex: none; background: #fff; border-radius: 14px; padding: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.05);
+    border: 2px dashed transparent; }
+  .panel.drag { border-color: #0a63d8; }
+  .frame { position: relative; overflow: hidden; border-radius: 8px; background: #ddd; }
+  .frame iframe { border: 0; transform-origin: 0 0; position: absolute; top: 0; left: 0; pointer-events: none; }
+  .edit { margin-top: 8px; display: grid; gap: 6px; font-size: 12px; }
+  .edit input[type=text] { width: 100%; box-sizing: border-box; padding: 5px 7px; border: 1px solid #ddd; border-radius: 6px; }
+  .edit .line { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+  .edit .line input[type=color] { width: 30px; height: 22px; padding: 0; border: 1px solid #ccc; border-radius: 4px; background: none; }
+  .tag { font-size: 11px; color: #888; }
+  .tag.missing { color: #b34030; font-weight: 600; }
+  pre { background: #fff; border-radius: 10px; padding: 12px; font-size: 11px; max-height: 260px; overflow: auto; }
+</style>
+</head>
+<body>
+<h1>App Store studio</h1>
+<p class="lede">The same panels <code>render-product-page.mjs</code> exports, drawn live from
+<code>appstore/&lt;app&gt;/product-page.json</code> and the raw captures in <code>appstore/&lt;app&gt;/raw/</code>.
+Edit a headline or a colour here, then copy the JSON back into the repo. Drop a PNG on a panel to try a screen
+before a capture exists; dropped screens never reach the export.</p>
+
+<div class="bar">
+  <label>App <select id="app"></select></label>
+  <label>Device <select id="device"></select></label>
+  <label>Size <select id="zoom"><option value="0.2">S</option><option value="0.27" selected>M</option><option value="0.4">L</option></select></label>
+  <button id="copy" class="primary">Copy product-page.json</button>
+  <button id="reset">Reset edits</button>
+  <span class="status" id="status"></span>
+</div>
+
+<h2>Search result</h2>
+<div class="search" id="search"></div>
+<div class="counts" id="counts"></div>
+
+<h2>Panels, in upload order</h2>
+<div class="panels" id="panels"></div>
+
+<h2>Edited JSON</h2>
+<pre id="json"></pre>
+
+<script type="module">
+import { panelHTML } from '../../appstore/panel.mjs';
+import { DEVICES, device as lookupDevice } from '../../appstore/devices.mjs';
+
+const APPS = ['est', 'seep', 'dig', 'alibi'];
+const root = new URL('../../', location.href);
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+
+const state = { app: q.get('app') ?? 'alibi', device: q.get('device') ?? 'iphone69', config: null, original: null,
+  listing: {}, appJson: null, captures: {}, dropped: {} };
+
+APPS.forEach(a => $('app').add(new Option(a.toUpperCase(), a)));
+Object.entries(DEVICES).forEach(([k, d]) => $('device').add(new Option(d.label, k)));
+$('app').value = state.app; $('device').value = state.device;
+
+// The listing copy: the first paragraph under each ### heading of appstore.md.
+function parseListing(md) {
+  const out = {};
+  for (const block of md.split(/^### /m).slice(1)) {
+    const [head, ...rest] = block.split('\n');
+    out[head.trim()] = rest.join('\n').trim().split(/\n\s*\n/)[0]?.trim() ?? '';
+  }
+  return out;
+}
+
+const exists = url => new Promise(ok => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = url; });
+
+async function loadApp() {
+  const base = new URL(`appstore/${state.app}/`, root);
+  const [config, appJson, md] = await Promise.all([
+    fetch(new URL('product-page.json', base)).then(r => r.json()),
+    fetch(new URL('app.json', base)).then(r => r.json()),
+    fetch(new URL('appstore.md', base)).then(r => r.text()),
+  ]);
+  state.original = config;
+  const saved = localStorage.getItem('studio.' + state.app);
+  state.config = saved ? JSON.parse(saved) : structuredClone(config);
+  state.appJson = appJson;
+  state.listing = parseListing(md);
+  await loadCaptures();
+}
+
+async function loadCaptures() {
+  state.captures = {};
+  const appearance = state.config.appearance ?? 'light';
+  await Promise.all(state.config.panels.map(async p => {
+    const url = new URL(`appstore/${state.app}/raw/${state.device}/${appearance}/${p.source}`, root).href;
+    state.captures[p.source] = await exists(url) ? url : null;
+  }));
+}
+
+function screenFor(panel) {
+  return state.dropped[`${state.device}/${panel.source}`] ?? state.captures[panel.source] ?? null;
+}
+
+function frame(panel, scale) {
+  const d = lookupDevice(state.device);
+  const box = document.createElement('div'); box.className = 'frame';
+  box.style.width = d.designWidth * scale + 'px'; box.style.height = d.designHeight * scale + 'px';
+  const f = document.createElement('iframe');
+  f.width = d.designWidth; f.height = d.designHeight; f.style.transform = `scale(${scale})`;
+  f.srcdoc = panelHTML(panel, screenFor(panel), d);
+  box.append(f);
+  return box;
+}
+
+function save() {
+  localStorage.setItem('studio.' + state.app, JSON.stringify(state.config));
+  $('json').textContent = JSON.stringify(state.config, null, 2);
+}
+
+function drawSearch() {
+  const { listing, appJson } = state;
+  const name = listing.name ?? appJson.storeName, sub = listing.subtitle ?? appJson.subtitle;
+  const icon = new URL(`${appJson.scheme}/Resources/Assets.xcassets/AppIcon.appiconset/Icon-1024.png`, root).href;
+  const s = $('search'); s.innerHTML = '';
+  s.insertAdjacentHTML('beforeend', `<div class="field">🔍 ${state.app === 'alibi' ? 'murdoku' : (listing.keywords ?? '').split(',')[0]}</div>
+    <div class="row"><img class="icon" src="${icon}" alt=""><div class="meta"><div class="name"></div><div class="sub"></div></div><span class="get">Get</span></div>
+    <div class="shots"></div>`);
+  s.querySelector('.name').textContent = name; s.querySelector('.sub').textContent = sub;
+  const shots = s.querySelector('.shots');
+  // The store shows three portrait shots side by side in a search result.
+  const d = lookupDevice('iphone69');
+  const scale = (390 - 32 - 16) / 3 / d.designWidth;
+  const prev = state.device; state.device = 'iphone69';
+  state.config.panels.slice(0, 3).forEach(p => { const t = frame(p, scale); t.classList.add('thumb'); shots.append(t); });
+  state.device = prev;
+
+  const kw = listing.keywords ?? '';
+  const words = new Set(`${name} ${sub}`.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
+  const repeats = kw.split(',').map(w => w.trim().toLowerCase()).filter(w => words.has(w));
+  const len = (t, max) => `<b>${t.length}</b>/${max}` + (t.length > max ? ' <span class="warn">too long</span>' : '');
+  $('counts').innerHTML = `Name ${len(name, 30)} · Subtitle ${len(sub, 30)} · Keywords ${len(kw, 100)} · Promotional text ${len(listing.promotional_text ?? '', 170)}`
+    + (repeats.length ? `<br><span class="warn">Keywords repeat words already in the name or subtitle: ${repeats.join(', ')}</span>` : '');
+}
+
+function drawPanels() {
+  const scale = +$('zoom').value;
+  const host = $('panels'); host.innerHTML = '';
+  state.config.panels.forEach((panel, index) => {
+    const card = document.createElement('div'); card.className = 'panel';
+    card.append(frame(panel, scale));
+    const screen = screenFor(panel);
+    const dropped = state.dropped[`${state.device}/${panel.source}`];
+    const edit = document.createElement('div'); edit.className = 'edit';
+    edit.style.width = lookupDevice(state.device).designWidth * scale + 'px';
+    edit.innerHTML = `
+      <span class="tag ${screen ? '' : 'missing'}">${index + 1}. ${panel.id} · ${dropped ? 'dropped screen (not exported)' : screen ? panel.source : 'no capture: ' + panel.source}</span>
+      <input type="text" class="headline" value="">
+      <div class="line"><label>Background <input type="color" class="bg"></label><label>Text <input type="color" class="fg"></label>
+        <span><button class="left" title="Earlier">←</button> <button class="right" title="Later">→</button></span></div>`;
+    edit.querySelector('.headline').value = panel.headline;
+    edit.querySelector('.bg').value = panel.background ?? panel.accent;
+    edit.querySelector('.fg').value = panel.text ?? '#ffffff';
+    const redraw = () => { save(); drawPanels(); drawSearch(); };
+    edit.querySelector('.headline').addEventListener('change', e => { panel.headline = e.target.value; redraw(); });
+    edit.querySelector('.bg').addEventListener('change', e => { panel.background = e.target.value; panel.accent = e.target.value; redraw(); });
+    edit.querySelector('.fg').addEventListener('change', e => { panel.text = e.target.value; redraw(); });
+    const move = by => { const p = state.config.panels; const j = index + by; if (j < 0 || j >= p.length) return; [p[index], p[j]] = [p[j], p[index]]; redraw(); };
+    edit.querySelector('.left').addEventListener('click', () => move(-1));
+    edit.querySelector('.right').addEventListener('click', () => move(1));
+    card.append(edit);
+    card.addEventListener('dragover', e => { e.preventDefault(); card.classList.add('drag'); });
+    card.addEventListener('dragleave', () => card.classList.remove('drag'));
+    card.addEventListener('drop', e => {
+      e.preventDefault(); card.classList.remove('drag');
+      const file = [...e.dataTransfer.files].find(f => f.type.startsWith('image/'));
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { state.dropped[`${state.device}/${panel.source}`] = reader.result; drawPanels(); drawSearch(); };
+      reader.readAsDataURL(file);
+    });
+    host.append(card);
+  });
+  const missing = state.config.panels.filter(p => !screenFor(p)).length;
+  $('status').innerHTML = missing
+    ? `<span class="warn">${missing} of ${state.config.panels.length} captures missing on ${lookupDevice(state.device).label}.</span> Run appstore/capture.sh ${state.app} ${state.device}.`
+    : `All captures present on ${lookupDevice(state.device).label}.`;
+}
+
+async function refresh(reload = true) {
+  if (reload) await loadApp(); else await loadCaptures();
+  save(); drawSearch(); drawPanels();
+  history.replaceState(null, '', `?app=${state.app}&device=${state.device}`);
+}
+
+$('app').addEventListener('change', e => { state.app = e.target.value; state.dropped = {}; refresh(); });
+$('device').addEventListener('change', e => { state.device = e.target.value; refresh(false); });
+$('zoom').addEventListener('change', drawPanels);
+$('reset').addEventListener('click', () => { localStorage.removeItem('studio.' + state.app); state.config = structuredClone(state.original); save(); drawSearch(); drawPanels(); });
+$('copy').addEventListener('click', async () => {
+  await navigator.clipboard.writeText(JSON.stringify(state.config, null, 2) + '\n');
+  $('status').textContent = `Copied. Paste into appstore/${state.app}/product-page.json.`;
+});
+
+refresh().catch(e => { $('status').innerHTML = `<span class="warn">${e.message}. Serve the repo root: python3 -m http.server 8765</span>`; });
+</script>
+</body>
+</html>

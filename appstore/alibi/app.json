@@ -1,8 +1,8 @@
 {
   "product": "alibi",
   "displayName": "ALIBI",
-  "storeName": "ALIBI - Murder Logic Puzzle",
-  "subtitle": "Who was where?",
+  "storeName": "ALIBI - Murder Sudoku Puzzle",
+  "subtitle": "Daily whodunit logic grid",
   "sku": "ALIBI",
   "bundleId": "com.centaur-labs.alibi",
   "scheme": "ALIBI",

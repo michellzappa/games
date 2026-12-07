@@ -1,7 +1,7 @@
 {
   "product": "dig",
   "displayName": "DIG",
-  "storeName": "DIG - Minesweeper",
+  "storeName": "DIG - No Guess Minesweeper",
   "subtitle": "Every number is a clue.",
   "sku": "DIG",
   "bundleId": "com.centaur-labs.dig",

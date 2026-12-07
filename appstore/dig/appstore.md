@@ -7,7 +7,7 @@ copy goes through the humanizer skill before it ships.
 
 ### name
 
-DIG - Minesweeper
+DIG - No Guess Minesweeper
 
 ### subtitle
 
@@ -47,7 +47,7 @@ DIG is open source. Made for iPhone and iPad by Michell Zappa at Centaur Labs.
 
 ### keywords
 
-minesweeper,mines,logic,deduction,puzzle,brain,daily,no guess,classic,offline,grid
+mines,logic,deduction,puzzle,brain,daily,classic,offline,grid,sweeper,bomb,flags,retro,minefield
 
 ### release_notes
 

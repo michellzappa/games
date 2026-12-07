@@ -218,6 +218,11 @@ struct AlibiPixelBoardView: View {
     private static let back: CGFloat = 32
     private static let inner: CGFloat = 14
 
+    /// Height over width for a board of this many cells a side.
+    static func aspect(size: Int) -> CGFloat {
+        (back + CGFloat(size) * cell + side) / (CGFloat(size) * cell + 2 * side)
+    }
+
     private var widthUnits: CGFloat { CGFloat(floor.size) * Self.cell + 2 * Self.side }
     private var heightUnits: CGFloat { Self.back + CGFloat(floor.size) * Self.cell + Self.side }
 

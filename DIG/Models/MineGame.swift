@@ -32,6 +32,8 @@ final class MineGame {
     private(set) var guesses = 0
     private(set) var digToken = 0
     private(set) var flagToken = 0
+    /// `on` when a flag goes on, `off` when it comes off.
+    private(set) var flagHaptic = HapticPulse()
     var mode: Mode = .dig
 
     private var startInstant: ContinuousClock.Instant?
@@ -87,6 +89,7 @@ final class MineGame {
         guard status == .ready || status == .playing else { return }
         board.toggleFlag(index)
         flagToken += 1
+        if !board.cells[index].isOpen { flagHaptic.play(board.cells[index].isFlagged ? .on : .off) }
         if status == .ready { begin() }
     }
 

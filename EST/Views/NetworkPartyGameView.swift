@@ -9,7 +9,6 @@ struct NetworkPartyGameView: View {
     let session: NetworkPartySession
     @State private var pileFrames = PileFrames()
     @State private var showExitConfirm = false
-    @AppStorage("hapticsEnabled") private var hapticsEnabled = true
     var onExit: () -> Void
 
     var body: some View {
@@ -49,29 +48,13 @@ struct NetworkPartyGameView: View {
                     : "Leaving ends the match for everyone."
             )
         }
-        .sensoryFeedback(
-            trigger: FeedbackTrigger(value: session.matchToken, enabled: hapticsEnabled)
-        ) { oldValue, newValue in
-            guard newValue.enabled, oldValue.value != newValue.value else { return nil }
-            return .success
+        .haptic(.success, trigger: session.matchToken)
+        .haptic(.error, trigger: session.mismatchToken)
+        .haptic(trigger: session.activePlayerID) { old, new in
+            old != new && new != nil ? .tap : nil
         }
-        .sensoryFeedback(
-            trigger: FeedbackTrigger(value: session.mismatchToken, enabled: hapticsEnabled)
-        ) { oldValue, newValue in
-            guard newValue.enabled, oldValue.value != newValue.value else { return nil }
-            return .error
-        }
-        .sensoryFeedback(
-            trigger: FeedbackTrigger(value: session.activePlayerID, enabled: hapticsEnabled)
-        ) { oldValue, newValue in
-            guard newValue.enabled, oldValue.value != newValue.value, newValue.value != nil else { return nil }
-            return .impact(weight: .heavy, intensity: 0.9)
-        }
-        .sensoryFeedback(
-            trigger: FeedbackTrigger(value: session.isFinished, enabled: hapticsEnabled)
-        ) { oldValue, newValue in
-            guard newValue.enabled, !oldValue.value, newValue.value else { return nil }
-            return .success
+        .haptic(trigger: session.isFinished) { old, new in
+            !old && new ? .success : nil
         }
         .onChange(of: session.activePlayerID) { _, playerID in
             if playerID != nil {

@@ -1,3 +1,4 @@
+import GameShell
 import XCTest
 @testable import ALIBI
 
@@ -122,6 +123,24 @@ final class AlibiTests: XCTestCase {
         XCTAssertNil(game.selected)
         game.remove(2)
         XCTAssertNil(game.placement[2])
+    }
+
+    /// Each move plays its house haptic: place is on, remove is off, undo
+    /// plays the opposite of the move it takes back.
+    func testMovesPlayTheirHaptic() {
+        let level = AlibiLevel.pack(.cottage, index: 0)
+        let game = AlibiGame(level: level, alibi: level.makeCase())
+        let cell = (0..<game.alibi.size * game.alibi.size).first { game.alibi.floor.furniture[$0]?.blocks != true }!
+        game.select(1)
+        XCTAssertEqual(game.haptic.haptic, .tick)
+        game.tap(cell)
+        XCTAssertTrue(game.haptic.haptic == .on || game.haptic.haptic == .warning)
+        game.remove(1)
+        XCTAssertEqual(game.haptic.haptic, .off)
+        game.undo()
+        XCTAssertEqual(game.haptic.haptic, .on)
+        game.undo()
+        XCTAssertEqual(game.haptic.haptic, .off)
     }
 
     func testHintsSolveACase() {

@@ -43,7 +43,7 @@ A five-step tour shows the goal, one move, par and stars, why a move fails, and 
 
 MAKE IT YOURS
 
-Pick a color theme, turn on color-blind assist for a symbol on every cell, and turn sound and haptics off when you want quiet.
+Pick a color theme, turn on color-blind assist for a symbol on every cell, and turn the sound off when you want quiet.
 
 SEEP has no ads and no subscription, and nothing in the game is locked. There is one optional support purchase. It pays for maintenance and gives you a supporter mark, the Dusk colors, a warm background setting, and early TestFlight builds when they are available.
 

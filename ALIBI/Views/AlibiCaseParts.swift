@@ -239,7 +239,6 @@ struct AlibiCaseClosedStamp: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .allowsHitTesting(false)
-        .sensoryFeedback(.success, trigger: landed)
         .onAppear {
             withAnimation(.spring(response: 0.28, dampingFraction: 0.55).delay(0.15)) { landed = true }
         }

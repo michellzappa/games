@@ -12,7 +12,6 @@ struct PartyGameView: View {
     /// How the card symbols face. A quarter turn per tap, so a duel can stop
     /// halfway and read the cards from the side. The grid itself never moves.
     @State private var boardRotation: Angle = .zero
-    @AppStorage("hapticsEnabled") private var hapticsEnabled = true
     var onExit: () -> Void
 
     init(playerCount: Int, onExit: @escaping () -> Void) {
@@ -54,29 +53,13 @@ struct PartyGameView: View {
         } message: {
             Text("Your scores will be lost.")
         }
-        .sensoryFeedback(
-            trigger: FeedbackTrigger(value: session.engine.matchToken, enabled: hapticsEnabled)
-        ) { oldValue, newValue in
-            guard newValue.enabled, oldValue.value != newValue.value else { return nil }
-            return .success
+        .haptic(.success, trigger: session.engine.matchToken)
+        .haptic(.error, trigger: session.engine.mismatchToken)
+        .haptic(trigger: session.activePlayerID) { old, new in
+            old != new && new != nil ? .tap : nil
         }
-        .sensoryFeedback(
-            trigger: FeedbackTrigger(value: session.engine.mismatchToken, enabled: hapticsEnabled)
-        ) { oldValue, newValue in
-            guard newValue.enabled, oldValue.value != newValue.value else { return nil }
-            return .error
-        }
-        .sensoryFeedback(
-            trigger: FeedbackTrigger(value: session.activePlayerID, enabled: hapticsEnabled)
-        ) { oldValue, newValue in
-            guard newValue.enabled, oldValue.value != newValue.value, newValue.value != nil else { return nil }
-            return .impact(weight: .heavy, intensity: 0.9)
-        }
-        .sensoryFeedback(
-            trigger: FeedbackTrigger(value: session.engine.isFinished, enabled: hapticsEnabled)
-        ) { oldValue, newValue in
-            guard newValue.enabled, !oldValue.value, newValue.value else { return nil }
-            return .success
+        .haptic(trigger: session.engine.isFinished) { old, new in
+            !old && new ? .success : nil
         }
         .onChange(of: session.activePlayerID) { _, playerID in
             if playerID != nil {

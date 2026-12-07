@@ -13,7 +13,6 @@ struct FloodGameView: View {
     @State private var game: FloodGame
     @State private var showExitConfirm = false
     @State private var recorded = false
-    @AppStorage("hapticsEnabled") private var hapticsEnabled = true
     @Environment(\.estReduceMotion) private var reduceMotion
 
     init(level: FloodLevel, onExit: @escaping () -> Void, onNext: (() -> Void)? = nil) {
@@ -41,7 +40,7 @@ struct FloodGameView: View {
                 endCard
             }
         }
-        .sensoryFeedback(.impact(weight: .light), trigger: FeedbackTrigger(value: game.moveToken, enabled: hapticsEnabled))
+        .haptic(.tap, trigger: game.moveToken)
         .onChange(of: game.moveToken) { _, _ in
             GameAudio.shared.play(.deal)
         }

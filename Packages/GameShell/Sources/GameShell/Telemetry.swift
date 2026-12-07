@@ -420,7 +420,6 @@ public enum ESTTelemetry {
                 "hints_used": activity[Event.hintUsed.rawValue, default: 0] > 0,
                 "sound_effects_enabled": preference(
                     "soundEffectsEnabled", default: true),
-                "haptics_enabled": preference("hapticsEnabled", default: true),
                 "immersive_game_mode": preference(
                     "immersiveGameMode", default: true),
             ]

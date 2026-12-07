@@ -1,4 +1,5 @@
 import Foundation
+import GameShell
 import Observation
 
 /// One case in play: where the player put each person, the crossed-out
@@ -37,6 +38,8 @@ final class AlibiGame {
     private(set) var accusationMessage: String?
     /// Changes on every move, for sound and haptics.
     private(set) var moveToken = 0
+    /// The haptic for the last move, by its house name (`docs/haptics.md`).
+    private(set) var haptic = HapticPulse()
 
     private var history: [([Int?], CellMask)] = []
     private var startInstant: ContinuousClock.Instant?
@@ -92,15 +95,21 @@ final class AlibiGame {
             // Tapping where the person already stands puts them down
             // again. Taking someone off the map is its own action
             // (`remove`: Back to roster, or a long press).
-            if placement[person] != cell { place(person, at: cell) }
+            if placement[person] != cell {
+                place(person, at: cell)
+            } else {
+                haptic.play(.tick)
+            }
             selected = nil
         } else if let person = occupant(of: cell) {
             selected = person
             reading = person
+            haptic.play(.tick)
         } else {
             record()
             crosses ^= .cell(cell)
             moveToken += 1
+            haptic.play(crosses.contains(cell: cell) ? .on : .off)
         }
     }
 
@@ -113,6 +122,7 @@ final class AlibiGame {
             record()
             crosses &= ~CellMask.cell(cell)
             moveToken += 1
+            haptic.play(.off)
         }
     }
 
@@ -120,6 +130,7 @@ final class AlibiGame {
         reading = person
         guard phase == .placing else { return }
         selected = selected == person ? nil : person
+        haptic.play(.tick)
     }
 
     func place(_ person: Int, at cell: Int) {
@@ -130,6 +141,7 @@ final class AlibiGame {
         crosses &= ~CellMask.cell(cell)
         if startInstant == nil { startInstant = .now }
         afterMove()
+        haptic.play(conflicts.contains { $0.person == person } ? .warning : .on)
     }
 
     func remove(_ person: Int) {
@@ -138,13 +150,17 @@ final class AlibiGame {
         placement[person] = nil
         if selected == person { selected = nil }
         afterMove()
+        haptic.play(.off)
     }
 
     func undo() {
         guard canUndo, let last = history.popLast() else { return }
+        // Undo plays the opposite of the move it takes back.
+        let marks = placement.compactMap { $0 }.count + crosses.nonzeroBitCount
         (placement, crosses) = last
         hint = nil
         moveToken += 1
+        haptic.play(placement.compactMap { $0 }.count + crosses.nonzeroBitCount < marks ? .off : .on)
     }
 
     /// Clears the board. The clock and the hint count stay.
@@ -155,6 +171,7 @@ final class AlibiGame {
         crosses = 0
         hint = nil
         moveToken += 1
+        haptic.play(.off)
     }
 
     private func record() {
@@ -181,10 +198,12 @@ final class AlibiGame {
             endInstant = .now
             phase = .solved
             accusationMessage = nil
+            haptic.play(.success)
             return true
         }
         wrongAccusations += 1
         accusationMessage = AlibiRules.wrongAccusationText(suspect, in: alibi, placement: placement)
+        haptic.play(.error)
         return false
     }
 
@@ -198,12 +217,14 @@ final class AlibiGame {
         if var current = hint, !current.showsCell {
             current.showsCell = true
             hint = current
+            haptic.play(.tap)
             return true
         }
         guard let next = nextHint() else { return false }
         hint = next
         reading = next.person
         hintUsed = true
+        haptic.play(.tap)
         return true
     }
 

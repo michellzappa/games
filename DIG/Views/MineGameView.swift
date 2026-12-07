@@ -13,7 +13,6 @@ struct MineGameView: View {
     @State private var recorded = false
     @State private var newBest = false
     @State private var noHintAvailable = false
-    @AppStorage("hapticsEnabled") private var hapticsEnabled = true
     @AppStorage("digFlagMode") private var flagModeDefault = false
     @Environment(\.estReduceMotion) private var reduceMotion
 
@@ -49,8 +48,8 @@ struct MineGameView: View {
                 endCard
             }
         }
-        .sensoryFeedback(.impact(weight: .light), trigger: FeedbackTrigger(value: game.digToken, enabled: hapticsEnabled))
-        .sensoryFeedback(.selection, trigger: FeedbackTrigger(value: game.flagToken, enabled: hapticsEnabled))
+        .haptic(.tap, trigger: game.digToken)
+        .haptic(game.flagHaptic)
         .onChange(of: game.digToken) { _, _ in GameAudio.shared.play(.deal) }
         .onChange(of: game.flagToken) { _, _ in GameAudio.shared.play(.cardSelected(step: 1)) }
         .onChange(of: game.status) { _, status in

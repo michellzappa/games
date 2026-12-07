@@ -230,7 +230,15 @@ function drawCase(kase, art, opts) {
     const c = r * n + col;
     const kind = kase.furniture[c];
     if (kind != null && FURNITURE[kind] != null) {
-      tile(art.furniture[FURNITURE[kind]], X(c), Y(c));   // furniture stays in its cell
+      // A piece nobody can stand on sits on a dark contact shadow and stands a little taller;
+      // a seat or a rug lies flat. Same rule as AlibiPixelBoardView.
+      if (BLOCKS.has(kind)) {
+        g.fillStyle = 'rgba(42,26,20,0.45)';
+        g.fillRect(X(c) + 3, Y(c) + ART - 7, ART - 6, 5);
+        tile(art.furniture[FURNITURE[kind]], X(c), Y(c) - 2);
+      } else {
+        tile(art.furniture[FURNITURE[kind]], X(c), Y(c));
+      }
     }
     if (at.has(c)) {
       const p = at.get(c);

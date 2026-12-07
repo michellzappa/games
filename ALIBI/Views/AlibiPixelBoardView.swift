@@ -214,6 +214,8 @@ struct AlibiPixelBoardView: View {
     let scene: AlibiScene
     var onTap: ((Int) -> Void)?
     var onLongPress: ((Int) -> Void)?
+    /// The case in play, for VoiceOver's cell by cell reading.
+    var game: AlibiGame?
 
     init(scene: AlibiScene, onTap: ((Int) -> Void)? = nil, onLongPress: ((Int) -> Void)? = nil) {
         self.scene = scene
@@ -223,6 +225,7 @@ struct AlibiPixelBoardView: View {
 
     init(game: AlibiGame) {
         self.init(scene: AlibiScene(game: game), onTap: { game.tap($0) }, onLongPress: { game.clear($0) })
+        self.game = game
     }
 
     private var floor: Floor { scene.floor }
@@ -257,8 +260,8 @@ struct AlibiPixelBoardView: View {
                         gap: 0,
                         onTap: { onTap($0.row * floor.size + $0.column) },
                         onLongPress: { onLongPress?($0.row * floor.size + $0.column) }
-                    ) { (_: GridBoardView<Color>.Position, _: CGFloat) -> Color in
-                        Color.clear
+                    ) { (position: GridBoardView<AnyView>.Position, _: CGFloat) -> AnyView in
+                        game.map { AnyView(AlibiAccessibleCell(game: $0, cell: position.row * floor.size + position.column)) } ?? AnyView(Color.clear)
                     }
                     .frame(width: n * Self.cell * u, height: n * Self.cell * u)
                     .offset(x: Self.side * u, y: Self.back * u)
@@ -396,8 +399,16 @@ struct AlibiPixelBoardView: View {
         // Sprites, row by row, so a lower sprite overlaps the one above.
         for c in 0..<(n * n) {
             if let kind = floor.furniture[c] {
-                // The bake fits furniture inside its cell: it never rises into the cell above.
-                g.draw(image(art.furniture[AlibiPixelArt.index(of: kind)]), in: rect(X(c), Y(c), cell, cell))
+                // The bake fits furniture inside its cell. A piece nobody can
+                // stand on sits on a dark contact shadow and stands a little
+                // taller; a seat or a rug lies flat, so a free cell reads at
+                // a glance.
+                if kind.blocks {
+                    g.fill(Path(rect(X(c) + 3, Y(c) + cell - 7, cell - 6, 5)), with: .color(AlibiInk.color.opacity(0.45)))
+                    g.draw(image(art.furniture[AlibiPixelArt.index(of: kind)]), in: rect(X(c), Y(c) - 2, cell, cell))
+                } else {
+                    g.draw(image(art.furniture[AlibiPixelArt.index(of: kind)]), in: rect(X(c), Y(c), cell, cell))
+                }
             }
             if scene.crosses.contains(cell: c) {
                 var x = Path()

@@ -537,6 +537,10 @@ and progress log is `docs/alibi.md`.
   studio `doorsOf`): one per pair of touching rooms, in a north wall face
   if one is free of blocking furniture, else a gap in a side wall. No rule
   or clue reads them; do not add one without a generator version bump.
+  Blocking furniture sits on a dark contact shadow, two units taller; a
+  seat or a rug lies flat (app and studio). VoiceOver reads the pixel board
+  cell by cell through `AlibiAccessibleCell`, with the same words as the
+  plain plan (`AlibiGame.accessibilityLabel(cell:)`).
 - ALIBI's shell mirrors DIG: `AlibiTutorialView` (five steps, the last a
   4 by 4 practice case the learner closes) opens on the first launch and
   from How to play; `AlibiExplainerView` steps through the solver's own

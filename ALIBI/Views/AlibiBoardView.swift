@@ -137,6 +137,12 @@ struct AlibiCellView: View {
         }
         .frame(width: side, height: side)
         .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(game.accessibilityLabel(cell: index))
+        .accessibilityHint(game.accessibilityHintText)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAction { game.tap(index) }
+        .accessibilityAction(named: "Clear") { game.clear(index) }
     }
 
     /// Each cell draws half of every wall it shares and all of an outer

@@ -1,4 +1,5 @@
 import GameShell
+import GridKit
 import SwiftUI
 
 struct AlibiTitleView: View {
@@ -6,6 +7,7 @@ struct AlibiTitleView: View {
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var showRules = false
+    @State private var scene = AlibiTitleView.scene(for: .now)
     private let progress = AlibiProgress.shared
     private var today: AlibiLevel { .daily() }
 
@@ -29,34 +31,30 @@ struct AlibiTitleView: View {
     }
 
     private var content: some View {
-        VStack(spacing: 24) {
-            Spacer(minLength: 12)
-            Text("ALIBI")
-                .font(.system(size: 72, weight: .black, design: .rounded))
-                .tracking(8)
-            Text("Who was where?")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+        VStack(spacing: 18) {
+            Spacer(minLength: 8)
+            PixelText(text: "ALIBI", pixel: 9, color: GameAccent.first.color)
+            PixelText(text: "Who was where?", pixel: 2, color: .secondary, shadow: nil)
 
-            HStack(spacing: 10) {
-                ForEach(Array(["A", "B", "C", "D"].enumerated()), id: \.offset) { index, letter in
-                    PersonToken(name: letter, color: AlibiPalette.person(index, of: 4), size: 48)
-                }
+            if let scene, AlibiPixelArt.shared.isAvailable {
+                AlibiPixelBoardView(scene: scene)
+                    .frame(maxWidth: 300, maxHeight: 300)
+                    .accessibilityHidden(true)
             }
-            .accessibilityHidden(true)
 
-            Spacer(minLength: 12)
+            Spacer(minLength: 8)
 
             VStack(spacing: 12) {
                 ForEach(AlibiPack.allCases) { pack in
                     Button {
                         onPlay(.pack(pack, index: progress.nextIndex(in: pack)))
                     } label: {
-                        HStack {
+                        HStack(spacing: 12) {
+                            swatch(pack)
                             Text(pack.name)
                             Spacer()
                             Text("\(progress.solvedCount(in: pack))/\(AlibiPack.levels)")
-                                .font(.footnote.weight(.semibold))
+                                .font(.system(.footnote, design: .monospaced, weight: .semibold))
                                 .monospacedDigit()
                                 .opacity(0.8)
                         }
@@ -68,17 +66,17 @@ struct AlibiTitleView: View {
                 Button {
                     onPlay(today)
                 } label: {
-                    Label(dailyDone ? "Daily solved, play again" : "Today's case", systemImage: "calendar")
+                    Text(dailyDone ? "Daily solved, play again" : "Today's case")
                 }
                 .buttonStyle(.game(.secondary, tint: .first, size: .large))
 
                 if progress.dailyStreak > 0 {
                     Text("Daily streak: \(progress.dailyStreak)")
-                        .font(.caption.weight(.semibold))
+                        .font(.system(.caption, design: .monospaced, weight: .semibold))
                         .foregroundStyle(.secondary)
                 }
 
-                Button { showRules = true } label: { Label("How to play", systemImage: "questionmark.circle") }
+                Button("How to play") { showRules = true }
                     .buttonStyle(.game(.quiet, size: .compact))
             }
             .padding(.bottom, 20)
@@ -86,5 +84,48 @@ struct AlibiTitleView: View {
         .padding(.horizontal, 24)
         .frame(maxWidth: 480)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    /// A square of the pack's signature floor, from the board art.
+    @ViewBuilder
+    private func swatch(_ pack: AlibiPack) -> some View {
+        let floor: AlibiPixelArt.Floor = switch pack {
+        case .cottage: .redCarpet
+        case .manor: .ballroom
+        case .hotel: .marble
+        }
+        let art = AlibiPixelArt.shared
+        if art.floors.indices.contains(floor.rawValue) {
+            Image(decorative: art.floors[floor.rawValue], scale: 1)
+                .interpolation(.none)
+                .resizable()
+                .frame(width: 26, height: 26)
+                .clipped()
+                .overlay(Rectangle().strokeBorder(AlibiInk.color, lineWidth: 2))
+        }
+    }
+
+    /// The title house: a small floor generated from the UTC day, with three
+    /// people standing about and one lying on the floor. A new house every
+    /// day, and never a case anyone plays, so it gives nothing away.
+    static func scene(for date: Date) -> AlibiScene? {
+        var generator = SeededGenerator(seed: Seed.daily(date, salt: "alibi.title"))
+        let theme = AlibiTheme.all[Int.random(in: 0..<AlibiTheme.all.count, using: &generator)]
+        let spec = AlibiGenerator.Spec(size: 5, rooms: 4, theme: theme, minTier: 1, maxTier: 1, attempts: 1)
+        for _ in 0..<10 {
+            guard let floor = AlibiGenerator.makeFloor(spec, using: &generator) else { continue }
+            let spots = floor.standable.cells.shuffled(using: &generator).prefix(4)
+            guard spots.count == 4 else { continue }
+            let names = theme.names.shuffled(using: &generator)
+            let figures = spots.enumerated().map { index, cell in
+                AlibiScene.Figure(
+                    cell: cell,
+                    sprite: index == 0 ? AlibiPixelArt.lying : AlibiPixelArt.sprite(for: names[index]),
+                    lying: index == 0
+                )
+            }
+            return AlibiScene(floor: floor, figures: figures)
+        }
+        return nil
     }
 }

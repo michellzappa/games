@@ -14,6 +14,7 @@ extension GameIdentity {
 struct ALIBIApp: App {
     init() {
         GameIdentity.install(.alibi)
+        GameLook.install(.alibi)
     }
 
     var body: some Scene {

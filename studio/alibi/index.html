@@ -160,8 +160,8 @@ function drawCase(kase, art, opts) {
   const drawWindow = (x, y, h) => {
     // The frame and glass from the window tile, without the paper around it.
     const sx = 0.31 * RES, sy = 0.36 * RES, sw = 0.38 * RES, sh = 0.4 * RES;
-    const w = ART * 0.38, wh = Math.min(h - 12, w * sh / sw);
-    g.drawImage(windowArt, sx, sy, sw, sh, x + (ART - w) / 2, y + 9, w, wh);
+    const w = ART * 0.38, wh = Math.min(h - 14, w * sh / sw);
+    g.drawImage(windowArt, sx, sy, sw, sh, x + (ART - w) / 2, y + 11, w, wh);
   };
 
   // Back wall above the top row: one run per room, posts where rooms meet, windows on top.
@@ -219,21 +219,20 @@ function drawCase(kase, art, opts) {
         g.beginPath(); g.ellipse(X(c) + ART / 2, Y(c) + ART - 5, 9, 3, 0, 0, Math.PI * 2); g.fill();
       }
       tile(sprite, X(c), Y(c) - (isVictim ? 0 : 8));
-      badge(g, kase.people[p].name[0], colours[p], X(c) + ART - 9, Y(c) + ART - 9);
     }
   }
 
   // Room names, after the sprites. A spot is chosen from furniture only (the solution must not
   // move a label); a label over a person fades, so the person still reads.
   if (opts.labels) {
-    g.font = 'bold 6px ui-rounded, system-ui, sans-serif';
+    g.font = 'bold 6px ui-monospace, monospace';
     const busy = c => kase.furniture[c] != null;
     for (const spot of labelSpots(kase, windows, busy, opts.depth, g)) {
-      const { text, x, y, w } = spot;
-      const row = Math.floor((y - BACK) / ART);
+      const { text, x, y, w, row } = spot;
       let covered = false;
-      if (y >= BACK) for (let col = Math.floor((x - SIDE) / ART); col <= Math.floor((x + w - SIDE) / ART) && col < n; col++) {
-        if (at.has(row * n + col)) covered = true;
+      if (row >= 0) for (let col = 0; col < n; col++) {
+        const cx = SIDE + col * ART;
+        if (cx + ART > x && cx < x + w && at.has(row * n + col)) covered = true;
       }
       g.globalAlpha = covered ? 0.35 : 1;
       g.fillStyle = '#3b2416';
@@ -261,57 +260,42 @@ function spriteFor(kase, person) {
   return Math.max(0, Math.min(13, letter));
 }
 
-function badge(g, letter, colour, x, y) {
-  g.fillStyle = colour;
-  g.beginPath(); g.arc(x + 4, y + 4, 4.5, 0, Math.PI * 2); g.fill();
-  g.strokeStyle = '#fff'; g.lineWidth = 1; g.stroke();
-  g.fillStyle = '#fff'; g.font = 'bold 6px ui-rounded, system-ui, sans-serif';
-  g.textAlign = 'center'; g.fillText(letter, x + 4, y + 6.2); g.textAlign = 'left';
-}
-
 function sampleCap(wallTile, res) {
   const d = wallTile.getContext('2d').getImageData(res / 2, res / 16, 1, 1).data;
   return `rgb(${d[0]},${d[1]},${d[2]})`;
 }
 
-/** A room name sits on a small plaque where it covers nothing: on the room's own north wall
- *  over cells with no person or furniture, else on an empty stretch of its floor. Cells are
- *  judged by furniture only, so a label never depends on the solution. */
+/** Each room's name sits at a corner of the room, a little outside its floor: top left first,
+ *  then top right, bottom left, bottom right, whichever does not touch a name already placed.
+ *  At the top the plaque rides the wall cap (the back wall's top trim in the first row); at the
+ *  bottom it straddles the wall or the outer wall below the room. The corners depend on the plan
+ *  only, so a label never moves with the solution. Same rule as labelSpots in
+ *  AlibiPixelBoardView.swift. */
 function labelSpots(kase, windows, busy, depth, g) {
-  const n = kase.size, out = [];
-  const X = c => SIDE + (c % n) * ART, Y = c => BACK + Math.floor(c / n) * ART;
+  const n = kase.size, out = [], placed = [];
+  const right = n * ART + 2 * SIDE;
   for (const room of [...new Set(kase.rooms)].sort((a, b) => a - b)) {
     const text = kase.roomNames[room].toUpperCase();
     const w = Math.ceil(g.measureText(text).width) + 6;
     const cells = [...kase.rooms.keys()].filter(c => kase.rooms[c] === room);
-    const top = Math.min(...cells.map(c => Math.floor(c / n)));
-    const candidates = [];
-    // Stretches of consecutive cells in one row that pass the test, as [first, length].
-    const stretches = (row, ok) => {
-      const found = [];
-      for (let col = 0; col < n;) {
-        const c = row * n + col;
-        if (kase.rooms[c] !== room || !ok(c)) { col++; continue; }
-        const s = col; while (col < n && kase.rooms[row * n + col] === room && ok(row * n + col)) col++;
-        found.push([row * n + s, col - s]);
-      }
-      return found;
-    };
-    // 1. The north wall: the back wall for row 0, the interior wall face otherwise.
-    if (top === 0 || depth) {
-      // On the back wall the plaque sits on the top trim, above the windows.
-      for (const [c, len] of stretches(top, c => top === 0 || !busy(c))) {
-        candidates.push({ len, x: X(c) + 2, y: top === 0 ? 1 : Y(c) + 3 });
-      }
-    }
-    // 2. An empty stretch of floor, top rows first.
-    for (let row = top; row < n; row++) {
-      for (const [c, len] of stretches(row, c => !busy(c))) {
-        candidates.push({ len, x: X(c) + 2, y: Y(c) + (depth && row === top && row > 0 ? INNER + 2 : 3) });
-      }
-    }
-    const fit = candidates.find(s => s.len * ART - 4 >= w) ?? candidates.sort((a, b) => b.len - a.len)[0];
-    if (fit) out.push({ text, x: fit.x, y: fit.y, w });
+    const top = Math.floor(cells[0] / n), bottom = Math.floor(cells[cells.length - 1] / n);
+    const topRow = cells.filter(c => Math.floor(c / n) === top), bottomRow = cells.filter(c => Math.floor(c / n) === bottom);
+    const left = c => SIDE + (c % n) * ART - 1;
+    const rightEdge = c => SIDE + (c % n + 1) * ART + 1 - w;
+    const topY = top === 0 ? 1 : BACK + top * ART - 3;
+    const bottomY = BACK + (bottom + 1) * ART - 7;
+    const topCover = top === 0 ? -1 : top, bottomCover = bottom + 1 < n ? bottom + 1 : -1;
+    const corners = [
+      [left(topRow[0]), topY, topCover],
+      [rightEdge(topRow[topRow.length - 1]), topY, topCover],
+      [left(bottomRow[0]), bottomY, bottomCover],
+      [rightEdge(bottomRow[bottomRow.length - 1]), bottomY, bottomCover],
+    ].map(([x, y, row]) => ({ x: Math.min(Math.max(1, x), right - w - 1), y, row }));
+    const frame = s => ({ x: s.x - 2, y: s.y - 2, w: w + 4, h: 12 });
+    const hits = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+    const spot = corners.find(c => !placed.some(p => hits(p, frame(c)))) ?? corners[0];
+    placed.push(frame(spot));
+    out.push({ text, x: spot.x, y: spot.y, w, row: spot.row });
   }
   return out;
 }

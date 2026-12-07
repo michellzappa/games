@@ -537,11 +537,30 @@ and progress log is `docs/alibi.md`.
   studio `doorsOf`): one per pair of touching rooms, in a north wall face
   if one is free of blocking furniture, else a gap in a side wall. No rule
   or clue reads them; do not add one without a generator version bump.
+- ALIBI's shell mirrors DIG: `AlibiTutorialView` (five steps, the last a
+  4 by 4 practice case the learner closes) opens on the first launch and
+  from How to play; `AlibiExplainerView` steps through the solver's own
+  deductions; `AlibiPlayStyleView`, `AlibiSettingsView`,
+  `AlibiLeaderboardView`. The game screen and the tutorial share
+  `AlibiCaseParts.swift` (map, roster, status line, clue grid, accusation).
+  Tutorial cases are `AlibiLevel.practice(n, size:)`, never recorded.
+  `GameLook.alibi` sets `hasThemes: false`, so Settings hides the theme
+  picker and the supporter screens do not offer Dusk.
+- Leaderboards `alibi.cottage.time`, `alibi.manor.time`,
+  `alibi.hotel.time`: the sum of the best unhinted time over all 30 cases
+  of a pack (`AlibiProgress.clean`), centiseconds, ascending, floor 6000.
+  Submitted only when every case has an unhinted solve. The daily is
+  never ranked.
+- Telemetry keys are `AlibiEvent`; the Worker whitelists them under
+  `alibi`. Adding a key means editing both.
+- The icon is drawn from the baked tiles:
+  `swift scripts/generate-alibi-icon.swift ALIBI/Resources/Assets.xcassets/AppIcon.appiconset/Icon-1024.png`.
+  Rerun it after a rebake. ALIBI has no alternate icons.
 - A local type check without Xcode: emit `GridKit` and `GameShell` modules
   with `xcrun swiftc -emit-module` against the iphonesimulator SDK, then
   `swiftc -typecheck -I <dir>` the `ALIBI` sources.
 
 ## Not built yet
 
-- ALIBI phases 5 and 6: tutorial, explainer, Play Style, settings,
-  leaderboards, telemetry, support purchase, App Store listing.
+- ALIBI: the screenshot UI test target (`ALIBIUITests`) and the App Store
+  record. The listing copy is in `appstore/alibi/`.

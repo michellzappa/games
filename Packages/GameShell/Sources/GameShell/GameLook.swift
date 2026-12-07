@@ -27,19 +27,25 @@ public struct GameLook: Sendable {
     public var ink: UIColor
     public var buttons: Buttons
     public var fontDesign: Font.Design
+    /// False for a game whose look owns its colours: Settings hides the
+    /// theme picker and the warm background, and the supporter screens
+    /// stop offering the Dusk colours.
+    public var hasThemes: Bool
 
     public init(
         accents: [(color: UIColor, highlight: UIColor)]? = nil,
         background: (light: UIColor, dark: UIColor)? = nil,
         ink: UIColor = .black,
         buttons: Buttons = .rounded,
-        fontDesign: Font.Design = .rounded
+        fontDesign: Font.Design = .rounded,
+        hasThemes: Bool = true
     ) {
         self.accents = accents
         self.background = background
         self.ink = ink
         self.buttons = buttons
         self.fontDesign = fontDesign
+        self.hasThemes = hasThemes
     }
 
     public static let standard = GameLook()

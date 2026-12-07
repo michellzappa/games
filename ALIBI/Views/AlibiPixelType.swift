@@ -18,7 +18,8 @@ extension GameLook {
         ),
         ink: AlibiInk.ui,
         buttons: .pixel,
-        fontDesign: .monospaced
+        fontDesign: .monospaced,
+        hasThemes: false
     )
 }
 

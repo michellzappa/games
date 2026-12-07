@@ -373,3 +373,10 @@ seek a corner of their room, off the floor.
 Build 9: the chrome shows only the clock; the map is sized from the screen
 width; roster slots are one fixed square. Every two rooms that touch get
 one door (decoration only, from the plan).
+
+Phases 5 and 6, build 10 (2026-12-07): the five-step tutorial with a
+practice case, the explainer, Play style, Settings (pixel house, immersive
+mode, keep awake, reset), three Game Center leaderboards of pack totals,
+the `alibi` telemetry product, the support purchase, the pixel icon and the
+listing draft in `appstore/alibi/`. ALIBI is free like EST (MZ,
+2026-12-07). Left: the screenshot UI tests and the App Store record.

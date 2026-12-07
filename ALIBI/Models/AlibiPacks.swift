@@ -41,6 +41,8 @@ struct AlibiLevel: Hashable, Identifiable {
     enum Kind: Hashable {
         case pack(AlibiPack, Int)
         case daily(String)
+        /// The tutorial's cases: never recorded, never ranked.
+        case practice(Int)
     }
 
     let kind: Kind
@@ -51,6 +53,7 @@ struct AlibiLevel: Hashable, Identifiable {
         switch kind {
         case .pack(let pack, let index): "\(pack.storeID)/\(index)"
         case .daily(let day): "daily/\(day)"
+        case .practice(let n): "practice/\(n)"
         }
     }
 
@@ -58,7 +61,14 @@ struct AlibiLevel: Hashable, Identifiable {
         switch kind {
         case .pack(let pack, let index): "\(pack.name) \(index + 1)"
         case .daily: "Daily case"
+        case .practice: "Practice"
         }
+    }
+
+    /// A tutorial case: 5 by 5 for the worked steps, 4 by 4 to practise.
+    static func practice(_ n: Int, size: Int) -> AlibiLevel {
+        let spec = AlibiGenerator.Spec(size: size, rooms: size - 1, theme: .cottage, minTier: 1, maxTier: 1, attempts: 20)
+        return AlibiLevel(kind: .practice(n), seed: Seed.level(pack: "practice", index: n), spec: spec)
     }
 
     static func pack(_ pack: AlibiPack, index: Int) -> AlibiLevel {
@@ -92,21 +102,33 @@ struct AlibiLevel: Hashable, Identifiable {
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
 }
 
-/// Progress: per-case best time and stars, and the daily streak.
+/// Progress: per-case best time and stars, the best unhinted time per
+/// case (for the leaderboards), the daily streak, and the counts the Play
+/// style screen reads. UserDefaults only.
 @Observable
 final class AlibiProgress {
     static let shared = AlibiProgress()
 
     let levels = LevelStore(key: "alibiLevels")
+    /// The best time of each case solved without a hint.
+    let clean = LevelStore(key: "alibiCleanLevels")
 
     private(set) var dailyLastDay: String?
     private(set) var dailyStreak = 0
+    private(set) var dailyBestStreak = 0
+    private(set) var solved = 0
+    private(set) var hinted = 0
+    private(set) var wrongAccusations = 0
 
     private let defaults = UserDefaults.standard
 
     private init() {
         dailyLastDay = defaults.string(forKey: "alibiDailyLastDay")
         dailyStreak = defaults.integer(forKey: "alibiDailyStreak")
+        dailyBestStreak = max(defaults.integer(forKey: "alibiDailyBestStreak"), dailyStreak)
+        solved = defaults.integer(forKey: "alibiSolved")
+        hinted = defaults.integer(forKey: "alibiHinted")
+        wrongAccusations = defaults.integer(forKey: "alibiWrongAccusations")
     }
 
     /// The first case in the pack not yet solved, or the last one.
@@ -118,24 +140,65 @@ final class AlibiProgress {
         levels.completedCount(pack: pack.storeID, levels: AlibiPack.levels)
     }
 
+    func threeStarCount(in pack: AlibiPack) -> Int {
+        (0..<AlibiPack.levels).filter { levels.record(pack: pack.storeID, index: $0).stars >= 3 }.count
+    }
+
+    /// The sum of the best unhinted times, once every case has one.
+    func cleanTotal(in pack: AlibiPack) -> Int? {
+        var total = 0
+        for index in 0..<AlibiPack.levels {
+            guard let best = clean.record(pack: pack.storeID, index: index).best else { return nil }
+            total += best
+        }
+        return total
+    }
+
     func dailySolved(_ day: String) -> Bool { dailyLastDay == day }
 
     /// Records a solved case. Returns true for a new personal best.
     @discardableResult
-    func record(level: AlibiLevel, centiseconds: Int, stars: Int) -> Bool {
+    func record(level: AlibiLevel, centiseconds: Int, stars: Int, hintUsed: Bool = false, wrongAccusations: Int = 0) -> Bool {
+        if case .practice = level.kind { return false }
+        solved += 1
+        if hintUsed { hinted += 1 }
+        self.wrongAccusations += wrongAccusations
+        defaults.set(solved, forKey: "alibiSolved")
+        defaults.set(hinted, forKey: "alibiHinted")
+        defaults.set(self.wrongAccusations, forKey: "alibiWrongAccusations")
         switch level.kind {
         case .pack(let pack, let index):
             let before = levels.record(pack: pack.storeID, index: index).best
             levels.complete(pack: pack.storeID, index: index, score: centiseconds, stars: stars)
+            if !hintUsed { clean.complete(pack: pack.storeID, index: index, score: centiseconds, stars: stars) }
             return before.map { centiseconds < $0 } ?? true
         case .daily(let day):
             guard dailyLastDay != day else { return false }
             let yesterday = AlibiLevel.dayKey(Date.now.addingTimeInterval(-86_400))
             dailyStreak = dailyLastDay == yesterday ? dailyStreak + 1 : 1
+            dailyBestStreak = max(dailyBestStreak, dailyStreak)
             dailyLastDay = day
             defaults.set(day, forKey: "alibiDailyLastDay")
             defaults.set(dailyStreak, forKey: "alibiDailyStreak")
+            defaults.set(dailyBestStreak, forKey: "alibiDailyBestStreak")
             return false
+        case .practice:
+            return false
+        }
+    }
+
+    /// Clears every case, time, streak and count on this device.
+    func reset() {
+        levels.reset()
+        clean.reset()
+        dailyLastDay = nil
+        dailyStreak = 0
+        dailyBestStreak = 0
+        solved = 0
+        hinted = 0
+        wrongAccusations = 0
+        for key in ["alibiDailyLastDay", "alibiDailyStreak", "alibiDailyBestStreak", "alibiSolved", "alibiHinted", "alibiWrongAccusations"] {
+            defaults.removeObject(forKey: key)
         }
     }
 }

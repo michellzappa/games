@@ -4,9 +4,13 @@ import SwiftUI
 
 struct AlibiTitleView: View {
     let onPlay: (AlibiLevel) -> Void
+    let onLeaderboards: () -> Void
+    let onSettings: () -> Void
+    let onHowToPlay: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @State private var showRules = false
+    @State private var showExplainer = false
+    @State private var showPlayStyle = false
     @State private var scene = AlibiTitleView.scene(for: .now)
     private let progress = AlibiProgress.shared
     private var today: AlibiLevel { .daily() }
@@ -25,20 +29,19 @@ struct AlibiTitleView: View {
             }
         }
         .background(Appearance.shared.gameBackground)
-        .sheet(isPresented: $showRules) {
-            AlibiRulesView { showRules = false }
-        }
+        .sheet(isPresented: $showExplainer) { AlibiExplainerView() }
+        .sheet(isPresented: $showPlayStyle) { AlibiPlayStyleView() }
     }
 
     private var content: some View {
-        VStack(spacing: 18) {
+        VStack(spacing: 14) {
             Spacer(minLength: 8)
             PixelText(text: "ALIBI", pixel: 9, color: GameAccent.first.color)
             PixelText(text: "Who was where?", pixel: 2, color: .secondary, shadow: nil)
 
             if let scene, AlibiPixelArt.shared.isAvailable {
                 AlibiPixelBoardView(scene: scene)
-                    .frame(maxWidth: 300, maxHeight: 300)
+                    .frame(maxWidth: 260, maxHeight: 240)
                     .accessibilityHidden(true)
             }
 
@@ -76,10 +79,21 @@ struct AlibiTitleView: View {
                         .foregroundStyle(.secondary)
                 }
 
-                Button("How to play") { showRules = true }
-                    .buttonStyle(.game(.quiet, size: .compact))
             }
-            .padding(.bottom, 20)
+
+            VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                    Button("How to play", action: onHowToPlay)
+                    Button("The idea") { showExplainer = true }
+                    Button("Play style") { showPlayStyle = true }
+                }
+                HStack(spacing: 8) {
+                    Button("Leaderboards", action: onLeaderboards)
+                    Button("Settings", action: onSettings)
+                }
+            }
+            .buttonStyle(.game(.quiet, size: .compact))
+            .padding(.bottom, 16)
         }
         .padding(.horizontal, 24)
         .frame(maxWidth: 480)

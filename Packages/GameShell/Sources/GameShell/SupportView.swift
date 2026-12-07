@@ -71,12 +71,14 @@ public struct SupportView: View {
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(GameAccent.second.color)
 
-                            Button {
-                                Appearance.shared.theme = .dusk
-                            } label: {
-                                Label("Use Dusk colors", systemImage: "paintpalette")
+                            if GameLook.current.hasThemes {
+                                Button {
+                                    Appearance.shared.theme = .dusk
+                                } label: {
+                                    Label("Use Dusk colors", systemImage: "paintpalette")
+                                }
+                                .buttonStyle(.game(.secondary, tint: .third, size: .medium))
                             }
-                            .buttonStyle(.game(.secondary, tint: .third, size: .medium))
                         }
                     } else {
                         Button {
@@ -136,7 +138,7 @@ public struct SupportView: View {
             await store.start()
         }
         .sheet(isPresented: $showThankYou) {
-            SupportThankYouView(confetti: confetti) {
+            SupportThankYouView(confetti: confetti, offersFinish: GameLook.current.hasThemes) {
                 Appearance.shared.theme = .dusk
             }
         }
@@ -147,9 +149,11 @@ public struct SupportView: View {
             Text("Supporter perks")
                 .font(.headline)
 
-            perkRow("checkmark.seal.fill", "A permanent supporter mark in EST")
-            perkRow("paintpalette.fill", "The optional Dusk card colors")
-            perkRow("sun.max.fill", "An optional warm background in Settings")
+            perkRow("checkmark.seal.fill", "A permanent supporter mark in \(name)")
+            if GameLook.current.hasThemes {
+                perkRow("paintpalette.fill", "The optional Dusk card colors")
+                perkRow("sun.max.fill", "An optional warm background in Settings")
+            }
             perkRow("testtube.2", "Early TestFlight access when new builds are available")
 
             Text("TestFlight invites are handled manually and are always opt-in.")
@@ -198,6 +202,8 @@ private struct SupportThankYouView: View {
     @ScaledMetric(relativeTo: .largeTitle) private var sealSize: CGFloat = 58
     @Environment(\.dismiss) private var dismiss
     var confetti: () -> AnyView
+    /// False when the game has no Dusk colours to offer.
+    var offersFinish = true
     var onUseFinish: () -> Void
 
     public var body: some View {
@@ -224,13 +230,15 @@ private struct SupportThankYouView: View {
                     .font(.subheadline.weight(.semibold))
                     .multilineTextAlignment(.center)
 
-                Button {
-                    onUseFinish()
-                    dismiss()
-                } label: {
-                    Label("Try Dusk colors", systemImage: "paintpalette")
+                if offersFinish {
+                    Button {
+                        onUseFinish()
+                        dismiss()
+                    } label: {
+                        Label("Try Dusk colors", systemImage: "paintpalette")
+                    }
+                    .buttonStyle(.game(.secondary, tint: .third, size: .large))
                 }
-                .buttonStyle(.game(.secondary, tint: .third, size: .large))
 
                 Button("Done") { dismiss() }
                     .buttonStyle(.game(.primary, tint: .second, size: .large))

@@ -59,15 +59,16 @@ private struct AlibiPlayView: View {
                     HStack(alignment: .top, spacing: 20) {
                         board
                             .frame(maxWidth: proxy.size.height * 0.85)
-                        sidePanel
+                        sidePanel(width: proxy.size.width * 0.4)
                     }
                     .padding(.horizontal, 20)
                 } else {
-                    // The map takes the full width; the roster and the case
-                    // file share what is left below it.
+                    // The map takes the full width at its own height, so a
+                    // crowded case file below can never shrink it; the
+                    // roster and the clues share what is left.
                     board
-                        .padding(.horizontal, 2)
-                    sidePanel
+                        .frame(width: proxy.size.width, height: boardHeight(width: proxy.size.width))
+                    sidePanel(width: proxy.size.width - 24)
                         .padding(.horizontal, 12)
                 }
             }
@@ -121,15 +122,12 @@ private struct AlibiPlayView: View {
                 }
             }
             Spacer()
-            VStack(spacing: 2) {
-                Text(game.level.title)
-                    .font(.headline)
-                TimelineView(.periodic(from: .now, by: 0.5)) { _ in
-                    Text(TimeFormat.clock(game.elapsed()))
-                        .font(.system(.title3, design: .rounded).weight(.bold))
-                        .monospacedDigit()
-                }
+            TimelineView(.periodic(from: .now, by: 0.5)) { _ in
+                Text(TimeFormat.clock(game.elapsed()))
+                    .font(.system(.title3, design: .monospaced).weight(.bold))
+                    .monospacedDigit()
             }
+            .accessibilityLabel("\(game.level.title), time")
             Spacer()
             Button { showRules = true } label: { Image(systemName: "questionmark") }
                 .buttonStyle(.game(.quiet, tint: .second, size: .icon))
@@ -156,9 +154,16 @@ private struct AlibiPlayView: View {
 
     private var showsPixel: Bool { pixelBoard && AlibiPixelArt.shared.isAvailable }
 
-    private var sidePanel: some View {
+    /// The pixel board's height for a width; the plain plan is square.
+    private func boardHeight(width: CGFloat) -> CGFloat {
+        pixelBoard && AlibiPixelArt.shared.isAvailable
+            ? width * AlibiPixelBoardView.aspect(size: alibi.floor.size)
+            : width
+    }
+
+    private func sidePanel(width: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            roster
+            roster(width: width)
             statusLine
             ScrollView {
                 LazyVGrid(
@@ -178,16 +183,20 @@ private struct AlibiPlayView: View {
 
     /// One slot per person. A person waits in their slot until they go on
     /// the map; then the slot is empty, so nobody is ever shown twice.
-    private var roster: some View {
-        HStack(spacing: 6) {
+    /// Every slot is the same square, sized so the whole roster fits one row.
+    private func roster(width: CGFloat) -> some View {
+        let spacing: CGFloat = 6
+        let count = CGFloat(alibi.people)
+        let side = max(28, min(60, ((width - spacing * (count - 1)) / count).rounded(.down)))
+        return HStack(spacing: spacing) {
             ForEach(0..<alibi.people, id: \.self) { person in
-                rosterSlot(person)
+                rosterSlot(person, side: side)
             }
         }
         .frame(maxWidth: .infinity)
     }
 
-    private func rosterSlot(_ person: Int) -> some View {
+    private func rosterSlot(_ person: Int, side: CGFloat) -> some View {
         let waiting = game.placement[person] == nil
         let selected = waiting && game.selected == person
         let hinted = game.hint?.person == person
@@ -203,12 +212,11 @@ private struct AlibiPlayView: View {
                         style: StrokeStyle(lineWidth: hinted || selected ? 2.5 : 1.5, dash: waiting ? [] : [3, 3])
                     )
                 if waiting {
-                    PersonGlyph(alibi: alibi, person: person, size: 44, pixel: showsPixel)
+                    PersonGlyph(alibi: alibi, person: person, size: side * 0.84, pixel: showsPixel)
                         .offset(y: selected ? -4 : 0)
                 }
             }
-            .frame(maxWidth: 56)
-            .aspectRatio(1, contentMode: .fit)
+            .frame(width: side, height: side)
         }
         .buttonStyle(.plain)
         .disabled(!waiting || game.phase != .placing)

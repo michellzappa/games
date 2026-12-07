@@ -369,3 +369,7 @@ per person, empty while that person is on the map; under that the clues in
 two columns, each headed by the person's sprite. Letters are gone from the
 pixel board. A person who breaks a rule stands on a red ring. Room names
 seek a corner of their room, off the floor.
+
+Build 9: the chrome shows only the clock; the map is sized from the screen
+width; roster slots are one fixed square. Every two rooms that touch get
+one door (decoration only, from the plan).

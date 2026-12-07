@@ -218,6 +218,11 @@ struct AlibiPixelBoardView: View {
     private static let back: CGFloat = 32
     private static let inner: CGFloat = 14
 
+    /// Height over width for a board of this many cells a side.
+    static func aspect(size: Int) -> CGFloat {
+        (back + CGFloat(size) * cell + side) / (CGFloat(size) * cell + 2 * side)
+    }
+
     private var widthUnits: CGFloat { CGFloat(floor.size) * Self.cell + 2 * Self.side }
     private var heightUnits: CGFloat { Self.back + CGFloat(floor.size) * Self.cell + Self.side }
 
@@ -335,9 +340,27 @@ struct AlibiPixelBoardView: View {
             }
         }
 
+        // One door between every two rooms that touch: a wooden door in a
+        // north wall face, or a gap in a wall between rooms side by side.
+        let doors = Self.doors(in: floor)
+        for c in doors.faces {
+            let dx = X(c) + cell / 2 - 6
+            g.fill(Path(rect(dx - 1, Y(c) + 2, 14, inner - 2)), with: .color(AlibiInk.color))
+            g.fill(Path(rect(dx + 1, Y(c) + 4, 10, inner - 4)), with: .color(Color(red: 0.45, green: 0.27, blue: 0.14)))
+            g.fill(Path(rect(dx + 2.5, Y(c) + 5.5, 7, 3)), with: .color(Color(red: 0.55, green: 0.34, blue: 0.18)))
+            g.fill(Path(rect(dx + 8, Y(c) + 9, 1.5, 1.5)), with: .color(GameAccent.third.color))
+        }
+
         // Walls between rooms side by side, and the outer walls.
         for c in 0..<(n * n) where c % n > 0 && floor.rooms[c] != floor.rooms[c - 1] {
-            g.fill(Path(rect(X(c) - side / 2, Y(c), side, cell + 2)), with: .color(trimColour))
+            if doors.gaps.contains(c) {
+                g.fill(Path(rect(X(c) - side / 2, Y(c), side, 9)), with: .color(trimColour))
+                g.fill(Path(rect(X(c) - side / 2, Y(c) + 23, side, cell - 21)), with: .color(trimColour))
+                g.fill(Path(rect(X(c) - side / 2 - 0.5, Y(c) + 8, side + 1, 1.5)), with: .color(AlibiInk.color))
+                g.fill(Path(rect(X(c) - side / 2 - 0.5, Y(c) + 22.5, side + 1, 1.5)), with: .color(AlibiInk.color))
+            } else {
+                g.fill(Path(rect(X(c) - side / 2, Y(c), side, cell + 2)), with: .color(trimColour))
+            }
         }
         let width = CGFloat(n) * cell + 2 * side, height = back + CGFloat(n) * cell + side
         g.fill(Path(rect(0, back - 6, side, CGFloat(n) * cell + 6 + side)), with: .color(trimColour))
@@ -422,6 +445,39 @@ struct AlibiPixelBoardView: View {
             g.stroke(Path(rect(X(c) + 1.5, Y(c) + 1.5, cell - 3, cell - 3)), with: .color(brass), lineWidth: 2.5 * u)
         }
     }
+
+    /// Where the doors go: one per pair of rooms that touch, chosen from
+    /// the plan alone. A door in a north wall face (`faces`, the cell below
+    /// the wall) is preferred to a gap in a side wall (`gaps`, the cell east
+    /// of the wall); a door with free floor on both sides is preferred to
+    /// one beside blocking furniture; of those, the middle one. Doors are
+    /// decoration: no rule or clue reads them. The studio's `doorsOf`
+    /// keeps the same rule.
+    static func doors(in floor: Floor) -> (faces: Set<Int>, gaps: Set<Int>) {
+        let n = floor.size
+        func free(_ c: Int) -> Bool { floor.furniture[c]?.blocks != true }
+        var faces: [Int: [Int]] = [:], gaps: [Int: [Int]] = [:]
+        for c in 0..<(n * n) {
+            if c >= n, floor.rooms[c] != floor.rooms[c - n] {
+                faces[pairKey(floor.rooms[c], floor.rooms[c - n]), default: []].append(c)
+            }
+            if c % n > 0, floor.rooms[c] != floor.rooms[c - 1] {
+                gaps[pairKey(floor.rooms[c], floor.rooms[c - 1]), default: []].append(c)
+            }
+        }
+        var out: (faces: Set<Int>, gaps: Set<Int>) = ([], [])
+        for key in Set(faces.keys).union(gaps.keys).sorted() {
+            let f = faces[key] ?? [], s = gaps[key] ?? []
+            let clearF = f.filter { free($0) && free($0 - n) }, clearS = s.filter { free($0) && free($0 - 1) }
+            if !clearF.isEmpty { out.faces.insert(clearF[clearF.count / 2]) }
+            else if !clearS.isEmpty { out.gaps.insert(clearS[clearS.count / 2]) }
+            else if !f.isEmpty { out.faces.insert(f[f.count / 2]) }
+            else if !s.isEmpty { out.gaps.insert(s[s.count / 2]) }
+        }
+        return out
+    }
+
+    private static func pairKey(_ a: Int, _ b: Int) -> Int { min(a, b) * 64 + max(a, b) }
 
     private struct LabelSpot {
         let text: GraphicsContext.ResolvedText

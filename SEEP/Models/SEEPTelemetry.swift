@@ -5,6 +5,8 @@ import GameShell
 enum SEEPEvent: String {
     case gameStarted = "games_started"
     case gameCompleted = "games_completed"
+    case dailyStarted = "daily_started"
+    case dailyCompleted = "daily_completed"
     case levelCompleted = "levels_completed"
     case undoUsed = "undos_used"
     case hintUsed = "hints_used"

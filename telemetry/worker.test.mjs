@@ -162,4 +162,26 @@ async function post(path, body, env) {
   assert.equal(unknown.status, 404);
 }
 
+// A batch keeps whitelisted and patterned keys and drops the rest.
+{
+  let bound;
+  const DB = { prepare: () => ({ bind: (...args) => { bound = args; return { run: async () => ({}) }; } }) };
+  const response = await worker.fetch(new Request("https://example.test/v1/batches", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      schema: 1, product: "alibi",
+      batch_id: "c63e014f-4578-46f6-b190-6fd33b48c5bc",
+      dedupe_key: "a".repeat(64), period: "2026-W50", cohort: "new",
+      app: { version: "1.0.0", build: "21", ios_major: 27, device_family: "iphone" },
+      activity: { games_started: 3, daily_started: 1, theme_neon_started: 2,
+        house_small_started: 1, theme_NEON_started: 1, made_up: 9 },
+      features: {},
+    }),
+  }), { DB });
+  assert.equal(response.status, 200);
+  assert.deepEqual(JSON.parse(bound.at(-1)).activity,
+    { games_started: 3, daily_started: 1, theme_neon_started: 2, house_small_started: 1 });
+}
+
 console.log("feedback and multi-product worker tests passed");

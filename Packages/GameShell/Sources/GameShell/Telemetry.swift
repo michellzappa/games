@@ -359,6 +359,7 @@ public enum ESTTelemetry {
         let count = state.counts[key, default: 0]
         state.counts[key] = min(count + 1, 999_999)
         saveActivity(state)
+        Task { @MainActor in TelemetryCoordinator.shared.scheduleFlush() }
     }
 
     public static func prepareCurrentPeriod() {
@@ -392,6 +393,21 @@ public enum ESTTelemetry {
         return currentPeriod(previous)
     }
 
+    private static var cohortKey: String { identity.defaultsKey("TelemetryCohort") }
+
+    /// The week's cohort, decided at its first send and kept: the record is
+    /// resent all week, and by the second send the week itself is the last
+    /// one submitted, which turned every new install into "returning".
+    static func weekCohort(for period: String) -> String {
+        let defaults = UserDefaults.standard
+        if let stored = defaults.string(forKey: cohortKey), stored.hasPrefix(period + " ") {
+            return String(stored.dropFirst(period.count + 1))
+        }
+        let value = cohort(for: period, lastSubmitted: defaults.string(forKey: lastSubmittedPeriodKey))
+        defaults.set("\(period) \(value)", forKey: cohortKey)
+        return value
+    }
+
     public static func cohort(for period: String, lastSubmitted: String?) -> String {
         guard let lastSubmitted, !lastSubmitted.isEmpty else { return "new" }
         if lastSubmitted == period { return "returning" }
@@ -423,10 +439,7 @@ public enum ESTTelemetry {
             batchID: UUID().uuidString.lowercased(),
             dedupeKey: weekDedupeKey(period: period),
             period: period,
-            cohort: cohort(
-                for: period,
-                lastSubmitted: defaults.string(forKey: lastSubmittedPeriodKey)
-            ),
+            cohort: weekCohort(for: period),
             app: .init(
                 version: Bundle.main.object(
                     forInfoDictionaryKey: "CFBundleShortVersionString"
@@ -567,6 +580,21 @@ public final class TelemetryCoordinator {
 
     private var task: Task<Void, Never>?
     private var backgroundObserver: NSObjectProtocol?
+    private var pendingFlush: Task<Void, Never>?
+
+    /// Sends the week's record a few seconds after the last count, so a
+    /// game started (or finished) reaches the Worker even if the app is
+    /// never sent to the background. Counts that come together share one
+    /// send. Only after `start()`: a screenshot run never sends.
+    public func scheduleFlush() {
+        guard task != nil else { return }
+        pendingFlush?.cancel()
+        pendingFlush = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(5))
+            guard !Task.isCancelled, let self else { return }
+            await self.flushCurrentPeriod()
+        }
+    }
 
     /// Counts the launch and sends the week's record. Every game calls this
     /// once at launch; a game must not record its own launch key as well.

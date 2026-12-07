@@ -50,6 +50,7 @@ struct FloodGameView: View {
             if status == .won {
                 GameAudio.shared.play(.completion)
                 SEEPEvent.gameCompleted.record()
+                if case .daily = level.kind { SEEPEvent.dailyCompleted.record() }
                 if case .pack = level.kind { SEEPEvent.levelCompleted.record() }
             } else {
                 GameAudio.shared.play(.mismatch)
@@ -61,6 +62,7 @@ struct FloodGameView: View {
         }
         .onAppear {
             SEEPEvent.gameStarted.record()
+            if case .daily = level.kind { SEEPEvent.dailyStarted.record() }
         }
         .confirmationDialog("Leave this board?", isPresented: $showExitConfirm, titleVisibility: .visible) {
             Button("Leave", role: .destructive, action: onExit)

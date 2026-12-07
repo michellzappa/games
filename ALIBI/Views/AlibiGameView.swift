@@ -93,8 +93,7 @@ private struct AlibiPlayView: View {
                 level: game.level, centiseconds: game.centiseconds, stars: game.stars,
                 hintUsed: game.hintUsed
             )
-            AlibiEvent.gameCompleted.record()
-            AlibiEvent.caseSolved.record()
+            AlibiEvent.solved(game.level)
             if case .pack(let pack, _) = game.level.kind, let score = AlibiLeaderboard.score(for: pack) {
                 _ = GameCenterManager.shared.submit(score)
             }
@@ -107,7 +106,7 @@ private struct AlibiPlayView: View {
         .sheet(isPresented: $showRules) {
             AlibiRulesView(alibi: alibi) { showRules = false }
         }
-        .onAppear { AlibiEvent.gameStarted.record() }
+        .onAppear { AlibiEvent.started(game.level) }
         .confirmationDialog("Leave this case?", isPresented: $showExitConfirm, titleVisibility: .visible) {
             Button("Leave", role: .destructive, action: onExit)
             Button("Keep playing", role: .cancel) {}

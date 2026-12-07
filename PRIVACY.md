@@ -5,9 +5,10 @@ diagnostics.
 
 If you enable **Share anonymous diagnostics** in Settings, and the build has a
 diagnostics endpoint configured, EST sends one aggregate product-diagnostics
-record per ISO week. It contains the app version, iOS major version, coarse
-counts of games started, games completed, sets found, mode usage, and a small
-set of feature settings. It does not contain your name, Game Center ID, cards,
+record per ISO week. The app updates that one record during the week, so a
+game you start is counted the same week. It contains the app version, iOS
+major version, coarse counts of games started and completed, daily games,
+sets found, mode or theme usage, and a small set of feature settings. It does not contain your name, Game Center ID, cards,
 scores, exact times, or per-game events. Diagnostics are enabled by default on
 new installs and can be turned off at any time; turning them off deletes
 pending diagnostics, hides the Community screen in Settings, and stops new

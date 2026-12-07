@@ -2,6 +2,7 @@
 const CORE_ACTIVITY = [
   "launches", "games_started", "games_completed",
   "hints_used", "tutorial_viewed", "leaderboard_viewed",
+  "daily_started", "daily_completed",
 ];
 const CORE_FEATURES = [
   "tutorial_seen", "hints_used", "sound_effects_enabled", "haptics_enabled",
@@ -42,8 +43,12 @@ const PRODUCTS = {
     label: "ALIBI",
     activity: new Set([
       ...CORE_ACTIVITY,
-      "cases_solved", "wrong_accusations",
+      "cases_solved",
+      "house_small_started", "house_medium_started", "house_large_started",
     ]),
+    // One key per theme, so a new theme needs no Worker change. The id is
+    // the AlibiSkin id: lowercase letters only.
+    activityPatterns: [/^theme_[a-z]{2,16}_started$/],
     features: new Set(CORE_FEATURES),
     community: {
       totals: ["games_started", "cases_solved"],
@@ -216,11 +221,11 @@ async function sendFeedbackEmail(env, feedback) {
   }
 }
 
-function safeActivity(value, allowed) {
+function safeActivity(value, allowed, patterns = []) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {};
   const result = {};
   for (const [key, count] of Object.entries(value)) {
-    if (allowed.has(key)
+    if ((allowed.has(key) || patterns.some((pattern) => pattern.test(key)))
         && Number.isInteger(count) && count >= 0 && count <= 999999) {
       result[key] = count;
     }
@@ -286,7 +291,7 @@ function sanitize(payload) {
       ios_major: iosMajor,
       device_family: deviceFamily,
     },
-    activity: safeActivity(payload.activity, config.activity),
+    activity: safeActivity(payload.activity, config.activity, config.activityPatterns),
     features: safeFeatures(payload.features, config.features),
   };
   return JSON.stringify(safe).length <= 16384 ? safe : null;

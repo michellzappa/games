@@ -56,6 +56,7 @@ struct MineGameView: View {
             guard status == .won || status == .lost, !recorded else { return }
             recorded = true
             DIGEvent.gameCompleted.record()
+            if case .daily = level.kind { DIGEvent.dailyCompleted.record() }
             if status == .won {
                 GameAudio.shared.play(.completion)
                 DIGEvent.boardWon.record()
@@ -73,6 +74,7 @@ struct MineGameView: View {
             game.mode = flagModeDefault ? .flag : .dig
             game.openStart()
             DIGEvent.gameStarted.record()
+            if case .daily = level.kind { DIGEvent.dailyStarted.record() }
         }
         .confirmationDialog("Leave this board?", isPresented: $showExitConfirm, titleVisibility: .visible) {
             Button("Leave", role: .destructive, action: onExit)

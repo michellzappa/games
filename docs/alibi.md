@@ -10,9 +10,12 @@ every clue is true. The last person in place reveals the killer.
 
 The genre is open: many apps play it (Roomers, Roomdoku, Crimoku, Detective
 Sudoku, Verdict). The best-known version is Manuel Garand's Murdoku. ALIBI
-uses the mechanic only. It never uses the Murdoku name, its cases, its clue
-wording, its characters or its art. Every case, name, room theme and icon in
-ALIBI is our own.
+uses the mechanic only. It never uses Murdoku's cases, its clue wording, its
+characters or its art. Every case, name, room theme and icon in ALIBI is our
+own. The store listing names Murdoku for search (MZ, 2026-12-07): "murdoku"
+in the keyword field, a plain comparison in the description and a
+not-affiliated line, as EST does for SET. Never in the app name, the
+subtitle or the app itself. MURDOKU is a filed trademark (UK00004336152).
 
 ## 1. Identity
 
@@ -25,7 +28,7 @@ ALIBI is our own.
 | Telemetry product | `alibi` (new entry in `PRODUCTS` in `telemetry/worker.js`) |
 | Daily salt | `Seed.daily(salt: "alibi")` |
 | Devices | iPhone and iPad (`TARGETED_DEVICE_FAMILY: 1,2`) |
-| App Store name | `ALIBI - Who Was Where` (MZ, 2026-12-06) |
+| App Store name | `ALIBI - Murder Sudoku Puzzle`, subtitle `Daily whodunit logic grid` (2026-12-07, for search; MZ can overrule) |
 
 ALIBI lives in this monorepo. It reuses `GameShell` and `GridKit` and adds
 no new package.

@@ -1,0 +1,46 @@
+{
+  "app": "seep",
+  "source": "Packages/GameShell/Sources/GameShell/Appearance.swift (Theme.primary)",
+  "style": "glow",
+  "colors": {
+    "red": {
+      "hex": "#de5247",
+      "highlight": "#f57869",
+      "role": "first accent"
+    },
+    "blue": {
+      "hex": "#3d6eeb",
+      "highlight": "#7099fa",
+      "role": "second accent"
+    },
+    "yellow": {
+      "hex": "#f0a833",
+      "highlight": "#fcc961",
+      "role": "third accent"
+    },
+    "green": {
+      "hex": "#47a366",
+      "role": "success"
+    },
+    "purple": {
+      "hex": "#9c57c7",
+      "role": "fourth player"
+    },
+    "paper": {
+      "hex": "#ede8d9",
+      "role": "warm background, light"
+    },
+    "night": {
+      "hex": "#26211c",
+      "role": "warm background, dark"
+    },
+    "white": {
+      "hex": "#ffffff",
+      "role": "text"
+    },
+    "black": {
+      "hex": "#111111",
+      "role": "text"
+    }
+  }
+}

@@ -51,7 +51,7 @@ from it:
 | Device | Pixels | ASC display type | Simulator |
 | --- | --- | --- | --- |
 | `iphone69` | 1320×2868 | `IPHONE_69` | iPhone 16 Pro Max |
-| `ipad13` | 2064×2752 | `IPAD_PRO_3GEN_129` | iPad Pro 13-inch (M4) |
+| `ipad13` | 2064×2752 | `IPAD_PRO_3GEN_129` | iPad Pro 13-inch (M5) |
 
 Apple requires a screenshot set for every device class the app supports, and
 EST ships `TARGETED_DEVICE_FAMILY: 1,2`. A missing iPad set blocks submission,
@@ -70,6 +70,17 @@ type scale is identical on iPhone and iPad while the proportions differ. A
 panel can override its frame geometry for one device under
 `overrides.<deviceKey>` in `product-page.json`; the mathematics panel does this
 to nudge its frame down on iPhone only.
+
+Colours come from the game. `node appstore/palette.mjs` reads each game's
+palette from the Swift source (the shell's Primary theme for EST, SEEP and
+DIG; `GameLook.alibi`, `AlibiInk` and `PixelFont` for ALIBI) and writes
+`appstore/<app>/palette.json`. A panel names its colours (`"background":
+"brick"`, `"text": "ink"`, optional `"emphasis"`); the renderer refuses a
+colour outside the palette, and CI runs `palette.mjs --check`, so the store
+art cannot drift from the app. `style` in `product-page.json` is `glow`
+(gradient and soft light), `flat`, or `pixel` (flat, the game's bitmap font,
+hard ink shadows; ALIBI). The studio at `studio/appstore/` shows every panel
+live with the same module (`panel.mjs`).
 
 The product-page source is `appstore/<app>/product-page.json`. Each panel
 keeps its source capture, headline, accent, and alt text as editable metadata.

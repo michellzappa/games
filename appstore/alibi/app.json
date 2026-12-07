@@ -1,8 +1,8 @@
 {
   "product": "alibi",
   "displayName": "ALIBI",
-  "storeName": "ALIBI - Murder Logic Puzzle",
-  "subtitle": "Who was where?",
+  "storeName": "ALIBI - Murder Sudoku Puzzle",
+  "subtitle": "Daily whodunit logic grid",
   "sku": "ALIBI",
   "bundleId": "com.centaur-labs.alibi",
   "scheme": "ALIBI",
@@ -21,5 +21,5 @@
     { "referenceName": "Manor", "vendorId": "alibi.manor.time", "formatter": "ELAPSED_TIME_CENTISECOND", "scoreRangeStart": 6000, "scoreRangeEnd": 36000000 },
     { "referenceName": "Grand Hotel", "vendorId": "alibi.hotel.time", "formatter": "ELAPSED_TIME_CENTISECOND", "scoreRangeStart": 6000, "scoreRangeEnd": 36000000 }
   ],
-  "shots": ["board", "title", "tutorial", "idea"]
+  "shots": ["board", "themed", "tutorial", "title", "themes", "idea"]
 }

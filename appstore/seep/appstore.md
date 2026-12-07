@@ -9,7 +9,7 @@ humanizer skill before it ships.
 
 ### name
 
-SEEP - Flood Puzzle
+SEEP - Flood Fill Puzzle
 
 ### subtitle
 
@@ -51,7 +51,7 @@ SEEP is open source. Made for iPhone and iPad by Michell Zappa at Centaur Labs.
 
 ### keywords
 
-flood,fill,color,puzzle,logic,brain,relaxing,daily,par,stars,offline,grid
+fill,color,colour,logic,brain,relaxing,daily,stars,offline,grid,paint,spread,moves,strategy
 
 ### release_notes
 

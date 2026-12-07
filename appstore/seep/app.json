@@ -1,7 +1,7 @@
 {
   "product": "seep",
   "displayName": "SEEP",
-  "storeName": "SEEP - Flood Puzzle",
+  "storeName": "SEEP - Flood Fill Puzzle",
   "subtitle": "Flood the board. Beat par.",
   "sku": "SEEP",
   "bundleId": "com.centaur-labs.seep",

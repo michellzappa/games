@@ -51,7 +51,7 @@ Made for iPhone and iPad by Michell Zappa at Centaur Labs.
 
 ### keywords
 
-trio,shapes,symbols,matching,brain,teaser,logic,math,deduction,duel,party,two player,offline
+shapes,symbols,matching,brain,teaser,logic,math,deduction,party,two player,offline,speed,visual
 
 ### release_notes
 

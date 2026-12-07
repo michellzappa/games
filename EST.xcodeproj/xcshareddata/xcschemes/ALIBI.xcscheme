@@ -50,6 +50,17 @@
                ReferencedContainer = "container:EST.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "EE0AB1429A959EC32DC6CDFA"
+               BuildableName = "ALIBIUITests.xctest"
+               BlueprintName = "ALIBIUITests"
+               ReferencedContainer = "container:EST.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>

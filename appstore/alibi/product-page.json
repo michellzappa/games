@@ -2,10 +2,13 @@
   "version": 1,
   "locale": "en-US",
   "appearance": "light",
+  "style": "pixel",
   "panels": [
-    { "id": "board", "source": "board.png", "headline": "Who was *where?*", "accent": "#b34030", "background": "#b34030", "text": "#ffffff", "alt": "An ALIBI pixel house with suspects placed and the case file below" },
-    { "id": "title", "source": "title.png", "headline": "Three houses. *A daily case.*", "accent": "#2b736b", "background": "#2b736b", "text": "#ffffff", "alt": "The ALIBI title screen with Cottage, Manor, Grand Hotel and Today's case" },
-    { "id": "tutorial", "source": "tutorial.png", "headline": "Read the clues. *Find the killer.*", "accent": "#d6942e", "background": "#d6942e", "text": "#111111", "alt": "The ALIBI tutorial with a clue lit on the plan" },
-    { "id": "idea", "source": "idea.png", "headline": "One answer. *No guessing.*", "accent": "#2a1a14", "background": "#2a1a14", "text": "#ffffff", "alt": "The ALIBI idea screen stepping through a deduction" }
+    { "id": "board", "source": "board.png", "headline": "A murder *sudoku*", "accent": "brick", "background": "brick", "text": "white", "emphasis": "brass", "alt": "An ALIBI pixel house with suspects placed and the case file below" },
+    { "id": "themed", "source": "themed.png", "headline": "New houses. *New killers.*", "accent": "night", "background": "night", "text": "parchment", "emphasis": "brass", "alt": "An ALIBI case in the space station theme" },
+    { "id": "tutorial", "source": "tutorial.png", "headline": "Read the *clues*", "accent": "brass", "background": "brass", "text": "ink", "emphasis": "parchment", "alt": "The ALIBI tutorial with a clue lit on the plan" },
+    { "id": "title", "source": "title.png", "headline": "A new case *every day*", "accent": "ivy", "background": "ivy", "text": "parchment", "emphasis": "brass", "alt": "The ALIBI title screen with the three houses and today's case" },
+    { "id": "themes", "source": "themes.png", "headline": "Pick a *world*", "accent": "parchment", "background": "parchment", "text": "ink", "emphasis": "brick", "alt": "The ALIBI theme list: country house, neon megablock, space station and more" },
+    { "id": "idea", "source": "idea.png", "headline": "Solved by *logic alone*", "accent": "brick", "background": "brick", "text": "white", "emphasis": "brass", "alt": "The ALIBI idea screen stepping through a deduction" }
   ]
 }

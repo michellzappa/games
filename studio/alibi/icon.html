@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALIBI icon study</title>
+<style>
+  :root { font-family: ui-rounded, -apple-system, system-ui, sans-serif; }
+  body { margin: 0; padding: 20px 24px 60px; background: #1d1b26; color: #eee; }
+  h1 { font-size: 20px; margin: 0 0 4px; letter-spacing: 4px; }
+  .lede { color: #aaa; font-size: 13px; margin: 0 0 16px; max-width: 760px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 20px; font-size: 14px; }
+  .bar label { display: flex; gap: 6px; align-items: center; }
+  select { font: inherit; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .card { background: #2a2735; border-radius: 16px; padding: 16px; cursor: pointer; border: 2px solid transparent; }
+  .card.on { border-color: #d6942e; }
+  .card h2 { font-size: 15px; margin: 0 0 2px; }
+  .card p { font-size: 12px; color: #aaa; margin: 0 0 12px; min-height: 32px; }
+  .card .opts { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; margin-bottom: 12px; }
+  .card .opts select { font-size: 12px; }
+  .icon { display: block; border-radius: 22.37%; overflow: hidden; image-rendering: pixelated; image-rendering: crisp-edges;
+    box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 6px 18px rgba(0,0,0,.35); }
+  .sizes { display: flex; align-items: flex-end; gap: 14px; }
+  .sizes .big { width: 160px; height: 160px; }
+  .sizes .m { width: 60px; height: 60px; }
+  .sizes .s { width: 40px; height: 40px; }
+  .sizes .xs { width: 29px; height: 29px; }
+  .hero { display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; margin: 28px 0 0; }
+  .hero .icon { width: 360px; height: 360px; }
+  .home { width: 360px; padding: 34px 26px; border-radius: 40px; background: linear-gradient(160deg, #6a7fa8, #2b3350 60%, #1b1d2c);
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 14px; }
+  .home.light { background: linear-gradient(160deg, #f3e7d3, #c8b79c 70%, #a08f7a); }
+  .home .app { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+  .home.light .app { color: #222; text-shadow: none; }
+  .home .icon { width: 64px; height: 64px; }
+  .home .blank { width: 64px; height: 64px; border-radius: 22.37%; background: rgba(255,255,255,.18); }
+  .tinted .icon.alibi { filter: grayscale(1) sepia(1) hue-rotate(170deg) saturate(1.6) brightness(.9) contrast(1.1); }
+  .dark .icon.alibi { filter: brightness(.72) saturate(.9); }
+  .note { color: #aaa; font-size: 13px; max-width: 760px; margin-top: 28px; line-height: 1.5; }
+  button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 0; background: #d6942e; color: #111; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>ALIBI · icon study</h1>
+<p class="lede">Every concept is drawn live from the tiles the app ships (ALIBI/Resources/Pixel), at the art resolution
+named on its card, then scaled with nearest neighbour. Pick one to see it large and on a home screen.</p>
+
+<div class="bar">
+  <label>Home screen <select id="mode">
+    <option value="default">Default</option>
+    <option value="dark">Dark</option>
+    <option value="tinted">Tinted</option>
+    <option value="light">Light wallpaper</option>
+  </select></label>
+  <button id="download">Download chosen PNG (1024)</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="hero">
+  <canvas class="icon alibi" id="hero" width="1024" height="1024"></canvas>
+  <div class="home" id="home"></div>
+</div>
+
+<p class="note">The chosen concept goes into <code>scripts/generate-alibi-icon.swift</code>, which writes the
+1024 PNG the app ships. Small sizes matter most: the 60 and 40 point icons are what people see on the home
+screen and in Settings and search results.</p>
+
+<script>
+const PIXEL = '../../ALIBI/Resources/Pixel/';
+const SIBLINGS = [['EST', '../../EST/Resources/Assets.xcassets/AppIcon.appiconset/Icon-1024.png'],
+  ['SEEP', '../../SEEP/Resources/Assets.xcassets/AppIcon.appiconset/Icon-1024.png'],
+  ['DIG', '../../DIG/Resources/Assets.xcassets/AppIcon.appiconset/Icon-1024.png'],
+  ['Current', '../../ALIBI/Resources/Assets.xcassets/AppIcon.appiconset/Icon-1024.png']];
+
+// Sheet cells, row-major 4 by 4. Same order as studio/alibi/index.html.
+const FLOORS = { checker: 0, oak: 2, walnut: 3, redCarpet: 4, blueCarpet: 5, greenCarpet: 6, marble: 8, ballroom: 13 };
+const WALL = { greenDamask: 1, redDamask: 2, panelling: 5, creamWindow: 12 };
+const PEOPLE = { butler: 0, maid: 1, colonel: 2, lady: 3, chef: 4, gardener: 5, heir: 6, actress: 7,
+  doctor: 8, vicar: 9, governess: 10, musician: 11, chauffeur: 12, duchess: 13 };
+const LYING = 14, CHALK = 15;
+
+// GameLook.alibi: brick, ivy, brass, parchment and the dark screen.
+const LOOK = { brick: '#b34030', ivy: '#2b736b', brass: '#d6942e', parchment: '#f0e6cf', night: '#1f1a17' };
+
+// PixelFont glyphs from ALIBI/Views/AlibiPixelType.swift.
+const GLYPH = {
+  '?': [' ### ', '#   #', '    #', '   # ', '  #  ', '     ', '  #  '],
+  'A': [' ### ', '#   #', '#   #', '#####', '#   #', '#   #', '#   #'],
+};
+
+const img = {};
+const load = (key, src) => new Promise((ok, fail) => {
+  const i = new Image(); i.onload = () => { img[key] = i; ok(); }; i.onerror = () => fail(new Error(src)); i.src = src;
+});
+
+function sub(atlas, index) {
+  const side = atlas.width / 4;
+  return [(index % 4) * side, Math.floor(index / 4) * side, side, side];
+}
+// The opaque bounds of one sheet cell, so a sprite can be placed by its feet, not by its cell.
+const boundsCache = {};
+function bounds(atlasKey, index) {
+  const key = atlasKey + index;
+  if (boundsCache[key]) return boundsCache[key];
+  const [sx, sy, s] = sub(img[atlasKey], index);
+  const c = document.createElement('canvas'); c.width = c.height = s;
+  const x = c.getContext('2d'); x.drawImage(img[atlasKey], sx, sy, s, s, 0, 0, s, s);
+  const d = x.getImageData(0, 0, s, s).data;
+  let minX = s, minY = s, maxX = -1, maxY = -1;
+  for (let y = 0; y < s; y++) for (let xx = 0; xx < s; xx++) {
+    if (d[(y * s + xx) * 4 + 3] > 20) { minX = Math.min(minX, xx); maxX = Math.max(maxX, xx); minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
+  }
+  return boundsCache[key] = { x: sx + minX, y: sy + minY, w: maxX - minX + 1, h: maxY - minY + 1 };
+}
+// Draw a sprite's opaque bounds at an integer scale, its top-left at (x, y).
+function sprite(ctx, atlasKey, index, x, y, scale = 1) {
+  const b = bounds(atlasKey, index);
+  ctx.drawImage(img[atlasKey], b.x, b.y, b.w, b.h, x, y, b.w * scale, b.h * scale);
+  return { w: b.w * scale, h: b.h * scale };
+}
+function spriteSize(atlasKey, index, scale = 1) { const b = bounds(atlasKey, index); return { w: b.w * scale, h: b.h * scale }; }
+function floor(ctx, name, x0, y0, w, h, scale = 1) {
+  const f = img['floor' + FLOORS[name]];
+  ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, w, h); ctx.clip();
+  for (let y = y0; y < y0 + h; y += f.height * scale) for (let x = x0; x < x0 + w; x += f.width * scale) ctx.drawImage(f, x, y, f.width * scale, f.height * scale);
+  ctx.restore();
+}
+function wallStrip(ctx, paperIndex, top, art, withWindow) {
+  const [px, py] = sub(img.walls, WALL.panelling), [dx, dy] = sub(img.walls, paperIndex);
+  for (let x = 0; x < art; x += 32) {
+    ctx.drawImage(img.walls, px + 16, py + 2, 32, 12, x, top, 32, 12);
+    ctx.drawImage(img.walls, dx + 16, dy + 19, 32, 33, x, top + 12, 32, 33);
+    ctx.drawImage(img.walls, px + 16, py + 58, 32, 4, x, top + 45, 32, 4);
+  }
+  if (withWindow) { const [wx, wy] = sub(img.walls, WALL.creamWindow); ctx.drawImage(img.walls, wx + 20, wy + 23, 24, 26, 14, top + 14, 24, 26); }
+}
+function shadow(ctx, cx, cy, w, h, alpha = .35) {
+  ctx.fillStyle = `rgba(20,10,10,${alpha})`;
+  for (let y = -h; y <= h; y++) { const half = Math.round(w * Math.sqrt(1 - (y * y) / (h * h + .01))); ctx.fillRect(cx - half, cy + y, half * 2, 1); }
+}
+function glyph(ctx, ch, x, y, cell, color, drop) {
+  GLYPH[ch].forEach((row, r) => [...row].forEach((c, k) => {
+    if (c !== '#') return;
+    if (drop) { ctx.fillStyle = drop; ctx.fillRect(x + k * cell + cell / 4, y + r * cell + cell / 4, cell, cell); }
+  }));
+  GLYPH[ch].forEach((row, r) => [...row].forEach((c, k) => {
+    if (c === '#') { ctx.fillStyle = color; ctx.fillRect(x + k * cell, y + r * cell, cell, cell); }
+  }));
+}
+function vignette(ctx, art, cx, cy, inner, strength, outer = .78) {
+  const g = ctx.createRadialGradient(cx, cy, inner, cx, cy, art * outer);
+  g.addColorStop(0, 'rgba(10,6,6,0)'); g.addColorStop(1, `rgba(10,6,6,${strength})`);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, art, art);
+}
+// Snap a smooth overlay back onto the art grid: quantise alpha to a few steps per art pixel.
+function posterise(ctx, art) {
+  const d = ctx.getImageData(0, 0, art, art);
+  for (let i = 0; i < d.data.length; i += 4) for (let c = 0; c < 3; c++) d.data[i + c] = Math.round(d.data[i + c] / 12) * 12;
+  ctx.putImageData(d, 0, 0);
+}
+
+// ---- Concepts. Each draws on an art canvas of its own size. -----------------------------------
+const CONCEPTS = [
+  {
+    id: 'current', name: 'Current: the scene',
+    note: 'What ships today. A wall, a window, a checker floor, a body and a lady. Busy at 40 pt.',
+    art: 128, options: {},
+    draw(ctx, art) {
+      floor(ctx, 'checker', 0, 48, art, art - 48);
+      wallStrip(ctx, WALL.redDamask, 0, art, true);
+      ctx.drawImage(img.people, ...sub(img.people, LYING), 30, 62, 64, 64);
+      ctx.drawImage(img.people, ...sub(img.people, PEOPLE.lady), 62, 30, 64, 64);
+    },
+  },
+  {
+    id: 'chalk', name: 'Chalk outline',
+    note: 'One shape everyone reads as murder. The chalk sprite at 2x on a plain ground or a floor tile, lit from above.',
+    art: 128, options: { floor: ['night', 'brick', 'ivy', 'redCarpet', 'greenCarpet', 'walnut', 'oak', 'checker', 'marble'], light: ['spot', 'flat'] },
+    draw(ctx, art, o) {
+      if (LOOK[o.floor]) { ctx.fillStyle = LOOK[o.floor]; ctx.fillRect(0, 0, art, art); } else floor(ctx, o.floor, 0, 0, art, art);
+      const s = spriteSize('people', CHALK, 2);
+      sprite(ctx, 'people', CHALK, Math.round((art - s.w) / 2), Math.round((art - s.h) / 2), 2);
+      if (o.light === 'spot') vignette(ctx, art, art / 2, art / 2, 26, .72);
+    },
+  },
+  {
+    id: 'suspect', name: 'The suspect',
+    note: 'One character, big, against the wallpaper. A face sells a cozy mystery; the floor plan does not.',
+    art: 128, options: { who: Object.keys(PEOPLE), paper: ['redDamask', 'greenDamask'], scale: ['2', '3'] },
+    draw(ctx, art, o) {
+      wallStrip(ctx, WALL[o.paper], -2, art, false);
+      wallStrip(ctx, WALL[o.paper], 47, art, false);
+      floor(ctx, 'checker', 0, 96, art, 32);
+      const k = +o.scale, s = spriteSize('people', PEOPLE[o.who], k);
+      const x = Math.round((art - s.w) / 2), y = k === 2 ? art - s.h - 6 : 14;
+      if (k === 2) shadow(ctx, art / 2, art - 8, Math.round(s.w * .42), 3);
+      sprite(ctx, 'people', PEOPLE[o.who], x, y, k);
+      vignette(ctx, art, art / 2, art * .45, 40, .45);
+    },
+  },
+  {
+    id: 'plan', name: 'The floor plan',
+    note: 'The game itself: four rooms, one person per row and column, the outline in the victim\'s room.',
+    art: 256, options: { walls: ['dark', 'brick'] },
+    draw(ctx, art, o) {
+      const cell = 64;
+      const rooms = [['redCarpet', 'redCarpet', 'oak', 'oak'], ['redCarpet', 'checker', 'checker', 'oak'],
+        ['blueCarpet', 'checker', 'checker', 'greenCarpet'], ['blueCarpet', 'blueCarpet', 'greenCarpet', 'greenCarpet']];
+      rooms.forEach((row, r) => row.forEach((name, c) => floor(ctx, name, c * cell, r * cell, cell, cell)));
+      const ink = o.walls === 'brick' ? LOOK.brick : '#2a1a14';
+      ctx.fillStyle = ink;
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+        if (c < 3 && rooms[r][c] !== rooms[r][c + 1]) ctx.fillRect((c + 1) * cell - 3, r * cell - 3, 6, cell + 6);
+        if (r < 3 && rooms[r][c] !== rooms[r + 1][c]) ctx.fillRect(c * cell - 3, (r + 1) * cell - 3, cell + 6, 6);
+      }
+      ctx.fillRect(0, 0, art, 8); ctx.fillRect(0, art - 8, art, 8); ctx.fillRect(0, 0, 8, art); ctx.fillRect(art - 8, 0, 8, art);
+      const place = (index, r, c) => {
+        const s = spriteSize('people', index);
+        sprite(ctx, 'people', index, c * cell + Math.round((cell - s.w) / 2), r * cell + cell - s.h - 4);
+      };
+      place(PEOPLE.butler, 0, 1); place(PEOPLE.lady, 1, 3); place(PEOPLE.colonel, 3, 0);
+      const s = spriteSize('people', CHALK);
+      sprite(ctx, 'people', CHALK, 2 * cell + Math.round((cell - s.w) / 2), 2 * cell + Math.round((cell - s.h) / 2));
+    },
+  },
+  {
+    id: 'glyph', name: 'Pixel question mark',
+    note: 'The title font. A brass mark on the dark screen colour, with the chalk outline as a ghost.',
+    art: 128, options: { mark: ['?', 'A'], ground: ['night', 'brick', 'ivy'], ghost: ['on', 'off'] },
+    draw(ctx, art, o) {
+      ctx.fillStyle = LOOK[o.ground]; ctx.fillRect(0, 0, art, art);
+      if (o.ghost === 'on') {
+        ctx.globalAlpha = .22; const s = spriteSize('people', CHALK, 2);
+        sprite(ctx, 'people', CHALK, Math.round((art - s.w) / 2), Math.round((art - s.h) / 2) + 18, 2); ctx.globalAlpha = 1;
+      }
+      const cell = 14, w = 5 * cell, h = 7 * cell;
+      glyph(ctx, o.mark, Math.round((art - w) / 2), Math.round((art - h) / 2) - 4, cell,
+        o.ground === 'brass' ? LOOK.night : LOOK.brass, 'rgba(0,0,0,.45)');
+    },
+  },
+  {
+    id: 'spotlight', name: 'Spotlight on the scene',
+    note: 'The current scene, cropped close: the body and one figure under a lamp, the room fading to dark.',
+    art: 128, options: { who: ['lady', 'butler', 'colonel', 'actress', 'doctor', 'duchess'] },
+    draw(ctx, art, o) {
+      floor(ctx, 'checker', 0, 0, art, art);
+      shadow(ctx, 92, 112, 18, 3);
+      ctx.drawImage(img.people, ...sub(img.people, LYING), 6, 52, 64, 64);
+      const s = spriteSize('people', PEOPLE[o.who], 1);
+      sprite(ctx, 'people', PEOPLE[o.who], 92 - Math.round(s.w / 2), 112 - s.h, 1);
+      vignette(ctx, art, 62, 86, 6, .97, .5);
+      posterise(ctx, art);
+    },
+  },
+];
+
+const state = { chosen: 'chalk', options: {} };
+CONCEPTS.forEach(c => { state.options[c.id] = Object.fromEntries(Object.entries(c.options).map(([k, v]) => [k, v[0]])); });
+
+// Render a concept to a 1024 canvas through its art canvas.
+function render(concept, target) {
+  const art = document.createElement('canvas'); art.width = art.height = concept.art;
+  const ctx = art.getContext('2d'); ctx.imageSmoothingEnabled = false;
+  concept.draw(ctx, concept.art, state.options[concept.id]);
+  const t = target.getContext('2d'); t.imageSmoothingEnabled = false;
+  t.clearRect(0, 0, target.width, target.height);
+  t.drawImage(art, 0, 0, target.width, target.height);
+}
+
+function buildGrid() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  for (const c of CONCEPTS) {
+    const card = document.createElement('div');
+    card.className = 'card' + (state.chosen === c.id ? ' on' : '');
+    card.innerHTML = `<h2>${c.name}</h2><p>${c.note} <span style="opacity:.6">(${c.art} art px)</span></p>`;
+    const opts = document.createElement('div'); opts.className = 'opts';
+    for (const [key, values] of Object.entries(c.options)) {
+      const label = document.createElement('label'); label.textContent = key + ' ';
+      const sel = document.createElement('select');
+      values.forEach(v => sel.add(new Option(v, v)));
+      sel.value = state.options[c.id][key];
+      sel.addEventListener('click', e => e.stopPropagation());
+      sel.addEventListener('change', () => { state.options[c.id][key] = sel.value; state.chosen = c.id; refresh(); });
+      label.append(sel); opts.append(label);
+    }
+    card.append(opts);
+    const sizes = document.createElement('div'); sizes.className = 'sizes';
+    for (const cls of ['big', 'm', 's', 'xs']) {
+      const cv = document.createElement('canvas'); cv.width = cv.height = 512; cv.className = 'icon alibi ' + cls;
+      render(c, cv); sizes.append(cv);
+    }
+    card.append(sizes);
+    card.addEventListener('click', () => { state.chosen = c.id; refresh(); });
+    grid.append(card);
+  }
+}
+
+function buildHome() {
+  const home = document.getElementById('home');
+  const mode = document.getElementById('mode').value;
+  home.className = 'home ' + (mode === 'light' ? 'light' : mode);
+  home.innerHTML = '';
+  const add = (name, node) => { const a = document.createElement('div'); a.className = 'app'; a.append(node, name); home.append(a); };
+  const sib = ([name]) => { const i = img['sib' + name].cloneNode(); i.className = 'icon'; return i; };
+  add('EST', sib(SIBLINGS[0])); add('SEEP', sib(SIBLINGS[1]));
+  const mine = document.createElement('canvas'); mine.width = mine.height = 256; mine.className = 'icon alibi';
+  render(CONCEPTS.find(c => c.id === state.chosen), mine); add('ALIBI', mine);
+  add('DIG', sib(SIBLINGS[2]));
+  const old = img.sibCurrent.cloneNode(); old.className = 'icon alibi'; add('ALIBI (now)', old);
+  for (let i = 0; i < 7; i++) { const b = document.createElement('div'); b.className = 'blank'; add('', b); }
+}
+
+function refresh() {
+  buildGrid();
+  render(CONCEPTS.find(c => c.id === state.chosen), document.getElementById('hero'));
+  buildHome();
+  const q = new URLSearchParams({ concept: state.chosen, ...state.options[state.chosen] });
+  history.replaceState(null, '', '?' + q);
+}
+
+document.getElementById('mode').addEventListener('change', buildHome);
+document.getElementById('download').addEventListener('click', () => {
+  document.getElementById('hero').toBlob(b => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `alibi-icon-${state.chosen}.png`; a.click();
+  });
+});
+
+(async () => {
+  const floorFiles = [...new Set(Object.values(FLOORS))];
+  await Promise.all([
+    load('people', PIXEL + 'alibi-people.png'), load('walls', PIXEL + 'alibi-walls.png'),
+    ...floorFiles.map(n => load('floor' + n, PIXEL + `alibi-floor-${String(n).padStart(2, '0')}.png`)),
+    ...SIBLINGS.map(([name, src]) => load('sib' + name, src)),
+  ]);
+  const q = new URLSearchParams(location.search);
+  if (q.get('concept') && CONCEPTS.some(c => c.id === q.get('concept'))) {
+    state.chosen = q.get('concept');
+    for (const [k, v] of q) if (k in state.options[state.chosen]) state.options[state.chosen][k] = v;
+  }
+  refresh();
+})().catch(e => { document.body.insertAdjacentHTML('beforeend', `<p style="color:#f77">Could not load ${e.message}. Serve the repo root.</p>`); });
+</script>
+</body>
+</html>

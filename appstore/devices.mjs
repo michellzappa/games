@@ -24,12 +24,12 @@ export const DEVICES = {
     designHeight: 2868,
     // The frame bleeds past the bottom of the canvas on purpose.
     frame: { padding: 24, radius: 158, screenTop: 660, screenWidth: 1040 },
-    type: { headline: 142, copyTop: 150, copySide: 112 },
+    type: { headline: 142, copyTop: 150, copySide: 112, pixelCell: 15 },
   },
   ipad13: {
     label: 'iPad 13"',
     ascDeviceType: "IPAD_PRO_3GEN_129",
-    simulator: "iPad Pro 13-inch (M4)",
+    simulator: "iPad Pro 13-inch (M5)",
     width: 2064,
     height: 2752,
     designWidth: 1320,
@@ -40,7 +40,7 @@ export const DEVICES = {
     // The iPad canvas is 1760 design units tall against the iPhone's 2868, so
     // the shared 142px headline overflows into the frame. Type scales down to
     // keep the same proportion of the canvas.
-    type: { headline: 104, copyTop: 104, copySide: 104 },
+    type: { headline: 104, copyTop: 104, copySide: 104, pixelCell: 12 },
   },
 };
 

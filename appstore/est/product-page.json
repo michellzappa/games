@@ -2,59 +2,60 @@
   "version": 1,
   "locale": "en-US",
   "appearance": "light",
+  "style": "glow",
   "panels": [
     {
       "id": "solo-81",
       "source": "solo-81.png",
       "headline": "Twelve cards. *Find the trio.*",
-      "accent": "#e9544d",
-      "background": "#de5147",
-      "text": "#ffffff",
+      "accent": "red",
+      "background": "red",
+      "text": "white",
       "alt": "EST Solo 81 board with twelve cards and a running timer"
     },
     {
       "id": "rule",
       "source": "title.png",
       "headline": "Three cards. *One rule.*",
-      "accent": "#356fe5",
-      "background": "#3d6eeb",
-      "text": "#ffffff",
+      "accent": "blue",
+      "background": "blue",
+      "text": "white",
       "alt": "EST title screen showing three cards and the game modes"
     },
     {
       "id": "quick-27",
       "source": "quick-27.png",
       "headline": "Only 27 cards. *A faster round.*",
-      "accent": "#efa629",
-      "background": "#f0a833",
-      "text": "#111111",
+      "accent": "yellow",
+      "background": "yellow",
+      "text": "black",
       "alt": "EST Quick 27 board with nine solid-fill cards"
     },
     {
       "id": "duel",
       "source": "duel.png",
       "headline": "See it first. *Hit your button.*",
-      "accent": "#e9544d",
-      "background": "#de5147",
-      "text": "#ffffff",
+      "accent": "red",
+      "background": "red",
+      "text": "white",
       "alt": "EST duel board with a buzzer at each end of the screen"
     },
     {
       "id": "rules",
       "source": "rules.png",
       "headline": "Learn the rule *by finding one.*",
-      "accent": "#356fe5",
-      "background": "#3d6eeb",
-      "text": "#ffffff",
+      "accent": "blue",
+      "background": "blue",
+      "text": "white",
       "alt": "EST guided tutorial explaining the four traits"
     },
     {
       "id": "mathematics",
       "source": "mathematics.png",
       "headline": "Cards are points. *Sets are lines.*",
-      "accent": "#efa629",
-      "background": "#f0a833",
-      "text": "#111111",
+      "accent": "yellow",
+      "background": "yellow",
+      "text": "black",
       "alt": "EST mathematics explorer showing card coordinates and set completion"
     }
   ]

@@ -1,8 +1,8 @@
 import GameShell
 
 /// ALIBI's activity keys; the Worker whitelists exactly these under `alibi`.
+/// `launches` is counted by `TelemetryCoordinator.start()`.
 enum AlibiEvent: String {
-    case launch = "launches"
     case gameStarted = "games_started"
     case gameCompleted = "games_completed"
     case caseSolved = "cases_solved"

@@ -10,7 +10,7 @@ counts of games started, games completed, sets found, mode usage, and a small
 set of feature settings. It does not contain your name, Game Center ID, cards,
 scores, exact times, or per-game events. Diagnostics are enabled by default on
 new installs and can be turned off at any time; turning them off deletes
-pending diagnostics, hides Community Pulse aggregate stats, and stops new
+pending diagnostics, hides the Community screen in Settings, and stops new
 collection. Existing installs keep their current choice. The
 first-party EST build reports to the dedicated EST Worker; forks and
 distributors can replace or omit the endpoint. See the

@@ -101,7 +101,6 @@ struct RootView: View {
         }
         .onAppear {
             ESTTelemetry.migrateConsentIfNeeded()
-            AlibiEvent.launch.record()
             updateGameCenterAccessPoint()
             updateIdleTimer()
             if !isScreenshotMode {

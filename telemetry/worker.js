@@ -349,6 +349,15 @@ function totals(rows, keys, reportingDevices) {
   ]));
 }
 
+// The same totals as an ordered list, so a client can show every game's
+// totals without knowing its keys. The flat keys stay for older clients.
+function totalsList(rows, keys, reportingDevices) {
+  return keys.map((name) => ({
+    name,
+    count: visible(activityTotal(rows, name), reportingDevices),
+  }));
+}
+
 async function communityStats(env, product) {
   const config = PRODUCTS[product];
   const result = await env.DB.prepare(
@@ -366,6 +375,7 @@ async function communityStats(env, product) {
       count: visible(periodRows.length, periodRows.length),
       in_progress: period === currentPeriod,
       ...totals(periodRows, config.community.totals, periodRows.length),
+      totals: totalsList(periodRows, config.community.totals, periodRows.length),
     };
   });
 
@@ -394,6 +404,7 @@ async function communityStats(env, product) {
       in_progress: latestPeriod === currentPeriod,
       reporting_devices: visible(reportingDevices, reportingDevices),
       activity: totals(latestRows, config.community.totals, reportingDevices),
+      totals: totalsList(latestRows, config.community.totals, reportingDevices),
       modes: config.community.modes.map(({ name, key }) => ({
         name,
         percent: adoptionPercent(latestRows, key),

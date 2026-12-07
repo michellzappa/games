@@ -265,9 +265,12 @@ iPhone and iPad are both mandatory while TARGETED_DEVICE_FAMILY is "1,2".
 - Never attach `.task` to a `Group` whose branches are mutually exclusive.
   SwiftUI applies the modifier to each branch. A state change that switches the
   branch destroys that view and cancels the task that set the state. This kept
-  Community Pulse on "Loading…" forever. `CommunityPulseView` in
-  `ESTSettingsView.swift` now holds one `VStack` and a `Phase` enum, and the
-  `.task` sits on the stable container.
+  Community on "Loading…" forever. `CommunityView` in GameShell holds a
+  `Phase` enum inside one stable `List`, and the `.task` sits on the `List`.
+- Telemetry: the shell counts `launches` in `TelemetryCoordinator.start()`;
+  a game never records its own launch key. Simulators, XCTest and screenshot
+  runs send nothing (`ESTTelemetry.isAutomatedRun`), so CI cannot reach the
+  Worker. Settings > Community is the shell's, one per game.
 
 ## SEEP
 

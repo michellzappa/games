@@ -101,7 +101,6 @@ struct RootView: View {
         }
         .onAppear {
             ESTTelemetry.migrateConsentIfNeeded()
-            SEEPEvent.launch.record()
             updateGameCenterAccessPoint()
             updateIdleTimer()
             if !isScreenshotMode {

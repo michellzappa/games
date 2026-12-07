@@ -144,6 +144,13 @@ async function post(path, body, env) {
   assert.deepEqual(stats.latest.activity,
     { games_started: 4, games_completed: 2, levels_completed: 7 });
   assert.deepEqual(stats.latest.modes, []);
+  // The ordered list carries the same totals for clients that show any game.
+  assert.deepEqual(stats.latest.totals, [
+    { name: "games_started", count: 4 },
+    { name: "games_completed", count: 2 },
+    { name: "levels_completed", count: 7 },
+  ]);
+  assert.deepEqual(stats.weekly_active[0].totals, stats.latest.totals);
 
   // No product parameter is the 1.0.0 EST client.
   const legacy = await worker.fetch(

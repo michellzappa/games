@@ -1,6 +1,7 @@
 // Bakes the ALIBI pixel art for the app from the Codex sheets in
 // studio/alibi/sheets. Run from the repo root:
-//   swift scripts/alibi-bake-pixel.swift
+//   swift scripts/alibi-bake-pixel.swift          the country house
+//   swift scripts/alibi-bake-pixel.swift neon     a skin, from sheets/neon, as alibi-neon-*
 // It writes ALIBI/Resources/Pixel: three 4x4 atlases of 64 px tiles
 // (walls, furniture, people) and one repeat crop per floor (floor-NN.png).
 // Each art pixel is the most common colour among 16 taps in the middle of its
@@ -18,7 +19,9 @@ import ImageIO
 import UniformTypeIdentifiers
 
 let res = 64
-let sheets = URL(fileURLWithPath: "studio/alibi/sheets")
+let skin = CommandLine.arguments.dropFirst().first
+let sheets = URL(fileURLWithPath: "studio/alibi/sheets" + (skin.map { "/\($0)" } ?? ""))
+let prefix = "alibi" + (skin.map { "-\($0)" } ?? "")
 let out = URL(fileURLWithPath: "ALIBI/Resources/Pixel")
 
 struct Pixels {
@@ -238,10 +241,10 @@ let furniture = cut(load("furniture"), key: true).map { fitInCell($0) }
 let people = cut(load("people"), key: true)
 let palette = buildPalette(floors + walls + furniture + people, size: 48)
 print("palette: \(palette.count) colours")
-write(atlas(walls.map { snap($0, palette) }), "alibi-walls.png")
-write(atlas(furniture.map { outlined(snap($0, palette)) }), "alibi-furniture.png")
-write(atlas(people.map { outlined(snap($0, palette)) }), "alibi-people.png")
+write(atlas(walls.map { snap($0, palette) }), "\(prefix)-walls.png")
+write(atlas(furniture.map { outlined(snap($0, palette)) }), "\(prefix)-furniture.png")
+write(atlas(people.map { outlined(snap($0, palette)) }), "\(prefix)-people.png")
 for (i, tile) in floors.enumerated() {
     let crop = repeatCrop(tile, from: snap(tile, palette))
-    write(crop, String(format: "alibi-floor-%02d.png", i))
+    write(crop, String(format: "%@-floor-%02d.png", prefix, i))
 }

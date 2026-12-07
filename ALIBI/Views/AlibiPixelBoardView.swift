@@ -8,7 +8,19 @@ import UIKit
 /// per floor. The cell order in each atlas is the sheet order fixed by the
 /// prompts in `studio/alibi/sheets`.
 final class AlibiPixelArt {
-    static let shared = AlibiPixelArt()
+    /// The art of the current skin. A skin whose tiles are not in the
+    /// bundle falls back to the country house.
+    static var shared: AlibiPixelArt { art(for: AlibiSkin.current) }
+
+    private static var cache: [String: AlibiPixelArt] = [:]
+
+    static func art(for skin: AlibiSkin) -> AlibiPixelArt {
+        if let art = cache[skin.id] { return art }
+        var art = AlibiPixelArt(prefix: skin.assetPrefix)
+        if !art.isAvailable, skin != .classic { art = AlibiPixelArt(prefix: AlibiSkin.classic.assetPrefix) }
+        cache[skin.id] = art
+        return art
+    }
 
     /// Art pixels per tile.
     static let res = 64
@@ -29,7 +41,7 @@ final class AlibiPixelArt {
 
     var isAvailable: Bool { walls.count == 16 && furniture.count == 16 && people.count == 16 && floors.count == 16 }
 
-    private init() {
+    private init(prefix: String) {
         func atlas(_ name: String) -> [CGImage] {
             guard let image = UIImage(named: name)?.cgImage else { return [] }
             let side = image.width / 4
@@ -37,10 +49,10 @@ final class AlibiPixelArt {
                 image.cropping(to: CGRect(x: ($0 % 4) * side, y: ($0 / 4) * side, width: side, height: side))
             }
         }
-        walls = atlas("alibi-walls")
-        furniture = atlas("alibi-furniture")
-        people = atlas("alibi-people")
-        floors = (0..<16).compactMap { UIImage(named: String(format: "alibi-floor-%02d", $0))?.cgImage }
+        walls = atlas("\(prefix)-walls")
+        furniture = atlas("\(prefix)-furniture")
+        people = atlas("\(prefix)-people")
+        floors = (0..<16).compactMap { UIImage(named: String(format: "\(prefix)-floor-%02d", $0))?.cgImage }
 
         let res = Double(Self.res)
         func band(_ tile: CGImage?, _ y0: Double, _ y1: Double) -> CGImage? {
@@ -226,6 +238,8 @@ struct AlibiPixelBoardView: View {
     /// The case in play, for VoiceOver's cell by cell reading.
     var game: AlibiGame?
     @AppStorage("alibiGrid") private var showGrid = true
+    /// Read so the board redraws in the new art when the skin changes.
+    @AppStorage(AlibiSkin.storageKey) private var skinID = AlibiSkin.classic.id
 
     init(scene: AlibiScene, onTap: ((Int) -> Void)? = nil, onLongPress: ((Int) -> Void)? = nil) {
         self.scene = scene
@@ -298,7 +312,7 @@ struct AlibiPixelBoardView: View {
         }
         func image(_ cg: CGImage) -> Image { Image(decorative: cg, scale: 1).interpolation(.none) }
         func roomArt(_ c: Int) -> (floor: AlibiPixelArt.Floor, wall: AlibiPixelArt.Wall) {
-            AlibiPixelArt.room(floor.roomNames[floor.rooms[c]])
+            AlibiPixelArt.room(floor.artRoomNames[floor.rooms[c]])
         }
         let trimColour = Color(red: 0.36, green: 0.2, blue: 0.11)
 

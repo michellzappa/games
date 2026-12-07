@@ -88,7 +88,7 @@ struct AlibiLevel: Hashable, Identifiable {
     /// actor.
     func makeCase() -> AlibiCase {
         var generator = SeededGenerator(seed: seed)
-        return AlibiGenerator.generate(spec, using: &generator)
+        return AlibiGenerator.generate(spec, using: &generator).skinned(.current)
     }
 
     static func dayKey(_ date: Date) -> String {

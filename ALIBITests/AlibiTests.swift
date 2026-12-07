@@ -106,6 +106,23 @@ final class AlibiTests: XCTestCase {
         XCTAssertTrue(demo.allClues.contains { demo.floor.mask(for: $0.clue) != nil })
     }
 
+    /// A skin changes words only: same solution, same rooms, same
+    /// initials, and every classic room and noun has a name in every skin.
+    func testSkinsKeepTheCase() {
+        let alibi = AlibiLevel.practice(1, size: 5).makeCase()
+        let rooms = Set(AlibiTheme.all.flatMap { $0.rooms.map(\.name) })
+        for skin in AlibiSkin.all where skin != .classic {
+            let told = alibi.skinned(skin)
+            XCTAssertEqual(told.solution, alibi.solution)
+            XCTAssertEqual(told.floor.rooms, alibi.floor.rooms)
+            XCTAssertEqual(told.floor.artRoomNames, alibi.floor.artRoomNames)
+            XCTAssertEqual(told.names.map(\.first), alibi.names.map(\.first), skin.id)
+            XCTAssertEqual(Set(skin.rooms.keys), rooms, skin.id)
+            XCTAssertEqual(skin.nouns.count, Furniture.allCases.count, skin.id)
+            XCTAssertEqual(Set(skin.names.keys), Set("ABCDEFGHIJ"), skin.id)
+        }
+    }
+
     /// A second tap on a placed person puts them down; only remove takes
     /// them off. Picking someone opens their case file.
     func testSecondTapNeverRemoves() {

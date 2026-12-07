@@ -12,6 +12,7 @@ struct AlibiTitleView: View {
     @State private var showExplainer = false
     @State private var showPlayStyle = false
     @State private var scene = AlibiTitleView.scene(for: .now)
+    @AppStorage(AlibiSkin.storageKey) private var skinID = AlibiSkin.classic.id
     private let progress = AlibiProgress.shared
     private var today: AlibiLevel { .daily() }
 
@@ -31,6 +32,7 @@ struct AlibiTitleView: View {
         .background(Appearance.shared.gameBackground)
         .sheet(isPresented: $showExplainer) { AlibiExplainerView() }
         .sheet(isPresented: $showPlayStyle) { AlibiPlayStyleView() }
+        .onChange(of: skinID) { scene = AlibiTitleView.scene(for: .now) }
     }
 
     private var content: some View {
@@ -138,7 +140,7 @@ struct AlibiTitleView: View {
                     lying: index == 0
                 )
             }
-            return AlibiScene(floor: floor, figures: figures, grid: false)
+            return AlibiScene(floor: floor.skinned(.current), figures: figures, grid: false)
         }
         return nil
     }

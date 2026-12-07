@@ -567,6 +567,17 @@ and progress log is `docs/alibi.md`.
   is its tab strip. A second tap on a person never removes them: removing
   is Back to roster or a long press.
   Tutorial cases are `AlibiLevel.practice(n, size:)`, never recorded.
+- House styles (`AlibiSkin`): the same cases, drawn and told in another
+  setting (neon, space station, liner, masquerade, frontier, desert dig,
+  haunted castle, ski chalet). A skin
+  changes words and art only: names keep their initial (sprite and token
+  letter), rooms keep their art slots through `Floor.artRoomNames`, and
+  furniture keeps whether it blocks. `AlibiLevel.makeCase()` applies the
+  current skin, so a change shows from the next case. Each skin has its
+  own sheets in `studio/alibi/sheets/<id>`, baked with
+  `swift scripts/alibi-bake-pixel.swift <id>` to `alibi-<id>-*`, in the
+  same slot order as the country house. All skins are free for now; a
+  later sale gates the picker, never a case.
   `GameLook.alibi` sets `hasThemes: false`, so Settings hides the theme
   picker and the supporter screens do not offer Dusk.
 - Leaderboards `alibi.cottage.time`, `alibi.manor.time`,

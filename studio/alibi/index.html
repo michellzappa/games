@@ -133,10 +133,13 @@ function drawCase(kase, art, opts) {
   // The grid: faint ink between cells, on the floor and under walls and sprites, so it reads
   // as tile seams. Same rule as AlibiPixelBoardView.
   if (opts.grid) {
-    g.fillStyle = 'rgba(42,26,20,0.22)';
     for (let i = 1; i < n; i++) {
-      g.fillRect(SIDE + i * ART - 0.5, BACK, 1, n * ART);
-      g.fillRect(SIDE, BACK + i * ART - 0.5, n * ART, 1);
+      g.fillStyle = 'rgba(42,26,20,0.5)';
+      g.fillRect(SIDE + i * ART - 0.75, BACK, 0.75, n * ART);
+      g.fillRect(SIDE, BACK + i * ART - 0.75, n * ART, 0.75);
+      g.fillStyle = 'rgba(242,235,217,0.35)';
+      g.fillRect(SIDE + i * ART, BACK, 0.75, n * ART);
+      g.fillRect(SIDE, BACK + i * ART, n * ART, 0.75);
     }
   }
 

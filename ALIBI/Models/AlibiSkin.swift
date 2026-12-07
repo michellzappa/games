@@ -42,7 +42,7 @@ struct AlibiSkin: Equatable, Identifiable {
 
     static let neon = AlibiSkin(
         id: "neon", title: "Neon megablock", assetPrefix: "alibi-neon",
-        names: ["A": "Ash", "B": "Byte", "C": "Chrome", "D": "Dex", "E": "Echo", "F": "Flux", "G": "Glitch", "H": "Hex", "I": "Ion", "J": "Jinx"],
+        names: ["A": "Axel", "B": "Bree", "C": "Cruz", "D": "Dahlia", "E": "Eve", "F": "Freya", "G": "Gage", "H": "Hana", "I": "Ivy", "J": "Jax"],
         rooms: [
             "Kitchen": ("Noodle bar", "in"), "Parlour": ("Lounge pod", "in"), "Bedroom": ("Capsule", "in"),
             "Study": ("Server room", "in"), "Pantry": ("Vat room", "in"), "Porch": ("Rooftop", "on"),
@@ -62,7 +62,7 @@ struct AlibiSkin: Equatable, Identifiable {
 
     static let space = AlibiSkin(
         id: "space", title: "Space station", assetPrefix: "alibi-space",
-        names: ["A": "Astra", "B": "Bix", "C": "Cass", "D": "Drake", "E": "Eris", "F": "Faro", "G": "Gale", "H": "Hollis", "I": "Io", "J": "Juno"],
+        names: ["A": "Apollo", "B": "Bix", "C": "Cassie", "D": "Delia", "E": "Esme", "F": "Flora", "G": "Gideon", "H": "Hera", "I": "Iris", "J": "Jonas"],
         rooms: [
             "Kitchen": ("Galley", "in"), "Parlour": ("Rec room", "in"), "Bedroom": ("Bunks", "in"),
             "Study": ("Nav room", "in"), "Pantry": ("Stores", "in"), "Porch": ("Airlock", "in"),
@@ -82,7 +82,7 @@ struct AlibiSkin: Equatable, Identifiable {
 
     static let liner = AlibiSkin(
         id: "liner", title: "Ocean liner", assetPrefix: "alibi-liner",
-        names: ["A": "Adele", "B": "Bertram", "C": "Cora", "D": "Dashiell", "E": "Evelyn", "F": "Fitz", "G": "Ginger", "H": "Horace", "I": "Imogen", "J": "Jules"],
+        names: ["A": "Albert", "B": "Blanche", "C": "Cornelius", "D": "Daisy", "E": "Ernest", "F": "Fitz", "G": "Gilbert", "H": "Hazel", "I": "Isaac", "J": "Julius"],
         rooms: [
             "Kitchen": ("Galley", "in"), "Parlour": ("Smoking room", "in"), "Bedroom": ("Stateroom", "in"),
             "Study": ("Purser's office", "in"), "Pantry": ("Cold store", "in"), "Porch": ("Promenade", "on"),
@@ -102,7 +102,7 @@ struct AlibiSkin: Equatable, Identifiable {
 
     static let masque = AlibiSkin(
         id: "masque", title: "Masquerade", assetPrefix: "alibi-masque",
-        names: ["A": "Alvise", "B": "Bianca", "C": "Cosimo", "D": "Domenica", "E": "Ettore", "F": "Fiammetta", "G": "Giacomo", "H": "Hortensia", "I": "Isotta", "J": "Jacopo"],
+        names: ["A": "Alvise", "B": "Bianca", "C": "Cosimo", "D": "Domenico", "E": "Elena", "F": "Fabrizio", "G": "Giacomo", "H": "Hortensia", "I": "Ippolito", "J": "Jacopo"],
         rooms: [
             "Kitchen": ("Cucina", "in"), "Parlour": ("Salotto", "in"), "Bedroom": ("Bedchamber", "in"),
             "Study": ("Cabinet", "in"), "Pantry": ("Cellar", "in"), "Porch": ("Jetty", "on"),
@@ -122,7 +122,7 @@ struct AlibiSkin: Equatable, Identifiable {
 
     static let west = AlibiSkin(
         id: "west", title: "Frontier town", assetPrefix: "alibi-west",
-        names: ["A": "Abner", "B": "Belle", "C": "Cody", "D": "Dolly", "E": "Eli", "F": "Flora", "G": "Gus", "H": "Hattie", "I": "Ike", "J": "Josie"],
+        names: ["A": "Abner", "B": "Belle", "C": "Cody", "D": "Dolly", "E": "Etta", "F": "Floyd", "G": "Gus", "H": "Hattie", "I": "Ike", "J": "Jeb"],
         rooms: [
             "Kitchen": ("Cookhouse", "in"), "Parlour": ("Front room", "in"), "Bedroom": ("Bunkhouse", "in"),
             "Study": ("Telegraph office", "in"), "Pantry": ("Store room", "in"), "Porch": ("Boardwalk", "on"),
@@ -142,7 +142,7 @@ struct AlibiSkin: Equatable, Identifiable {
 
     static let tomb = AlibiSkin(
         id: "tomb", title: "Desert dig", assetPrefix: "alibi-tomb",
-        names: ["A": "Amira", "B": "Bertie", "C": "Clem", "D": "Daphne", "E": "Edmund", "F": "Farida", "G": "Gideon", "H": "Hester", "I": "Ishaq", "J": "Jocelyn"],
+        names: ["A": "Archie", "B": "Bea", "C": "Cyrus", "D": "Daphne", "E": "Esther", "F": "Farida", "G": "Gideon", "H": "Hester", "I": "Ishaq", "J": "Jasper"],
         rooms: [
             "Kitchen": ("Cook tent", "in"), "Parlour": ("Mess tent", "in"), "Bedroom": ("Sleeping tent", "in"),
             "Study": ("Map tent", "in"), "Pantry": ("Supply tent", "in"), "Porch": ("Dig site", "on"),
@@ -162,7 +162,7 @@ struct AlibiSkin: Equatable, Identifiable {
 
     static let haunt = AlibiSkin(
         id: "haunt", title: "Haunted castle", assetPrefix: "alibi-haunt",
-        names: ["A": "Ambrose", "B": "Beatrix", "C": "Crispin", "D": "Drusilla", "E": "Ebenezer", "F": "Fenella", "G": "Grimsby", "H": "Hecate", "I": "Ignatius", "J": "Jezebel"],
+        names: ["A": "Ambrose", "B": "Beatrix", "C": "Crispin", "D": "Drusilla", "E": "Euphemia", "F": "Fergus", "G": "Grimsby", "H": "Hecate", "I": "Ignatius", "J": "Jeremiah"],
         rooms: [
             "Kitchen": ("Scullery", "in"), "Parlour": ("Seance room", "in"), "Bedroom": ("Tower room", "in"),
             "Study": ("Laboratory", "in"), "Pantry": ("Larder", "in"), "Porch": ("Battlements", "on"),
@@ -182,7 +182,7 @@ struct AlibiSkin: Equatable, Identifiable {
 
     static let chalet = AlibiSkin(
         id: "chalet", title: "Ski chalet", assetPrefix: "alibi-chalet",
-        names: ["A": "Anouk", "B": "Bjorn", "C": "Clio", "D": "Dieter", "E": "Elin", "F": "Fritz", "G": "Gretl", "H": "Henrik", "I": "Ingrid", "J": "Jakob"],
+        names: ["A": "Anders", "B": "Britta", "C": "Clio", "D": "Dagny", "E": "Elsa", "F": "Fritz", "G": "Greta", "H": "Hugo", "I": "Ingrid", "J": "Jakob"],
         rooms: [
             "Kitchen": ("Kitchen", "in"), "Parlour": ("Snug", "in"), "Bedroom": ("Bunk room", "in"),
             "Study": ("Study", "in"), "Pantry": ("Boot room", "in"), "Porch": ("Veranda", "on"),
@@ -199,6 +199,21 @@ struct AlibiSkin: Equatable, Identifiable {
         ],
         window: "a window", house: "the chalet"
     )
+
+    /// The gender of sprites A to J in each skin's people sheet: M, F, or
+    /// X for a figure with none (the space robot). The sprite comes from the
+    /// name's initial, so every name list follows this.
+    static let genders: [String: String] = [
+        "classic": "MFMFFMMFMM",
+        "neon": "MFMFFFMFFM",
+        "space": "MXFFFFMFFM",
+        "liner": "MFMFMMMFMM",
+        "masque": "MFMMFMMFMM",
+        "west": "MFMFFMMFMM",
+        "tomb": "MFMFFFMFMM",
+        "haunt": "MFMFFMMFMM",
+        "chalet": "MFFFFMFMFM",
+    ]
 
     static let all: [AlibiSkin] = [.classic, .neon, .space, .liner, .masque, .west, .tomb, .haunt, .chalet]
 }

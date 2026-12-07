@@ -171,11 +171,10 @@ final class AlibiTests: XCTestCase {
             let hint = try! XCTUnwrap(game.hint)
             game.place(hint.person, at: hint.cell)
         }
-        XCTAssertEqual(game.phase, .accusing)
-        let wrong = (0..<game.alibi.people).first { $0 != game.alibi.victim && $0 != game.alibi.murderer }!
-        XCTAssertFalse(game.accuse(wrong))
-        XCTAssertTrue(game.accuse(game.alibi.murderer))
+        // The last person in place closes the case: no accusation step.
         XCTAssertEqual(game.phase, .solved)
-        XCTAssertEqual(game.stars, 1)
+        XCTAssertEqual(game.haptic.haptic, .success)
+        XCTAssertEqual(AlibiRules.accused(in: game.alibi, placement: game.placement), game.alibi.murderer)
+        XCTAssertEqual(game.stars, 2)
     }
 }

@@ -2,7 +2,7 @@ import GameShell
 import SwiftUI
 
 /// The pieces of a case that the game screen and the tutorial share: the
-/// map, the roster, the status line, the clue cards and the accusation.
+/// map, the roster, the status line and the case file.
 
 /// The map: the pixel board when its art is in the bundle and `pixel` is
 /// on, else the plain plan.
@@ -69,10 +69,10 @@ struct AlibiRoster: View {
                         hinted || reading ? GameAccent.third.color : AlibiInk.color.opacity(waiting ? 0.9 : 0.2),
                         style: StrokeStyle(lineWidth: hinted || selected || reading ? 2.5 : 1.5, dash: waiting ? [] : [3, 3])
                     )
-                if waiting {
-                    PersonGlyph(alibi: alibi, person: person, size: side * 0.84, pixel: pixel)
-                        .offset(y: selected ? -4 : 0)
-                }
+                // A placed person leaves a faint shadow, so the roster keeps its order.
+                PersonGlyph(alibi: alibi, person: person, size: side * 0.84, pixel: pixel)
+                    .offset(y: selected ? -4 : 0)
+                    .opacity(waiting ? 1 : 0.2)
             }
             .frame(width: side, height: side)
         }
@@ -158,50 +158,6 @@ struct AlibiCaseFile: View {
         .overlay(Rectangle().strokeBorder(GameAccent.third.color, lineWidth: 2))
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Case file, \(alibi.names[person])")
-    }
-}
-
-/// Who did it: one button per suspect, and the reason after a wrong name.
-struct AlibiAccusePanel: View {
-    let game: AlibiGame
-    var pixel = true
-    var onWrong: () -> Void = {}
-
-    private var alibi: AlibiCase { game.alibi }
-
-    var body: some View {
-        VStack(spacing: 14) {
-            Text("The murderer is the only other person in \(alibi.names[alibi.victim])'s room.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 120))], spacing: 10) {
-                ForEach((0..<alibi.people).filter { $0 != alibi.victim }, id: \.self) { suspect in
-                    Button {
-                        if game.accuse(suspect) {
-                            GameAudio.shared.play(.completion)
-                        } else {
-                            GameAudio.shared.play(.mismatch)
-                            onWrong()
-                        }
-                    } label: {
-                        HStack(spacing: 6) {
-                            PersonGlyph(alibi: alibi, person: suspect, size: 24, pixel: pixel)
-                            Text(alibi.names[suspect])
-                        }
-                    }
-                    .buttonStyle(.game(.secondary, tint: .second, size: .compact))
-                }
-            }
-            if let message = game.accusationMessage {
-                Text(message)
-                    .font(.footnote)
-                    .foregroundStyle(GameAccent.danger.color)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
     }
 }
 

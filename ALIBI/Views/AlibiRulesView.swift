@@ -20,7 +20,7 @@ struct AlibiRulesView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
                     section("The goal") {
-                        line("Put every person on the plan so that every clue is true. Then name the killer.")
+                        line("Put every person on the plan so that every clue is true. Then the case closes, and the other person in the victim's room is the killer.")
                     }
                     section("The rules") {
                         line("Each row holds exactly one person. So does each column.")

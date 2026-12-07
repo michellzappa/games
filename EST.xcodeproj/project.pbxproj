@@ -9,46 +9,106 @@
 /* Begin PBXBuildFile section */
 		00A48A7139F2F14620194E1B /* NearbyParty.swift in Sources */ = {isa = PBXBuildFile; fileRef = C324A3DAAB03BC68BC941E22 /* NearbyParty.swift */; };
 		017F123B3CF28498CA5C1CE9 /* GameShell in Frameworks */ = {isa = PBXBuildFile; productRef = 15B8170EC224B98C96A9336F /* GameShell */; };
+		01CA4B48A71F5A5023CCF359 /* alibi-haunt-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = E9DEE0443500C637F9283824 /* alibi-haunt-floor-11.png */; };
 		029BB4BCF5AE20232C01F4CA /* alibi-floor-14.png in Resources */ = {isa = PBXBuildFile; fileRef = D97D32519186F982B27EEEFF /* alibi-floor-14.png */; };
 		071004AD1A86A69D435CC149 /* SEEPTelemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5781C78C6B9D572A5318E30 /* SEEPTelemetry.swift */; };
+		071CF233773AAD8A24C0B7EC /* alibi-neon-floor-03.png in Resources */ = {isa = PBXBuildFile; fileRef = 3E45B0E6F220EC6EDB25EC2F /* alibi-neon-floor-03.png */; };
+		09295588A7E5DBD48B9D19D7 /* alibi-liner-floor-00.png in Resources */ = {isa = PBXBuildFile; fileRef = E0488EDE105DC4F285B0C363 /* alibi-liner-floor-00.png */; };
+		09FC237E44516B08D623CEA2 /* alibi-chalet-floor-12.png in Resources */ = {isa = PBXBuildFile; fileRef = 14A42DF11F1691BCFC3B14F1 /* alibi-chalet-floor-12.png */; };
+		0A23857E0A2E11E7C425B39B /* alibi-haunt-floor-02.png in Resources */ = {isa = PBXBuildFile; fileRef = 051ABC15E2D471352EF24C17 /* alibi-haunt-floor-02.png */; };
 		0A7250E95CB8D3DE25CDB55D /* MineBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22AEC23D13B994762D8FB9EA /* MineBoardView.swift */; };
+		0C887DF8A9680E550FE48329 /* alibi-haunt-floor-14.png in Resources */ = {isa = PBXBuildFile; fileRef = BBD2902080B619BF26E772D3 /* alibi-haunt-floor-14.png */; };
+		0C9699705C0848F2C33DAC84 /* alibi-west-walls.png in Resources */ = {isa = PBXBuildFile; fileRef = BEBEB5BF00A987D3D0C52326 /* alibi-west-walls.png */; };
+		0E63B0EA252052E58E6BB497 /* alibi-liner-people.png in Resources */ = {isa = PBXBuildFile; fileRef = 1CCD2723BEF4D5D29A476D03 /* alibi-liner-people.png */; };
+		0FBB68A802199F2BFF739C78 /* alibi-chalet-floor-00.png in Resources */ = {isa = PBXBuildFile; fileRef = E613AD3322C81F8C71761A99 /* alibi-chalet-floor-00.png */; };
+		116BF4316EDE0C21301FBFC2 /* alibi-haunt-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = 8306CA17E253220CADA35B6E /* alibi-haunt-floor-15.png */; };
+		11D3C98DD99F68211AB2CA72 /* alibi-west-floor-01.png in Resources */ = {isa = PBXBuildFile; fileRef = 9A7991841E66E9EEE5E5A77B /* alibi-west-floor-01.png */; };
+		120C35426A47F8DEBB0DC611 /* alibi-space-floor-00.png in Resources */ = {isa = PBXBuildFile; fileRef = D0F927BC976514B197D1FFB8 /* alibi-space-floor-00.png */; };
 		125DC9139719C4CB8E45CE0A /* FeedbackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB2C9E562A51E177A5F5E58 /* FeedbackTests.swift */; };
+		146AC7FE0CB8EC38EE2E3637 /* alibi-space-floor-14.png in Resources */ = {isa = PBXBuildFile; fileRef = 2EA2E5B9742C9121435986EB /* alibi-space-floor-14.png */; };
+		14C8B450573EA3F6E44EB2D2 /* alibi-haunt-furniture.png in Resources */ = {isa = PBXBuildFile; fileRef = E28B5582749D72CC29DE7941 /* alibi-haunt-furniture.png */; };
 		14E20FD95C4016E18C38195F /* MineExplainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3D8013FB956BB400CCAD4E /* MineExplainerView.swift */; };
+		154FE61B8364B18F4ADCE807 /* alibi-tomb-furniture.png in Resources */ = {isa = PBXBuildFile; fileRef = 265C0294140B4B23265DACE5 /* alibi-tomb-furniture.png */; };
+		169AA54F1E645617DB864EBD /* alibi-west-floor-04.png in Resources */ = {isa = PBXBuildFile; fileRef = DA8D0FBDA1AAB613B2110E86 /* alibi-west-floor-04.png */; };
 		173FAD4D384AB24A359FFEBE /* ESTSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BDF21CDFB2EE84BEFB88CC4 /* ESTSettingsView.swift */; };
 		17BBD2BE33CF5D8F32DEF8A7 /* alibi-floor-12.png in Resources */ = {isa = PBXBuildFile; fileRef = AB4F5132414B18528DD920F1 /* alibi-floor-12.png */; };
 		17F0F6A248CCA159BB9C073D /* FloodGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3347B508AE62480F0DDCBE7 /* FloodGame.swift */; };
 		18BFD6D44A715516674879BF /* SEEPIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFA11ADAD05F997FB497308 /* SEEPIdentity.swift */; };
 		1C5AE7DFCEEDCC7CBEF2FE36 /* FloodBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A413F9675BAF0D04D492D91 /* FloodBoard.swift */; };
+		1C787CFE15CEEAA67911332A /* alibi-liner-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = 7687F73DBE94A5C1B2A281FA /* alibi-liner-floor-15.png */; };
+		1F28064C89227E1A6655C4D5 /* alibi-neon-floor-05.png in Resources */ = {isa = PBXBuildFile; fileRef = A66E89F77241529E6FF3F52F /* alibi-neon-floor-05.png */; };
 		1F7E088B00BAC8ADE2D38B42 /* alibi-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = 0EC1DB13E192A0A3A6D3DCA1 /* alibi-floor-15.png */; };
+		203190DA4AE9BA84277ABDF3 /* alibi-neon-floor-01.png in Resources */ = {isa = PBXBuildFile; fileRef = 83B3B34516F451E4556D7525 /* alibi-neon-floor-01.png */; };
+		21648AB767BE602398CA08C7 /* alibi-chalet-floor-13.png in Resources */ = {isa = PBXBuildFile; fileRef = A19A97E1B4B892DF6BC09F97 /* alibi-chalet-floor-13.png */; };
+		225A57480A2ECA182BD9E87F /* alibi-west-floor-03.png in Resources */ = {isa = PBXBuildFile; fileRef = 7BDF48B5B7CE9B7FF13E9CFB /* alibi-west-floor-03.png */; };
+		2269F93B98B3F3D2DD54ADCE /* alibi-neon-floor-10.png in Resources */ = {isa = PBXBuildFile; fileRef = E0274A2807FFF872AA7EBF2A /* alibi-neon-floor-10.png */; };
+		2296D7E5DDA31C68840FD45B /* alibi-space-furniture.png in Resources */ = {isa = PBXBuildFile; fileRef = A7BD2319787D7BA196F629F4 /* alibi-space-furniture.png */; };
+		229C408F8D2713823DAEE515 /* alibi-west-floor-00.png in Resources */ = {isa = PBXBuildFile; fileRef = E8CC90D9F109C5026ED8B8FB /* alibi-west-floor-00.png */; };
+		23AFD9B67144734D7425F193 /* alibi-tomb-floor-07.png in Resources */ = {isa = PBXBuildFile; fileRef = 06A9A65DCF45DA2DA7937546 /* alibi-tomb-floor-07.png */; };
 		254074C5AAE3717043066E91 /* alibi-floor-04.png in Resources */ = {isa = PBXBuildFile; fileRef = E85E26E8DEFAC27E30C06388 /* alibi-floor-04.png */; };
 		26FF394A6BD3A8E6A6D32765 /* GridKit in Frameworks */ = {isa = PBXBuildFile; productRef = 35FCFA880A6981551D94891E /* GridKit */; };
 		272C76944CA31B9085571EED /* PilesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 299F58ECE893660C9BEABFEB /* PilesView.swift */; };
+		27781CA7471AD7728A846401 /* alibi-space-floor-13.png in Resources */ = {isa = PBXBuildFile; fileRef = 54C1ECCAB7E2046D33879719 /* alibi-space-floor-13.png */; };
+		282465EB9F7A38C1F935846E /* alibi-haunt-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = E4D58D0A3242A3E66EBBA275 /* alibi-haunt-floor-08.png */; };
 		28558ED4125F2898E547E3B6 /* DIGLeaderboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A991875A1F0A73F305C90B8 /* DIGLeaderboardView.swift */; };
+		2B7E341395C5F79ABB50ACEE /* alibi-liner-walls.png in Resources */ = {isa = PBXBuildFile; fileRef = C4DDC5DB80A352AF44E2AE46 /* alibi-liner-walls.png */; };
+		2B887309841E0E832B0EA133 /* alibi-space-floor-06.png in Resources */ = {isa = PBXBuildFile; fileRef = 91D5068F34F0D4C4DF80EFD7 /* alibi-space-floor-06.png */; };
+		2B8C614CBB023F95D0646256 /* alibi-liner-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = 1E51CCD405D5046AE6B26716 /* alibi-liner-floor-11.png */; };
 		2BAABEFD4BABA40A79640CD6 /* ScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5F124673A85426DAE3666DC /* ScreenshotTests.swift */; };
 		2C74147F4568340B7D22B01B /* DIGTitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F45E14C7D29A41838F6EC573 /* DIGTitleView.swift */; };
 		2CF2418E8EA428F5270DDD4A /* AlibiExplainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00BF40A407FA84C4CFF7631F /* AlibiExplainerView.swift */; };
 		2D4DB4A34C3213A613C99F0B /* GameScreenPadding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BFA4C3B66688401CA08C35C /* GameScreenPadding.swift */; };
+		2E533A8FA5D00DAECF2B8E39 /* alibi-west-floor-05.png in Resources */ = {isa = PBXBuildFile; fileRef = 3C903F421E7130BA2736A571 /* alibi-west-floor-05.png */; };
 		30ADAEAE97DD8C7E46EBB183 /* AlibiTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5603BD033BEB9451D415DE41 /* AlibiTheme.swift */; };
 		310A2B70F8853849C1C412AF /* DailyStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B35390654BA3AF0588032083 /* DailyStoreTests.swift */; };
 		317338094445014D0018F885 /* GameEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD3C4317BEA66F376ED22DB9 /* GameEngineTests.swift */; };
 		34D5EEDF027658B338D7B528 /* TitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2477202E22AC8D7CB6C56AC /* TitleView.swift */; };
+		355BB09B6E19A90CBF40CBEF /* alibi-masque-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = D9430B285E16C5CD9EF041E8 /* alibi-masque-floor-15.png */; };
+		37FC4162E15236F96F90E408 /* alibi-chalet-people.png in Resources */ = {isa = PBXBuildFile; fileRef = BEBEDB171BDD25E35E877D9C /* alibi-chalet-people.png */; };
 		396A787E979D4A51A2C4EF31 /* PartyGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41A1D2288F1C5BD10CE53315 /* PartyGameView.swift */; };
 		3AABDEB0CEC2DD196C930785 /* NetMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4E3799FD9463E030E3027C6 /* NetMessages.swift */; };
 		3AC32205D7B63D09FFE44831 /* AlibiTelemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D12E838F064AACCA8715D44 /* AlibiTelemetry.swift */; };
+		3B75F691C5B92E511CCD7F83 /* alibi-masque-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = F0AFB972CCF487900724E94D /* alibi-masque-floor-08.png */; };
+		3C006E419920F31305F99867 /* alibi-space-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = 2168BB18370B894C4210B3EE /* alibi-space-floor-08.png */; };
+		3C0D65816ECAFB1A443842AF /* alibi-tomb-floor-14.png in Resources */ = {isa = PBXBuildFile; fileRef = 24486BEBCFCDAAFC723ECFD1 /* alibi-tomb-floor-14.png */; };
+		3D36D856054156C0674619D9 /* alibi-haunt-floor-05.png in Resources */ = {isa = PBXBuildFile; fileRef = 1F03ECCC52BD2FAFF8701F97 /* alibi-haunt-floor-05.png */; };
+		3F1FAED747B3DB2D9F9F20F4 /* alibi-liner-floor-02.png in Resources */ = {isa = PBXBuildFile; fileRef = B81F3BDA3FE0BD53691CFB26 /* alibi-liner-floor-02.png */; };
+		40B9637BA69A372350A2770E /* alibi-tomb-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = DB55EEACC72DC571B048497E /* alibi-tomb-floor-11.png */; };
+		42782752C46A97EBFE3E1AC3 /* alibi-haunt-floor-00.png in Resources */ = {isa = PBXBuildFile; fileRef = 2C16B7BF9972579F53EA1282 /* alibi-haunt-floor-00.png */; };
 		4312F0F7F396FD95BB09EF23 /* DailyStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35CD7B213EFDFEEACD910A3B /* DailyStore.swift */; };
+		4389E06F922E7A7EB9ED93D9 /* alibi-haunt-floor-03.png in Resources */ = {isa = PBXBuildFile; fileRef = AD6E4D488A94CD2C18DCE60E /* alibi-haunt-floor-03.png */; };
 		455AB690FC27BD6421FE1B68 /* PlayStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76F1379D58115CE598C68C6B /* PlayStyleView.swift */; };
 		45D5DE849C1F9A54C925D4D8 /* TutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16F37FAA2DCF8DD1E0761D68 /* TutorialView.swift */; };
 		4619120236EE10ECECB2F9E1 /* LevelGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1806A20E0E31070593D2A3A /* LevelGridView.swift */; };
+		4631BFF1472DA0674511DCFF /* alibi-masque-floor-02.png in Resources */ = {isa = PBXBuildFile; fileRef = D82F28B72F3167EDDF2EE1AD /* alibi-masque-floor-02.png */; };
+		4703FC6868E1DDD6347DDF4B /* alibi-masque-floor-06.png in Resources */ = {isa = PBXBuildFile; fileRef = 0F454B28E60257D021FF00DE /* alibi-masque-floor-06.png */; };
 		47498A00BB03030965C9D6F5 /* GameShell in Frameworks */ = {isa = PBXBuildFile; productRef = BDC72FF9BC0A7E4BCA44A678 /* GameShell */; };
+		47645FA2D41C11FAEB093C6C /* alibi-neon-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = 11E30571D683EBA2DDF79B31 /* alibi-neon-floor-15.png */; };
+		489B10A38C63F44A00C720F1 /* alibi-haunt-floor-06.png in Resources */ = {isa = PBXBuildFile; fileRef = 17082946E30BB55C6AFE74C8 /* alibi-haunt-floor-06.png */; };
+		48BD7C6BA2E7A6C8D4FDB260 /* alibi-tomb-floor-10.png in Resources */ = {isa = PBXBuildFile; fileRef = C774173E74092DBCEE130433 /* alibi-tomb-floor-10.png */; };
+		4B7F85604E77AF0A9FDC7F91 /* alibi-haunt-floor-12.png in Resources */ = {isa = PBXBuildFile; fileRef = 399E21657C8F2EF0FE7193BF /* alibi-haunt-floor-12.png */; };
 		4C0A8911E947E1CE42E9AF30 /* GameEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDA5395FBC02CCAA2D6D1A92 /* GameEngine.swift */; };
+		4D9732A2823258C455AA0C24 /* alibi-liner-floor-04.png in Resources */ = {isa = PBXBuildFile; fileRef = 580DCE4FE02A3E4BA076EA71 /* alibi-liner-floor-04.png */; };
 		502878AE04236BCDC64899DB /* CardAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 491E1589F5431E45353C2B89 /* CardAppearance.swift */; };
 		50618C38A5E360C0D2E6338B /* alibi-floor-02.png in Resources */ = {isa = PBXBuildFile; fileRef = DC2DFF6427A7BD0195F1E3EE /* alibi-floor-02.png */; };
 		50C06C7444611F6BD6CFAF3C /* alibi-floor-03.png in Resources */ = {isa = PBXBuildFile; fileRef = 2BB2DDBB04BD21DE5D835F1C /* alibi-floor-03.png */; };
+		50D9FF0E125B4F56ED77F5FB /* alibi-neon-floor-14.png in Resources */ = {isa = PBXBuildFile; fileRef = 5645E4992D0E0035E1C6681F /* alibi-neon-floor-14.png */; };
+		51D6A12FF7D7694C97189900 /* alibi-space-floor-12.png in Resources */ = {isa = PBXBuildFile; fileRef = 479F4914A8F66280C4DFB180 /* alibi-space-floor-12.png */; };
 		54C7296F7C4C0CDFB650F5D8 /* MineSolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8931126F501C8D4C7B8D4B63 /* MineSolver.swift */; };
+		555C43E99AB8B90BAEFB7219 /* alibi-west-people.png in Resources */ = {isa = PBXBuildFile; fileRef = F867BE1DA473D1DFF381A661 /* alibi-west-people.png */; };
 		557AF9134BAE985870096E8F /* ClaimRace.swift in Sources */ = {isa = PBXBuildFile; fileRef = A05FD8C31FB384CB9A02C591 /* ClaimRace.swift */; };
+		56635820F84F780A15F5D60F /* alibi-neon-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = 817B29FE4EE661618D75FC2E /* alibi-neon-floor-11.png */; };
 		577AAB9F2D793C42076BD6B0 /* FloodExplainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD49460DC9BFE51056FD8AF5 /* FloodExplainerView.swift */; };
 		5BBB0E9AFDAAA8E91459081B /* alibi-floor-01.png in Resources */ = {isa = PBXBuildFile; fileRef = 4AD336E7FB809A8F11914B3C /* alibi-floor-01.png */; };
 		5ECD3365B2D09F4AFC428759 /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66EBEEB06BF708F78BF96466 /* Card.swift */; };
+		616E33435FDE92EE366B80A7 /* alibi-neon-floor-00.png in Resources */ = {isa = PBXBuildFile; fileRef = BB4B04F1F3D43257DD75F5B8 /* alibi-neon-floor-00.png */; };
+		61E1803B23460A5B94C4215D /* alibi-masque-floor-00.png in Resources */ = {isa = PBXBuildFile; fileRef = CD3B70C5D959BBAFBDD0CED5 /* alibi-masque-floor-00.png */; };
+		6312CADE3E1EDA6ED6E750C1 /* alibi-chalet-floor-04.png in Resources */ = {isa = PBXBuildFile; fileRef = 5AF3C41F06E71FFEF1B25C15 /* alibi-chalet-floor-04.png */; };
+		6332B997DCC05DC8A3333A6D /* alibi-tomb-floor-04.png in Resources */ = {isa = PBXBuildFile; fileRef = 6174D0B6DD19B057163D76B7 /* alibi-tomb-floor-04.png */; };
+		6345EB70D169FD9EED14E9EC /* alibi-tomb-floor-03.png in Resources */ = {isa = PBXBuildFile; fileRef = 1FBBF2BA2707B282B42DFAFD /* alibi-tomb-floor-03.png */; };
+		63551781D5E2C1BF1A8D03D5 /* alibi-chalet-floor-14.png in Resources */ = {isa = PBXBuildFile; fileRef = D22DD5A2036942107455FCC3 /* alibi-chalet-floor-14.png */; };
+		638A1898296D6EBFC79E96BF /* alibi-liner-floor-03.png in Resources */ = {isa = PBXBuildFile; fileRef = 6EDDEB9274C6253253427DE4 /* alibi-liner-floor-03.png */; };
+		63C613384A4A3439B2E79051 /* alibi-masque-people.png in Resources */ = {isa = PBXBuildFile; fileRef = D0EE20187A8DCF01EBECFD7F /* alibi-masque-people.png */; };
 		649CF07B59D25BDFA17A64F0 /* GridKit in Frameworks */ = {isa = PBXBuildFile; productRef = 8AD75962A56EB6AC5517A440 /* GridKit */; };
 		64C9C8127644B6F9AA91CA12 /* SoloRunStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9B3BD29BD181969572CF2ED /* SoloRunStore.swift */; };
 		65BEE9643473223B5DAE5863 /* ClaimRaceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF873213F2ACB61C1E665CF7 /* ClaimRaceTests.swift */; };
@@ -56,88 +116,181 @@
 		66347E420E6FFE90BBBCEE7D /* SEEPLeaderboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8738BF91871F8C6DD7E3E625 /* SEEPLeaderboard.swift */; };
 		6636CDB9B9260BC9CF731B9C /* ScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCADB2CFDCCA645BF75D3182 /* ScreenshotTests.swift */; };
 		667E8E86539A9C4E81646D54 /* AlibiTutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2131C6834C5AFB3915AB8BE /* AlibiTutorialView.swift */; };
+		6A6026440FC5A5762B060A4E /* alibi-tomb-floor-01.png in Resources */ = {isa = PBXBuildFile; fileRef = CE224245EE97BE8572BBB049 /* alibi-tomb-floor-01.png */; };
+		6A8B98A1B3775E75AAAD0E38 /* alibi-chalet-walls.png in Resources */ = {isa = PBXBuildFile; fileRef = 4F715BC339AB0ED7C12ADA43 /* alibi-chalet-walls.png */; };
+		6C08B3A2A145E72711DA358F /* alibi-neon-walls.png in Resources */ = {isa = PBXBuildFile; fileRef = DF0A9D80BAD67D0A832AF71E /* alibi-neon-walls.png */; };
 		6EBC7FE425548D00A89DF164 /* AlibiSolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A08C4918C1D65075A34BAF8 /* AlibiSolver.swift */; };
 		6FB5E96F889A17724CC48BCB /* AlibiLeaderboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07DD72DADC1556D11353514B /* AlibiLeaderboardView.swift */; };
+		704703BDBA6ADE554C7B10F7 /* alibi-space-floor-03.png in Resources */ = {isa = PBXBuildFile; fileRef = 352108CCFEEBBEB6D0201A7F /* alibi-space-floor-03.png */; };
+		705FFDC3D7B98CB38A7D62E7 /* alibi-liner-floor-05.png in Resources */ = {isa = PBXBuildFile; fileRef = CE4B46F0CDC4D94BFC75D4FD /* alibi-liner-floor-05.png */; };
 		720972D4C54B5FA44AE2A332 /* GameShell in Frameworks */ = {isa = PBXBuildFile; productRef = 3D879C8C385BE1FE7336BDDC /* GameShell */; };
+		7371A5374BE5C606370BEAE9 /* alibi-haunt-floor-13.png in Resources */ = {isa = PBXBuildFile; fileRef = 039C994F651752B189602B99 /* alibi-haunt-floor-13.png */; };
 		73C322FD11336C7DEF2292D4 /* SEEPTitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53369896F7CC147FCABF261B /* SEEPTitleView.swift */; };
+		740F35AA9D4C267AB4619934 /* alibi-neon-floor-06.png in Resources */ = {isa = PBXBuildFile; fileRef = EFFF0297BED3F0B857383FDC /* alibi-neon-floor-06.png */; };
 		7473FD892F0BBFE431C3CD72 /* SEEPStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D529FCEA4358D6E81655BE8 /* SEEPStats.swift */; };
+		753437DDBFA94F13F0E51F7F /* alibi-tomb-floor-06.png in Resources */ = {isa = PBXBuildFile; fileRef = EC8F1A67C0261ABE39A4CCF1 /* alibi-tomb-floor-06.png */; };
 		7572C9FF33C4245181D5FE3B /* ESTIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8E3ED26E018BAA9AC59D2EB /* ESTIdentity.swift */; };
+		779A8D1939DD90D1CB4E2A62 /* alibi-masque-floor-09.png in Resources */ = {isa = PBXBuildFile; fileRef = 1EC9863D6CD14C7C7946589D /* alibi-masque-floor-09.png */; };
+		7CE0ABEACCF3E1FFC14091DF /* alibi-space-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = 99E80F64E781741C55769561 /* alibi-space-floor-15.png */; };
+		7D05F2E9D68EB5F5FA852D0C /* alibi-haunt-people.png in Resources */ = {isa = PBXBuildFile; fileRef = 4F2330470EF38A4AE06E5AE2 /* alibi-haunt-people.png */; };
 		7E6F3D338C929250BD4F060E /* DIGStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D152AF5C1E4A673D32DC8F3 /* DIGStats.swift */; };
+		7E8B4A146D00CA82B759B59A /* alibi-west-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = 3AD92BF8D74F7FAEB5B15995 /* alibi-west-floor-08.png */; };
 		7EA5475EDD74D94B9278BC75 /* DIGIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = E106AC72FB3B5EF957DB00F1 /* DIGIdentity.swift */; };
+		80504BACA717E9C095704DD3 /* alibi-haunt-walls.png in Resources */ = {isa = PBXBuildFile; fileRef = 5913FC09A817294A64A36418 /* alibi-haunt-walls.png */; };
+		816C2B61146EA6152452747E /* alibi-west-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = 19C33A610EBEFF9163795980 /* alibi-west-floor-11.png */; };
 		81A9FDA3B7F66C6E8A4B463C /* AlibiPixelType.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1A69F962125355BE5AB08A8 /* AlibiPixelType.swift */; };
+		835DE7A94C91A353593786A2 /* alibi-neon-floor-07.png in Resources */ = {isa = PBXBuildFile; fileRef = 36747A13BBF1C2B1425A2AFA /* alibi-neon-floor-07.png */; };
+		843507D0837528FE0A16BFC3 /* alibi-chalet-furniture.png in Resources */ = {isa = PBXBuildFile; fileRef = B597565F747AA8898F412840 /* alibi-chalet-furniture.png */; };
+		8435D08A8DC2A4BE2CD5D8F3 /* alibi-tomb-floor-13.png in Resources */ = {isa = PBXBuildFile; fileRef = C518991B009D9CCEDC374E42 /* alibi-tomb-floor-13.png */; };
 		84DAC2C8448BC645CB8D89FC /* alibi-floor-13.png in Resources */ = {isa = PBXBuildFile; fileRef = CE27AC8E14BECF64564136DB /* alibi-floor-13.png */; };
 		8548D34517850306510158AC /* NetworkPartyGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA995D31A2630A3B6953886 /* NetworkPartyGameView.swift */; };
 		8583257B09911904EA99BED8 /* SEEPSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5154078AC72BEF12A6EEBE22 /* SEEPSettingsView.swift */; };
+		889539C38A10C07169D2F119 /* alibi-space-floor-05.png in Resources */ = {isa = PBXBuildFile; fileRef = ED76C83BCC0CE685BD285F10 /* alibi-space-floor-05.png */; };
+		89C799E5E55F6C39682A9767 /* alibi-masque-floor-10.png in Resources */ = {isa = PBXBuildFile; fileRef = 42D9DC85C74EA54EDBD317A1 /* alibi-masque-floor-10.png */; };
+		89EDDFAAC22D8AA146F1D84C /* alibi-masque-floor-05.png in Resources */ = {isa = PBXBuildFile; fileRef = 43BCE4BE28F469494E13C204 /* alibi-masque-floor-05.png */; };
+		8A285E8969AD0B10B84B4F15 /* alibi-haunt-floor-04.png in Resources */ = {isa = PBXBuildFile; fileRef = 8B9102812A478F148FB3995A /* alibi-haunt-floor-04.png */; };
 		8B11D29AA4CD5E95C2CA039A /* AlibiRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 941BD931F16307C564F07AD7 /* AlibiRules.swift */; };
 		8B1DB53B54B545E1FE64E7C0 /* TrainingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48BACB8F3B79D58E3FBCC59C /* TrainingView.swift */; };
+		8CFA989CD6D716A08553908F /* alibi-tomb-walls.png in Resources */ = {isa = PBXBuildFile; fileRef = C74159455E2442353EB025DC /* alibi-tomb-walls.png */; };
+		8E632101031B091EC193C20F /* alibi-masque-floor-03.png in Resources */ = {isa = PBXBuildFile; fileRef = 98906D59CC498742AAB5CA66 /* alibi-masque-floor-03.png */; };
+		8E7CFF61B148C5185DC8D33C /* alibi-masque-floor-12.png in Resources */ = {isa = PBXBuildFile; fileRef = 174491309323358ABF7F325C /* alibi-masque-floor-12.png */; };
+		8EF243349A83190218EFD4A5 /* alibi-haunt-floor-10.png in Resources */ = {isa = PBXBuildFile; fileRef = 571E0D81AC4CE267174AEBFC /* alibi-haunt-floor-10.png */; };
 		8EF67E42DEA205C875F8A502 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DD96F681ECB7CD39C9E5DE47 /* Assets.xcassets */; };
 		8F3BEED63EA1D2C9C6F370AB /* AlibiPixelBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A4A7C1542F117619829450D /* AlibiPixelBoardView.swift */; };
 		8FC36CED787EABEA414AD8A1 /* AlibiTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36D808276423B8314C1E4ADF /* AlibiTests.swift */; };
 		8FEC18EE91C022869303E227 /* AlibiGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1489530B83C16567BA4D3A2 /* AlibiGameView.swift */; };
+		9180838D24A8288C40B75FE7 /* alibi-tomb-floor-12.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C6CE64B506A0F4488DA6C48 /* alibi-tomb-floor-12.png */; };
+		92F1C8F4FAC93DAC525A39BA /* alibi-west-floor-14.png in Resources */ = {isa = PBXBuildFile; fileRef = 25709FF59FFE110DC3434015 /* alibi-west-floor-14.png */; };
+		9465BDE4E768839BC6F7C28F /* alibi-tomb-floor-09.png in Resources */ = {isa = PBXBuildFile; fileRef = A490617BB1AB3E51555FD137 /* alibi-tomb-floor-09.png */; };
+		975F6135B3DB22EA510F0939 /* alibi-space-floor-01.png in Resources */ = {isa = PBXBuildFile; fileRef = 7AFD7FA129A2C5461E6695CA /* alibi-space-floor-01.png */; };
+		97AFD5393016D6BC4471920E /* alibi-west-furniture.png in Resources */ = {isa = PBXBuildFile; fileRef = EBDE8B9F652569F31375BE13 /* alibi-west-furniture.png */; };
+		9805B61C3AF02CCDBF7C4C42 /* alibi-west-floor-10.png in Resources */ = {isa = PBXBuildFile; fileRef = 82FE46811571ABE53B0F85DB /* alibi-west-floor-10.png */; };
+		98E3E1D14B464BF615E5126D /* alibi-chalet-floor-03.png in Resources */ = {isa = PBXBuildFile; fileRef = 5500C9ECBCC11C232F5EB98B /* alibi-chalet-floor-03.png */; };
 		996AFACF2C8CE80698797BA6 /* FloodLevels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 715B744AAA01DC649A191241 /* FloodLevels.swift */; };
+		999D479B172332C7931B26D5 /* alibi-masque-floor-14.png in Resources */ = {isa = PBXBuildFile; fileRef = A2FE24B7BB946F389A7991B5 /* alibi-masque-floor-14.png */; };
 		9BF555561709F86D73A26DD2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4BD502B04D8360619FD2C601 /* Assets.xcassets */; };
+		9D622BA2F978A8B2A72BBF1D /* alibi-chalet-floor-09.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AED8845A9A5C1DC3BDDB836 /* alibi-chalet-floor-09.png */; };
+		9D78D7E23C96C6297D919030 /* alibi-chalet-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = 61D14B83C108D90A145D6AD1 /* alibi-chalet-floor-11.png */; };
 		9DAE238FB79F05523857EAF8 /* AlibiGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = C75216AADC004632035750FA /* AlibiGame.swift */; };
+		9F2CCBB39FE7DA9F6B3609F4 /* alibi-liner-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = DA83B1FBD80E88178C010AC9 /* alibi-liner-floor-08.png */; };
+		9F7B926FAAD9952E3088AEEB /* alibi-liner-floor-14.png in Resources */ = {isa = PBXBuildFile; fileRef = 8D5C77E7BFAEC596E8915FF2 /* alibi-liner-floor-14.png */; };
 		A128221C3C515FAFFC5677EC /* GridKit in Frameworks */ = {isa = PBXBuildFile; productRef = 25915A0D103447180FD0AA3D /* GridKit */; };
+		A175C58510211AFF496BCD4D /* alibi-space-floor-10.png in Resources */ = {isa = PBXBuildFile; fileRef = 5FF9E88BD6EAD842E86D583D /* alibi-space-floor-10.png */; };
 		A236671F0BB4C9015A66C7B8 /* PartySessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5816BABD18A4F7F6E2296F2D /* PartySessionTests.swift */; };
 		A3748DD0447213E8B08A02FD /* GameShell in Frameworks */ = {isa = PBXBuildFile; productRef = BE41C7F99FF40461482B5DB2 /* GameShell */; };
+		A553A529E34F1D98BF53D099 /* alibi-chalet-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = 26307A713940396ED03D9A68 /* alibi-chalet-floor-15.png */; };
+		A5EE62E30B7D5C95F057E1B2 /* alibi-neon-people.png in Resources */ = {isa = PBXBuildFile; fileRef = A268DE6197F0C71C79900334 /* alibi-neon-people.png */; };
 		A7430579CA5981FECF598754 /* FourDimensionalProjectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1DAB9099E4CA8F529837603 /* FourDimensionalProjectionView.swift */; };
+		A8C911B4A72560AE9071F4A9 /* alibi-west-floor-07.png in Resources */ = {isa = PBXBuildFile; fileRef = CF5352B0FD3D0D83D559950D /* alibi-west-floor-07.png */; };
 		A8D040A4698E0B208BF5D8E7 /* MatchmakerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA14A00FCA84303D9FE935EE /* MatchmakerView.swift */; };
+		A98FFDF13EE8EB696ABC38CB /* alibi-west-floor-02.png in Resources */ = {isa = PBXBuildFile; fileRef = F37C148CF3EF99C0B35F212F /* alibi-west-floor-02.png */; };
+		AA39BDFB223F7E2E6063A07B /* alibi-space-floor-07.png in Resources */ = {isa = PBXBuildFile; fileRef = 59F572123EFD88E197598CB2 /* alibi-space-floor-07.png */; };
 		AA95FD66EB1EC9E8445A4E02 /* AlibiCaseParts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09FB234CBD766D6F4D9E0D78 /* AlibiCaseParts.swift */; };
+		AB6D4986F02FA8AFC989A1EE /* alibi-chalet-floor-05.png in Resources */ = {isa = PBXBuildFile; fileRef = C5BF2D268A4E0C8B3E01E844 /* alibi-chalet-floor-05.png */; };
+		AD129FA20F2BCA9907AFFA06 /* alibi-neon-floor-02.png in Resources */ = {isa = PBXBuildFile; fileRef = 65B913A63A1361ACB23D7E41 /* alibi-neon-floor-02.png */; };
 		AE0D57A6D9705B4A3DCA1E5A /* DIGPlayStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67A6AD58E05513BBCF42B53E /* DIGPlayStyleView.swift */; };
 		AE32D8211932689B7DCD6502 /* MineTutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8C281846E2D7D1F74D19951 /* MineTutorialView.swift */; };
+		AF248DE7E2A04C0AD64D1BBD /* alibi-masque-floor-13.png in Resources */ = {isa = PBXBuildFile; fileRef = EA7A57030B2F0FA6AE6A43C6 /* alibi-masque-floor-13.png */; };
 		B05057B7F00E573E83C3769D /* MathVisualizerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F02BA8AC44B573528AA6140 /* MathVisualizerView.swift */; };
 		B07B6169EEC578EAFB1EC9F4 /* FloodTutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F6245A28B44CBA278406DCC /* FloodTutorialView.swift */; };
 		B1EBC4C4815B77588471034A /* AlibiPlayStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9A4469A69B68E2E5A228E9C /* AlibiPlayStyleView.swift */; };
+		B3166F2AA098D47960015ED7 /* alibi-haunt-floor-09.png in Resources */ = {isa = PBXBuildFile; fileRef = E776873C1C90FA69900C3EBC /* alibi-haunt-floor-09.png */; };
 		B339B5AD2409E1CA46DB51CF /* ALIBIApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 714BD383AAA25084F88F984F /* ALIBIApp.swift */; };
+		B386EDD5C10630C2B534C36F /* alibi-chalet-floor-01.png in Resources */ = {isa = PBXBuildFile; fileRef = EC949EB8D94D22A367B802C1 /* alibi-chalet-floor-01.png */; };
 		B5885B9AAEB89E842A0DC261 /* MineBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 349C9476D1BC4C722BC68964 /* MineBoard.swift */; };
+		B5C11A819D7F5C9424CBD617 /* alibi-haunt-floor-01.png in Resources */ = {isa = PBXBuildFile; fileRef = E0CD9C71696A9813E4879695 /* alibi-haunt-floor-01.png */; };
 		B5FA59E4C52A0DBF75F221ED /* FloodGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5356E6186FD8ABC175125A8 /* FloodGameView.swift */; };
+		B6020E416640310536926AC2 /* alibi-space-floor-09.png in Resources */ = {isa = PBXBuildFile; fileRef = 3316F55E34BFC354AAC733CC /* alibi-space-floor-09.png */; };
 		B751729340CEC69F505EB537 /* SoloGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4668A9FEC3F66FFB59730F80 /* SoloGameView.swift */; };
 		B75D2333210AB570C63B3281 /* AlibiAccessibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 785BFC5296CF3ED2324A6FA3 /* AlibiAccessibility.swift */; };
+		B86F2D043BB0A1FADB0DB3BC /* alibi-west-floor-13.png in Resources */ = {isa = PBXBuildFile; fileRef = B63D952606DBB0FB0D216AE5 /* alibi-west-floor-13.png */; };
 		B89A04190992728967E58DFB /* alibi-floor-00.png in Resources */ = {isa = PBXBuildFile; fileRef = B5284FD5F686A62C3D6DEC86 /* alibi-floor-00.png */; };
 		B9435D2A6338A4C049060EE3 /* DIGApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C01E7099460EA5B069DB4BB1 /* DIGApp.swift */; };
 		B9C1DE3BBD358111B4D8C24C /* alibi-floor-07.png in Resources */ = {isa = PBXBuildFile; fileRef = 10D331736E49F3B111C90652 /* alibi-floor-07.png */; };
+		BBADE0AE670E003C62117818 /* alibi-tomb-floor-05.png in Resources */ = {isa = PBXBuildFile; fileRef = E2E405EF76E2832D98B7620D /* alibi-tomb-floor-05.png */; };
 		BC61B59154B5322321DC7ED4 /* AlibiLeaderboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0614839F36F75A8DF549E6 /* AlibiLeaderboard.swift */; };
 		BCEBBB8E9B6DDB788CDF949C /* alibi-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = 548B61918EB8BE60A81AC311 /* alibi-floor-08.png */; };
 		BD1AC9C9AE7C289DAACF9AFB /* PlayerStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 491F96389609C870D53F7E6C /* PlayerStats.swift */; };
+		BDA17BAEB75728CF2A2AFC30 /* alibi-neon-floor-04.png in Resources */ = {isa = PBXBuildFile; fileRef = 019C7CE4C1751D8F45F06BE3 /* alibi-neon-floor-04.png */; };
 		BDB1E81D30E127E9844939AE /* AlibiGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B942C4C319A448382EA7EFD /* AlibiGenerator.swift */; };
+		BE6BC3AD0D9DCACC49F0FA7C /* alibi-masque-walls.png in Resources */ = {isa = PBXBuildFile; fileRef = 79145FD79DCCD542378E93A0 /* alibi-masque-walls.png */; };
 		BF2FBA19AA05FA412C55ACD2 /* DIGSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E38E735B22004E747BF481 /* DIGSettingsView.swift */; };
 		BF39AF1CDD050E76CBB74253 /* SEEPLeaderboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9512910976F522D084670220 /* SEEPLeaderboardView.swift */; };
+		BFD33A1C37E8ED0B93E5493F /* alibi-space-floor-04.png in Resources */ = {isa = PBXBuildFile; fileRef = 56C41E6DEA91D65669221E40 /* alibi-space-floor-04.png */; };
 		C0290DD8C6EFC4102D7CB85C /* ScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D87CE635A9747BED943DB1F1 /* ScreenshotTests.swift */; };
+		C1E0E3F792E8EA3B2DC7E97E /* alibi-tomb-people.png in Resources */ = {isa = PBXBuildFile; fileRef = 35B5E02F1C198179DB70F9E9 /* alibi-tomb-people.png */; };
+		C1E9D5E107524CCE49239FFB /* alibi-west-floor-12.png in Resources */ = {isa = PBXBuildFile; fileRef = A6FF0549F08DB5E747EEF066 /* alibi-west-floor-12.png */; };
 		C1F19D8CE34378769F33552D /* AlibiBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1253CBA9688F58935A2C8025 /* AlibiBoardView.swift */; };
+		C1F3920846D8E17E939F8E18 /* alibi-chalet-floor-07.png in Resources */ = {isa = PBXBuildFile; fileRef = A96AD2C4F7AFE4DAF05CB9AF /* alibi-chalet-floor-07.png */; };
 		C4F16DF39EC08E21D4DA2D0E /* SEEPApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 801992911A81E1DBE1EED74E /* SEEPApp.swift */; };
 		C5DE2CAFCE70371D04F67B07 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B3476586C0851F24E8E653AB /* Assets.xcassets */; };
+		C60D1E0C0E83F53A261E42B3 /* alibi-space-walls.png in Resources */ = {isa = PBXBuildFile; fileRef = 0BFA77D13B44D23704FFEBC5 /* alibi-space-walls.png */; };
 		C612AEA69F51B565700D10AE /* AlibiPacks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2370746421170C76132ACBF8 /* AlibiPacks.swift */; };
+		C6855E71FF9F48DF6508C083 /* alibi-neon-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = D5B401799B903B44BA5B4370 /* alibi-neon-floor-08.png */; };
+		C7064E57F531D01356269472 /* alibi-neon-floor-12.png in Resources */ = {isa = PBXBuildFile; fileRef = B43E689246A5FBB491344618 /* alibi-neon-floor-12.png */; };
 		C75DF2F4070E67E70CF4649C /* alibi-floor-05.png in Resources */ = {isa = PBXBuildFile; fileRef = 96EE6EA0F49017DF9CB968B5 /* alibi-floor-05.png */; };
+		C934D551D41733C5D91011ED /* alibi-neon-furniture.png in Resources */ = {isa = PBXBuildFile; fileRef = BF1B10D7796B02ABD92FF6CC /* alibi-neon-furniture.png */; };
 		C9EF1EB81D9F4B64E5559942 /* alibi-people.png in Resources */ = {isa = PBXBuildFile; fileRef = 8D575C26980442DB28FE86BF /* alibi-people.png */; };
+		CA3B77C954418FFA2471C4D7 /* alibi-liner-floor-13.png in Resources */ = {isa = PBXBuildFile; fileRef = C42555FD84A0AEA1C28A43EE /* alibi-liner-floor-13.png */; };
 		CA7533AB0C33C1E5348505A1 /* CardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5400937214F675381D17D03 /* CardTests.swift */; };
+		CB1A928284484FF7FFC83CC8 /* alibi-liner-floor-06.png in Resources */ = {isa = PBXBuildFile; fileRef = 3BEBF279F9F25B5C4A347CF2 /* alibi-liner-floor-06.png */; };
 		CB6BF56010E6C67529F3F06E /* FloodBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7F316A1A39AB2610A00CF89 /* FloodBoardView.swift */; };
 		CD34675CC61385270B94C5F4 /* GridKit in Frameworks */ = {isa = PBXBuildFile; productRef = D0086D76F460C8F977F203BC /* GridKit */; };
 		CD4687EB304273B6B1437C80 /* SEEPPlayStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B13F6A0ED7D87CF0CB62F7D0 /* SEEPPlayStyleView.swift */; };
 		CE33F0F2D4ED59FBAD545EA8 /* alibi-walls.png in Resources */ = {isa = PBXBuildFile; fileRef = D2C337D2E6785969FBCB5FC8 /* alibi-walls.png */; };
+		CEB9BA07DE53EA504E17E9AE /* alibi-chalet-floor-02.png in Resources */ = {isa = PBXBuildFile; fileRef = B476402EC281CCBC5F68E2F6 /* alibi-chalet-floor-02.png */; };
+		CFB7C539E179330036600DF5 /* alibi-tomb-floor-02.png in Resources */ = {isa = PBXBuildFile; fileRef = 294A25BEE0CFDA0866758B26 /* alibi-tomb-floor-02.png */; };
+		D138BFB88E4C6FF9B06AEDB4 /* alibi-west-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = 732540BD0543D8C07EBE30DC /* alibi-west-floor-15.png */; };
+		D22BD69B2D33D64A325722F6 /* alibi-liner-furniture.png in Resources */ = {isa = PBXBuildFile; fileRef = 67924747A7DA0D200A37CA0D /* alibi-liner-furniture.png */; };
 		D34FDECEED56D89B003A2503 /* DIGLeaderboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E15618FFDD63071FA90BB9E9 /* DIGLeaderboard.swift */; };
+		D3F5DC71EAF5DC25D0D77C53 /* alibi-liner-floor-07.png in Resources */ = {isa = PBXBuildFile; fileRef = FA43D94CBC2CF23D9886BC53 /* alibi-liner-floor-07.png */; };
 		D455D64693145D8727C9C13E /* ESTLeaderboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF5BB501A834D29F5AC96B7B /* ESTLeaderboardView.swift */; };
+		D59C6D092A9546C9F2CFB2B4 /* alibi-west-floor-06.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C041A82CA075BEC65630BB1 /* alibi-west-floor-06.png */; };
+		D6EA5A8C3E37F85F42C71DC1 /* alibi-liner-floor-10.png in Resources */ = {isa = PBXBuildFile; fileRef = B5837EF7EAA2520BCB1C761F /* alibi-liner-floor-10.png */; };
+		D7067BB2346A5EC18EB20E0F /* alibi-masque-floor-01.png in Resources */ = {isa = PBXBuildFile; fileRef = B1114F3DFE7FD60B05518B27 /* alibi-masque-floor-01.png */; };
+		D827B82AD00DBD98AAD0959E /* alibi-liner-floor-12.png in Resources */ = {isa = PBXBuildFile; fileRef = 35FC6C80B3FEFAA02FE5FC6D /* alibi-liner-floor-12.png */; };
+		D8C5BB7CE399858C4ADA5864 /* alibi-tomb-floor-00.png in Resources */ = {isa = PBXBuildFile; fileRef = 2D26E185D615494A44D8C296 /* alibi-tomb-floor-00.png */; };
 		D9941EB3C14498228C72DD53 /* AlibiRulesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A04DF5357D18241EBAFB75DB /* AlibiRulesView.swift */; };
+		DB7907DC1DA4C084601EB3F8 /* alibi-chalet-floor-10.png in Resources */ = {isa = PBXBuildFile; fileRef = 35B8B07B2E4ACDB6110FC67C /* alibi-chalet-floor-10.png */; };
+		DBABA05E9BB1BBAFB065E2C8 /* alibi-masque-floor-07.png in Resources */ = {isa = PBXBuildFile; fileRef = 8EC442004897AF60D7A32441 /* alibi-masque-floor-07.png */; };
+		DD644860FCADE1D136669587 /* alibi-haunt-floor-07.png in Resources */ = {isa = PBXBuildFile; fileRef = 2BF83AD31A521B9E812A367E /* alibi-haunt-floor-07.png */; };
+		DE85D2148F673BB5A509EF5E /* alibi-space-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = 4AABA0B886BC0683DEFD298B /* alibi-space-floor-11.png */; };
 		DEC82601A72C000F5E91C3BD /* AlibiSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 414E5194D539D3FA5490EB87 /* AlibiSettingsView.swift */; };
+		DFA79F7BF29E38627E869ED3 /* alibi-tomb-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = 80B867331E11E88464EB3640 /* alibi-tomb-floor-08.png */; };
+		E044BC874302AB2D83E2F8B1 /* alibi-neon-floor-09.png in Resources */ = {isa = PBXBuildFile; fileRef = F6E296D398D5E6073AEB0890 /* alibi-neon-floor-09.png */; };
 		E098F3D6429EF8218C641740 /* ESTLeaderboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD9B8C15E0FAE232F72B6B9 /* ESTLeaderboard.swift */; };
+		E43A250FC97185351532CCD2 /* alibi-chalet-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = 42B820FDE65E2E185D4B7A86 /* alibi-chalet-floor-08.png */; };
+		E44D6259D2E762C837EA09C9 /* alibi-neon-floor-13.png in Resources */ = {isa = PBXBuildFile; fileRef = 7A048D1D5EFF881BF8003C2C /* alibi-neon-floor-13.png */; };
+		E5E92D86DA280347F3F9F0C8 /* alibi-masque-furniture.png in Resources */ = {isa = PBXBuildFile; fileRef = F1773AC6627B38BD110091DA /* alibi-masque-furniture.png */; };
 		E7532241B77CB7E515E875E8 /* alibi-floor-10.png in Resources */ = {isa = PBXBuildFile; fileRef = FB14EFED87641D864340CC73 /* alibi-floor-10.png */; };
 		E755D31CE0B809F5A275FD04 /* FloodPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B6B332E699B04FDF33FEC32 /* FloodPalette.swift */; };
+		E7BB963986CF67987F42C2F2 /* alibi-west-floor-09.png in Resources */ = {isa = PBXBuildFile; fileRef = E5645594B08EC9CE7B1D1F8A /* alibi-west-floor-09.png */; };
+		E886981012813EFB079C9D2E /* alibi-space-people.png in Resources */ = {isa = PBXBuildFile; fileRef = B92B86465541F87E0300C28E /* alibi-space-people.png */; };
+		E91ED0724FBB576417AEDBF9 /* alibi-liner-floor-09.png in Resources */ = {isa = PBXBuildFile; fileRef = 2658E01C418D06C214800160 /* alibi-liner-floor-09.png */; };
 		EA87296F1655AD02C360A671 /* alibi-furniture.png in Resources */ = {isa = PBXBuildFile; fileRef = 6BD9A625ED2436CF2D93E110 /* alibi-furniture.png */; };
 		ECE9BAE188A76B02EC1C196A /* alibi-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = 99611EC207E0DDC097FD2111 /* alibi-floor-11.png */; };
 		ED2AB539A54A33320E3B2357 /* MineGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F22A5D90228A916C695D8DD /* MineGame.swift */; };
 		EDA8C7CC3B06D5AE6AEE9D96 /* DIGTelemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19004B88FC2846BCCB4111ED /* DIGTelemetry.swift */; };
+		EDB0B08FC112EE7AE4F888E4 /* alibi-space-floor-02.png in Resources */ = {isa = PBXBuildFile; fileRef = 5C7FEF03EF8E8CD04C210AAE /* alibi-space-floor-02.png */; };
 		EE99D73A4CA1D4C8B40A76F6 /* AlibiTitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5386FDCDD5B098592D8BEDD5 /* AlibiTitleView.swift */; };
+		EF69D89910D9215F0E4A9E22 /* alibi-tomb-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = FAF0D82D7C93A3C2E94C4782 /* alibi-tomb-floor-15.png */; };
 		F0898AB63CB22F4CA488BBA8 /* MineSizes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 191328CD61FDF49CCE7BCFFE /* MineSizes.swift */; };
 		F23AC6552FE1853F52811510 /* alibi-floor-09.png in Resources */ = {isa = PBXBuildFile; fileRef = CCE7230B532A87FD1E64BD7C /* alibi-floor-09.png */; };
 		F3AC32891C9293DC170C1FDE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9226F61FB3F6428612516EC6 /* Assets.xcassets */; };
+		F3BFBFF0F9DB59374D400D89 /* alibi-liner-floor-01.png in Resources */ = {isa = PBXBuildFile; fileRef = 168C5B4DE33C371CBD723FB9 /* alibi-liner-floor-01.png */; };
 		F4E47310C18E6EF77B70EAD8 /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 472C464CD1AE63569E3EA136 /* CardView.swift */; };
 		F545874B80EF6251A3E3B49F /* PartyTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDDC17076BD83C1E42CE7D6D /* PartyTransport.swift */; };
 		F5B23F26F5B53D156A916E05 /* AlibiCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 651411A5A3DD5D87ECB8A63E /* AlibiCase.swift */; };
 		F6674598A31609C2C6D8AEDB /* alibi-floor-06.png in Resources */ = {isa = PBXBuildFile; fileRef = 7A7153C98F943F96B9B7A47B /* alibi-floor-06.png */; };
+		F757501DD0BDD5FF7046A9F3 /* AlibiSkin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9DD0020E0107BD97DF1AB0B /* AlibiSkin.swift */; };
 		F7A736EB906A463153492D7E /* MineGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E549A436EE813028B9469E0 /* MineGameView.swift */; };
+		F810AB8DF323E193C883082A /* alibi-masque-floor-04.png in Resources */ = {isa = PBXBuildFile; fileRef = 496E75FF924BBD6D016871A6 /* alibi-masque-floor-04.png */; };
 		F836FE52727B691059860707 /* NetworkPartySession.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2F4EA5D54ED04662EB126AE /* NetworkPartySession.swift */; };
+		FA8DB5242911B5579EDE1E0C /* alibi-chalet-floor-06.png in Resources */ = {isa = PBXBuildFile; fileRef = 03BAF9B9C258114223519FBD /* alibi-chalet-floor-06.png */; };
 		FB7FEFF55B4BE791F4FDE614 /* ESTApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFFECB55E89D60D1B4C57ED9 /* ESTApp.swift */; };
 		FC50C1BFF519F76BB2521111 /* NearbyLobbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAE8F2196DBE8C0450FFC3A /* NearbyLobbyView.swift */; };
 		FCD70564F92D59107E55E7B4 /* BoardGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E48C5C1346BE0394E6087B18 /* BoardGridView.swift */; };
+		FD6A67EE4CB3CCC727FCE2C7 /* alibi-masque-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = 52759717D050135524AE1564 /* alibi-masque-floor-11.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -180,141 +333,294 @@
 
 /* Begin PBXFileReference section */
 		00BF40A407FA84C4CFF7631F /* AlibiExplainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiExplainerView.swift; sourceTree = "<group>"; };
+		019C7CE4C1751D8F45F06BE3 /* alibi-neon-floor-04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-04.png"; sourceTree = "<group>"; };
+		039C994F651752B189602B99 /* alibi-haunt-floor-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-13.png"; sourceTree = "<group>"; };
+		03BAF9B9C258114223519FBD /* alibi-chalet-floor-06.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-06.png"; sourceTree = "<group>"; };
 		03DBC741EE4C76E8AF7DF1F1 /* SEEPUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SEEPUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		051ABC15E2D471352EF24C17 /* alibi-haunt-floor-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-02.png"; sourceTree = "<group>"; };
+		06A9A65DCF45DA2DA7937546 /* alibi-tomb-floor-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-07.png"; sourceTree = "<group>"; };
 		07DD72DADC1556D11353514B /* AlibiLeaderboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiLeaderboardView.swift; sourceTree = "<group>"; };
 		09FB234CBD766D6F4D9E0D78 /* AlibiCaseParts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiCaseParts.swift; sourceTree = "<group>"; };
+		0BFA77D13B44D23704FFEBC5 /* alibi-space-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-walls.png"; sourceTree = "<group>"; };
 		0D7A01961B33CE03B20D49F4 /* GridKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GridKit; path = Packages/GridKit; sourceTree = SOURCE_ROOT; };
 		0EC1DB13E192A0A3A6D3DCA1 /* alibi-floor-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-15.png"; sourceTree = "<group>"; };
+		0F454B28E60257D021FF00DE /* alibi-masque-floor-06.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-06.png"; sourceTree = "<group>"; };
 		10D331736E49F3B111C90652 /* alibi-floor-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-07.png"; sourceTree = "<group>"; };
+		11E30571D683EBA2DDF79B31 /* alibi-neon-floor-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-15.png"; sourceTree = "<group>"; };
 		1253CBA9688F58935A2C8025 /* AlibiBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiBoardView.swift; sourceTree = "<group>"; };
+		14A42DF11F1691BCFC3B14F1 /* alibi-chalet-floor-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-12.png"; sourceTree = "<group>"; };
+		168C5B4DE33C371CBD723FB9 /* alibi-liner-floor-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-01.png"; sourceTree = "<group>"; };
 		16EFDB671FA1F6A886409C17 /* ESTUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ESTUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		16F37FAA2DCF8DD1E0761D68 /* TutorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorialView.swift; sourceTree = "<group>"; };
+		17082946E30BB55C6AFE74C8 /* alibi-haunt-floor-06.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-06.png"; sourceTree = "<group>"; };
+		174491309323358ABF7F325C /* alibi-masque-floor-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-12.png"; sourceTree = "<group>"; };
 		19004B88FC2846BCCB4111ED /* DIGTelemetry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DIGTelemetry.swift; sourceTree = "<group>"; };
 		191328CD61FDF49CCE7BCFFE /* MineSizes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineSizes.swift; sourceTree = "<group>"; };
+		19C33A610EBEFF9163795980 /* alibi-west-floor-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-11.png"; sourceTree = "<group>"; };
 		1BDF21CDFB2EE84BEFB88CC4 /* ESTSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ESTSettingsView.swift; sourceTree = "<group>"; };
+		1CCD2723BEF4D5D29A476D03 /* alibi-liner-people.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-people.png"; sourceTree = "<group>"; };
+		1E51CCD405D5046AE6B26716 /* alibi-liner-floor-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-11.png"; sourceTree = "<group>"; };
+		1EC9863D6CD14C7C7946589D /* alibi-masque-floor-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-09.png"; sourceTree = "<group>"; };
+		1F03ECCC52BD2FAFF8701F97 /* alibi-haunt-floor-05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-05.png"; sourceTree = "<group>"; };
+		1FBBF2BA2707B282B42DFAFD /* alibi-tomb-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-03.png"; sourceTree = "<group>"; };
+		2168BB18370B894C4210B3EE /* alibi-space-floor-08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-08.png"; sourceTree = "<group>"; };
 		22AEC23D13B994762D8FB9EA /* MineBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineBoardView.swift; sourceTree = "<group>"; };
 		2370746421170C76132ACBF8 /* AlibiPacks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiPacks.swift; sourceTree = "<group>"; };
+		24486BEBCFCDAAFC723ECFD1 /* alibi-tomb-floor-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-14.png"; sourceTree = "<group>"; };
+		25709FF59FFE110DC3434015 /* alibi-west-floor-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-14.png"; sourceTree = "<group>"; };
+		26307A713940396ED03D9A68 /* alibi-chalet-floor-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-15.png"; sourceTree = "<group>"; };
+		2658E01C418D06C214800160 /* alibi-liner-floor-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-09.png"; sourceTree = "<group>"; };
+		265C0294140B4B23265DACE5 /* alibi-tomb-furniture.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-furniture.png"; sourceTree = "<group>"; };
+		294A25BEE0CFDA0866758B26 /* alibi-tomb-floor-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-02.png"; sourceTree = "<group>"; };
 		299F58ECE893660C9BEABFEB /* PilesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PilesView.swift; sourceTree = "<group>"; };
 		2A413F9675BAF0D04D492D91 /* FloodBoard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloodBoard.swift; sourceTree = "<group>"; };
 		2B10BBBD73B61C9E649C8A41 /* EST.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = EST.entitlements; sourceTree = "<group>"; };
 		2BB2DDBB04BD21DE5D835F1C /* alibi-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-03.png"; sourceTree = "<group>"; };
+		2BF83AD31A521B9E812A367E /* alibi-haunt-floor-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-07.png"; sourceTree = "<group>"; };
+		2C16B7BF9972579F53EA1282 /* alibi-haunt-floor-00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-00.png"; sourceTree = "<group>"; };
 		2D152AF5C1E4A673D32DC8F3 /* DIGStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DIGStats.swift; sourceTree = "<group>"; };
+		2D26E185D615494A44D8C296 /* alibi-tomb-floor-00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-00.png"; sourceTree = "<group>"; };
+		2EA2E5B9742C9121435986EB /* alibi-space-floor-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-14.png"; sourceTree = "<group>"; };
 		315EDDEAAD8AC89CBE742294 /* EST.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = EST.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3316F55E34BFC354AAC733CC /* alibi-space-floor-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-09.png"; sourceTree = "<group>"; };
 		349C9476D1BC4C722BC68964 /* MineBoard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineBoard.swift; sourceTree = "<group>"; };
+		352108CCFEEBBEB6D0201A7F /* alibi-space-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-03.png"; sourceTree = "<group>"; };
+		35B5E02F1C198179DB70F9E9 /* alibi-tomb-people.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-people.png"; sourceTree = "<group>"; };
+		35B8B07B2E4ACDB6110FC67C /* alibi-chalet-floor-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-10.png"; sourceTree = "<group>"; };
 		35CD7B213EFDFEEACD910A3B /* DailyStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyStore.swift; sourceTree = "<group>"; };
+		35FC6C80B3FEFAA02FE5FC6D /* alibi-liner-floor-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-12.png"; sourceTree = "<group>"; };
+		36747A13BBF1C2B1425A2AFA /* alibi-neon-floor-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-07.png"; sourceTree = "<group>"; };
 		36D808276423B8314C1E4ADF /* AlibiTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiTests.swift; sourceTree = "<group>"; };
 		37C7ADDBE35F1CE8D088AA66 /* SEEP.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SEEP.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		399E21657C8F2EF0FE7193BF /* alibi-haunt-floor-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-12.png"; sourceTree = "<group>"; };
 		3A08C4918C1D65075A34BAF8 /* AlibiSolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiSolver.swift; sourceTree = "<group>"; };
 		3A991875A1F0A73F305C90B8 /* DIGLeaderboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DIGLeaderboardView.swift; sourceTree = "<group>"; };
+		3AD92BF8D74F7FAEB5B15995 /* alibi-west-floor-08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-08.png"; sourceTree = "<group>"; };
+		3BEBF279F9F25B5C4A347CF2 /* alibi-liner-floor-06.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-06.png"; sourceTree = "<group>"; };
 		3BFA4C3B66688401CA08C35C /* GameScreenPadding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScreenPadding.swift; sourceTree = "<group>"; };
+		3C903F421E7130BA2736A571 /* alibi-west-floor-05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-05.png"; sourceTree = "<group>"; };
+		3E45B0E6F220EC6EDB25EC2F /* alibi-neon-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-03.png"; sourceTree = "<group>"; };
 		3F6245A28B44CBA278406DCC /* FloodTutorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloodTutorialView.swift; sourceTree = "<group>"; };
 		414E5194D539D3FA5490EB87 /* AlibiSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiSettingsView.swift; sourceTree = "<group>"; };
 		41A1D2288F1C5BD10CE53315 /* PartyGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartyGameView.swift; sourceTree = "<group>"; };
+		42B820FDE65E2E185D4B7A86 /* alibi-chalet-floor-08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-08.png"; sourceTree = "<group>"; };
+		42D9DC85C74EA54EDBD317A1 /* alibi-masque-floor-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-10.png"; sourceTree = "<group>"; };
+		43BCE4BE28F469494E13C204 /* alibi-masque-floor-05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-05.png"; sourceTree = "<group>"; };
 		4668A9FEC3F66FFB59730F80 /* SoloGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloGameView.swift; sourceTree = "<group>"; };
 		472C464CD1AE63569E3EA136 /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
+		479F4914A8F66280C4DFB180 /* alibi-space-floor-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-12.png"; sourceTree = "<group>"; };
 		48BACB8F3B79D58E3FBCC59C /* TrainingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingView.swift; sourceTree = "<group>"; };
 		491E1589F5431E45353C2B89 /* CardAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardAppearance.swift; sourceTree = "<group>"; };
 		491F96389609C870D53F7E6C /* PlayerStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerStats.swift; sourceTree = "<group>"; };
+		496E75FF924BBD6D016871A6 /* alibi-masque-floor-04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-04.png"; sourceTree = "<group>"; };
+		4AABA0B886BC0683DEFD298B /* alibi-space-floor-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-11.png"; sourceTree = "<group>"; };
 		4AD336E7FB809A8F11914B3C /* alibi-floor-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-01.png"; sourceTree = "<group>"; };
 		4BD502B04D8360619FD2C601 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4D529FCEA4358D6E81655BE8 /* SEEPStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPStats.swift; sourceTree = "<group>"; };
 		4E549A436EE813028B9469E0 /* MineGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineGameView.swift; sourceTree = "<group>"; };
 		4F22A5D90228A916C695D8DD /* MineGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineGame.swift; sourceTree = "<group>"; };
+		4F2330470EF38A4AE06E5AE2 /* alibi-haunt-people.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-people.png"; sourceTree = "<group>"; };
+		4F715BC339AB0ED7C12ADA43 /* alibi-chalet-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-walls.png"; sourceTree = "<group>"; };
 		5154078AC72BEF12A6EEBE22 /* SEEPSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPSettingsView.swift; sourceTree = "<group>"; };
+		52759717D050135524AE1564 /* alibi-masque-floor-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-11.png"; sourceTree = "<group>"; };
 		53369896F7CC147FCABF261B /* SEEPTitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPTitleView.swift; sourceTree = "<group>"; };
 		5386FDCDD5B098592D8BEDD5 /* AlibiTitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiTitleView.swift; sourceTree = "<group>"; };
 		548B61918EB8BE60A81AC311 /* alibi-floor-08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-08.png"; sourceTree = "<group>"; };
+		54C1ECCAB7E2046D33879719 /* alibi-space-floor-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-13.png"; sourceTree = "<group>"; };
+		5500C9ECBCC11C232F5EB98B /* alibi-chalet-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-03.png"; sourceTree = "<group>"; };
 		5603BD033BEB9451D415DE41 /* AlibiTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiTheme.swift; sourceTree = "<group>"; };
+		5645E4992D0E0035E1C6681F /* alibi-neon-floor-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-14.png"; sourceTree = "<group>"; };
+		56C41E6DEA91D65669221E40 /* alibi-space-floor-04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-04.png"; sourceTree = "<group>"; };
+		571E0D81AC4CE267174AEBFC /* alibi-haunt-floor-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-10.png"; sourceTree = "<group>"; };
+		580DCE4FE02A3E4BA076EA71 /* alibi-liner-floor-04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-04.png"; sourceTree = "<group>"; };
 		5816BABD18A4F7F6E2296F2D /* PartySessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartySessionTests.swift; sourceTree = "<group>"; };
+		5913FC09A817294A64A36418 /* alibi-haunt-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-walls.png"; sourceTree = "<group>"; };
+		59F572123EFD88E197598CB2 /* alibi-space-floor-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-07.png"; sourceTree = "<group>"; };
+		5AF3C41F06E71FFEF1B25C15 /* alibi-chalet-floor-04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-04.png"; sourceTree = "<group>"; };
+		5C7FEF03EF8E8CD04C210AAE /* alibi-space-floor-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-02.png"; sourceTree = "<group>"; };
 		5DB2C9E562A51E177A5F5E58 /* FeedbackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackTests.swift; sourceTree = "<group>"; };
 		5FAE713F85EE4DFA8F65FE45 /* DIG.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DIG.entitlements; sourceTree = "<group>"; };
+		5FF9E88BD6EAD842E86D583D /* alibi-space-floor-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-10.png"; sourceTree = "<group>"; };
+		6174D0B6DD19B057163D76B7 /* alibi-tomb-floor-04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-04.png"; sourceTree = "<group>"; };
+		61D14B83C108D90A145D6AD1 /* alibi-chalet-floor-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-11.png"; sourceTree = "<group>"; };
 		651411A5A3DD5D87ECB8A63E /* AlibiCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiCase.swift; sourceTree = "<group>"; };
+		65B913A63A1361ACB23D7E41 /* alibi-neon-floor-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-02.png"; sourceTree = "<group>"; };
 		66EBEEB06BF708F78BF96466 /* Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Card.swift; sourceTree = "<group>"; };
+		67924747A7DA0D200A37CA0D /* alibi-liner-furniture.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-furniture.png"; sourceTree = "<group>"; };
 		67A6AD58E05513BBCF42B53E /* DIGPlayStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DIGPlayStyleView.swift; sourceTree = "<group>"; };
 		67FBC0BB05BEB30933DC7A6F /* ESTTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ESTTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		6B6B332E699B04FDF33FEC32 /* FloodPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloodPalette.swift; sourceTree = "<group>"; };
 		6BD9A625ED2436CF2D93E110 /* alibi-furniture.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-furniture.png"; sourceTree = "<group>"; };
+		6EDDEB9274C6253253427DE4 /* alibi-liner-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-03.png"; sourceTree = "<group>"; };
 		714BD383AAA25084F88F984F /* ALIBIApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ALIBIApp.swift; sourceTree = "<group>"; };
 		715B744AAA01DC649A191241 /* FloodLevels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloodLevels.swift; sourceTree = "<group>"; };
+		732540BD0543D8C07EBE30DC /* alibi-west-floor-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-15.png"; sourceTree = "<group>"; };
+		7687F73DBE94A5C1B2A281FA /* alibi-liner-floor-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-15.png"; sourceTree = "<group>"; };
 		76F1379D58115CE598C68C6B /* PlayStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayStyleView.swift; sourceTree = "<group>"; };
 		785BFC5296CF3ED2324A6FA3 /* AlibiAccessibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiAccessibility.swift; sourceTree = "<group>"; };
+		79145FD79DCCD542378E93A0 /* alibi-masque-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-walls.png"; sourceTree = "<group>"; };
+		7A048D1D5EFF881BF8003C2C /* alibi-neon-floor-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-13.png"; sourceTree = "<group>"; };
 		7A7153C98F943F96B9B7A47B /* alibi-floor-06.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-06.png"; sourceTree = "<group>"; };
+		7AFD7FA129A2C5461E6695CA /* alibi-space-floor-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-01.png"; sourceTree = "<group>"; };
+		7BDF48B5B7CE9B7FF13E9CFB /* alibi-west-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-03.png"; sourceTree = "<group>"; };
 		7F02BA8AC44B573528AA6140 /* MathVisualizerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MathVisualizerView.swift; sourceTree = "<group>"; };
 		801992911A81E1DBE1EED74E /* SEEPApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPApp.swift; sourceTree = "<group>"; };
+		80B867331E11E88464EB3640 /* alibi-tomb-floor-08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-08.png"; sourceTree = "<group>"; };
+		817B29FE4EE661618D75FC2E /* alibi-neon-floor-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-11.png"; sourceTree = "<group>"; };
+		82FE46811571ABE53B0F85DB /* alibi-west-floor-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-10.png"; sourceTree = "<group>"; };
+		8306CA17E253220CADA35B6E /* alibi-haunt-floor-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-15.png"; sourceTree = "<group>"; };
+		83B3B34516F451E4556D7525 /* alibi-neon-floor-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-01.png"; sourceTree = "<group>"; };
 		8738BF91871F8C6DD7E3E625 /* SEEPLeaderboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPLeaderboard.swift; sourceTree = "<group>"; };
 		88004AA670C06F98A61606AF /* ALIBI.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ALIBI.entitlements; sourceTree = "<group>"; };
 		8931126F501C8D4C7B8D4B63 /* MineSolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineSolver.swift; sourceTree = "<group>"; };
 		8A4A7C1542F117619829450D /* AlibiPixelBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiPixelBoardView.swift; sourceTree = "<group>"; };
+		8AED8845A9A5C1DC3BDDB836 /* alibi-chalet-floor-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-09.png"; sourceTree = "<group>"; };
+		8B9102812A478F148FB3995A /* alibi-haunt-floor-04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-04.png"; sourceTree = "<group>"; };
 		8B942C4C319A448382EA7EFD /* AlibiGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiGenerator.swift; sourceTree = "<group>"; };
 		8D12E838F064AACCA8715D44 /* AlibiTelemetry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiTelemetry.swift; sourceTree = "<group>"; };
 		8D575C26980442DB28FE86BF /* alibi-people.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-people.png"; sourceTree = "<group>"; };
+		8D5C77E7BFAEC596E8915FF2 /* alibi-liner-floor-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-14.png"; sourceTree = "<group>"; };
+		8EC442004897AF60D7A32441 /* alibi-masque-floor-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-07.png"; sourceTree = "<group>"; };
 		90BE598B03AA0E6BB445B6A9 /* PartySession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartySession.swift; sourceTree = "<group>"; };
+		91D5068F34F0D4C4DF80EFD7 /* alibi-space-floor-06.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-06.png"; sourceTree = "<group>"; };
 		9226F61FB3F6428612516EC6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		941BD931F16307C564F07AD7 /* AlibiRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiRules.swift; sourceTree = "<group>"; };
 		9512910976F522D084670220 /* SEEPLeaderboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPLeaderboardView.swift; sourceTree = "<group>"; };
 		96EE6EA0F49017DF9CB968B5 /* alibi-floor-05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-05.png"; sourceTree = "<group>"; };
+		98906D59CC498742AAB5CA66 /* alibi-masque-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-03.png"; sourceTree = "<group>"; };
 		99611EC207E0DDC097FD2111 /* alibi-floor-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-11.png"; sourceTree = "<group>"; };
+		99E80F64E781741C55769561 /* alibi-space-floor-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-15.png"; sourceTree = "<group>"; };
+		9A7991841E66E9EEE5E5A77B /* alibi-west-floor-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-01.png"; sourceTree = "<group>"; };
 		9BD4BD80BED4CEF44FCE3563 /* GameShell */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GameShell; path = Packages/GameShell; sourceTree = SOURCE_ROOT; };
+		9C041A82CA075BEC65630BB1 /* alibi-west-floor-06.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-06.png"; sourceTree = "<group>"; };
+		9C6CE64B506A0F4488DA6C48 /* alibi-tomb-floor-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-12.png"; sourceTree = "<group>"; };
 		9E0BC01E75D8440A6BF497C8 /* ALIBI.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ALIBI.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A04DF5357D18241EBAFB75DB /* AlibiRulesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiRulesView.swift; sourceTree = "<group>"; };
 		A05FD8C31FB384CB9A02C591 /* ClaimRace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaimRace.swift; sourceTree = "<group>"; };
 		A1489530B83C16567BA4D3A2 /* AlibiGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiGameView.swift; sourceTree = "<group>"; };
+		A19A97E1B4B892DF6BC09F97 /* alibi-chalet-floor-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-13.png"; sourceTree = "<group>"; };
+		A268DE6197F0C71C79900334 /* alibi-neon-people.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-people.png"; sourceTree = "<group>"; };
+		A2FE24B7BB946F389A7991B5 /* alibi-masque-floor-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-14.png"; sourceTree = "<group>"; };
 		A3347B508AE62480F0DDCBE7 /* FloodGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloodGame.swift; sourceTree = "<group>"; };
+		A490617BB1AB3E51555FD137 /* alibi-tomb-floor-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-09.png"; sourceTree = "<group>"; };
 		A5356E6186FD8ABC175125A8 /* FloodGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloodGameView.swift; sourceTree = "<group>"; };
 		A5400937214F675381D17D03 /* CardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardTests.swift; sourceTree = "<group>"; };
+		A66E89F77241529E6FF3F52F /* alibi-neon-floor-05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-05.png"; sourceTree = "<group>"; };
+		A6FF0549F08DB5E747EEF066 /* alibi-west-floor-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-12.png"; sourceTree = "<group>"; };
+		A7BD2319787D7BA196F629F4 /* alibi-space-furniture.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-furniture.png"; sourceTree = "<group>"; };
 		A8FC7F684428CCA85471E1AF /* DIG.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DIG.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A96AD2C4F7AFE4DAF05CB9AF /* alibi-chalet-floor-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-07.png"; sourceTree = "<group>"; };
+		A9DD0020E0107BD97DF1AB0B /* AlibiSkin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiSkin.swift; sourceTree = "<group>"; };
 		AA0614839F36F75A8DF549E6 /* AlibiLeaderboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiLeaderboard.swift; sourceTree = "<group>"; };
 		AAAE8F2196DBE8C0450FFC3A /* NearbyLobbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyLobbyView.swift; sourceTree = "<group>"; };
 		AB4F5132414B18528DD920F1 /* alibi-floor-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-12.png"; sourceTree = "<group>"; };
 		AD49460DC9BFE51056FD8AF5 /* FloodExplainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloodExplainerView.swift; sourceTree = "<group>"; };
+		AD6E4D488A94CD2C18DCE60E /* alibi-haunt-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-03.png"; sourceTree = "<group>"; };
 		AF5BB501A834D29F5AC96B7B /* ESTLeaderboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ESTLeaderboardView.swift; sourceTree = "<group>"; };
+		B1114F3DFE7FD60B05518B27 /* alibi-masque-floor-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-01.png"; sourceTree = "<group>"; };
 		B13F6A0ED7D87CF0CB62F7D0 /* SEEPPlayStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPPlayStyleView.swift; sourceTree = "<group>"; };
 		B1A69F962125355BE5AB08A8 /* AlibiPixelType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiPixelType.swift; sourceTree = "<group>"; };
 		B3476586C0851F24E8E653AB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B35390654BA3AF0588032083 /* DailyStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyStoreTests.swift; sourceTree = "<group>"; };
+		B43E689246A5FBB491344618 /* alibi-neon-floor-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-12.png"; sourceTree = "<group>"; };
+		B476402EC281CCBC5F68E2F6 /* alibi-chalet-floor-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-02.png"; sourceTree = "<group>"; };
 		B5284FD5F686A62C3D6DEC86 /* alibi-floor-00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-00.png"; sourceTree = "<group>"; };
+		B5837EF7EAA2520BCB1C761F /* alibi-liner-floor-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-10.png"; sourceTree = "<group>"; };
+		B597565F747AA8898F412840 /* alibi-chalet-furniture.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-furniture.png"; sourceTree = "<group>"; };
+		B63D952606DBB0FB0D216AE5 /* alibi-west-floor-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-13.png"; sourceTree = "<group>"; };
 		B7F316A1A39AB2610A00CF89 /* FloodBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloodBoardView.swift; sourceTree = "<group>"; };
+		B81F3BDA3FE0BD53691CFB26 /* alibi-liner-floor-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-02.png"; sourceTree = "<group>"; };
 		B8C281846E2D7D1F74D19951 /* MineTutorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineTutorialView.swift; sourceTree = "<group>"; };
+		B92B86465541F87E0300C28E /* alibi-space-people.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-people.png"; sourceTree = "<group>"; };
+		BB4B04F1F3D43257DD75F5B8 /* alibi-neon-floor-00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-00.png"; sourceTree = "<group>"; };
+		BBD2902080B619BF26E772D3 /* alibi-haunt-floor-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-14.png"; sourceTree = "<group>"; };
+		BEBEB5BF00A987D3D0C52326 /* alibi-west-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-walls.png"; sourceTree = "<group>"; };
+		BEBEDB171BDD25E35E877D9C /* alibi-chalet-people.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-people.png"; sourceTree = "<group>"; };
+		BF1B10D7796B02ABD92FF6CC /* alibi-neon-furniture.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-furniture.png"; sourceTree = "<group>"; };
 		C01E7099460EA5B069DB4BB1 /* DIGApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DIGApp.swift; sourceTree = "<group>"; };
 		C1DAB9099E4CA8F529837603 /* FourDimensionalProjectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FourDimensionalProjectionView.swift; sourceTree = "<group>"; };
 		C324A3DAAB03BC68BC941E22 /* NearbyParty.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyParty.swift; sourceTree = "<group>"; };
+		C42555FD84A0AEA1C28A43EE /* alibi-liner-floor-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-13.png"; sourceTree = "<group>"; };
+		C4DDC5DB80A352AF44E2AE46 /* alibi-liner-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-walls.png"; sourceTree = "<group>"; };
 		C4E3799FD9463E030E3027C6 /* NetMessages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetMessages.swift; sourceTree = "<group>"; };
 		C4F3C8ABB85E185D99F6C7E7 /* ALIBITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ALIBITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C518991B009D9CCEDC374E42 /* alibi-tomb-floor-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-13.png"; sourceTree = "<group>"; };
 		C5781C78C6B9D572A5318E30 /* SEEPTelemetry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPTelemetry.swift; sourceTree = "<group>"; };
+		C5BF2D268A4E0C8B3E01E844 /* alibi-chalet-floor-05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-05.png"; sourceTree = "<group>"; };
+		C74159455E2442353EB025DC /* alibi-tomb-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-walls.png"; sourceTree = "<group>"; };
 		C75216AADC004632035750FA /* AlibiGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiGame.swift; sourceTree = "<group>"; };
+		C774173E74092DBCEE130433 /* alibi-tomb-floor-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-10.png"; sourceTree = "<group>"; };
 		CCADB2CFDCCA645BF75D3182 /* ScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotTests.swift; sourceTree = "<group>"; };
 		CCE7230B532A87FD1E64BD7C /* alibi-floor-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-09.png"; sourceTree = "<group>"; };
+		CD3B70C5D959BBAFBDD0CED5 /* alibi-masque-floor-00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-00.png"; sourceTree = "<group>"; };
+		CE224245EE97BE8572BBB049 /* alibi-tomb-floor-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-01.png"; sourceTree = "<group>"; };
 		CE27AC8E14BECF64564136DB /* alibi-floor-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-13.png"; sourceTree = "<group>"; };
+		CE4B46F0CDC4D94BFC75D4FD /* alibi-liner-floor-05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-05.png"; sourceTree = "<group>"; };
+		CF5352B0FD3D0D83D559950D /* alibi-west-floor-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-07.png"; sourceTree = "<group>"; };
 		CFFECB55E89D60D1B4C57ED9 /* ESTApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ESTApp.swift; sourceTree = "<group>"; };
+		D0EE20187A8DCF01EBECFD7F /* alibi-masque-people.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-people.png"; sourceTree = "<group>"; };
+		D0F927BC976514B197D1FFB8 /* alibi-space-floor-00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-00.png"; sourceTree = "<group>"; };
+		D22DD5A2036942107455FCC3 /* alibi-chalet-floor-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-14.png"; sourceTree = "<group>"; };
 		D2C337D2E6785969FBCB5FC8 /* alibi-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-walls.png"; sourceTree = "<group>"; };
 		D2F4EA5D54ED04662EB126AE /* NetworkPartySession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkPartySession.swift; sourceTree = "<group>"; };
+		D5B401799B903B44BA5B4370 /* alibi-neon-floor-08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-08.png"; sourceTree = "<group>"; };
 		D5F124673A85426DAE3666DC /* ScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotTests.swift; sourceTree = "<group>"; };
 		D72225A8288A37F468D1AA35 /* DIGUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DIGUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D82F28B72F3167EDDF2EE1AD /* alibi-masque-floor-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-02.png"; sourceTree = "<group>"; };
 		D87CE635A9747BED943DB1F1 /* ScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotTests.swift; sourceTree = "<group>"; };
+		D9430B285E16C5CD9EF041E8 /* alibi-masque-floor-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-15.png"; sourceTree = "<group>"; };
 		D97D32519186F982B27EEEFF /* alibi-floor-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-14.png"; sourceTree = "<group>"; };
 		DA14A00FCA84303D9FE935EE /* MatchmakerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchmakerView.swift; sourceTree = "<group>"; };
+		DA83B1FBD80E88178C010AC9 /* alibi-liner-floor-08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-08.png"; sourceTree = "<group>"; };
+		DA8D0FBDA1AAB613B2110E86 /* alibi-west-floor-04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-04.png"; sourceTree = "<group>"; };
+		DB55EEACC72DC571B048497E /* alibi-tomb-floor-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-11.png"; sourceTree = "<group>"; };
 		DBD9B8C15E0FAE232F72B6B9 /* ESTLeaderboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ESTLeaderboard.swift; sourceTree = "<group>"; };
 		DC2DFF6427A7BD0195F1E3EE /* alibi-floor-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-02.png"; sourceTree = "<group>"; };
 		DD96F681ECB7CD39C9E5DE47 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DDA5395FBC02CCAA2D6D1A92 /* GameEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameEngine.swift; sourceTree = "<group>"; };
+		DF0A9D80BAD67D0A832AF71E /* alibi-neon-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-walls.png"; sourceTree = "<group>"; };
 		DF873213F2ACB61C1E665CF7 /* ClaimRaceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaimRaceTests.swift; sourceTree = "<group>"; };
+		E0274A2807FFF872AA7EBF2A /* alibi-neon-floor-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-10.png"; sourceTree = "<group>"; };
+		E0488EDE105DC4F285B0C363 /* alibi-liner-floor-00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-00.png"; sourceTree = "<group>"; };
+		E0CD9C71696A9813E4879695 /* alibi-haunt-floor-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-01.png"; sourceTree = "<group>"; };
 		E106AC72FB3B5EF957DB00F1 /* DIGIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DIGIdentity.swift; sourceTree = "<group>"; };
 		E15618FFDD63071FA90BB9E9 /* DIGLeaderboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DIGLeaderboard.swift; sourceTree = "<group>"; };
 		E2131C6834C5AFB3915AB8BE /* AlibiTutorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiTutorialView.swift; sourceTree = "<group>"; };
+		E28B5582749D72CC29DE7941 /* alibi-haunt-furniture.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-furniture.png"; sourceTree = "<group>"; };
+		E2E405EF76E2832D98B7620D /* alibi-tomb-floor-05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-05.png"; sourceTree = "<group>"; };
 		E48C5C1346BE0394E6087B18 /* BoardGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardGridView.swift; sourceTree = "<group>"; };
+		E4D58D0A3242A3E66EBBA275 /* alibi-haunt-floor-08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-08.png"; sourceTree = "<group>"; };
+		E5645594B08EC9CE7B1D1F8A /* alibi-west-floor-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-09.png"; sourceTree = "<group>"; };
+		E613AD3322C81F8C71761A99 /* alibi-chalet-floor-00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-00.png"; sourceTree = "<group>"; };
 		E6ACBE43FB6B60ABD0E74DFD /* SEEP.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SEEP.entitlements; sourceTree = "<group>"; };
+		E776873C1C90FA69900C3EBC /* alibi-haunt-floor-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-09.png"; sourceTree = "<group>"; };
 		E7E38E735B22004E747BF481 /* DIGSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DIGSettingsView.swift; sourceTree = "<group>"; };
 		E85E26E8DEFAC27E30C06388 /* alibi-floor-04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-04.png"; sourceTree = "<group>"; };
+		E8CC90D9F109C5026ED8B8FB /* alibi-west-floor-00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-00.png"; sourceTree = "<group>"; };
 		E9A4469A69B68E2E5A228E9C /* AlibiPlayStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiPlayStyleView.swift; sourceTree = "<group>"; };
 		E9B3BD29BD181969572CF2ED /* SoloRunStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloRunStore.swift; sourceTree = "<group>"; };
+		E9DEE0443500C637F9283824 /* alibi-haunt-floor-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-11.png"; sourceTree = "<group>"; };
+		EA7A57030B2F0FA6AE6A43C6 /* alibi-masque-floor-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-13.png"; sourceTree = "<group>"; };
+		EBDE8B9F652569F31375BE13 /* alibi-west-furniture.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-furniture.png"; sourceTree = "<group>"; };
 		EC3D8013FB956BB400CCAD4E /* MineExplainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineExplainerView.swift; sourceTree = "<group>"; };
+		EC8F1A67C0261ABE39A4CCF1 /* alibi-tomb-floor-06.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-06.png"; sourceTree = "<group>"; };
+		EC949EB8D94D22A367B802C1 /* alibi-chalet-floor-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-01.png"; sourceTree = "<group>"; };
 		ECFA11ADAD05F997FB497308 /* SEEPIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPIdentity.swift; sourceTree = "<group>"; };
+		ED76C83BCC0CE685BD285F10 /* alibi-space-floor-05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-05.png"; sourceTree = "<group>"; };
 		EDDC17076BD83C1E42CE7D6D /* PartyTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartyTransport.swift; sourceTree = "<group>"; };
+		EFFF0297BED3F0B857383FDC /* alibi-neon-floor-06.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-06.png"; sourceTree = "<group>"; };
+		F0AFB972CCF487900724E94D /* alibi-masque-floor-08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-08.png"; sourceTree = "<group>"; };
+		F1773AC6627B38BD110091DA /* alibi-masque-furniture.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-furniture.png"; sourceTree = "<group>"; };
 		F1806A20E0E31070593D2A3A /* LevelGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelGridView.swift; sourceTree = "<group>"; };
 		F2477202E22AC8D7CB6C56AC /* TitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TitleView.swift; sourceTree = "<group>"; };
+		F37C148CF3EF99C0B35F212F /* alibi-west-floor-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-02.png"; sourceTree = "<group>"; };
 		F45E14C7D29A41838F6EC573 /* DIGTitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DIGTitleView.swift; sourceTree = "<group>"; };
+		F6E296D398D5E6073AEB0890 /* alibi-neon-floor-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-09.png"; sourceTree = "<group>"; };
+		F867BE1DA473D1DFF381A661 /* alibi-west-people.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-people.png"; sourceTree = "<group>"; };
 		F8E3ED26E018BAA9AC59D2EB /* ESTIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ESTIdentity.swift; sourceTree = "<group>"; };
+		FA43D94CBC2CF23D9886BC53 /* alibi-liner-floor-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-07.png"; sourceTree = "<group>"; };
 		FAA995D31A2630A3B6953886 /* NetworkPartyGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkPartyGameView.swift; sourceTree = "<group>"; };
+		FAF0D82D7C93A3C2E94C4782 /* alibi-tomb-floor-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-15.png"; sourceTree = "<group>"; };
 		FB14EFED87641D864340CC73 /* alibi-floor-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-10.png"; sourceTree = "<group>"; };
 		FD3C4317BEA66F376ED22DB9 /* GameEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameEngineTests.swift; sourceTree = "<group>"; };
 		FE851EA763660F7844E9F56B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -461,6 +767,7 @@
 				AA0614839F36F75A8DF549E6 /* AlibiLeaderboard.swift */,
 				2370746421170C76132ACBF8 /* AlibiPacks.swift */,
 				941BD931F16307C564F07AD7 /* AlibiRules.swift */,
+				A9DD0020E0107BD97DF1AB0B /* AlibiSkin.swift */,
 				3A08C4918C1D65075A34BAF8 /* AlibiSolver.swift */,
 				8D12E838F064AACCA8715D44 /* AlibiTelemetry.swift */,
 				5603BD033BEB9451D415DE41 /* AlibiTheme.swift */,
@@ -550,6 +857,25 @@
 		871849575104300B9108A012 /* Pixel */ = {
 			isa = PBXGroup;
 			children = (
+				E613AD3322C81F8C71761A99 /* alibi-chalet-floor-00.png */,
+				EC949EB8D94D22A367B802C1 /* alibi-chalet-floor-01.png */,
+				B476402EC281CCBC5F68E2F6 /* alibi-chalet-floor-02.png */,
+				5500C9ECBCC11C232F5EB98B /* alibi-chalet-floor-03.png */,
+				5AF3C41F06E71FFEF1B25C15 /* alibi-chalet-floor-04.png */,
+				C5BF2D268A4E0C8B3E01E844 /* alibi-chalet-floor-05.png */,
+				03BAF9B9C258114223519FBD /* alibi-chalet-floor-06.png */,
+				A96AD2C4F7AFE4DAF05CB9AF /* alibi-chalet-floor-07.png */,
+				42B820FDE65E2E185D4B7A86 /* alibi-chalet-floor-08.png */,
+				8AED8845A9A5C1DC3BDDB836 /* alibi-chalet-floor-09.png */,
+				35B8B07B2E4ACDB6110FC67C /* alibi-chalet-floor-10.png */,
+				61D14B83C108D90A145D6AD1 /* alibi-chalet-floor-11.png */,
+				14A42DF11F1691BCFC3B14F1 /* alibi-chalet-floor-12.png */,
+				A19A97E1B4B892DF6BC09F97 /* alibi-chalet-floor-13.png */,
+				D22DD5A2036942107455FCC3 /* alibi-chalet-floor-14.png */,
+				26307A713940396ED03D9A68 /* alibi-chalet-floor-15.png */,
+				B597565F747AA8898F412840 /* alibi-chalet-furniture.png */,
+				BEBEDB171BDD25E35E877D9C /* alibi-chalet-people.png */,
+				4F715BC339AB0ED7C12ADA43 /* alibi-chalet-walls.png */,
 				B5284FD5F686A62C3D6DEC86 /* alibi-floor-00.png */,
 				4AD336E7FB809A8F11914B3C /* alibi-floor-01.png */,
 				DC2DFF6427A7BD0195F1E3EE /* alibi-floor-02.png */,
@@ -567,8 +893,141 @@
 				D97D32519186F982B27EEEFF /* alibi-floor-14.png */,
 				0EC1DB13E192A0A3A6D3DCA1 /* alibi-floor-15.png */,
 				6BD9A625ED2436CF2D93E110 /* alibi-furniture.png */,
+				2C16B7BF9972579F53EA1282 /* alibi-haunt-floor-00.png */,
+				E0CD9C71696A9813E4879695 /* alibi-haunt-floor-01.png */,
+				051ABC15E2D471352EF24C17 /* alibi-haunt-floor-02.png */,
+				AD6E4D488A94CD2C18DCE60E /* alibi-haunt-floor-03.png */,
+				8B9102812A478F148FB3995A /* alibi-haunt-floor-04.png */,
+				1F03ECCC52BD2FAFF8701F97 /* alibi-haunt-floor-05.png */,
+				17082946E30BB55C6AFE74C8 /* alibi-haunt-floor-06.png */,
+				2BF83AD31A521B9E812A367E /* alibi-haunt-floor-07.png */,
+				E4D58D0A3242A3E66EBBA275 /* alibi-haunt-floor-08.png */,
+				E776873C1C90FA69900C3EBC /* alibi-haunt-floor-09.png */,
+				571E0D81AC4CE267174AEBFC /* alibi-haunt-floor-10.png */,
+				E9DEE0443500C637F9283824 /* alibi-haunt-floor-11.png */,
+				399E21657C8F2EF0FE7193BF /* alibi-haunt-floor-12.png */,
+				039C994F651752B189602B99 /* alibi-haunt-floor-13.png */,
+				BBD2902080B619BF26E772D3 /* alibi-haunt-floor-14.png */,
+				8306CA17E253220CADA35B6E /* alibi-haunt-floor-15.png */,
+				E28B5582749D72CC29DE7941 /* alibi-haunt-furniture.png */,
+				4F2330470EF38A4AE06E5AE2 /* alibi-haunt-people.png */,
+				5913FC09A817294A64A36418 /* alibi-haunt-walls.png */,
+				E0488EDE105DC4F285B0C363 /* alibi-liner-floor-00.png */,
+				168C5B4DE33C371CBD723FB9 /* alibi-liner-floor-01.png */,
+				B81F3BDA3FE0BD53691CFB26 /* alibi-liner-floor-02.png */,
+				6EDDEB9274C6253253427DE4 /* alibi-liner-floor-03.png */,
+				580DCE4FE02A3E4BA076EA71 /* alibi-liner-floor-04.png */,
+				CE4B46F0CDC4D94BFC75D4FD /* alibi-liner-floor-05.png */,
+				3BEBF279F9F25B5C4A347CF2 /* alibi-liner-floor-06.png */,
+				FA43D94CBC2CF23D9886BC53 /* alibi-liner-floor-07.png */,
+				DA83B1FBD80E88178C010AC9 /* alibi-liner-floor-08.png */,
+				2658E01C418D06C214800160 /* alibi-liner-floor-09.png */,
+				B5837EF7EAA2520BCB1C761F /* alibi-liner-floor-10.png */,
+				1E51CCD405D5046AE6B26716 /* alibi-liner-floor-11.png */,
+				35FC6C80B3FEFAA02FE5FC6D /* alibi-liner-floor-12.png */,
+				C42555FD84A0AEA1C28A43EE /* alibi-liner-floor-13.png */,
+				8D5C77E7BFAEC596E8915FF2 /* alibi-liner-floor-14.png */,
+				7687F73DBE94A5C1B2A281FA /* alibi-liner-floor-15.png */,
+				67924747A7DA0D200A37CA0D /* alibi-liner-furniture.png */,
+				1CCD2723BEF4D5D29A476D03 /* alibi-liner-people.png */,
+				C4DDC5DB80A352AF44E2AE46 /* alibi-liner-walls.png */,
+				CD3B70C5D959BBAFBDD0CED5 /* alibi-masque-floor-00.png */,
+				B1114F3DFE7FD60B05518B27 /* alibi-masque-floor-01.png */,
+				D82F28B72F3167EDDF2EE1AD /* alibi-masque-floor-02.png */,
+				98906D59CC498742AAB5CA66 /* alibi-masque-floor-03.png */,
+				496E75FF924BBD6D016871A6 /* alibi-masque-floor-04.png */,
+				43BCE4BE28F469494E13C204 /* alibi-masque-floor-05.png */,
+				0F454B28E60257D021FF00DE /* alibi-masque-floor-06.png */,
+				8EC442004897AF60D7A32441 /* alibi-masque-floor-07.png */,
+				F0AFB972CCF487900724E94D /* alibi-masque-floor-08.png */,
+				1EC9863D6CD14C7C7946589D /* alibi-masque-floor-09.png */,
+				42D9DC85C74EA54EDBD317A1 /* alibi-masque-floor-10.png */,
+				52759717D050135524AE1564 /* alibi-masque-floor-11.png */,
+				174491309323358ABF7F325C /* alibi-masque-floor-12.png */,
+				EA7A57030B2F0FA6AE6A43C6 /* alibi-masque-floor-13.png */,
+				A2FE24B7BB946F389A7991B5 /* alibi-masque-floor-14.png */,
+				D9430B285E16C5CD9EF041E8 /* alibi-masque-floor-15.png */,
+				F1773AC6627B38BD110091DA /* alibi-masque-furniture.png */,
+				D0EE20187A8DCF01EBECFD7F /* alibi-masque-people.png */,
+				79145FD79DCCD542378E93A0 /* alibi-masque-walls.png */,
+				BB4B04F1F3D43257DD75F5B8 /* alibi-neon-floor-00.png */,
+				83B3B34516F451E4556D7525 /* alibi-neon-floor-01.png */,
+				65B913A63A1361ACB23D7E41 /* alibi-neon-floor-02.png */,
+				3E45B0E6F220EC6EDB25EC2F /* alibi-neon-floor-03.png */,
+				019C7CE4C1751D8F45F06BE3 /* alibi-neon-floor-04.png */,
+				A66E89F77241529E6FF3F52F /* alibi-neon-floor-05.png */,
+				EFFF0297BED3F0B857383FDC /* alibi-neon-floor-06.png */,
+				36747A13BBF1C2B1425A2AFA /* alibi-neon-floor-07.png */,
+				D5B401799B903B44BA5B4370 /* alibi-neon-floor-08.png */,
+				F6E296D398D5E6073AEB0890 /* alibi-neon-floor-09.png */,
+				E0274A2807FFF872AA7EBF2A /* alibi-neon-floor-10.png */,
+				817B29FE4EE661618D75FC2E /* alibi-neon-floor-11.png */,
+				B43E689246A5FBB491344618 /* alibi-neon-floor-12.png */,
+				7A048D1D5EFF881BF8003C2C /* alibi-neon-floor-13.png */,
+				5645E4992D0E0035E1C6681F /* alibi-neon-floor-14.png */,
+				11E30571D683EBA2DDF79B31 /* alibi-neon-floor-15.png */,
+				BF1B10D7796B02ABD92FF6CC /* alibi-neon-furniture.png */,
+				A268DE6197F0C71C79900334 /* alibi-neon-people.png */,
+				DF0A9D80BAD67D0A832AF71E /* alibi-neon-walls.png */,
 				8D575C26980442DB28FE86BF /* alibi-people.png */,
+				D0F927BC976514B197D1FFB8 /* alibi-space-floor-00.png */,
+				7AFD7FA129A2C5461E6695CA /* alibi-space-floor-01.png */,
+				5C7FEF03EF8E8CD04C210AAE /* alibi-space-floor-02.png */,
+				352108CCFEEBBEB6D0201A7F /* alibi-space-floor-03.png */,
+				56C41E6DEA91D65669221E40 /* alibi-space-floor-04.png */,
+				ED76C83BCC0CE685BD285F10 /* alibi-space-floor-05.png */,
+				91D5068F34F0D4C4DF80EFD7 /* alibi-space-floor-06.png */,
+				59F572123EFD88E197598CB2 /* alibi-space-floor-07.png */,
+				2168BB18370B894C4210B3EE /* alibi-space-floor-08.png */,
+				3316F55E34BFC354AAC733CC /* alibi-space-floor-09.png */,
+				5FF9E88BD6EAD842E86D583D /* alibi-space-floor-10.png */,
+				4AABA0B886BC0683DEFD298B /* alibi-space-floor-11.png */,
+				479F4914A8F66280C4DFB180 /* alibi-space-floor-12.png */,
+				54C1ECCAB7E2046D33879719 /* alibi-space-floor-13.png */,
+				2EA2E5B9742C9121435986EB /* alibi-space-floor-14.png */,
+				99E80F64E781741C55769561 /* alibi-space-floor-15.png */,
+				A7BD2319787D7BA196F629F4 /* alibi-space-furniture.png */,
+				B92B86465541F87E0300C28E /* alibi-space-people.png */,
+				0BFA77D13B44D23704FFEBC5 /* alibi-space-walls.png */,
+				2D26E185D615494A44D8C296 /* alibi-tomb-floor-00.png */,
+				CE224245EE97BE8572BBB049 /* alibi-tomb-floor-01.png */,
+				294A25BEE0CFDA0866758B26 /* alibi-tomb-floor-02.png */,
+				1FBBF2BA2707B282B42DFAFD /* alibi-tomb-floor-03.png */,
+				6174D0B6DD19B057163D76B7 /* alibi-tomb-floor-04.png */,
+				E2E405EF76E2832D98B7620D /* alibi-tomb-floor-05.png */,
+				EC8F1A67C0261ABE39A4CCF1 /* alibi-tomb-floor-06.png */,
+				06A9A65DCF45DA2DA7937546 /* alibi-tomb-floor-07.png */,
+				80B867331E11E88464EB3640 /* alibi-tomb-floor-08.png */,
+				A490617BB1AB3E51555FD137 /* alibi-tomb-floor-09.png */,
+				C774173E74092DBCEE130433 /* alibi-tomb-floor-10.png */,
+				DB55EEACC72DC571B048497E /* alibi-tomb-floor-11.png */,
+				9C6CE64B506A0F4488DA6C48 /* alibi-tomb-floor-12.png */,
+				C518991B009D9CCEDC374E42 /* alibi-tomb-floor-13.png */,
+				24486BEBCFCDAAFC723ECFD1 /* alibi-tomb-floor-14.png */,
+				FAF0D82D7C93A3C2E94C4782 /* alibi-tomb-floor-15.png */,
+				265C0294140B4B23265DACE5 /* alibi-tomb-furniture.png */,
+				35B5E02F1C198179DB70F9E9 /* alibi-tomb-people.png */,
+				C74159455E2442353EB025DC /* alibi-tomb-walls.png */,
 				D2C337D2E6785969FBCB5FC8 /* alibi-walls.png */,
+				E8CC90D9F109C5026ED8B8FB /* alibi-west-floor-00.png */,
+				9A7991841E66E9EEE5E5A77B /* alibi-west-floor-01.png */,
+				F37C148CF3EF99C0B35F212F /* alibi-west-floor-02.png */,
+				7BDF48B5B7CE9B7FF13E9CFB /* alibi-west-floor-03.png */,
+				DA8D0FBDA1AAB613B2110E86 /* alibi-west-floor-04.png */,
+				3C903F421E7130BA2736A571 /* alibi-west-floor-05.png */,
+				9C041A82CA075BEC65630BB1 /* alibi-west-floor-06.png */,
+				CF5352B0FD3D0D83D559950D /* alibi-west-floor-07.png */,
+				3AD92BF8D74F7FAEB5B15995 /* alibi-west-floor-08.png */,
+				E5645594B08EC9CE7B1D1F8A /* alibi-west-floor-09.png */,
+				82FE46811571ABE53B0F85DB /* alibi-west-floor-10.png */,
+				19C33A610EBEFF9163795980 /* alibi-west-floor-11.png */,
+				A6FF0549F08DB5E747EEF066 /* alibi-west-floor-12.png */,
+				B63D952606DBB0FB0D216AE5 /* alibi-west-floor-13.png */,
+				25709FF59FFE110DC3434015 /* alibi-west-floor-14.png */,
+				732540BD0543D8C07EBE30DC /* alibi-west-floor-15.png */,
+				EBDE8B9F652569F31375BE13 /* alibi-west-furniture.png */,
+				F867BE1DA473D1DFF381A661 /* alibi-west-people.png */,
+				BEBEB5BF00A987D3D0C52326 /* alibi-west-walls.png */,
 			);
 			path = Pixel;
 			sourceTree = "<group>";
@@ -1018,6 +1477,25 @@
 			buildActionMask = 2147483647;
 			files = (
 				8EF67E42DEA205C875F8A502 /* Assets.xcassets in Resources */,
+				0FBB68A802199F2BFF739C78 /* alibi-chalet-floor-00.png in Resources */,
+				B386EDD5C10630C2B534C36F /* alibi-chalet-floor-01.png in Resources */,
+				CEB9BA07DE53EA504E17E9AE /* alibi-chalet-floor-02.png in Resources */,
+				98E3E1D14B464BF615E5126D /* alibi-chalet-floor-03.png in Resources */,
+				6312CADE3E1EDA6ED6E750C1 /* alibi-chalet-floor-04.png in Resources */,
+				AB6D4986F02FA8AFC989A1EE /* alibi-chalet-floor-05.png in Resources */,
+				FA8DB5242911B5579EDE1E0C /* alibi-chalet-floor-06.png in Resources */,
+				C1F3920846D8E17E939F8E18 /* alibi-chalet-floor-07.png in Resources */,
+				E43A250FC97185351532CCD2 /* alibi-chalet-floor-08.png in Resources */,
+				9D622BA2F978A8B2A72BBF1D /* alibi-chalet-floor-09.png in Resources */,
+				DB7907DC1DA4C084601EB3F8 /* alibi-chalet-floor-10.png in Resources */,
+				9D78D7E23C96C6297D919030 /* alibi-chalet-floor-11.png in Resources */,
+				09FC237E44516B08D623CEA2 /* alibi-chalet-floor-12.png in Resources */,
+				21648AB767BE602398CA08C7 /* alibi-chalet-floor-13.png in Resources */,
+				63551781D5E2C1BF1A8D03D5 /* alibi-chalet-floor-14.png in Resources */,
+				A553A529E34F1D98BF53D099 /* alibi-chalet-floor-15.png in Resources */,
+				843507D0837528FE0A16BFC3 /* alibi-chalet-furniture.png in Resources */,
+				37FC4162E15236F96F90E408 /* alibi-chalet-people.png in Resources */,
+				6A8B98A1B3775E75AAAD0E38 /* alibi-chalet-walls.png in Resources */,
 				B89A04190992728967E58DFB /* alibi-floor-00.png in Resources */,
 				5BBB0E9AFDAAA8E91459081B /* alibi-floor-01.png in Resources */,
 				50618C38A5E360C0D2E6338B /* alibi-floor-02.png in Resources */,
@@ -1035,8 +1513,141 @@
 				029BB4BCF5AE20232C01F4CA /* alibi-floor-14.png in Resources */,
 				1F7E088B00BAC8ADE2D38B42 /* alibi-floor-15.png in Resources */,
 				EA87296F1655AD02C360A671 /* alibi-furniture.png in Resources */,
+				42782752C46A97EBFE3E1AC3 /* alibi-haunt-floor-00.png in Resources */,
+				B5C11A819D7F5C9424CBD617 /* alibi-haunt-floor-01.png in Resources */,
+				0A23857E0A2E11E7C425B39B /* alibi-haunt-floor-02.png in Resources */,
+				4389E06F922E7A7EB9ED93D9 /* alibi-haunt-floor-03.png in Resources */,
+				8A285E8969AD0B10B84B4F15 /* alibi-haunt-floor-04.png in Resources */,
+				3D36D856054156C0674619D9 /* alibi-haunt-floor-05.png in Resources */,
+				489B10A38C63F44A00C720F1 /* alibi-haunt-floor-06.png in Resources */,
+				DD644860FCADE1D136669587 /* alibi-haunt-floor-07.png in Resources */,
+				282465EB9F7A38C1F935846E /* alibi-haunt-floor-08.png in Resources */,
+				B3166F2AA098D47960015ED7 /* alibi-haunt-floor-09.png in Resources */,
+				8EF243349A83190218EFD4A5 /* alibi-haunt-floor-10.png in Resources */,
+				01CA4B48A71F5A5023CCF359 /* alibi-haunt-floor-11.png in Resources */,
+				4B7F85604E77AF0A9FDC7F91 /* alibi-haunt-floor-12.png in Resources */,
+				7371A5374BE5C606370BEAE9 /* alibi-haunt-floor-13.png in Resources */,
+				0C887DF8A9680E550FE48329 /* alibi-haunt-floor-14.png in Resources */,
+				116BF4316EDE0C21301FBFC2 /* alibi-haunt-floor-15.png in Resources */,
+				14C8B450573EA3F6E44EB2D2 /* alibi-haunt-furniture.png in Resources */,
+				7D05F2E9D68EB5F5FA852D0C /* alibi-haunt-people.png in Resources */,
+				80504BACA717E9C095704DD3 /* alibi-haunt-walls.png in Resources */,
+				09295588A7E5DBD48B9D19D7 /* alibi-liner-floor-00.png in Resources */,
+				F3BFBFF0F9DB59374D400D89 /* alibi-liner-floor-01.png in Resources */,
+				3F1FAED747B3DB2D9F9F20F4 /* alibi-liner-floor-02.png in Resources */,
+				638A1898296D6EBFC79E96BF /* alibi-liner-floor-03.png in Resources */,
+				4D9732A2823258C455AA0C24 /* alibi-liner-floor-04.png in Resources */,
+				705FFDC3D7B98CB38A7D62E7 /* alibi-liner-floor-05.png in Resources */,
+				CB1A928284484FF7FFC83CC8 /* alibi-liner-floor-06.png in Resources */,
+				D3F5DC71EAF5DC25D0D77C53 /* alibi-liner-floor-07.png in Resources */,
+				9F2CCBB39FE7DA9F6B3609F4 /* alibi-liner-floor-08.png in Resources */,
+				E91ED0724FBB576417AEDBF9 /* alibi-liner-floor-09.png in Resources */,
+				D6EA5A8C3E37F85F42C71DC1 /* alibi-liner-floor-10.png in Resources */,
+				2B8C614CBB023F95D0646256 /* alibi-liner-floor-11.png in Resources */,
+				D827B82AD00DBD98AAD0959E /* alibi-liner-floor-12.png in Resources */,
+				CA3B77C954418FFA2471C4D7 /* alibi-liner-floor-13.png in Resources */,
+				9F7B926FAAD9952E3088AEEB /* alibi-liner-floor-14.png in Resources */,
+				1C787CFE15CEEAA67911332A /* alibi-liner-floor-15.png in Resources */,
+				D22BD69B2D33D64A325722F6 /* alibi-liner-furniture.png in Resources */,
+				0E63B0EA252052E58E6BB497 /* alibi-liner-people.png in Resources */,
+				2B7E341395C5F79ABB50ACEE /* alibi-liner-walls.png in Resources */,
+				61E1803B23460A5B94C4215D /* alibi-masque-floor-00.png in Resources */,
+				D7067BB2346A5EC18EB20E0F /* alibi-masque-floor-01.png in Resources */,
+				4631BFF1472DA0674511DCFF /* alibi-masque-floor-02.png in Resources */,
+				8E632101031B091EC193C20F /* alibi-masque-floor-03.png in Resources */,
+				F810AB8DF323E193C883082A /* alibi-masque-floor-04.png in Resources */,
+				89EDDFAAC22D8AA146F1D84C /* alibi-masque-floor-05.png in Resources */,
+				4703FC6868E1DDD6347DDF4B /* alibi-masque-floor-06.png in Resources */,
+				DBABA05E9BB1BBAFB065E2C8 /* alibi-masque-floor-07.png in Resources */,
+				3B75F691C5B92E511CCD7F83 /* alibi-masque-floor-08.png in Resources */,
+				779A8D1939DD90D1CB4E2A62 /* alibi-masque-floor-09.png in Resources */,
+				89C799E5E55F6C39682A9767 /* alibi-masque-floor-10.png in Resources */,
+				FD6A67EE4CB3CCC727FCE2C7 /* alibi-masque-floor-11.png in Resources */,
+				8E7CFF61B148C5185DC8D33C /* alibi-masque-floor-12.png in Resources */,
+				AF248DE7E2A04C0AD64D1BBD /* alibi-masque-floor-13.png in Resources */,
+				999D479B172332C7931B26D5 /* alibi-masque-floor-14.png in Resources */,
+				355BB09B6E19A90CBF40CBEF /* alibi-masque-floor-15.png in Resources */,
+				E5E92D86DA280347F3F9F0C8 /* alibi-masque-furniture.png in Resources */,
+				63C613384A4A3439B2E79051 /* alibi-masque-people.png in Resources */,
+				BE6BC3AD0D9DCACC49F0FA7C /* alibi-masque-walls.png in Resources */,
+				616E33435FDE92EE366B80A7 /* alibi-neon-floor-00.png in Resources */,
+				203190DA4AE9BA84277ABDF3 /* alibi-neon-floor-01.png in Resources */,
+				AD129FA20F2BCA9907AFFA06 /* alibi-neon-floor-02.png in Resources */,
+				071CF233773AAD8A24C0B7EC /* alibi-neon-floor-03.png in Resources */,
+				BDA17BAEB75728CF2A2AFC30 /* alibi-neon-floor-04.png in Resources */,
+				1F28064C89227E1A6655C4D5 /* alibi-neon-floor-05.png in Resources */,
+				740F35AA9D4C267AB4619934 /* alibi-neon-floor-06.png in Resources */,
+				835DE7A94C91A353593786A2 /* alibi-neon-floor-07.png in Resources */,
+				C6855E71FF9F48DF6508C083 /* alibi-neon-floor-08.png in Resources */,
+				E044BC874302AB2D83E2F8B1 /* alibi-neon-floor-09.png in Resources */,
+				2269F93B98B3F3D2DD54ADCE /* alibi-neon-floor-10.png in Resources */,
+				56635820F84F780A15F5D60F /* alibi-neon-floor-11.png in Resources */,
+				C7064E57F531D01356269472 /* alibi-neon-floor-12.png in Resources */,
+				E44D6259D2E762C837EA09C9 /* alibi-neon-floor-13.png in Resources */,
+				50D9FF0E125B4F56ED77F5FB /* alibi-neon-floor-14.png in Resources */,
+				47645FA2D41C11FAEB093C6C /* alibi-neon-floor-15.png in Resources */,
+				C934D551D41733C5D91011ED /* alibi-neon-furniture.png in Resources */,
+				A5EE62E30B7D5C95F057E1B2 /* alibi-neon-people.png in Resources */,
+				6C08B3A2A145E72711DA358F /* alibi-neon-walls.png in Resources */,
 				C9EF1EB81D9F4B64E5559942 /* alibi-people.png in Resources */,
+				120C35426A47F8DEBB0DC611 /* alibi-space-floor-00.png in Resources */,
+				975F6135B3DB22EA510F0939 /* alibi-space-floor-01.png in Resources */,
+				EDB0B08FC112EE7AE4F888E4 /* alibi-space-floor-02.png in Resources */,
+				704703BDBA6ADE554C7B10F7 /* alibi-space-floor-03.png in Resources */,
+				BFD33A1C37E8ED0B93E5493F /* alibi-space-floor-04.png in Resources */,
+				889539C38A10C07169D2F119 /* alibi-space-floor-05.png in Resources */,
+				2B887309841E0E832B0EA133 /* alibi-space-floor-06.png in Resources */,
+				AA39BDFB223F7E2E6063A07B /* alibi-space-floor-07.png in Resources */,
+				3C006E419920F31305F99867 /* alibi-space-floor-08.png in Resources */,
+				B6020E416640310536926AC2 /* alibi-space-floor-09.png in Resources */,
+				A175C58510211AFF496BCD4D /* alibi-space-floor-10.png in Resources */,
+				DE85D2148F673BB5A509EF5E /* alibi-space-floor-11.png in Resources */,
+				51D6A12FF7D7694C97189900 /* alibi-space-floor-12.png in Resources */,
+				27781CA7471AD7728A846401 /* alibi-space-floor-13.png in Resources */,
+				146AC7FE0CB8EC38EE2E3637 /* alibi-space-floor-14.png in Resources */,
+				7CE0ABEACCF3E1FFC14091DF /* alibi-space-floor-15.png in Resources */,
+				2296D7E5DDA31C68840FD45B /* alibi-space-furniture.png in Resources */,
+				E886981012813EFB079C9D2E /* alibi-space-people.png in Resources */,
+				C60D1E0C0E83F53A261E42B3 /* alibi-space-walls.png in Resources */,
+				D8C5BB7CE399858C4ADA5864 /* alibi-tomb-floor-00.png in Resources */,
+				6A6026440FC5A5762B060A4E /* alibi-tomb-floor-01.png in Resources */,
+				CFB7C539E179330036600DF5 /* alibi-tomb-floor-02.png in Resources */,
+				6345EB70D169FD9EED14E9EC /* alibi-tomb-floor-03.png in Resources */,
+				6332B997DCC05DC8A3333A6D /* alibi-tomb-floor-04.png in Resources */,
+				BBADE0AE670E003C62117818 /* alibi-tomb-floor-05.png in Resources */,
+				753437DDBFA94F13F0E51F7F /* alibi-tomb-floor-06.png in Resources */,
+				23AFD9B67144734D7425F193 /* alibi-tomb-floor-07.png in Resources */,
+				DFA79F7BF29E38627E869ED3 /* alibi-tomb-floor-08.png in Resources */,
+				9465BDE4E768839BC6F7C28F /* alibi-tomb-floor-09.png in Resources */,
+				48BD7C6BA2E7A6C8D4FDB260 /* alibi-tomb-floor-10.png in Resources */,
+				40B9637BA69A372350A2770E /* alibi-tomb-floor-11.png in Resources */,
+				9180838D24A8288C40B75FE7 /* alibi-tomb-floor-12.png in Resources */,
+				8435D08A8DC2A4BE2CD5D8F3 /* alibi-tomb-floor-13.png in Resources */,
+				3C0D65816ECAFB1A443842AF /* alibi-tomb-floor-14.png in Resources */,
+				EF69D89910D9215F0E4A9E22 /* alibi-tomb-floor-15.png in Resources */,
+				154FE61B8364B18F4ADCE807 /* alibi-tomb-furniture.png in Resources */,
+				C1E0E3F792E8EA3B2DC7E97E /* alibi-tomb-people.png in Resources */,
+				8CFA989CD6D716A08553908F /* alibi-tomb-walls.png in Resources */,
 				CE33F0F2D4ED59FBAD545EA8 /* alibi-walls.png in Resources */,
+				229C408F8D2713823DAEE515 /* alibi-west-floor-00.png in Resources */,
+				11D3C98DD99F68211AB2CA72 /* alibi-west-floor-01.png in Resources */,
+				A98FFDF13EE8EB696ABC38CB /* alibi-west-floor-02.png in Resources */,
+				225A57480A2ECA182BD9E87F /* alibi-west-floor-03.png in Resources */,
+				169AA54F1E645617DB864EBD /* alibi-west-floor-04.png in Resources */,
+				2E533A8FA5D00DAECF2B8E39 /* alibi-west-floor-05.png in Resources */,
+				D59C6D092A9546C9F2CFB2B4 /* alibi-west-floor-06.png in Resources */,
+				A8C911B4A72560AE9071F4A9 /* alibi-west-floor-07.png in Resources */,
+				7E8B4A146D00CA82B759B59A /* alibi-west-floor-08.png in Resources */,
+				E7BB963986CF67987F42C2F2 /* alibi-west-floor-09.png in Resources */,
+				9805B61C3AF02CCDBF7C4C42 /* alibi-west-floor-10.png in Resources */,
+				816C2B61146EA6152452747E /* alibi-west-floor-11.png in Resources */,
+				C1E9D5E107524CCE49239FFB /* alibi-west-floor-12.png in Resources */,
+				B86F2D043BB0A1FADB0DB3BC /* alibi-west-floor-13.png in Resources */,
+				92F1C8F4FAC93DAC525A39BA /* alibi-west-floor-14.png in Resources */,
+				D138BFB88E4C6FF9B06AEDB4 /* alibi-west-floor-15.png in Resources */,
+				97AFD5393016D6BC4471920E /* alibi-west-furniture.png in Resources */,
+				555C43E99AB8B90BAEFB7219 /* alibi-west-people.png in Resources */,
+				0C9699705C0848F2C33DAC84 /* alibi-west-walls.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1073,6 +1684,7 @@
 				8B11D29AA4CD5E95C2CA039A /* AlibiRules.swift in Sources */,
 				D9941EB3C14498228C72DD53 /* AlibiRulesView.swift in Sources */,
 				DEC82601A72C000F5E91C3BD /* AlibiSettingsView.swift in Sources */,
+				F757501DD0BDD5FF7046A9F3 /* AlibiSkin.swift in Sources */,
 				6EBC7FE425548D00A89DF164 /* AlibiSolver.swift in Sources */,
 				3AC32205D7B63D09FFE44831 /* AlibiTelemetry.swift in Sources */,
 				30ADAEAE97DD8C7E46EBB183 /* AlibiTheme.swift in Sources */,
@@ -1371,7 +1983,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = ALIBI/ALIBI.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 16;
+				CURRENT_PROJECT_VERSION = 18;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_ALIBIFeedbackEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/feedback";
 				INFOPLIST_KEY_ALIBITelemetryEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/batches";
@@ -1736,7 +2348,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = ALIBI/ALIBI.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 16;
+				CURRENT_PROJECT_VERSION = 18;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_ALIBIFeedbackEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/feedback";
 				INFOPLIST_KEY_ALIBITelemetryEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/batches";

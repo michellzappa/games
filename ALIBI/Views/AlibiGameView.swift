@@ -33,7 +33,7 @@ struct AlibiGameView: View {
 }
 
 /// One case: chrome row, the board, the people and their clues, the
-/// accusation and the end card.
+/// end card.
 private struct AlibiPlayView: View {
     @Bindable var game: AlibiGame
     let onExit: () -> Void
@@ -76,20 +76,20 @@ private struct AlibiPlayView: View {
             .padding(.vertical, 10)
         }
         .overlay {
-            if game.phase == .accusing { accuseCard }
             if game.phase == .solved && showEndCard { endCard }
         }
         .haptic(game.haptic)
         .onChange(of: game.phase) { _, phase in
             guard phase == .solved, !recorded else { return }
             recorded = true
+            GameAudio.shared.play(.completion)
             Task {
                 try? await Task.sleep(for: .seconds(1.3))
                 withAnimation(.easeOut(duration: 0.25)) { showEndCard = true }
             }
             newBest = AlibiProgress.shared.record(
                 level: game.level, centiseconds: game.centiseconds, stars: game.stars,
-                hintUsed: game.hintUsed, wrongAccusations: game.wrongAccusations
+                hintUsed: game.hintUsed
             )
             AlibiEvent.gameCompleted.record()
             AlibiEvent.caseSolved.record()
@@ -172,23 +172,7 @@ private struct AlibiPlayView: View {
         .frame(maxWidth: .infinity)
     }
 
-    // MARK: Accusation and end
-
-    private var accuseCard: some View {
-        ZStack {
-            Color.black.opacity(0.3).ignoresSafeArea()
-            VStack(spacing: 16) {
-                Text("Who did it?")
-                    .font(.system(size: 30, weight: .black, design: .monospaced))
-                AlibiAccusePanel(game: game, pixel: showsPixel) { AlibiEvent.wrongAccusation.record() }
-            }
-            .padding(24)
-            .frame(maxWidth: 380)
-            .alibiPanel()
-            .padding(24)
-        }
-        .transition(.opacity)
-    }
+    // MARK: End
 
     private var nextLevel: AlibiLevel? {
         guard case .pack(let pack, let index) = game.level.kind, index + 1 < AlibiPack.levels else { return nil }
@@ -204,6 +188,11 @@ private struct AlibiPlayView: View {
                     .font(.system(size: 32, weight: .black, design: .monospaced))
                 Text("\(alibi.names[alibi.murderer]) did it.")
                     .font(.headline)
+                Text(AlibiRules.verdict(in: alibi))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(TimeFormat.clock(game.elapsed()))
                     .font(.system(size: 40, weight: .black, design: .monospaced))
                     .monospacedDigit()

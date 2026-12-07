@@ -6,7 +6,7 @@ board with three packs and the daily). Progress is in section 13.
 ALIBI is the fourth app on the shared shell, after EST, SEEP and DIG. It is
 a murder-mystery placement puzzle: put every person in the house on the
 floor plan so that each row and each column holds exactly one person and
-every clue is true, then name the killer.
+every clue is true. The last person in place reveals the killer.
 
 The genre is open: many apps play it (Roomers, Roomdoku, Crimoku, Detective
 Sudoku, Verdict). The best-known version is Manuel Garand's Murdoku. ALIBI
@@ -182,8 +182,7 @@ themes, one per pack: a cottage, a manor, a grand hotel.
 
 - Levels unlock in order through `LevelStore`.
 - The score is solve time in centiseconds. `LevelStore.best` stores it.
-- Stars: 3 for no hint and no wrong accusation, 2 for one of the two,
-  1 for a solve.
+- Stars: 3 for no hint, 2 with a hint.
 - **Daily case:** 6 by 6, tier 2, theme rotates by weekday. Never ranked.
   `DailyStore`-style streak on UTC days, as EST and SEEP.
 - **Leaderboards:** `alibi.cottage.time`, `alibi.manor.time`,
@@ -226,16 +225,14 @@ the danger colour and one line says which rule broke, from the solver's
 predicate. ALIBI never compares a placement with the hidden solution. A
 wrong but legal placement shows nothing until it leads to a conflict.
 
-### 7.4 Accusation
+### 7.4 The reveal
 
 When all N people stand and every clue is true, the board is the solution
-(the case is unique). The game asks "Who did it?". The player taps a
-suspect.
-
-- Right: the case closes with confetti and the result card.
-- Wrong: one line from the murder rule ("Cleo is not alone with the
-  victim: Ben is in the Library too."). The run loses a star. The player
-  accuses again.
+(the case is unique), so the killer is already known: the other person in
+the victim's room. The case closes on that move: the stamp lands, the
+victim's room lights, and the result card names the killer and why
+(`AlibiRules.verdict`). There is no accusation step (MZ, 2026-12-07: it
+covered the map and asked for an answer the board already gave).
 
 ## 8. House onboarding checklist
 

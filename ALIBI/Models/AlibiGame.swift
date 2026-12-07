@@ -3,14 +3,15 @@ import GameShell
 import Observation
 
 /// One case in play: where the player put each person, the crossed-out
-/// cells, undo, the clock, hints and the accusation. Rules live in
+/// cells, undo, the clock and hints. Rules live in
 /// `AlibiRules` and `AlibiSolver`; this type only keeps the run.
 @Observable
 final class AlibiGame {
     enum Phase: Equatable {
         case placing
-        /// Every person stands and no rule breaks: name the killer.
-        case accusing
+        /// Every person stands and no rule breaks. The case has one
+        /// answer, so this is it: the killer is the other person in the
+        /// victim's room, and the game shows them.
         case solved
     }
 
@@ -27,15 +28,15 @@ final class AlibiGame {
 
     private(set) var placement: [Int?]
     private(set) var crosses: CellMask = 0
-    var selected: Int?
+    /// The person in hand. A case opens with the first person picked up,
+    /// matching the open case file, so the first tap on the map places them.
+    var selected: Int? = 0
     /// Whose case file is open: the last person picked up, tapped or
     /// named by a hint. Only one file shows at a time.
     var reading = 0
     private(set) var phase: Phase = .placing
     private(set) var hint: Hint?
     private(set) var hintUsed = false
-    private(set) var wrongAccusations = 0
-    private(set) var accusationMessage: String?
     /// Changes on every move, for sound and haptics.
     private(set) var moveToken = 0
     /// The haptic for the last move, by its house name (`docs/haptics.md`).
@@ -79,10 +80,8 @@ final class AlibiGame {
 
     var centiseconds: Int { Int((elapsed() * 100).rounded()) }
 
-    /// 3 with no hint and no wrong accusation; one less for each.
-    var stars: Int {
-        max(1, 3 - (hintUsed ? 1 : 0) - (wrongAccusations > 0 ? 1 : 0))
-    }
+    /// 3 with no hint, 2 with one.
+    var stars: Int { hintUsed ? 2 : 3 }
 
     // MARK: Moves
 
@@ -141,7 +140,11 @@ final class AlibiGame {
         crosses &= ~CellMask.cell(cell)
         if startInstant == nil { startInstant = .now }
         afterMove()
-        haptic.play(conflicts.contains { $0.person == person } ? .warning : .on)
+        if phase == .solved {
+            haptic.play(.success)
+        } else {
+            haptic.play(conflicts.contains { $0.person == person } ? .warning : .on)
+        }
     }
 
     func remove(_ person: Int) {
@@ -182,29 +185,10 @@ final class AlibiGame {
         hint = nil
         moveToken += 1
         if !placement.contains(nil), conflicts.isEmpty {
-            phase = .accusing
-            selected = nil
-        }
-    }
-
-    // MARK: Accusation
-
-    /// True when the suspect is the murderer. A wrong name costs a star
-    /// and sets the line that says why.
-    @discardableResult
-    func accuse(_ suspect: Int) -> Bool {
-        guard phase == .accusing else { return false }
-        if AlibiRules.accused(in: alibi, placement: placement) == suspect {
             endInstant = .now
             phase = .solved
-            accusationMessage = nil
-            haptic.play(.success)
-            return true
+            selected = nil
         }
-        wrongAccusations += 1
-        accusationMessage = AlibiRules.wrongAccusationText(suspect, in: alibi, placement: placement)
-        haptic.play(.error)
-        return false
     }
 
     // MARK: Hints

@@ -16,7 +16,7 @@ Who was where?
 
 ### promotional_text
 
-Someone in the house was murdered. Read every alibi, put each person where they were, then name the killer. Every case has one answer, found by logic alone.
+Someone in the house was murdered. Read every alibi and put each person where they were. Get it right and the killer has nowhere to hide. Every case has one answer, found by logic alone.
 
 ### description
 

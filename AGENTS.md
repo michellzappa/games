@@ -505,7 +505,7 @@ The fourth app, a murder-mystery placement puzzle. `ALIBI/` mirrors
 and progress log is `docs/alibi.md`.
 
 - `AlibiRules` is the one judge of a placement (conflicts, the murder rule,
-  the accusation). `AlibiSolver` is the one source for hints, difficulty
+  the verdict). `AlibiSolver` is the one source for hints, difficulty
   tiers and generator checks. Do not restate a rule or a clue in a view;
   clue text comes from `Clue.text`.
 - Cell sets are `UInt64` masks, so a board is at most 8 by 8.
@@ -535,8 +535,8 @@ and progress log is `docs/alibi.md`.
   Room names sit at a room corner, a little off the floor: top left first,
   then top right, bottom left, bottom right, the first that touches no
   other name. People show as sprites everywhere (`PersonGlyph`); the letter
-  token is only for the plain plan. A person stays in their roster slot
-  until placed, so nobody is shown twice. A person who breaks a rule gets a
+  token is only for the plain plan. A placed person leaves a shadow at 20
+  percent in their roster slot. A person who breaks a rule gets a
   red ground ring instead of a shadow. ALIBI installs `GameLook.alibi`
   (brick, ivy, brass, parchment, pixel buttons); titles use `PixelText`, a
   5 by 7 bitmap font in code.
@@ -562,7 +562,9 @@ and progress log is `docs/alibi.md`.
   from How to play; `AlibiExplainerView` steps through the solver's own
   deductions; `AlibiPlayStyleView`, `AlibiSettingsView`,
   `AlibiLeaderboardView`. The game screen and the tutorial share
-  `AlibiCaseParts.swift` (map, roster, case file, status line, accusation).
+  `AlibiCaseParts.swift` (map, roster, case file, status line).
+  A case opens with the first person in hand (`selected = 0`), matching
+  the open case file, so the first tap on the map places them.
   The case file shows one person's clues (`AlibiGame.reading`); the roster
   is its tab strip. A second tap on a person never removes them: removing
   is Back to roster or a long press.
@@ -578,6 +580,17 @@ and progress log is `docs/alibi.md`.
   `swift scripts/alibi-bake-pixel.swift <id>` to `alibi-<id>-*`, in the
   same slot order as the country house. All skins are free for now; a
   later sale gates the picker, never a case.
+  Each skin's floors and walls are drawn with its mockup
+  (`studio/alibi/mockups`) attached as the style reference: without it
+  Codex drew bright, busy floors that looked nothing like the mockup.
+  `AlibiSkin.chrome` holds the colours drawn in code (trim, doors, glass,
+  plaques, how quiet floors go in play). Sprite slots keep their roles,
+  with two rules: the victim (slot 14) always lies the same way, face up,
+  head at the top, arms out, feet toward the viewer; and slot E is never a
+  stock chef (Codex draws every chef as the same moustached cook). The
+  sprite comes from the name's initial, so names follow the sprite's
+  gender (`AlibiSkin.genders`). Fix one sprite by generating it alone with
+  its sheet attached and pasting it into its cell, then rebake.
   `GameLook.alibi` sets `hasThemes: false`, so Settings hides the theme
   picker and the supporter screens do not offer Dusk.
 - Leaderboards `alibi.cottage.time`, `alibi.manor.time`,

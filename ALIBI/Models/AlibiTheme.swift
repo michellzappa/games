@@ -14,8 +14,9 @@ struct AlibiTheme: Equatable {
 
     let id: String
     let rooms: [RoomKind]
-    /// At least eight names, with different first letters, so every token
-    /// reads by its initial.
+    /// Ten names, A to J, so every token reads by its initial. The initial
+    /// picks the sprite, so each name matches its sprite's gender
+    /// (`AlibiSkin.genders`): a man's name on a man, a woman's on a woman.
     let names: [String]
 
     static let cottage = AlibiTheme(
@@ -28,7 +29,7 @@ struct AlibiTheme: Equatable {
             RoomKind(name: "Pantry", furniture: [.table, .bench, .rug]),
             RoomKind(name: "Porch", furniture: [.bench, .plant, .chair], preposition: "on"),
         ],
-        names: ["Ada", "Bram", "Cleo", "Dev", "Edie", "Finn", "Gwen", "Hal", "Ivy", "Jude"]
+        names: ["Alf", "Bess", "Cal", "Dot", "Elsie", "Finn", "Gus", "Hattie", "Ike", "Jack"]
     )
 
     static let manor = AlibiTheme(
@@ -42,7 +43,7 @@ struct AlibiTheme: Equatable {
             RoomKind(name: "Bedroom", furniture: [.bed, .rug, .chair, .bath]),
             RoomKind(name: "Gallery", furniture: [.bench, .rug, .plant]),
         ],
-        names: ["Agnes", "Basil", "Clara", "Dorian", "Esme", "Felix", "Greta", "Hugo", "Iris", "Jasper"]
+        names: ["Arthur", "Beatrice", "Cedric", "Daphne", "Edith", "Felix", "Gerald", "Harriet", "Ivor", "Jasper"]
     )
 
     static let hotel = AlibiTheme(
@@ -58,7 +59,7 @@ struct AlibiTheme: Equatable {
             RoomKind(name: "Lounge", furniture: [.sofa, .chair, .table, .plant]),
             RoomKind(name: "Terrace", furniture: [.bench, .plant, .chair], preposition: "on"),
         ],
-        names: ["Alma", "Boris", "Celine", "Dmitri", "Elsa", "Frank", "Gloria", "Henri", "Ines", "Jules"]
+        names: ["Anton", "Bianca", "Claude", "Delphine", "Eva", "Frank", "Gustav", "Hedda", "Igor", "Jules"]
     )
 
     static let all: [AlibiTheme] = [.cottage, .manor, .hotel]

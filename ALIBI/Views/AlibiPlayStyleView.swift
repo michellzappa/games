@@ -2,7 +2,7 @@ import GameShell
 import SwiftUI
 
 /// Your record: per pack, cases solved and three-star cases; then hints,
-/// wrong accusations and the daily streak, and one line of advice.
+/// the daily streak, and one line of advice.
 struct AlibiPlayStyleView: View {
     @Environment(\.dismiss) private var dismiss
     private let progress = AlibiProgress.shared
@@ -33,8 +33,8 @@ struct AlibiPlayStyleView: View {
                         metric("Solved with a hint", "\(progress.hinted)")
                     }
                     HStack(spacing: 12) {
-                        metric("Wrong accusations", "\(progress.wrongAccusations)")
                         metric("Best daily streak", "\(progress.dailyBestStreak)")
+                        metric("Current daily streak", "\(progress.dailyStreak)")
                     }
                     TutorialText.paragraph(advice)
                 }
@@ -52,9 +52,6 @@ struct AlibiPlayStyleView: View {
     private var advice: String {
         let solved = progress.solved
         if solved == 0 { return "Solve a few cases and this screen starts to say something." }
-        if progress.wrongAccusations * 3 > solved {
-            return "You often name the wrong person. The murderer is the only other person in the victim's room: look there before you choose."
-        }
         if progress.hinted * 2 > solved {
             return "You lean on hints. Before you ask, find someone with one clue about a room or a piece of furniture, and cross off every cell where it is false."
         }

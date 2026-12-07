@@ -52,7 +52,7 @@ struct AlibiTutorialView: View {
         Group {
             TutorialText.heading("Who was where?", "Someone in this house was murdered. Everyone else was somewhere on the plan when it happened.")
             board(.solved(demo))
-            TutorialText.paragraph("Each person has a few clues. Put every person on the plan so that all their clues are true. Then name the killer.")
+            TutorialText.paragraph("Each person has a few clues. Put every person on the plan so that all their clues are true. The last one in place gives the killer away.")
         }
     }
 
@@ -83,7 +83,7 @@ struct AlibiTutorialView: View {
         Group {
             TutorialText.heading("The murder", "\(demo.names[demo.victim]) lies where they fell.")
             board(.solved(demo, highlight: demo.floor.roomMasks[demo.floor.rooms[demo.solution[demo.victim]]]))
-            TutorialText.paragraph("The victim was alone with the murderer, so their room holds exactly two people. When everyone is placed, you name the other person in that room. Here it is \(demo.names[demo.murderer]).")
+            TutorialText.paragraph("The victim was alone with the murderer, so their room holds exactly two people. When everyone is placed and no rule breaks, the case closes and the other person in that room is the killer. Here it is \(demo.names[demo.murderer]).")
             TutorialText.paragraph("A red ring under someone means they break a rule where they stand. Crosses are your own notes: tap an empty cell to cross it out.")
         }
     }
@@ -105,13 +105,13 @@ struct AlibiTutorialView: View {
             switch practice.phase {
             case .placing:
                 AlibiStatusLine(game: practice)
-            case .accusing:
-                AlibiAccusePanel(game: practice)
             case .solved:
                 VStack(alignment: .leading, spacing: 4) {
                     Text("\(practice.alibi.names[practice.alibi.murderer]) did it.")
                         .font(.system(.headline, design: .monospaced))
                         .foregroundStyle(GameAccent.second.color)
+                    Text(AlibiRules.verdict(in: practice.alibi))
+                        .font(.subheadline)
                     Text("That is the whole game. Tap Play to open your first house.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)

@@ -190,6 +190,11 @@ struct AlibiScene {
         crosses = game.crosses
         hintCell = game.hint?.showsCell == true ? game.hint?.cell : nil
         quiet = game.phase != .solved
+        // Once everyone stands, the victim's room lights up: the murder
+        // rule reads the killer from it.
+        if game.phase != .placing {
+            highlight = alibi.floor.roomMasks[alibi.floor.rooms[alibi.solution[alibi.victim]]]
+        }
     }
 
     func figure(at cell: Int) -> Figure? { figures.first { $0.cell == cell } }

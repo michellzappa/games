@@ -138,7 +138,7 @@ struct AlibiTitleView: View {
                     lying: index == 0
                 )
             }
-            return AlibiScene(floor: floor, figures: figures)
+            return AlibiScene(floor: floor, figures: figures, grid: false)
         }
         return nil
     }

@@ -157,8 +157,12 @@ struct AlibiScene {
     /// Quiet floors while a case is in play.
     var quiet = false
     var labels = true
+    /// Faint lines between cells, so rows and columns read at a glance.
+    /// Off on the title screen, which is a picture, not a case.
+    var grid = true
 
-    init(floor: Floor, figures: [Figure] = [], crosses: CellMask = 0, hintCell: Int? = nil, highlight: CellMask = 0, quiet: Bool = false, labels: Bool = true) {
+    init(floor: Floor, figures: [Figure] = [], crosses: CellMask = 0, hintCell: Int? = nil, highlight: CellMask = 0, quiet: Bool = false, labels: Bool = true, grid: Bool = true) {
+        self.grid = grid
         self.floor = floor
         self.highlight = highlight
         self.figures = figures
@@ -216,6 +220,7 @@ struct AlibiPixelBoardView: View {
     var onLongPress: ((Int) -> Void)?
     /// The case in play, for VoiceOver's cell by cell reading.
     var game: AlibiGame?
+    @AppStorage("alibiGrid") private var showGrid = true
 
     init(scene: AlibiScene, onTap: ((Int) -> Void)? = nil, onLongPress: ((Int) -> Void)? = nil) {
         self.scene = scene
@@ -307,6 +312,19 @@ struct AlibiPixelBoardView: View {
                 layer.fill(Path(rect(X(c), Y(c), cell, cell)),
                            with: .tiledImage(image(tile), origin: .zero, sourceRect: CGRect(x: 0, y: 0, width: 1, height: 1), scale: pixel))
             }
+        }
+
+        // The grid: one art pixel of ink between cells, on the floor and
+        // under walls and sprites, so it reads as tile seams, not a cage.
+        if scene.grid && showGrid {
+            var lines = Path()
+            let w = max(1, pixel * 0.75) / u
+            for i in 1..<n {
+                let t = CGFloat(i) * cell
+                lines.addRect(rect(side + t - w / 2, back, w, CGFloat(n) * cell))
+                lines.addRect(rect(side, back + t - w / 2, CGFloat(n) * cell, w))
+            }
+            g.fill(lines, with: .color(AlibiInk.color.opacity(0.22)))
         }
 
         // A wall face: shared cap, the room's paper, shared skirting, each

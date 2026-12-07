@@ -59,11 +59,13 @@ public struct ESTCommunityStats: Decodable, Sendable {
         public let gamesStarted: Int?
         public let gamesCompleted: Int?
         public let setsFound: Int?
+        /// This game's totals for the week, in the Worker's order.
+        public let totals: [CountedItem]
 
         public var id: String { period }
 
         public enum CodingKeys: String, CodingKey {
-            case period, count
+            case period, count, totals
             case inProgress = "in_progress"
             case gamesStarted = "games_started"
             case gamesCompleted = "games_completed"
@@ -82,6 +84,8 @@ public struct ESTCommunityStats: Decodable, Sendable {
                 Int.self, forKey: .gamesCompleted)
             setsFound = try container.decodeIfPresent(
                 Int.self, forKey: .setsFound)
+            totals = try container.decodeIfPresent(
+                [CountedItem].self, forKey: .totals) ?? []
         }
     }
 
@@ -133,12 +137,14 @@ public struct ESTCommunityStats: Decodable, Sendable {
         public let reportingDevices: Int?
         public let activity: Activity
         public let modes: [AdoptionItem]
+        /// This game's totals for the week, in the Worker's order.
+        public let totals: [CountedItem]
 
         public enum CodingKeys: String, CodingKey {
             case period
             case inProgress = "in_progress"
             case reportingDevices = "reporting_devices"
-            case activity, modes
+            case activity, modes, totals
         }
 
         public init(from decoder: Decoder) throws {
@@ -153,6 +159,8 @@ public struct ESTCommunityStats: Decodable, Sendable {
                 ?? Activity(gamesStarted: nil, gamesCompleted: nil, setsFound: nil)
             modes = try container.decodeIfPresent(
                 [AdoptionItem].self, forKey: .modes) ?? []
+            totals = try container.decodeIfPresent(
+                [CountedItem].self, forKey: .totals) ?? []
         }
     }
 
@@ -237,6 +245,24 @@ public enum ESTTelemetry {
             defaults.set(true, forKey: enabledKey)
         }
         defaults.set(consentVersion, forKey: consentVersionKey)
+    }
+
+    /// True in a simulator, under XCTest, and in a screenshot run. CI launches
+    /// the app in a simulator for every test run, and each launch used to send
+    /// a batch as a new device. Nothing is sent from such a run, whatever the
+    /// setting says. Community stats are still fetched.
+    public static var isAutomatedRun: Bool {
+        #if targetEnvironment(simulator)
+        return true
+        #else
+        let process = ProcessInfo.processInfo
+        if process.environment["XCTestConfigurationFilePath"] != nil
+            || process.environment["XCTestBundlePath"] != nil
+            || process.environment["CI"] != nil {
+            return true
+        }
+        return process.arguments.contains { $0.hasSuffix("ScreenshotMode") }
+        #endif
     }
 
     public static func setEnabled(_ enabled: Bool) {
@@ -386,8 +412,10 @@ public enum ESTTelemetry {
     public static func makeBatch(period: String = currentPeriod()) -> ESTTelemetryBatch {
         let state = currentActivity(for: period)
         let defaults = UserDefaults.standard
-        let activity = state.counts
-            .filter { Event(rawValue: $0.key) != nil && $0.value > 0 }
+        // Every game records its own keys through `record(key:)`. The Worker
+        // whitelists keys per product, so no client-side filter by EST's enum:
+        // that filter dropped ALIBI's `cases_solved` and `wrong_accusations`.
+        let activity = state.counts.filter { $0.value > 0 }
 
         return ESTTelemetryBatch(
             schema: schemaVersion,
@@ -538,20 +566,52 @@ public final class TelemetryCoordinator {
     public static let shared = TelemetryCoordinator()
 
     private var task: Task<Void, Never>?
+    private var backgroundObserver: NSObjectProtocol?
 
+    /// Counts the launch and sends the week's record. Every game calls this
+    /// once at launch; a game must not record its own launch key as well.
     public func start() {
-        guard task == nil else { return }
+        guard task == nil, !ESTTelemetry.isAutomatedRun else { return }
         ESTTelemetry.prepareCurrentPeriod()
         ESTTelemetry.record(.launch)
         task = Task { [weak self] in
             guard let self else { return }
             await run()
         }
+        // The weekly record is sent once at launch. Without a refresh, play
+        // after launch reached the Worker only if the game flushed by itself.
+        // Leaving the app refreshes it for every game.
+        backgroundObserver = NotificationCenter.default.addObserver(
+            forName: UIApplication.didEnterBackgroundNotification,
+            object: nil,
+            queue: .main
+        ) { _ in
+            Task { @MainActor in
+                await TelemetryCoordinator.shared.flushInBackground()
+            }
+        }
     }
 
     public func stop() {
         task?.cancel()
         task = nil
+        if let backgroundObserver {
+            NotificationCenter.default.removeObserver(backgroundObserver)
+        }
+        backgroundObserver = nil
+    }
+
+    private func flushInBackground() async {
+        let application = UIApplication.shared
+        var identifier = UIBackgroundTaskIdentifier.invalid
+        identifier = application.beginBackgroundTask(withName: "telemetry") {
+            application.endBackgroundTask(identifier)
+            identifier = .invalid
+        }
+        await flushCurrentPeriod()
+        if identifier != .invalid {
+            application.endBackgroundTask(identifier)
+        }
     }
 
     public func preview() async -> ESTTelemetryBatch {
@@ -562,7 +622,7 @@ public final class TelemetryCoordinator {
     /// Worker upserts by the week-scoped dedupe key, so this never creates a
     /// second install identity or a per-game row.
     public func flushCurrentPeriod() async {
-        guard ESTTelemetry.enabled else { return }
+        guard ESTTelemetry.enabled, !ESTTelemetry.isAutomatedRun else { return }
 
         if let pending = ESTTelemetry.loadPendingBatch() {
             guard await send(pending) else { return }
@@ -624,6 +684,7 @@ public final class TelemetryCoordinator {
 
     private func send(_ batch: ESTTelemetryBatch) async -> Bool {
         guard ESTTelemetry.enabled,
+              !ESTTelemetry.isAutomatedRun,
               let endpoint = ESTTelemetry.endpoint,
               let body = try? JSONEncoder().encode(batch)
         else { return false }

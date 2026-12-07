@@ -89,7 +89,6 @@ struct RootView: View {
         }
         .onAppear {
             ESTTelemetry.migrateConsentIfNeeded()
-            DIGEvent.launch.record()
             updateGameCenterAccessPoint()
             updateIdleTimer()
             if !isScreenshotMode {

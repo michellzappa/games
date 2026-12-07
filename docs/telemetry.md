@@ -4,12 +4,12 @@ EST is local-first. **Share anonymous diagnostics** is enabled by default for
 new installs and can be disabled in Settings. Existing installs keep their
 current choice. The first-party target uses its dedicated EST Worker; forks
 can replace the endpoint or leave diagnostics disabled. Disabling diagnostics
-also hides the in-app Community Pulse aggregate stats.
+also hides the in-app Community screen.
 
 ## What is sent
 
-One aggregate record per ISO week, refreshed after a completed game when
-needed:
+One aggregate record per ISO week, sent at launch and refreshed when the
+player leaves the app (and after a completed game where a game asks for it):
 
 - app version, app build, iOS major version, and coarse device family;
 - counts for launches, games started and completed, sets found, mode starts
@@ -36,11 +36,21 @@ The client contract is [open in the source](../EST/Models/Telemetry.swift).
 For development or self-hosting, set the `ESTTelemetryEndpoint` Info.plist
 build setting or override the `estTelemetryEndpoint` UserDefaults key.
 
-## Community Pulse
+## Simulators, tests and CI send nothing
 
-The app's Settings screen can read a public aggregate from the same service.
-It shows recent active-device counts, games started and completed, sets found,
-and mode adoption. During testing, values are visible once one device reports
+`ESTTelemetry.isAutomatedRun` is true in a simulator, under XCTest, and in a
+screenshot run (a launch argument that ends in `ScreenshotMode`). The
+coordinator does not start and sends nothing in such a run, whatever the
+setting says. CI runs the unit tests in a simulator, and before this gate
+each CI run reported itself as a new device (build number = CI run number).
+
+## Community
+
+Settings > Community (its own row above Support, in every game) reads a
+public aggregate from the same service, for that game only
+(`/v1/community?product=<slug>`). It charts devices and games started per
+week for the last twelve weeks, then lists the latest week's totals (each
+game's own, from the Worker's `totals` list) and, for EST, mode adoption. During testing, values are visible once one device reports
 for the period. It does not expose app versions, builds, device families,
 cohorts, or raw batches, so a separate web page is not required for the in-app
 view. The endpoint is intentionally unauthenticated because the client cannot

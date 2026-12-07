@@ -13,11 +13,12 @@ public struct SettingsAbout {
 
 /// The settings Form every game shares. It owns the universal sections:
 /// appearance, colors, accessibility, sound and touch, feedback, privacy,
-/// support, about, and the version footer. A game adds its own sections in
-/// three slots: `look` after Appearance (EST: card fill), `game` after
-/// Feedback (EST: game options, data), and `afterPrivacy` (EST: Community
-/// Pulse). Settings is a Form and keeps native rows; the game button style
-/// is for game screens.
+/// community, support, about, and the version footer. A game adds its own
+/// sections in three slots: `look` after Appearance (EST: card fill), `game`
+/// after Feedback (EST: game options, data), and `afterPrivacy`. Community
+/// is the shell's own row: every game gets it, with its own numbers.
+/// Settings is a Form and keeps native rows; the game button style is for
+/// game screens.
 public struct SettingsView<Look: View, Game: View, AfterPrivacy: View>: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(SupportStore.self) private var supportStore
@@ -75,6 +76,7 @@ public struct SettingsView<Look: View, Game: View, AfterPrivacy: View>: View {
                 game
                 privacySection
                 afterPrivacy
+                communitySection
                 supportSection
                 aboutSection
 
@@ -209,6 +211,20 @@ public struct SettingsView<Look: View, Game: View, AfterPrivacy: View>: View {
                     Label("Preview this week's batch", systemImage: "doc.text.magnifyingglass")
                 }
                 .disabled(!telemetryEnabled)
+            }
+        }
+    }
+
+    /// Hidden while diagnostics are off, as PRIVACY.md promises.
+    @ViewBuilder
+    private var communitySection: some View {
+        if telemetryEnabled {
+            Section {
+                NavigationLink {
+                    CommunityView()
+                } label: {
+                    Label("Community", systemImage: "chart.bar")
+                }
             }
         }
     }

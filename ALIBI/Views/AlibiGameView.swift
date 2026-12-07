@@ -41,6 +41,8 @@ private struct AlibiPlayView: View {
 
     @State private var showExitConfirm = false
     @State private var recorded = false
+    /// The end card waits a beat after the solve, so the stamp lands first.
+    @State private var showEndCard = false
     @State private var newBest = false
     @State private var noHint = false
     @State private var showRules = false
@@ -76,13 +78,16 @@ private struct AlibiPlayView: View {
         }
         .overlay {
             if game.phase == .accusing { accuseCard }
-            if game.phase == .solved { endCard }
+            if game.phase == .solved && showEndCard { endCard }
         }
         .sensoryFeedback(.selection, trigger: FeedbackTrigger(value: game.moveToken, enabled: hapticsEnabled))
         .onChange(of: game.phase) { _, phase in
             guard phase == .solved, !recorded else { return }
             recorded = true
-            GameAudio.shared.play(.completion)
+            Task {
+                try? await Task.sleep(for: .seconds(1.3))
+                withAnimation(.easeOut(duration: 0.25)) { showEndCard = true }
+            }
             newBest = AlibiProgress.shared.record(
                 level: game.level, centiseconds: game.centiseconds, stars: game.stars,
                 hintUsed: game.hintUsed, wrongAccusations: game.wrongAccusations

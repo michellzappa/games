@@ -11,10 +11,15 @@ struct AlibiMap: View {
     var pixel = true
 
     var body: some View {
-        if pixel && AlibiPixelArt.shared.isAvailable {
-            AlibiPixelBoardView(game: game)
-        } else {
-            AlibiBoardView(game: game)
+        Group {
+            if pixel && AlibiPixelArt.shared.isAvailable {
+                AlibiPixelBoardView(game: game)
+            } else {
+                AlibiBoardView(game: game)
+            }
+        }
+        .overlay {
+            if game.phase == .solved { AlibiCaseClosedStamp() }
         }
     }
 
@@ -215,5 +220,37 @@ extension View {
             .background(Rectangle().fill(Appearance.shared.gameBackground))
             .overlay(Rectangle().strokeBorder(AlibiInk.color, lineWidth: 3))
             .background(Rectangle().fill(AlibiInk.color).offset(x: 5, y: 5))
+    }
+}
+
+/// The one solved moment, in a case and in the tutorial: a rubber stamp
+/// that slams onto the map. The map also lights the victim's room from the
+/// moment everyone stands (`AlibiScene(game:)`), so the stamp lands on the
+/// room that named the killer.
+struct AlibiCaseClosedStamp: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var landed = false
+
+    var body: some View {
+        GeometryReader { proxy in
+            let pixel = max(2, (proxy.size.width * 0.62 / 66).rounded(.down))
+            PixelText(text: "Case closed", pixel: pixel, color: Color(red: 0.97, green: 0.93, blue: 0.84))
+                .padding(.horizontal, pixel * 3)
+                .padding(.vertical, pixel * 2.5)
+                .background(GameAccent.first.color)
+                .overlay(Rectangle().strokeBorder(AlibiInk.color, lineWidth: pixel))
+                .background(AlibiInk.color.offset(x: pixel * 1.5, y: pixel * 1.5))
+                .rotationEffect(.degrees(-7))
+                .scaleEffect(landed || reduceMotion ? 1 : 2.4)
+                .opacity(landed || reduceMotion ? 1 : 0)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .allowsHitTesting(false)
+        .sensoryFeedback(.success, trigger: landed)
+        .onAppear {
+            withAnimation(.spring(response: 0.28, dampingFraction: 0.55).delay(0.15)) { landed = true }
+        }
+        .accessibilityElement()
+        .accessibilityLabel("Case closed")
     }
 }

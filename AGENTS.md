@@ -544,6 +544,12 @@ and progress log is `docs/alibi.md`.
   A grid (a dark and a light line, 1.5 art pixels each, between cells) sits on the floor,
   under walls and sprites, in cases, the tutorial and the explainer; never
   on the title screen. Settings turns it off (`alibiGrid`).
+  The solved moment is one view, `AlibiCaseClosedStamp`, drawn by
+  `AlibiMap` in a case and in the tutorial: a red pixel stamp that lands
+  on the map with a success haptic. From the moment everyone stands, the
+  map lights the victim's room. The game's end card waits 1.3 s so the
+  stamp is seen first; the tutorial adds confetti and a line pointing to
+  Play.
 - ALIBI's shell mirrors DIG: `AlibiTutorialView` (five steps, the last a
   4 by 4 practice case the learner closes) opens on the first launch and
   from How to play; `AlibiExplainerView` steps through the solver's own

@@ -94,6 +94,11 @@ struct AlibiTutorialView: View {
             AlibiMap(game: practice)
                 .frame(width: Self.boardWidth, height: AlibiMap.height(width: Self.boardWidth, size: practice.alibi.size, pixel: true))
                 .frame(maxWidth: .infinity)
+                .overlay {
+                    if practice.phase == .solved {
+                        ConfettiView().allowsHitTesting(false).transition(.opacity)
+                    }
+                }
             AlibiRoster(game: practice, width: Self.boardWidth, maxSide: 52)
             switch practice.phase {
             case .placing:
@@ -101,9 +106,14 @@ struct AlibiTutorialView: View {
             case .accusing:
                 AlibiAccusePanel(game: practice)
             case .solved:
-                Text("Case closed. \(practice.alibi.names[practice.alibi.murderer]) did it.")
-                    .font(.system(.headline, design: .monospaced))
-                    .foregroundStyle(GameAccent.second.color)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("\(practice.alibi.names[practice.alibi.murderer]) did it.")
+                        .font(.system(.headline, design: .monospaced))
+                        .foregroundStyle(GameAccent.second.color)
+                    Text("That is the whole game. Tap Play to open your first house.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
             }
             AlibiClueGrid(game: practice)
             Button("New case") {

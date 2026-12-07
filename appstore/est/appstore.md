@@ -55,17 +55,9 @@ trio,shapes,symbols,matching,brain,teaser,logic,math,deduction,duel,party,two pl
 
 ### release_notes
 
-New Daily deal: the same 81-card shuffle for everyone, every day. Your best time for the day and your streak are kept on your device.
+Settings has a new Community page. It shows how many people played EST each week and how many games they started.
 
-Quick 27 lets you choose which trait the deck holds: number, color, shape, or fill.
-
-Leaderboard fixes. Checking Control Center, opening a menu, or tapping a dialog no longer takes a run off the leaderboard; only leaving the app does. A small mark beside the timer shows when a run won't count. Leaderboards now open from the top bar, and the Game Center button no longer covers the screen.
-
-A second hint tap shows a second card of the same set.
-
-At the end of a run you see your fastest and slowest set and the trait you missed most. Stats adds your fastest set and your longest run without a miss. The Is this a set? drill now practices the trait you miss most.
-
-Playing on two devices in the same room is more reliable. Joining a table works on the first try more often, and the screen stays on during the game. If a phone drops out for a moment, it has 15 seconds to reconnect, and play picks up where it stopped. Hosting and joining now share one page: pick a table from the list, or tap Host a table under it.
+Haptics now follow your iPhone's own setting, so the switch in Settings is gone. Deselecting a card gives a light tap, and the deal no longer buzzes.
 
 ### support_url
 

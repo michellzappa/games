@@ -27,6 +27,9 @@ final class AlibiGame {
     private(set) var placement: [Int?]
     private(set) var crosses: CellMask = 0
     var selected: Int?
+    /// Whose case file is open: the last person picked up, tapped or
+    /// named by a hint. Only one file shows at a time.
+    var reading = 0
     private(set) var phase: Phase = .placing
     private(set) var hint: Hint?
     private(set) var hintUsed = false
@@ -86,14 +89,14 @@ final class AlibiGame {
     func tap(_ cell: Int) {
         guard phase == .placing else { return }
         if let person = selected {
-            if placement[person] == cell {
-                remove(person)
-            } else {
-                place(person, at: cell)
-            }
+            // Tapping where the person already stands puts them down
+            // again. Taking someone off the map is its own action
+            // (`remove`: Back to roster, or a long press).
+            if placement[person] != cell { place(person, at: cell) }
             selected = nil
         } else if let person = occupant(of: cell) {
             selected = person
+            reading = person
         } else {
             record()
             crosses ^= .cell(cell)
@@ -114,6 +117,7 @@ final class AlibiGame {
     }
 
     func select(_ person: Int) {
+        reading = person
         guard phase == .placing else { return }
         selected = selected == person ? nil : person
     }
@@ -132,6 +136,7 @@ final class AlibiGame {
         guard phase == .placing, placement[person] != nil else { return }
         record()
         placement[person] = nil
+        if selected == person { selected = nil }
         afterMove()
     }
 
@@ -197,6 +202,7 @@ final class AlibiGame {
         }
         guard let next = nextHint() else { return false }
         hint = next
+        reading = next.person
         hintUsed = true
         return true
     }

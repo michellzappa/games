@@ -105,6 +105,25 @@ final class AlibiTests: XCTestCase {
         XCTAssertTrue(demo.allClues.contains { demo.floor.mask(for: $0.clue) != nil })
     }
 
+    /// A second tap on a placed person puts them down; only remove takes
+    /// them off. Picking someone opens their case file.
+    func testSecondTapNeverRemoves() {
+        let level = AlibiLevel.pack(.cottage, index: 0)
+        let game = AlibiGame(level: level, alibi: level.makeCase())
+        let cell = (0..<game.alibi.size * game.alibi.size).first { game.alibi.floor.furniture[$0]?.blocks != true }!
+        game.select(2)
+        XCTAssertEqual(game.reading, 2)
+        game.tap(cell)
+        XCTAssertEqual(game.placement[2], cell)
+        game.tap(cell)
+        XCTAssertEqual(game.selected, 2)
+        game.tap(cell)
+        XCTAssertEqual(game.placement[2], cell)
+        XCTAssertNil(game.selected)
+        game.remove(2)
+        XCTAssertNil(game.placement[2])
+    }
+
     func testHintsSolveACase() {
         let level = AlibiLevel.pack(.manor, index: 0)
         let game = AlibiGame(level: level, alibi: level.makeCase())

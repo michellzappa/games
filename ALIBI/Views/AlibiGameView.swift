@@ -162,10 +162,12 @@ private struct AlibiPlayView: View {
     private func sidePanel(width: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             AlibiRoster(game: game, width: width, pixel: showsPixel)
-            AlibiStatusLine(game: game, noHint: noHint)
             ScrollView {
-                AlibiClueGrid(game: game, pixel: showsPixel)
-                    .padding(.bottom, 8)
+                VStack(alignment: .leading, spacing: 8) {
+                    AlibiCaseFile(game: game, pixel: showsPixel)
+                    AlibiStatusLine(game: game, noHint: noHint)
+                }
+                .padding(.bottom, 8)
             }
         }
         .frame(maxWidth: .infinity)

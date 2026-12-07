@@ -44,7 +44,7 @@ private struct AlibiPlayView: View {
     @State private var newBest = false
     @State private var noHint = false
     @State private var showRules = false
-    @AppStorage("alibiHasSeenRules") private var hasSeenRules = false
+    @State private var countedHint = false
     @AppStorage("hapticsEnabled") private var hapticsEnabled = true
     @AppStorage("alibiPixelBoard") private var pixelBoard = true
 
@@ -67,7 +67,7 @@ private struct AlibiPlayView: View {
                     // crowded case file below can never shrink it; the
                     // roster and the clues share what is left.
                     board
-                        .frame(width: proxy.size.width, height: boardHeight(width: proxy.size.width))
+                        .frame(width: proxy.size.width, height: AlibiMap.height(width: proxy.size.width, size: alibi.floor.size, pixel: showsPixel))
                     sidePanel(width: proxy.size.width - 24)
                         .padding(.horizontal, 12)
                 }
@@ -83,32 +83,32 @@ private struct AlibiPlayView: View {
             guard phase == .solved, !recorded else { return }
             recorded = true
             GameAudio.shared.play(.completion)
-            newBest = AlibiProgress.shared.record(level: game.level, centiseconds: game.centiseconds, stars: game.stars)
-        }
-        .sheet(isPresented: $showRules) {
-            AlibiRulesView(alibi: alibi) {
-                hasSeenRules = true
-                showRules = false
+            newBest = AlibiProgress.shared.record(
+                level: game.level, centiseconds: game.centiseconds, stars: game.stars,
+                hintUsed: game.hintUsed, wrongAccusations: game.wrongAccusations
+            )
+            AlibiEvent.gameCompleted.record()
+            AlibiEvent.caseSolved.record()
+            if case .pack(let pack, _) = game.level.kind, let score = AlibiLeaderboard.score(for: pack) {
+                _ = GameCenterManager.shared.submit(score)
             }
         }
-        .onAppear {
-            if !hasSeenRules { showRules = true }
+        .onChange(of: game.hintUsed) { _, used in
+            guard used, !countedHint else { return }
+            countedHint = true
+            AlibiEvent.hintUsed.record()
         }
+        .sheet(isPresented: $showRules) {
+            AlibiRulesView(alibi: alibi) { showRules = false }
+        }
+        .onAppear { AlibiEvent.gameStarted.record() }
         .confirmationDialog("Leave this case?", isPresented: $showExitConfirm, titleVisibility: .visible) {
             Button("Leave", role: .destructive, action: onExit)
             Button("Keep playing", role: .cancel) {}
         }
     }
 
-    /// The pixel board when its art is in the bundle and the player has not
-    /// switched to the plain plan.
-    @ViewBuilder private var board: some View {
-        if pixelBoard && AlibiPixelArt.shared.isAvailable {
-            AlibiPixelBoardView(game: game)
-        } else {
-            AlibiBoardView(game: game)
-        }
-    }
+    private var board: some View { AlibiMap(game: game, pixel: showsPixel) }
 
     // MARK: Chrome
 
@@ -154,135 +154,16 @@ private struct AlibiPlayView: View {
 
     private var showsPixel: Bool { pixelBoard && AlibiPixelArt.shared.isAvailable }
 
-    /// The pixel board's height for a width; the plain plan is square.
-    private func boardHeight(width: CGFloat) -> CGFloat {
-        pixelBoard && AlibiPixelArt.shared.isAvailable
-            ? width * AlibiPixelBoardView.aspect(size: alibi.floor.size)
-            : width
-    }
-
     private func sidePanel(width: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            roster(width: width)
-            statusLine
+            AlibiRoster(game: game, width: width, pixel: showsPixel)
+            AlibiStatusLine(game: game, noHint: noHint)
             ScrollView {
-                LazyVGrid(
-                    columns: [GridItem(.flexible(), spacing: 8, alignment: .top), GridItem(.flexible(), spacing: 8, alignment: .top)],
-                    alignment: .leading,
-                    spacing: 8
-                ) {
-                    ForEach(0..<alibi.people, id: \.self) { person in
-                        clueCard(person)
-                    }
-                }
-                .padding(.bottom, 8)
+                AlibiClueGrid(game: game, pixel: showsPixel)
+                    .padding(.bottom, 8)
             }
         }
         .frame(maxWidth: .infinity)
-    }
-
-    /// One slot per person. A person waits in their slot until they go on
-    /// the map; then the slot is empty, so nobody is ever shown twice.
-    /// Every slot is the same square, sized so the whole roster fits one row.
-    private func roster(width: CGFloat) -> some View {
-        let spacing: CGFloat = 6
-        let count = CGFloat(alibi.people)
-        let side = max(28, min(60, ((width - spacing * (count - 1)) / count).rounded(.down)))
-        return HStack(spacing: spacing) {
-            ForEach(0..<alibi.people, id: \.self) { person in
-                rosterSlot(person, side: side)
-            }
-        }
-        .frame(maxWidth: .infinity)
-    }
-
-    private func rosterSlot(_ person: Int, side: CGFloat) -> some View {
-        let waiting = game.placement[person] == nil
-        let selected = waiting && game.selected == person
-        let hinted = game.hint?.person == person
-        return Button {
-            game.select(person)
-        } label: {
-            ZStack {
-                Rectangle()
-                    .fill(selected ? GameAccent.third.color.opacity(0.45) : Color.primary.opacity(waiting ? 0.06 : 0.02))
-                Rectangle()
-                    .strokeBorder(
-                        hinted ? GameAccent.third.color : AlibiInk.color.opacity(waiting ? 0.9 : 0.2),
-                        style: StrokeStyle(lineWidth: hinted || selected ? 2.5 : 1.5, dash: waiting ? [] : [3, 3])
-                    )
-                if waiting {
-                    PersonGlyph(alibi: alibi, person: person, size: side * 0.84, pixel: showsPixel)
-                        .offset(y: selected ? -4 : 0)
-                }
-            }
-            .frame(width: side, height: side)
-        }
-        .buttonStyle(.plain)
-        .disabled(!waiting || game.phase != .placing)
-        .accessibilityLabel(waiting ? alibi.names[person] : "\(alibi.names[person]), on the map")
-        .accessibilityAddTraits(selected ? .isSelected : [])
-    }
-
-    /// The hint, a broken rule, or how to play, in that order.
-    private var statusLine: some View {
-        let text: String
-        var color: Color = .secondary
-        if let hint = game.hint {
-            text = hint.showsCell ? hint.text : hint.text + " Tap the bulb again to see where."
-            color = .primary
-        } else if let conflict = game.conflictText {
-            text = conflict
-            color = GameAccent.danger.color
-        } else if noHint {
-            text = "No hint left to give."
-        } else if let person = game.selected {
-            text = "Tap a cell to put \(alibi.names[person]) there."
-        } else {
-            text = "Pick someone from the roster, then a cell. Tap an empty cell to cross it out. Hold a cell to clear it."
-        }
-        return Text(text)
-            .font(.footnote)
-            .foregroundStyle(color)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .fixedSize(horizontal: false, vertical: true)
-    }
-
-    /// A person's page of the case file: their sprite and name, then
-    /// their clues. Tap it to pick the person up.
-    private func clueCard(_ person: Int) -> some View {
-        let selected = game.selected == person
-        return VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 6) {
-                PersonGlyph(alibi: alibi, person: person, size: 26, pixel: showsPixel)
-                Text(alibi.names[person])
-                    .font(.system(.subheadline, design: .monospaced, weight: .bold))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-                if person == alibi.victim {
-                    Text("VICTIM")
-                        .font(.system(.caption2, design: .monospaced, weight: .bold))
-                        .foregroundStyle(GameAccent.danger.color)
-                }
-                Spacer(minLength: 0)
-            }
-            ForEach(Array(alibi.clues[person].enumerated()), id: \.offset) { _, clue in
-                Text(alibi.text(clue, of: person))
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .padding(8)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Rectangle().fill(Color.primary.opacity(selected ? 0.1 : 0.04)))
-        .overlay(
-            Rectangle().strokeBorder(selected ? GameAccent.third.color : AlibiInk.color.opacity(0.25), lineWidth: selected ? 2.5 : 1)
-        )
-        .contentShape(Rectangle())
-        .onTapGesture { game.select(person) }
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
     }
 
     // MARK: Accusation and end
@@ -292,35 +173,12 @@ private struct AlibiPlayView: View {
             Color.black.opacity(0.3).ignoresSafeArea()
             VStack(spacing: 16) {
                 Text("Who did it?")
-                    .font(.system(size: 30, weight: .black, design: .rounded))
-                Text("The murderer is the only other person in \(alibi.names[alibi.victim])'s room.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 120))], spacing: 10) {
-                    ForEach((0..<alibi.people).filter { $0 != alibi.victim }, id: \.self) { suspect in
-                        Button {
-                            if game.accuse(suspect) {
-                                GameAudio.shared.play(.completion)
-                            } else {
-                                GameAudio.shared.play(.mismatch)
-                            }
-                        } label: {
-                            Text(alibi.names[suspect])
-                        }
-                        .buttonStyle(.game(.secondary, tint: .second, size: .compact))
-                    }
-                }
-                if let message = game.accusationMessage {
-                    Text(message)
-                        .font(.footnote)
-                        .foregroundStyle(GameAccent.danger.color)
-                        .multilineTextAlignment(.center)
-                }
+                    .font(.system(size: 30, weight: .black, design: .monospaced))
+                AlibiAccusePanel(game: game, pixel: showsPixel) { AlibiEvent.wrongAccusation.record() }
             }
             .padding(24)
             .frame(maxWidth: 380)
-            .glassPanel(cornerRadius: 24)
+            .alibiPanel()
             .padding(24)
         }
         .transition(.opacity)
@@ -337,11 +195,11 @@ private struct AlibiPlayView: View {
             ConfettiView().ignoresSafeArea()
             VStack(spacing: 16) {
                 Text(newBest ? "New best" : "Case closed")
-                    .font(.system(size: 32, weight: .black, design: .rounded))
+                    .font(.system(size: 32, weight: .black, design: .monospaced))
                 Text("\(alibi.names[alibi.murderer]) did it.")
                     .font(.headline)
                 Text(TimeFormat.clock(game.elapsed()))
-                    .font(.system(size: 40, weight: .black, design: .rounded))
+                    .font(.system(size: 40, weight: .black, design: .monospaced))
                     .monospacedDigit()
                 HStack(spacing: 6) {
                     ForEach(0..<3, id: \.self) { index in
@@ -362,7 +220,7 @@ private struct AlibiPlayView: View {
             }
             .padding(24)
             .frame(maxWidth: 360)
-            .glassPanel(cornerRadius: 24)
+            .alibiPanel()
             .padding(24)
         }
         .transition(.opacity)

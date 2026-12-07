@@ -152,12 +152,15 @@ struct AlibiScene {
     var figures: [Figure] = []
     var crosses: CellMask = 0
     var hintCell: Int?
+    /// Cells lit in brass, for the tutorial and the explainer.
+    var highlight: CellMask = 0
     /// Quiet floors while a case is in play.
     var quiet = false
     var labels = true
 
-    init(floor: Floor, figures: [Figure] = [], crosses: CellMask = 0, hintCell: Int? = nil, quiet: Bool = false, labels: Bool = true) {
+    init(floor: Floor, figures: [Figure] = [], crosses: CellMask = 0, hintCell: Int? = nil, highlight: CellMask = 0, quiet: Bool = false, labels: Bool = true) {
         self.floor = floor
+        self.highlight = highlight
         self.figures = figures
         self.crosses = crosses
         self.hintCell = hintCell
@@ -186,6 +189,19 @@ struct AlibiScene {
     }
 
     func figure(at cell: Int) -> Figure? { figures.first { $0.cell == cell } }
+
+    /// A case with everyone where they were: for the tutorial and the
+    /// explainer, never for a case in play.
+    static func solved(_ alibi: AlibiCase, people: Bool = true, highlight: CellMask = 0) -> AlibiScene {
+        let figures = people ? (0..<alibi.people).map { person in
+            Figure(
+                cell: alibi.solution[person],
+                sprite: person == alibi.victim ? AlibiPixelArt.lying : AlibiPixelArt.sprite(for: alibi.names[person]),
+                lying: person == alibi.victim
+            )
+        } : []
+        return AlibiScene(floor: alibi.floor, figures: figures, highlight: highlight)
+    }
 }
 
 /// The floor plan as top-down pixel art with depth: a back wall above the
@@ -417,6 +433,11 @@ struct AlibiPixelBoardView: View {
                 let lift: CGFloat = figure.lying ? 0 : (figure.isSelected ? 11 : 8)
                 g.draw(image(art.people[figure.sprite]), in: rect(X(c), Y(c) - lift, cell, cell))
             }
+        }
+
+        for c in 0..<(n * n) where scene.highlight.contains(cell: c) {
+            g.fill(Path(rect(X(c) + 1, Y(c) + 1, cell - 2, cell - 2)), with: .color(brass.opacity(0.32)))
+            g.stroke(Path(rect(X(c) + 1.5, Y(c) + 1.5, cell - 3, cell - 3)), with: .color(brass), lineWidth: 1.5 * u)
         }
 
         // Room names, after the sprites, pinned to the room's top-left

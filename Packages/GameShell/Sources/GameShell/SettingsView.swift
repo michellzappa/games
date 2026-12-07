@@ -56,7 +56,9 @@ public struct SettingsView<Look: View, Game: View, AfterPrivacy: View>: View {
             Form {
                 appearanceSection
                 look
-                colorsSection
+                if GameLook.current.hasThemes {
+                    colorsSection
+                }
                 accessibilitySection
 
                 Section("Sound & touch") {

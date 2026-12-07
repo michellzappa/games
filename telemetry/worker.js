@@ -38,6 +38,18 @@ const PRODUCTS = {
       ],
     },
   },
+  alibi: {
+    label: "ALIBI",
+    activity: new Set([
+      ...CORE_ACTIVITY,
+      "cases_solved", "wrong_accusations",
+    ]),
+    features: new Set(CORE_FEATURES),
+    community: {
+      totals: ["games_started", "cases_solved"],
+      modes: [],
+    },
+  },
   dig: {
     label: "DIG",
     activity: new Set([

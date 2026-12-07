@@ -2,8 +2,8 @@ import GameShell
 import SwiftUI
 
 /// The rules, what the clue words mean on the plan, and the furniture of
-/// this house. Opens by itself before the first case, and from the
-/// question mark in a case or on the title screen.
+/// this house: the reference card behind the question mark in a case. The
+/// guided first play is `AlibiTutorialView`.
 struct AlibiRulesView: View {
     /// The house in play, or nil for every kind of furniture.
     var alibi: AlibiCase?

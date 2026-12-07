@@ -90,6 +90,21 @@ final class AlibiTests: XCTestCase {
         XCTAssertNotEqual(AlibiLevel.pack(.manor, index: 4).makeCase(), AlibiLevel.pack(.manor, index: 5).makeCase())
     }
 
+    /// The tutorial's worked case and practice case solve to one answer by
+    /// direct steps alone, and the worked case has a one-person clue to show.
+    func testTutorialCasesAreSmallAndDirect() {
+        for (n, size) in [(1, 5), (2, 4)] {
+            let alibi = AlibiLevel.practice(n, size: size).makeCase()
+            XCTAssertEqual(alibi.size, size)
+            XCTAssertEqual(AlibiSolver(alibi).countSolutions(), 1)
+            let report = AlibiSolver(alibi).solve(maxTier: 1)
+            XCTAssertTrue(report.solved)
+            XCTAssertFalse(report.steps.isEmpty)
+        }
+        let demo = AlibiLevel.practice(1, size: 5).makeCase()
+        XCTAssertTrue(demo.allClues.contains { demo.floor.mask(for: $0.clue) != nil })
+    }
+
     func testHintsSolveACase() {
         let level = AlibiLevel.pack(.manor, index: 0)
         let game = AlibiGame(level: level, alibi: level.makeCase())

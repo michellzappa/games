@@ -1,0 +1,219 @@
+import GameShell
+import SwiftUI
+
+/// The pieces of a case that the game screen and the tutorial share: the
+/// map, the roster, the status line, the clue cards and the accusation.
+
+/// The map: the pixel board when its art is in the bundle and `pixel` is
+/// on, else the plain plan.
+struct AlibiMap: View {
+    let game: AlibiGame
+    var pixel = true
+
+    var body: some View {
+        if pixel && AlibiPixelArt.shared.isAvailable {
+            AlibiPixelBoardView(game: game)
+        } else {
+            AlibiBoardView(game: game)
+        }
+    }
+
+    /// The map's height for a width; the plain plan is square.
+    static func height(width: CGFloat, size: Int, pixel: Bool) -> CGFloat {
+        pixel && AlibiPixelArt.shared.isAvailable ? width * AlibiPixelBoardView.aspect(size: size) : width
+    }
+}
+
+/// One slot per person, every slot the same square, sized so the whole
+/// roster fits one row. A person waits in their slot until they go on the
+/// map; then the slot is empty, so nobody is ever shown twice.
+struct AlibiRoster: View {
+    let game: AlibiGame
+    let width: CGFloat
+    var pixel = true
+    var maxSide: CGFloat = 60
+
+    private var alibi: AlibiCase { game.alibi }
+
+    var body: some View {
+        let spacing: CGFloat = 6
+        let count = CGFloat(alibi.people)
+        let side = max(28, min(maxSide, ((width - spacing * (count - 1)) / count).rounded(.down)))
+        HStack(spacing: spacing) {
+            ForEach(0..<alibi.people, id: \.self) { person in
+                slot(person, side: side)
+            }
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private func slot(_ person: Int, side: CGFloat) -> some View {
+        let waiting = game.placement[person] == nil
+        let selected = waiting && game.selected == person
+        let hinted = game.hint?.person == person
+        return Button {
+            game.select(person)
+        } label: {
+            ZStack {
+                Rectangle()
+                    .fill(selected ? GameAccent.third.color.opacity(0.45) : Color.primary.opacity(waiting ? 0.06 : 0.02))
+                Rectangle()
+                    .strokeBorder(
+                        hinted ? GameAccent.third.color : AlibiInk.color.opacity(waiting ? 0.9 : 0.2),
+                        style: StrokeStyle(lineWidth: hinted || selected ? 2.5 : 1.5, dash: waiting ? [] : [3, 3])
+                    )
+                if waiting {
+                    PersonGlyph(alibi: alibi, person: person, size: side * 0.84, pixel: pixel)
+                        .offset(y: selected ? -4 : 0)
+                }
+            }
+            .frame(width: side, height: side)
+        }
+        .buttonStyle(.plain)
+        .disabled(!waiting || game.phase != .placing)
+        .accessibilityLabel(waiting ? alibi.names[person] : "\(alibi.names[person]), on the map")
+        .accessibilityHint(waiting ? "Picks this person up. Then tap a cell on the map." : "")
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+/// The hint, a broken rule, or what to do next, in that order.
+struct AlibiStatusLine: View {
+    let game: AlibiGame
+    var noHint = false
+
+    var body: some View {
+        let alibi = game.alibi
+        var text: String
+        var color: Color = .secondary
+        if let hint = game.hint {
+            text = hint.showsCell ? hint.text : hint.text + " Tap the bulb again to see where."
+            color = .primary
+        } else if let conflict = game.conflictText {
+            text = conflict
+            color = GameAccent.danger.color
+        } else if noHint {
+            text = "No hint left to give."
+        } else if let person = game.selected {
+            text = "Tap a cell to put \(alibi.names[person]) there."
+        } else {
+            text = "Pick someone from the roster, then a cell. Tap an empty cell to cross it out. Hold a cell to clear it."
+        }
+        return Text(text)
+            .font(.footnote)
+            .foregroundStyle(color)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+/// The case file: one card per person in two columns, the person's
+/// sprite and name, then their clues. Tap a card to pick the person up.
+struct AlibiClueGrid: View {
+    let game: AlibiGame
+    var pixel = true
+
+    private var alibi: AlibiCase { game.alibi }
+
+    var body: some View {
+        LazyVGrid(
+            columns: [GridItem(.flexible(), spacing: 8, alignment: .top), GridItem(.flexible(), spacing: 8, alignment: .top)],
+            alignment: .leading,
+            spacing: 8
+        ) {
+            ForEach(0..<alibi.people, id: \.self) { person in
+                card(person)
+            }
+        }
+    }
+
+    private func card(_ person: Int) -> some View {
+        let selected = game.selected == person
+        return VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 6) {
+                PersonGlyph(alibi: alibi, person: person, size: 26, pixel: pixel)
+                Text(alibi.names[person])
+                    .font(.system(.subheadline, design: .monospaced, weight: .bold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                if person == alibi.victim {
+                    Text("VICTIM")
+                        .font(.system(.caption2, design: .monospaced, weight: .bold))
+                        .foregroundStyle(GameAccent.danger.color)
+                }
+                Spacer(minLength: 0)
+            }
+            ForEach(Array(alibi.clues[person].enumerated()), id: \.offset) { _, clue in
+                Text(alibi.text(clue, of: person))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Rectangle().fill(Color.primary.opacity(selected ? 0.1 : 0.04)))
+        .overlay(
+            Rectangle().strokeBorder(selected ? GameAccent.third.color : AlibiInk.color.opacity(0.25), lineWidth: selected ? 2.5 : 1)
+        )
+        .contentShape(Rectangle())
+        .onTapGesture { game.select(person) }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// Who did it: one button per suspect, and the reason after a wrong name.
+struct AlibiAccusePanel: View {
+    let game: AlibiGame
+    var pixel = true
+    var onWrong: () -> Void = {}
+
+    private var alibi: AlibiCase { game.alibi }
+
+    var body: some View {
+        VStack(spacing: 14) {
+            Text("The murderer is the only other person in \(alibi.names[alibi.victim])'s room.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 120))], spacing: 10) {
+                ForEach((0..<alibi.people).filter { $0 != alibi.victim }, id: \.self) { suspect in
+                    Button {
+                        if game.accuse(suspect) {
+                            GameAudio.shared.play(.completion)
+                        } else {
+                            GameAudio.shared.play(.mismatch)
+                            onWrong()
+                        }
+                    } label: {
+                        HStack(spacing: 6) {
+                            PersonGlyph(alibi: alibi, person: suspect, size: 24, pixel: pixel)
+                            Text(alibi.names[suspect])
+                        }
+                    }
+                    .buttonStyle(.game(.secondary, tint: .second, size: .compact))
+                }
+            }
+            if let message = game.accusationMessage {
+                Text(message)
+                    .font(.footnote)
+                    .foregroundStyle(GameAccent.danger.color)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+}
+
+extension View {
+    /// A pixel panel: the screen background, a hard ink outline and a hard
+    /// drop, for cards that float over the game.
+    func alibiPanel() -> some View {
+        self
+            .background(Rectangle().fill(Appearance.shared.gameBackground))
+            .overlay(Rectangle().strokeBorder(AlibiInk.color, lineWidth: 3))
+            .background(Rectangle().fill(AlibiInk.color).offset(x: 5, y: 5))
+    }
+}

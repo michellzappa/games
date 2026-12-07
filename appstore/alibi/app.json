@@ -21,5 +21,5 @@
     { "referenceName": "Manor", "vendorId": "alibi.manor.time", "formatter": "ELAPSED_TIME_CENTISECOND", "scoreRangeStart": 6000, "scoreRangeEnd": 36000000 },
     { "referenceName": "Grand Hotel", "vendorId": "alibi.hotel.time", "formatter": "ELAPSED_TIME_CENTISECOND", "scoreRangeStart": 6000, "scoreRangeEnd": 36000000 }
   ],
-  "shots": ["board", "themed", "tutorial", "title", "themes", "idea"]
+  "shots": ["board", "solved", "themed", "tutorial", "title", "themes", "idea"]
 }

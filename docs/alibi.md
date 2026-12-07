@@ -359,3 +359,13 @@ In the app since build 4 (2026-12-07): `AlibiPixelBoardView` draws the same
 board from tiles baked by `scripts/alibi-bake-pixel.swift`, with crosses,
 person badges, conflicts and hints on top. A chrome button switches to the
 plain plan. Follow-ups are issues #12 to #21.
+
+Build 7 (2026-12-07), the 8-bit pass: ALIBI installs its own `GameLook`
+(brick, ivy and brass accents, parchment or dark wood, square pixel buttons,
+monospaced labels) and a 5 by 7 pixel font for titles. The title screen
+shows a house generated from the day with three people and a body. In a
+case the map takes the full width; under it a roster of sprites, one slot
+per person, empty while that person is on the map; under that the clues in
+two columns, each headed by the person's sprite. Letters are gone from the
+pixel board. A person who breaks a rule stands on a red ring. Room names
+seek a corner of their room, off the floor.

@@ -215,8 +215,12 @@ public final class Appearance {
 
     /// Themes change the card palette, not the surrounding app surface. The
     /// warm surface is a separate, explicitly chosen supporter cosmetic.
+    /// A game's installed `GameLook` background wins over both.
     public var gameBackground: Color {
-        warmBackgroundEnabled
+        if let background = GameLook.current.background {
+            return dynamicColor(light: background.light, dark: background.dark)
+        }
+        return warmBackgroundEnabled
             ? dynamicColor(
                 light: UIColor(red: 0.93, green: 0.91, blue: 0.85, alpha: 1),
                 dark: UIColor(red: 0.15, green: 0.13, blue: 0.11, alpha: 1)

@@ -46,11 +46,12 @@ public struct GameButtonStyle: ButtonStyle {
         /// The previous point-size fonts kept the game controls fixed at
         /// every Dynamic Type setting, which made Larger Text ineffective.
         public var font: Font {
-            switch self {
-            case .large: .system(.title3, design: .rounded, weight: .bold)
-            case .medium, .icon: .system(.body, design: .rounded, weight: .bold)
-            case .compact: .system(.subheadline, design: .rounded, weight: .bold)
-            case .inline: .system(.footnote, design: .rounded, weight: .bold)
+            let design = GameLook.current.fontDesign
+            return switch self {
+            case .large: .system(.title3, design: design, weight: .bold)
+            case .medium, .icon: .system(.body, design: design, weight: .bold)
+            case .compact: .system(.subheadline, design: design, weight: .bold)
+            case .inline: .system(.footnote, design: design, weight: .bold)
             }
         }
     }
@@ -59,8 +60,83 @@ public struct GameButtonStyle: ButtonStyle {
     public var tint: GameAccent = .second
     public var size: Size = .medium
 
+    @ViewBuilder
     public func makeBody(configuration: Configuration) -> some View {
-        Surface(configuration: configuration, role: role, tint: tint, size: size)
+        switch GameLook.current.buttons {
+        case .rounded: Surface(configuration: configuration, role: role, tint: tint, size: size)
+        case .pixel: PixelSurface(configuration: configuration, role: role, tint: tint, size: size)
+        }
+    }
+
+    /// The pixel look: square corners, a hard outline in the look's ink, and
+    /// a hard drop below that the button sinks into when pressed. No blur,
+    /// no glass, no gradient.
+    private struct PixelSurface: View {
+        let configuration: Configuration
+        let role: Role
+        let tint: GameAccent
+        let size: Size
+
+        @Environment(\.isEnabled) private var isEnabled
+        @Environment(\.colorScheme) private var colorScheme
+        @AppStorage("hapticsEnabled") private var hapticsEnabled = true
+        @ScaledMetric(relativeTo: .body) private var horizontalPadding: CGFloat = 14
+        @ScaledMetric(relativeTo: .body) private var verticalPadding: CGFloat = 8
+
+        private var drop: CGFloat { role == .quiet ? 0 : (size == .icon || size == .inline ? 3 : 4) }
+        private var ink: Color { Color(GameLook.current.ink) }
+
+        var body: some View {
+            let pressed = configuration.isPressed && isEnabled
+            let sink = pressed ? drop : 0
+            configuration.label
+                .font(size.font)
+                .foregroundStyle(labelColor)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+                .padding(.horizontal, size == .icon ? 0 : horizontalPadding)
+                .padding(.vertical, verticalPadding)
+                .modifier(SizeModifier(size: size))
+                .background(fill)
+                .overlay {
+                    if role != .quiet {
+                        Rectangle().strokeBorder(ink, lineWidth: 2)
+                    }
+                }
+                .offset(y: sink)
+                .background(alignment: .top) {
+                    if drop > 0 {
+                        Rectangle().fill(ink).offset(y: drop)
+                    }
+                }
+                .padding(.bottom, drop)
+                .contentShape(Rectangle())
+                .opacity(isEnabled ? 1 : 0.35)
+                .animation(.linear(duration: 0.05), value: pressed)
+                .sensoryFeedback(
+                    trigger: FeedbackTrigger(value: pressed, enabled: hapticsEnabled)
+                ) { oldValue, newValue in
+                    guard newValue.enabled, !oldValue.value, newValue.value else { return nil }
+                    return .impact(flexibility: .rigid, intensity: 0.5)
+                }
+        }
+
+        @ViewBuilder
+        private var fill: some View {
+            switch role {
+            case .primary: Rectangle().fill(tint.color)
+            case .secondary: Rectangle().fill(Appearance.shared.gameBackground).overlay(Rectangle().fill(tint.color.opacity(colorScheme == .dark ? 0.28 : 0.16)))
+            case .quiet: Rectangle().fill(tint.color.opacity(0.1))
+            }
+        }
+
+        private var labelColor: Color {
+            switch role {
+            case .primary: .white
+            case .secondary: .primary
+            case .quiet: .secondary
+            }
+        }
     }
 
     /// A ButtonStyle cannot read the environment, so the body lives in a view

@@ -104,6 +104,88 @@ final class AlibiPixelArt {
     }
 
     static let lying = 14
+
+    /// A person's sprite as a crisp image, for the roster and the clues.
+    func person(_ sprite: Int) -> Image? {
+        guard people.indices.contains(sprite) else { return nil }
+        return Image(decorative: people[sprite], scale: 1).interpolation(.none)
+    }
+}
+
+/// A person as the board shows them: their sprite (the victim lying down),
+/// or the lettered token when the plain plan is on or the art is missing.
+struct PersonGlyph: View {
+    let alibi: AlibiCase
+    let person: Int
+    var size: CGFloat = 32
+    var pixel = true
+
+    var body: some View {
+        let isVictim = person == alibi.victim
+        let sprite = isVictim ? AlibiPixelArt.lying : AlibiPixelArt.sprite(for: alibi.names[person])
+        if pixel, AlibiPixelArt.shared.isAvailable, let image = AlibiPixelArt.shared.person(sprite) {
+            image
+                .resizable()
+                .frame(width: size, height: size)
+                .accessibilityLabel(alibi.names[person])
+        } else {
+            PersonToken(name: alibi.names[person], color: AlibiPalette.person(person, of: alibi.people), size: size * 0.8)
+                .frame(width: size, height: size)
+        }
+    }
+}
+
+/// What the pixel board shows: a floor, the people on it and the marks on
+/// the cells. A case in play builds one from `AlibiGame`; the title screen
+/// builds a decorative one from a generated floor.
+struct AlibiScene {
+    struct Figure {
+        let cell: Int
+        let sprite: Int
+        var lying = false
+        var isSelected = false
+        /// A rule this person breaks where they stand.
+        var isWrong = false
+    }
+
+    let floor: Floor
+    var figures: [Figure] = []
+    var crosses: CellMask = 0
+    var hintCell: Int?
+    /// Quiet floors while a case is in play.
+    var quiet = false
+    var labels = true
+
+    init(floor: Floor, figures: [Figure] = [], crosses: CellMask = 0, hintCell: Int? = nil, quiet: Bool = false, labels: Bool = true) {
+        self.floor = floor
+        self.figures = figures
+        self.crosses = crosses
+        self.hintCell = hintCell
+        self.quiet = quiet
+        self.labels = labels
+    }
+
+    init(game: AlibiGame) {
+        let alibi = game.alibi
+        let wrong = game.conflictPeople
+        floor = alibi.floor
+        figures = (0..<alibi.people).compactMap { person in
+            guard let cell = game.placement[person] else { return nil }
+            let isVictim = person == alibi.victim
+            return Figure(
+                cell: cell,
+                sprite: isVictim ? AlibiPixelArt.lying : AlibiPixelArt.sprite(for: alibi.names[person]),
+                lying: isVictim,
+                isSelected: game.selected == person,
+                isWrong: wrong.contains(person)
+            )
+        }
+        crosses = game.crosses
+        hintCell = game.hint?.showsCell == true ? game.hint?.cell : nil
+        quiet = game.phase != .solved
+    }
+
+    func figure(at cell: Int) -> Figure? { figures.first { $0.cell == cell } }
 }
 
 /// The floor plan as top-down pixel art with depth: a back wall above the
@@ -113,9 +195,21 @@ final class AlibiPixelArt {
 /// `GridBoardView` the plan board uses. The studio page
 /// (`studio/alibi/index.html`) draws the same board in a browser.
 struct AlibiPixelBoardView: View {
-    let game: AlibiGame
+    let scene: AlibiScene
+    var onTap: ((Int) -> Void)?
+    var onLongPress: ((Int) -> Void)?
 
-    private var floor: Floor { game.alibi.floor }
+    init(scene: AlibiScene, onTap: ((Int) -> Void)? = nil, onLongPress: ((Int) -> Void)? = nil) {
+        self.scene = scene
+        self.onTap = onTap
+        self.onLongPress = onLongPress
+    }
+
+    init(game: AlibiGame) {
+        self.init(scene: AlibiScene(game: game), onTap: { game.tap($0) }, onLongPress: { game.clear($0) })
+    }
+
+    private var floor: Floor { scene.floor }
     private var art: AlibiPixelArt { .shared }
 
     // Layout, in units: one cell is 32 units.
@@ -132,19 +226,22 @@ struct AlibiPixelBoardView: View {
             let u = min(proxy.size.width / widthUnits, proxy.size.height / heightUnits)
             let n = CGFloat(floor.size)
             ZStack(alignment: .topLeading) {
-                canvas(u: u)
+                Canvas { context, _ in draw(in: &context, u: u) }
+                    .allowsHitTesting(false)
                     .frame(width: widthUnits * u, height: heightUnits * u)
-                GridBoardView(
-                    columns: floor.size,
-                    rows: floor.size,
-                    gap: 0,
-                    onTap: { game.tap($0.row * floor.size + $0.column) },
-                    onLongPress: { game.clear($0.row * floor.size + $0.column) }
-                ) { (_: GridBoardView<Color>.Position, _: CGFloat) -> Color in
-                    Color.clear
+                if let onTap {
+                    GridBoardView(
+                        columns: floor.size,
+                        rows: floor.size,
+                        gap: 0,
+                        onTap: { onTap($0.row * floor.size + $0.column) },
+                        onLongPress: { onLongPress?($0.row * floor.size + $0.column) }
+                    ) { (_: GridBoardView<Color>.Position, _: CGFloat) -> Color in
+                        Color.clear
+                    }
+                    .frame(width: n * Self.cell * u, height: n * Self.cell * u)
+                    .offset(x: Self.side * u, y: Self.back * u)
                 }
-                .frame(width: n * Self.cell * u, height: n * Self.cell * u)
-                .offset(x: Self.side * u, y: Self.back * u)
             }
             .frame(width: widthUnits * u, height: heightUnits * u)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -152,25 +249,6 @@ struct AlibiPixelBoardView: View {
         .aspectRatio(widthUnits / heightUnits, contentMode: .fit)
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Floor plan")
-    }
-
-    private func canvas(u: CGFloat) -> some View {
-        let people = game.alibi.people
-        return Canvas { context, _ in
-            draw(in: &context, u: u)
-        } symbols: {
-            ForEach(0..<people, id: \.self) { person in
-                PersonToken(
-                    name: game.alibi.names[person],
-                    color: AlibiPalette.person(person, of: people),
-                    size: 9 * u,
-                    isSelected: game.selected == person,
-                    isConflict: game.conflictPeople.contains(person)
-                )
-                .tag(person)
-            }
-        }
-        .allowsHitTesting(false)
     }
 
     // MARK: Drawing
@@ -195,7 +273,7 @@ struct AlibiPixelBoardView: View {
         // While the case is in play the floors are quiet (less colour and
         // contrast), so crosses and people are the loudest thing on the board.
         g.drawLayer { layer in
-            if game.phase != .solved {
+            if scene.quiet {
                 layer.addFilter(.saturation(0.55))
                 layer.addFilter(.contrast(0.8))
                 layer.addFilter(.brightness(0.03))
@@ -245,7 +323,7 @@ struct AlibiPixelBoardView: View {
         if let window = art.window {
             let w = cell * 0.38
             for col in 0..<n where floor.windows.contains(cell: col) {
-                g.draw(image(window), in: rect(X(col) + (cell - w) / 2, 9, w, min(back - 12, w * 0.4 / 0.38)))
+                g.draw(image(window), in: rect(X(col) + (cell - w) / 2, 11, w, min(back - 14, w * 0.4 / 0.38)))
             }
         }
 
@@ -273,109 +351,128 @@ struct AlibiPixelBoardView: View {
             if r == n - 1 { g.fill(Path(rect(X(c) + 8, height - side + 1, cell - 16, side - 2)), with: .color(glass)) }
         }
 
+        let brass = GameAccent.third.color
+        let wrongColour = GameAccent.danger.color
+
         // Sprites, row by row, so a lower sprite overlaps the one above.
         for c in 0..<(n * n) {
             if let kind = floor.furniture[c] {
                 // The bake fits furniture inside its cell: it never rises into the cell above.
                 g.draw(image(art.furniture[AlibiPixelArt.index(of: kind)]), in: rect(X(c), Y(c), cell, cell))
             }
-            if game.crosses.contains(cell: c) {
+            if scene.crosses.contains(cell: c) {
                 var x = Path()
                 x.move(to: CGPoint(x: (X(c) + 11) * u, y: (Y(c) + 11) * u))
                 x.addLine(to: CGPoint(x: (X(c) + 21) * u, y: (Y(c) + 21) * u))
                 x.move(to: CGPoint(x: (X(c) + 21) * u, y: (Y(c) + 11) * u))
                 x.addLine(to: CGPoint(x: (X(c) + 11) * u, y: (Y(c) + 21) * u))
-                g.stroke(x, with: .color(.white.opacity(0.85)), style: StrokeStyle(lineWidth: 3.2 * u, lineCap: .round))
-                g.stroke(x, with: .color(.black.opacity(0.7)), style: StrokeStyle(lineWidth: 1.6 * u, lineCap: .round))
+                g.stroke(x, with: .color(.white.opacity(0.85)), style: StrokeStyle(lineWidth: 3.2 * u, lineCap: .square))
+                g.stroke(x, with: .color(AlibiInk.color.opacity(0.75)), style: StrokeStyle(lineWidth: 1.6 * u, lineCap: .square))
             }
-            if let person = game.occupant(of: c) {
-                let isVictim = person == game.alibi.victim
-                if !isVictim {
+            if let figure = scene.figure(at: c) {
+                // The selected person stands on brass corner marks and is lifted a little.
+                if figure.isSelected {
+                    var marks = Path()
+                    let a: CGFloat = 2, b: CGFloat = 8, x0 = X(c) + a, y0 = Y(c) + a, x1 = X(c) + cell - a, y1 = Y(c) + cell - a
+                    for (x, y, dx, dy) in [(x0, y0, 1.0, 1.0), (x1, y0, -1.0, 1.0), (x0, y1, 1.0, -1.0), (x1, y1, -1.0, -1.0)] {
+                        marks.move(to: CGPoint(x: x * u, y: (y + dy * b) * u))
+                        marks.addLine(to: CGPoint(x: x * u, y: y * u))
+                        marks.addLine(to: CGPoint(x: (x + dx * b) * u, y: y * u))
+                    }
+                    g.stroke(marks, with: .color(AlibiInk.color), style: StrokeStyle(lineWidth: 3.5 * u, lineCap: .square))
+                    g.stroke(marks, with: .color(brass), style: StrokeStyle(lineWidth: 1.8 * u, lineCap: .square))
+                }
+                // A person who breaks a rule where they stand gets a red
+                // ground ring instead of a shadow. Quiet, but it reads.
+                let ground = rect(X(c) + cell / 2 - 10, Y(c) + cell - 8.5, 20, 7)
+                if figure.isWrong {
+                    g.fill(Path(ellipseIn: ground), with: .color(wrongColour.opacity(0.45)))
+                    g.stroke(Path(ellipseIn: ground), with: .color(wrongColour), lineWidth: 1.2 * u)
+                } else if !figure.lying {
                     g.fill(Path(ellipseIn: rect(X(c) + cell / 2 - 9, Y(c) + cell - 8, 18, 6)), with: .color(.black.opacity(0.28)))
                 }
-                let sprite = isVictim ? AlibiPixelArt.lying : AlibiPixelArt.sprite(for: game.alibi.names[person])
-                g.draw(image(art.people[sprite]), in: rect(X(c), Y(c) - (isVictim ? 0 : 8), cell, cell))
-                if let token = g.resolveSymbol(id: person) {
-                    g.draw(token, at: CGPoint(x: (X(c) + cell - 5) * u, y: (Y(c) + cell - 5) * u))
-                }
+                let lift: CGFloat = figure.lying ? 0 : (figure.isSelected ? 11 : 8)
+                g.draw(image(art.people[figure.sprite]), in: rect(X(c), Y(c) - lift, cell, cell))
             }
         }
 
-        // Room names, after the sprites. The spot depends on furniture only (the
-        // solution must not move a label); a label over a person fades.
-        for spot in labelSpots(u: u, in: g) {
-            var covered = false
-            if spot.y >= back {
-                let row = Int((spot.y - back) / cell)
-                var col = Int((spot.x - side) / cell)
-                while col <= Int((spot.x + spot.w - side) / cell), col < n {
-                    if game.occupant(of: row * n + col) != nil { covered = true }
-                    col += 1
+        // Room names, after the sprites, pinned to the room's top-left
+        // corner on its north wall, off the floor. The corner depends on the
+        // plan only, so a label never moves with the solution; a label over
+        // a person fades.
+        if scene.labels {
+            for spot in labelSpots(u: u, in: g) {
+                var covered = false
+                if spot.row >= 0 {
+                    for col in 0..<n {
+                        let x = X(col)
+                        guard x + cell > spot.x, x < spot.x + spot.w else { continue }
+                        if scene.figure(at: spot.row * n + col) != nil { covered = true }
+                    }
                 }
+                var plaque = g
+                plaque.opacity = covered ? 0.35 : 1
+                plaque.fill(Path(rect(spot.x - 1, spot.y - 1, spot.w + 2, 10)), with: .color(AlibiInk.color))
+                plaque.fill(Path(rect(spot.x, spot.y, spot.w, 8)), with: .color(Color(red: 0.48, green: 0.29, blue: 0.16)))
+                plaque.draw(spot.text, at: CGPoint(x: (spot.x + 3) * u, y: (spot.y + 4) * u), anchor: .leading)
             }
-            var plaque = g
-            plaque.opacity = covered ? 0.35 : 1
-            plaque.fill(Path(rect(spot.x - 1, spot.y - 1, spot.w + 2, 10)), with: .color(Color(red: 0.23, green: 0.14, blue: 0.09)))
-            plaque.fill(Path(rect(spot.x, spot.y, spot.w, 8)), with: .color(Color(red: 0.48, green: 0.29, blue: 0.16)))
-            plaque.draw(spot.text, at: CGPoint(x: (spot.x + 3) * u, y: (spot.y + 4) * u), anchor: .leading)
         }
 
-        if game.hint?.showsCell == true, let c = game.hint?.cell {
-            g.stroke(Path(roundedRect: rect(X(c) + 1.5, Y(c) + 1.5, cell - 3, cell - 3), cornerRadius: 3 * u),
-                     with: .color(GameAccent.third.color), lineWidth: 2.5 * u)
+        if let c = scene.hintCell {
+            g.stroke(Path(rect(X(c) + 1.5, Y(c) + 1.5, cell - 3, cell - 3)), with: .color(brass), lineWidth: 2.5 * u)
         }
     }
 
     private struct LabelSpot {
         let text: GraphicsContext.ResolvedText
         let x: CGFloat, y: CGFloat, w: CGFloat
+        /// The board row whose people the plaque can cover, or -1 for none.
+        let row: Int
     }
 
-    /// Where each room's name goes: on the back wall's top trim, or on its
-    /// north wall over cells with no furniture, else on the first
-    /// empty stretch of floor wide enough, else the widest stretch found.
+    /// Each room's name sits at a corner of the room, a little outside its
+    /// floor: top left first, then top right, bottom left, bottom right,
+    /// whichever does not touch a name already placed. At the top the plaque
+    /// rides the wall cap (the back wall's top trim in the first row); at the
+    /// bottom it straddles the wall or the outer wall below the room. The
+    /// corners depend on the plan only, so a label never moves with the
+    /// solution. The studio's `labelSpots` keeps the same rule.
     private func labelSpots(u: CGFloat, in g: GraphicsContext) -> [LabelSpot] {
         let n = floor.size
-        let cell = Self.cell
-        func X(_ c: Int) -> CGFloat { Self.side + CGFloat(c % n) * cell }
-        func Y(_ c: Int) -> CGFloat { Self.back + CGFloat(c / n) * cell }
-        let rooms = Array(Set(floor.rooms)).sorted()
-        return rooms.compactMap { room in
+        let cell = Self.cell, side = Self.side, back = Self.back
+        let right = CGFloat(n) * cell + 2 * side
+        var placed: [CGRect] = []
+        return Array(Set(floor.rooms)).sorted().compactMap { room in
+            let cells = (0..<(n * n)).filter { floor.rooms[$0] == room }
+            guard let first = cells.first, let last = cells.last else { return nil }
             let text = g.resolve(
                 Text(floor.roomNames[room].uppercased())
-                    .font(.system(size: 6 * u, weight: .heavy, design: .rounded))
+                    .font(.system(size: 6 * u, weight: .heavy, design: .monospaced))
                     .foregroundStyle(Color(red: 0.95, green: 0.92, blue: 0.85))
             )
             let w = ceil(text.measure(in: CGSize(width: 1000, height: 1000)).width / u) + 6
-            let cells = (0..<(n * n)).filter { floor.rooms[$0] == room }
-            guard let top = cells.map({ $0 / n }).min() else { return nil }
-
-            func stretches(_ row: Int, _ ok: (Int) -> Bool) -> [(Int, Int)] {
-                var found: [(Int, Int)] = []
-                var col = 0
-                while col < n {
-                    let c = row * n + col
-                    guard floor.rooms[c] == room, ok(c) else { col += 1; continue }
-                    let start = col
-                    while col < n, floor.rooms[row * n + col] == room, ok(row * n + col) { col += 1 }
-                    found.append((row * n + start, col - start))
-                }
-                return found
+            let top = first / n, bottom = last / n
+            let topRow = cells.filter { $0 / n == top }, bottomRow = cells.filter { $0 / n == bottom }
+            func left(_ c: Int) -> CGFloat { side + CGFloat(c % n) * cell - 1 }
+            func rightEdge(_ c: Int) -> CGFloat { side + CGFloat(c % n + 1) * cell + 1 - w }
+            let topY = top == 0 ? 1 : back + CGFloat(top) * cell - 3
+            let bottomY = back + CGFloat(bottom + 1) * cell - 7
+            // The row whose people a plaque can cover: the row it sits on, or
+            // the row below for a plaque on the bottom edge.
+            let topCover = top == 0 ? -1 : top
+            let bottomCover = bottom + 1 < n ? bottom + 1 : -1
+            let corners: [(x: CGFloat, y: CGFloat, row: Int)] = [
+                (left(topRow[0]), topY, topCover),
+                (rightEdge(topRow[topRow.count - 1]), topY, topCover),
+                (left(bottomRow[0]), bottomY, bottomCover),
+                (rightEdge(bottomRow[bottomRow.count - 1]), bottomY, bottomCover),
+            ].map { (min(max(1, $0.0), right - w - 1), $0.1, $0.2) }
+            func frame(_ spot: (x: CGFloat, y: CGFloat, row: Int)) -> CGRect {
+                CGRect(x: spot.x - 2, y: spot.y - 2, width: w + 4, height: 12)
             }
-            var candidates: [(len: Int, x: CGFloat, y: CGFloat)] = []
-            // On the back wall the plaque sits on the top trim, above the windows.
-            let ok: (Int) -> Bool = top == 0 ? { _ in true } : { floor.furniture[$0] == nil }
-            for (c, len) in stretches(top, ok) {
-                candidates.append((len, X(c) + 2, top == 0 ? 1 : Y(c) + 3))
-            }
-            for row in top..<n {
-                for (c, len) in stretches(row, { floor.furniture[$0] == nil }) {
-                    candidates.append((len, X(c) + 2, Y(c) + (row == top && row > 0 ? Self.inner + 2 : 3)))
-                }
-            }
-            let fit = candidates.first { CGFloat($0.len) * cell - 4 >= w } ?? candidates.max { $0.len < $1.len }
-            guard let fit else { return nil }
-            return LabelSpot(text: text, x: fit.x, y: fit.y, w: w)
+            let spot = corners.first { corner in !placed.contains { $0.intersects(frame(corner)) } } ?? corners[0]
+            placed.append(frame(spot))
+            return LabelSpot(text: text, x: spot.x, y: spot.y, w: w, row: spot.row)
         }
     }
 }

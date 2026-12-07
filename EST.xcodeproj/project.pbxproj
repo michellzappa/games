@@ -60,6 +60,7 @@
 		7572C9FF33C4245181D5FE3B /* ESTIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8E3ED26E018BAA9AC59D2EB /* ESTIdentity.swift */; };
 		7E6F3D338C929250BD4F060E /* DIGStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D152AF5C1E4A673D32DC8F3 /* DIGStats.swift */; };
 		7EA5475EDD74D94B9278BC75 /* DIGIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = E106AC72FB3B5EF957DB00F1 /* DIGIdentity.swift */; };
+		81A9FDA3B7F66C6E8A4B463C /* AlibiPixelType.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1A69F962125355BE5AB08A8 /* AlibiPixelType.swift */; };
 		84DAC2C8448BC645CB8D89FC /* alibi-floor-13.png in Resources */ = {isa = PBXBuildFile; fileRef = CE27AC8E14BECF64564136DB /* alibi-floor-13.png */; };
 		8548D34517850306510158AC /* NetworkPartyGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA995D31A2630A3B6953886 /* NetworkPartyGameView.swift */; };
 		8583257B09911904EA99BED8 /* SEEPSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5154078AC72BEF12A6EEBE22 /* SEEPSettingsView.swift */; };
@@ -251,6 +252,7 @@
 		AD49460DC9BFE51056FD8AF5 /* FloodExplainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloodExplainerView.swift; sourceTree = "<group>"; };
 		AF5BB501A834D29F5AC96B7B /* ESTLeaderboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ESTLeaderboardView.swift; sourceTree = "<group>"; };
 		B13F6A0ED7D87CF0CB62F7D0 /* SEEPPlayStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPPlayStyleView.swift; sourceTree = "<group>"; };
+		B1A69F962125355BE5AB08A8 /* AlibiPixelType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiPixelType.swift; sourceTree = "<group>"; };
 		B3476586C0851F24E8E653AB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B35390654BA3AF0588032083 /* DailyStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyStoreTests.swift; sourceTree = "<group>"; };
 		B5284FD5F686A62C3D6DEC86 /* alibi-floor-00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-00.png"; sourceTree = "<group>"; };
@@ -621,6 +623,7 @@
 				1253CBA9688F58935A2C8025 /* AlibiBoardView.swift */,
 				A1489530B83C16567BA4D3A2 /* AlibiGameView.swift */,
 				8A4A7C1542F117619829450D /* AlibiPixelBoardView.swift */,
+				B1A69F962125355BE5AB08A8 /* AlibiPixelType.swift */,
 				A04DF5357D18241EBAFB75DB /* AlibiRulesView.swift */,
 				5386FDCDD5B098592D8BEDD5 /* AlibiTitleView.swift */,
 			);
@@ -1031,6 +1034,7 @@
 				BDB1E81D30E127E9844939AE /* AlibiGenerator.swift in Sources */,
 				C612AEA69F51B565700D10AE /* AlibiPacks.swift in Sources */,
 				8F3BEED63EA1D2C9C6F370AB /* AlibiPixelBoardView.swift in Sources */,
+				81A9FDA3B7F66C6E8A4B463C /* AlibiPixelType.swift in Sources */,
 				8B11D29AA4CD5E95C2CA039A /* AlibiRules.swift in Sources */,
 				D9941EB3C14498228C72DD53 /* AlibiRulesView.swift in Sources */,
 				6EBC7FE425548D00A89DF164 /* AlibiSolver.swift in Sources */,
@@ -1328,7 +1332,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = ALIBI;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
@@ -1690,7 +1694,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = ALIBI;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;

@@ -13,12 +13,13 @@ public enum GameAccent: CaseIterable {
     /// not identity.
     public static let identity: [GameAccent] = [.first, .second, .third]
 
+    /// The installed `GameLook` wins over the theme palette.
     public var color: Color {
-        Appearance.shared.theme.color(for: self)
+        GameLook.current.accent(self)?.color ?? Appearance.shared.theme.color(for: self)
     }
 
     public var highlight: Color {
-        Appearance.shared.theme.highlight(for: self)
+        GameLook.current.accent(self)?.highlight ?? Appearance.shared.theme.highlight(for: self)
     }
 
     public var gradient: LinearGradient {

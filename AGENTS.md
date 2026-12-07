@@ -48,6 +48,13 @@ becoming a monorepo for a small library of games; EST is the first.
   `ConfettiView.cards()`, `ESTLeaderboardView`, `ESTSettingsView`.
 - Card-only look settings live in `CardAppearance` (fill style), not in the
   shell `Appearance`.
+- A game styles the shell through `GameLook`, installed in the `App`
+  initializer next to `GameIdentity`: the three accent colours, the screen
+  background, the button shape (`.rounded` glass or `.pixel` square with a
+  hard outline and drop) and the font design. `GameAccent`,
+  `Appearance.gameBackground` and `GameButtonStyle` read it. A game with no
+  look (EST, SEEP, DIG) is unchanged. Do not write a game's own buttons or
+  colours to get a different look: extend `GameLook`.
 
 Versioning: `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` live in
 `project.yml`. Before every agent validation/build, bump
@@ -515,6 +522,17 @@ and progress log is `docs/alibi.md`.
   The bake applies the art rules: one palette, one outline, furniture inside
   its cell, one camera for every sprite (orthographic, facing north, square
   on). Floors are quiet (less colour) while a case is in play.
+  `AlibiScene` is what the board draws (floor, figures, crosses, marks); a
+  case builds it from `AlibiGame`, the title screen from a floor generated
+  from the UTC day (never a playable case, so it spoils nothing).
+  Room names sit at a room corner, a little off the floor: top left first,
+  then top right, bottom left, bottom right, the first that touches no
+  other name. People show as sprites everywhere (`PersonGlyph`); the letter
+  token is only for the plain plan. A person stays in their roster slot
+  until placed, so nobody is shown twice. A person who breaks a rule gets a
+  red ground ring instead of a shadow. ALIBI installs `GameLook.alibi`
+  (brick, ivy, brass, parchment, pixel buttons); titles use `PixelText`, a
+  5 by 7 bitmap font in code.
 - A local type check without Xcode: emit `GridKit` and `GameShell` modules
   with `xcrun swiftc -emit-module` against the iphonesimulator SDK, then
   `swiftc -typecheck -I <dir>` the `ALIBI` sources.

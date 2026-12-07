@@ -35,16 +35,12 @@ struct AlibiRulesView: View {
                         line("By a window means a cell on the outer wall with a blue window mark.")
                         line("A corner of the house is one of the four corner cells.")
                         line("Alone in the room means nobody else is in that room.")
-                        line("Each room has its name in its top row and its own colour.")
+                        line("Each room has its name on its north wall, at its top-left corner.")
                     }
                     section(alibi == nil ? "Furniture" : "Furniture in this house") {
                         ForEach(furniture, id: \.self) { kind in
                             HStack(spacing: 12) {
-                                Image(systemName: kind.symbol)
-                                    .font(.system(size: 20, weight: .semibold))
-                                    .foregroundStyle(Color.black.opacity(kind.blocks ? 0.62 : 0.3))
-                                    .frame(width: 40, height: 40)
-                                    .background(AlibiPalette.room(0), in: RoundedRectangle(cornerRadius: 6))
+                                furnitureGlyph(kind)
                                 Text(kind.name).font(.body.weight(.semibold))
                                 Spacer()
                                 Text(kind.blocks ? "Nobody stands here" : "Someone can stand here")
@@ -63,8 +59,9 @@ struct AlibiRulesView: View {
                         }
                     }
                     section("Playing") {
-                        line("Tap a person, then a cell. Tap a person on the plan to pick them up again.")
-                        line("Tap an empty cell to cross it out. Hold a cell to clear it.")
+                        line("Tap a person in the roster under the plan, then a cell. They leave the roster while they are on the plan. Tap a person on the plan to move them.")
+                        line("Tap an empty cell to cross it out. Hold a cell to clear it. A person you clear goes back to the roster.")
+                        line("A red ring under a person means they break a rule where they stand.")
                         line("The bulb gives a hint in two steps: first the reason, then the cell.")
                     }
                 }
@@ -84,6 +81,26 @@ struct AlibiRulesView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title).font(.title3.weight(.bold))
             content()
+        }
+    }
+
+    /// The furniture as the board draws it, or its symbol without the art.
+    @ViewBuilder
+    private func furnitureGlyph(_ kind: Furniture) -> some View {
+        let art = AlibiPixelArt.shared
+        if art.isAvailable {
+            Image(decorative: art.furniture[AlibiPixelArt.index(of: kind)], scale: 1)
+                .interpolation(.none)
+                .resizable()
+                .frame(width: 40, height: 40)
+                .background(Color.primary.opacity(0.05))
+                .overlay(Rectangle().strokeBorder(AlibiInk.color.opacity(0.3), lineWidth: 1))
+        } else {
+            Image(systemName: kind.symbol)
+                .font(.system(size: 20, weight: .semibold))
+                .foregroundStyle(Color.black.opacity(kind.blocks ? 0.62 : 0.3))
+                .frame(width: 40, height: 40)
+                .background(AlibiPalette.room(0), in: RoundedRectangle(cornerRadius: 6))
         }
     }
 

@@ -9,10 +9,12 @@ above. Same case, same picture.
 Run it:
 
 ```
-python3 -m http.server -d studio/alibi 8765
+python3 -m http.server 8765
 ```
 
-Then open http://localhost:8765. `?case=4` opens a case directly.
+Run it from the repo root, then open http://localhost:8765/studio/alibi/. The
+page reads the tiles the app ships, in `ALIBI/Resources/Pixel`. `?case=4`
+opens a case directly; `?loud` starts with full-colour floors.
 
 ## Parts
 
@@ -22,15 +24,15 @@ Then open http://localhost:8765. `?case=4` opens a case directly.
 - `sheets/*.png`: four 4 by 4 sheets that Codex image generation drew from
   the prompts in `sheets/*.txt` (floors, walls, furniture, people). Redraw
   one with `scripts/alibi-art.sh <sheet>`.
-- The page cuts each sheet cell into a 32 by 32 tile: every art pixel is the
-  most common colour in the middle of its block, which snaps the model's
-  soft pixels onto a clean grid. Magenta becomes transparent.
+- `scripts/alibi-bake-pixel.swift` cuts the sheets into 64 px tiles and
+  applies the art rules (issues #24 to #27): magenta keyed out, furniture
+  fitted inside its cell, one shared 48 colour palette, a 1 pixel outline on
+  furniture and people, and a seamless repeat per floor (its own period, or a
+  mirrored 2 by 2 block when it has none). The app and this page both draw
+  from its output.
+- Every sprite uses one camera: orthographic, facing north, looking down at
+  about 45 degrees, square on, never rotated. The furniture prompt says so.
 
-Two detail levels: `Detail` picks 64 px (the `*-hd.png` sheets, prompts
-`*-hd.txt`) or 32 px (the first sheets). A sheet with no hd version is cut
-at 64 px from the first sheet. Only `people-hd.png` exists so far: the other
-three hd runs stopped when the Codex workspace ran out of credits. Redraw
-one with `scripts/alibi-art.sh <sheet>-hd`.
 
 The cell order inside each sheet is fixed in `index.html` (`FLOOR`, `WALL`,
 `FURNITURE`). A prompt that reorders a sheet must change those tables too.

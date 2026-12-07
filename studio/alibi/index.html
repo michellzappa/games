@@ -31,7 +31,7 @@
   <label><input type="checkbox" id="labels" checked> Room names</label>
   <label><input type="checkbox" id="grid"> Grid</label>
   <label><input type="checkbox" id="depth" checked> Walls with depth</label>
-  <label>Detail <select id="detail"><option value="64">64 px (hd sheets)</option><option value="32">32 px (first sheets)</option></select></label>
+  <label><input type="checkbox" id="quiet" checked> In play (quiet floors)</label>
   <label><input type="checkbox" id="raw"> Show source sheets</label>
   <label>Zoom <input type="range" id="zoom" min="2" max="8" step="1" value="4"></label>
 </div>
@@ -43,14 +43,14 @@
   The board is built from the case grid alone: floor per room, a back wall above the top row, a short wall
   wherever a room meets another room to its north, thin walls on the sides, then furniture and people drawn
   row by row so lower sprites overlap higher ones. The art comes from four sheets that Codex generated
-  (sheets/*.png); this page cuts each sheet cell into a 32 by 32 tile by taking the most common middle colour
-  of every block, and turns magenta into transparency. Same case, same picture, every time.
+  (sheets/*-hd.png), baked by scripts/alibi-bake-pixel.swift into the tiles the app ships: one shared palette,
+  furniture fitted inside its cell, a 1 pixel outline on every sprite. Same case, same picture, every time.
 </p>
 <div class="sheets" id="sheets"></div>
 
 <script>
 const ART = 32;          // layout unit: one tile is 32 units wide on the board
-let RES = 64;            // art pixels per tile in the sheet set in use (32 or 64)
+const RES = 64;          // art pixels per baked tile
 
 // Sheet cell indices (row-major, 4 by 4). Keep in step with the prompts in sheets/*.txt.
 const FLOOR = { checker: 0, terracotta: 1, oak: 2, walnut: 3, redCarpet: 4, blueCarpet: 5, greenCarpet: 6,
@@ -78,49 +78,20 @@ const PERSON_COLOURS = n => Array.from({ length: n }, (_, i) => `hsl(${Math.roun
 
 // ---- Loading and cutting the sheets -------------------------------------------------------
 
-function loadImage(src) {
-  return new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = src; });
+function loadImage(src, tries = 3) {
+  // python's http.server drops a connection now and then under many parallel requests: retry.
+  return new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => fail(new Error("cannot load " + src)); i.src = src; })
+    .catch(e => tries > 1 ? new Promise(r => setTimeout(r, 150)).then(() => loadImage(src + (src.includes('?') ? '' : '?retry'), tries - 1)) : Promise.reject(e));
 }
 
-/** Cuts a 4x4 sheet into 16 tiles of RES x RES art pixels. Each art pixel is the colour that
- *  most often appears in the middle of its block, which snaps soft model output onto a clean grid. */
-function cutSheet(img, keyMagenta, res) {
-  const c = document.createElement('canvas');
-  c.width = img.width; c.height = img.height;
-  const g = c.getContext('2d', { willReadFrequently: true });
-  g.drawImage(img, 0, 0);
-  const src = g.getImageData(0, 0, img.width, img.height).data;
-  const cellPx = img.width / 4, block = cellPx / res;
-  const taps = [0.3, 0.43, 0.57, 0.7];
-  const tiles = [];
-  for (let t = 0; t < 16; t++) {
-    const ox = (t % 4) * cellPx, oy = Math.floor(t / 4) * cellPx;
+/** The 16 tiles of a baked 4x4 atlas, RES x RES each. */
+function sliceAtlas(img) {
+  return Array.from({ length: 16 }, (_, t) => {
     const tile = document.createElement('canvas');
-    tile.width = tile.height = res;
-    const tg = tile.getContext('2d');
-    const out = tg.createImageData(res, res);
-    for (let y = 0; y < res; y++) for (let x = 0; x < res; x++) {
-      const counts = new Map();
-      let best = null, bestN = 0;
-      for (const fy of taps) for (const fx of taps) {
-        const px = Math.min(img.width - 1, Math.floor(ox + (x + fx) * block));
-        const py = Math.min(img.height - 1, Math.floor(oy + (y + fy) * block));
-        const i = (py * img.width + px) * 4;
-        // Quantise to 5 bits per channel so near-equal colours vote together.
-        const key = (src[i] >> 3) << 10 | (src[i + 1] >> 3) << 5 | (src[i + 2] >> 3);
-        const n = (counts.get(key)?.n ?? 0) + 1;
-        counts.set(key, { n, r: src[i], g: src[i + 1], b: src[i + 2] });
-        if (n > bestN) { bestN = n; best = counts.get(key); }
-      }
-      const o = (y * res + x) * 4;
-      const magenta = best.r > 200 && best.g < 90 && best.b > 200;
-      out.data[o] = best.r; out.data[o + 1] = best.g; out.data[o + 2] = best.b;
-      out.data[o + 3] = keyMagenta && magenta ? 0 : 255;
-    }
-    tg.putImageData(out, 0, 0);
-    tiles.push(tile);
-  }
-  return tiles;
+    tile.width = tile.height = RES;
+    tile.getContext('2d').drawImage(img, (t % 4) * RES, Math.floor(t / 4) * RES, RES, RES, 0, 0, RES, RES);
+    return tile;
+  });
 }
 
 // ---- Drawing a case -----------------------------------------------------------------------
@@ -154,8 +125,10 @@ function drawCase(kase, art, opts) {
   // surface instead of a stamp per cell.
   for (let c = 0; c < n * n; c++) {
     g.fillStyle = floorPattern(g, art.floors[FLOOR[roomArt(kase.roomNames[room(c)])[0]]], k);
+    g.filter = opts.quiet ? 'saturate(55%) contrast(80%) brightness(1.04)' : 'none';
     g.fillRect(X(c), Y(c), ART, ART);
   }
+  g.filter = 'none';
 
   // A wall face is three bands drawn as one continuous run: a shared wooden cap, the room's
   // paper, a shared skirting. Each band repeats the middle of a sheet cell, so the dark
@@ -227,22 +200,6 @@ function drawCase(kase, art, opts) {
     if (r === n - 1) g.fillRect(X(c) + 8, H - SIDE + 1, ART - 16, SIDE - 2);
   }
 
-  // Room names, before the sprites, so a person standing below a plaque overlaps it.
-  if (opts.labels) {
-    g.font = 'bold 6px ui-rounded, system-ui, sans-serif';
-    // Only furniture counts as in the way: in the app the solution must not move a label.
-    const busy = c => kase.furniture[c] != null;
-    for (const spot of labelSpots(kase, windows, busy, opts.depth, g)) {
-      const { text, x, y, w } = spot;
-      g.fillStyle = '#3b2416';
-      g.fillRect(x - 1, y - 1, w + 2, 10);
-      g.fillStyle = '#7a4a2a';
-      g.fillRect(x, y, w, 8);
-      g.fillStyle = '#f3ead8';
-      g.fillText(text, x + 3, y + 6.2);
-    }
-  }
-
   // Sprites, row by row, so a lower sprite overlaps the one above it.
   const people = opts.solved ? kase.people : [];
   const at = new Map(people.map((p, i) => [p.cell, i]));
@@ -251,7 +208,7 @@ function drawCase(kase, art, opts) {
     const c = r * n + col;
     const kind = kase.furniture[c];
     if (kind != null && FURNITURE[kind] != null) {
-      tile(art.furniture[FURNITURE[kind]], X(c), Y(c) - (kind === 'rug' ? 0 : 3));
+      tile(art.furniture[FURNITURE[kind]], X(c), Y(c));   // furniture stays in its cell
     }
     if (at.has(c)) {
       const p = at.get(c);
@@ -263,6 +220,29 @@ function drawCase(kase, art, opts) {
       }
       tile(sprite, X(c), Y(c) - (isVictim ? 0 : 8));
       badge(g, kase.people[p].name[0], colours[p], X(c) + ART - 9, Y(c) + ART - 9);
+    }
+  }
+
+  // Room names, after the sprites. A spot is chosen from furniture only (the solution must not
+  // move a label); a label over a person fades, so the person still reads.
+  if (opts.labels) {
+    g.font = 'bold 6px ui-rounded, system-ui, sans-serif';
+    const busy = c => kase.furniture[c] != null;
+    for (const spot of labelSpots(kase, windows, busy, opts.depth, g)) {
+      const { text, x, y, w } = spot;
+      const row = Math.floor((y - BACK) / ART);
+      let covered = false;
+      if (y >= BACK) for (let col = Math.floor((x - SIDE) / ART); col <= Math.floor((x + w - SIDE) / ART) && col < n; col++) {
+        if (at.has(row * n + col)) covered = true;
+      }
+      g.globalAlpha = covered ? 0.35 : 1;
+      g.fillStyle = '#3b2416';
+      g.fillRect(x - 1, y - 1, w + 2, 10);
+      g.fillStyle = '#7a4a2a';
+      g.fillRect(x, y, w, 8);
+      g.fillStyle = '#f3ead8';
+      g.fillText(text, x + 3, y + 6.2);
+      g.globalAlpha = 1;
     }
   }
 
@@ -319,8 +299,9 @@ function labelSpots(kase, windows, busy, depth, g) {
     };
     // 1. The north wall: the back wall for row 0, the interior wall face otherwise.
     if (top === 0 || depth) {
-      for (const [c, len] of stretches(top, c => !(top > 0 && busy(c)) && !(top === 0 && windows.has(c)))) {
-        candidates.push({ len, x: X(c) + 2, y: top === 0 ? 10 : Y(c) + 3 });
+      // On the back wall the plaque sits on the top trim, above the windows.
+      for (const [c, len] of stretches(top, c => top === 0 || !busy(c))) {
+        candidates.push({ len, x: X(c) + 2, y: top === 0 ? 1 : Y(c) + 3 });
       }
     }
     // 2. An empty stretch of floor, top rows first.
@@ -335,36 +316,10 @@ function labelSpots(kase, windows, busy, depth, g) {
   return out;
 }
 
-const periodCache = new Map();
-/** The repeat of a floor tile: the smallest shift, in art pixels, that maps the tile onto
- *  itself along each axis. A sheet tile is not seamless, but its pattern repeats inside it. */
-function floorPattern(g, tile, k) {
-  let entry = periodCache.get(tile);
-  if (!entry) {
-    const res = tile.width, d = tile.getContext('2d').getImageData(0, 0, res, res).data;
-    const at = (x, y, ch) => d[(y * res + x) * 4 + ch];
-    const err = (px, py) => {
-      let sum = 0, count = 0;
-      for (let y = 2; y + py < res - 2; y += 1) for (let x = 2; x + px < res - 2; x += 1) {
-        for (let ch = 0; ch < 3; ch++) sum += Math.abs(at(x, y, ch) - at(x + px, y + py, ch));
-        count++;
-      }
-      return sum / count;
-    };
-    const best = axis => {
-      const scores = [];
-      for (let p = Math.round(res / 8); p <= Math.round(res * 0.75); p++) scores.push([p, axis ? err(0, p) : err(p, 0)]);
-      const min = Math.min(...scores.map(s => s[1]));
-      return scores.find(s => s[1] <= min * 1.2 + 2)[0];
-    };
-    const px = best(0), py = best(1);
-    const crop = document.createElement('canvas');
-    crop.width = px; crop.height = py;
-    crop.getContext('2d').drawImage(tile, Math.round((res - px) / 2), Math.round((res - py) / 2), px, py, 0, 0, px, py);
-    entry = { crop };
-    periodCache.set(tile, entry);
-  }
-  const pattern = g.createPattern(entry.crop, 'repeat');
+/** A floor's repeat crop (baked by scripts/alibi-bake-pixel.swift) as a pattern anchored to
+ *  the board, one art pixel per canvas pixel. */
+function floorPattern(g, crop, k) {
+  const pattern = g.createPattern(crop, 'repeat');
   pattern.setTransform(new DOMMatrix().scale(1 / k));
   return pattern;
 }
@@ -388,34 +343,34 @@ function renderClues(kase, art) {
   });
 }
 
-async function loadSet(suffix, res) {
+// The art the app ships: baked by scripts/alibi-bake-pixel.swift. Serve the repo root.
+const PIXEL = '../../ALIBI/Resources/Pixel/';
+async function loadBaked() {
+  const atlas = n => loadImage(`${PIXEL}alibi-${n}.png`).then(sliceAtlas);
+  const [walls, furniture, people, floors] = await Promise.all([
+    atlas('walls'), atlas('furniture'), atlas('people'),
+    Promise.all(Array.from({ length: 16 }, (_, i) => loadImage(`${PIXEL}alibi-floor-${String(i).padStart(2, '0')}.png`))),
+  ]);
   const names = ['floors', 'walls', 'furniture', 'people'];
-  // A sheet without an hd version falls back to the first one, cut at the finer size.
-  const imgs = await Promise.all(names.map(n => loadImage(`sheets/${n}${suffix}.png`).catch(() => loadImage(`sheets/${n}.png`))));
-  return {
-    imgs: Object.fromEntries(names.map((n, i) => [n, imgs[i]])),
-    floors: cutSheet(imgs[0], false, res), walls: cutSheet(imgs[1], false, res),
-    furniture: cutSheet(imgs[2], true, res), people: cutSheet(imgs[3], true, res),
-  };
+  const imgs = Object.fromEntries(await Promise.all(names.map(async n => [n, await loadImage(`sheets/${n}-hd.png`)])));
+  return { floors, walls, furniture, people, imgs };
 }
 
 async function main() {
   const cases = await fetch('cases.json').then(r => r.json());
-  const sets = { 64: await loadSet('-hd', 64), 32: await loadSet('', 32) };
+  const art = await loadBaked();
   const sheetBox = document.getElementById('sheets');
   const pick = document.getElementById('case');
   cases.forEach((k, i) => pick.append(new Option(k.title, i)));
   const query = new URLSearchParams(location.search);
   if (query.has('case')) pick.value = query.get('case');
   if (query.has('raw')) document.getElementById('raw').checked = true;
-  if (query.has('detail')) document.getElementById('detail').value = query.get('detail');
-  const ids = ['case', 'solved', 'labels', 'grid', 'depth', 'zoom', 'raw', 'detail'];
+  if (query.has('loud')) document.getElementById('quiet').checked = false;
+  const ids = ['case', 'solved', 'labels', 'grid', 'depth', 'zoom', 'raw', 'quiet'];
   const redraw = () => {
-    RES = +detail.value;
-    const art = sets[RES];
     const kase = cases[+pick.value];
     drawCase(kase, art, {
-      solved: solved.checked, labels: labels.checked, grid: grid.checked, depth: depth.checked, zoom: +zoom.value,
+      solved: solved.checked, labels: labels.checked, grid: grid.checked, depth: depth.checked, zoom: +zoom.value, quiet: quiet.checked,
     });
     renderClues(kase, art);
     sheetBox.innerHTML = '';
@@ -430,7 +385,7 @@ async function main() {
   ids.forEach(id => document.getElementById(id).addEventListener('input', redraw));
   redraw();
 }
-main();
+main().catch(e => { const p = document.createElement("pre"); p.textContent = e.stack || e; p.style.color = "#f88"; document.body.prepend(p); });
 </script>
 </body>
 </html>

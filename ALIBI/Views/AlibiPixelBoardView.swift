@@ -69,10 +69,10 @@ final class AlibiPixelArt {
     static let rooms: [String: (floor: Floor, wall: Wall)] = [
         "Kitchen": (.checker, .kitchenTile), "Parlour": (.redCarpet, .redDamask), "Bedroom": (.blueCarpet, .floral),
         "Study": (.walnut, .panelling), "Pantry": (.stone, .stone), "Porch": (.deck, .brick),
-        "Library": (.greenCarpet, .panelling), "Dining room": (.oak, .greenDamask), "Drawing room": (.redCarpet, .cream),
+        "Library": (.oak, .panelling), "Dining room": (.oak, .greenDamask), "Drawing room": (.redCarpet, .cream),
         "Conservatory": (.flagstone, .teal), "Gallery": (.ballroom, .bluePlaster),
         "Lobby": (.marble, .cream), "Bar": (.walnut, .redDamask), "Ballroom": (.ballroom, .pink),
-        "Suite": (.blueCarpet, .floral), "Spa": (.bathTiles, .teal), "Reading room": (.greenCarpet, .panelling),
+        "Suite": (.blueCarpet, .floral), "Spa": (.bathTiles, .teal), "Reading room": (.oak, .panelling),
         "Lounge": (.redCarpet, .greenDamask), "Terrace": (.brick, .brick),
     ]
 
@@ -276,11 +276,8 @@ struct AlibiPixelBoardView: View {
         // Sprites, row by row, so a lower sprite overlaps the one above.
         for c in 0..<(n * n) {
             if let kind = floor.furniture[c] {
-                if kind == .rug {
-                    drawRug(in: &g, x: X(c) + 2, y: Y(c) + 5, u: u)
-                } else {
-                    g.draw(image(art.furniture[AlibiPixelArt.index(of: kind)]), in: rect(X(c), Y(c) - 3, cell, cell))
-                }
+                // A rug lies flat; everything else stands a little into the cell above.
+                g.draw(image(art.furniture[AlibiPixelArt.index(of: kind)]), in: rect(X(c), Y(c) - (kind == .rug ? 0 : 3), cell, cell))
             }
             if game.crosses.contains(cell: c) {
                 var x = Path()
@@ -307,34 +304,6 @@ struct AlibiPixelBoardView: View {
         if game.hint?.showsCell == true, let c = game.hint?.cell {
             g.stroke(Path(roundedRect: rect(X(c) + 1.5, Y(c) + 1.5, cell - 3, cell - 3), cornerRadius: 3 * u),
                      with: .color(GameAccent.third.color), lineWidth: 2.5 * u)
-        }
-    }
-
-    /// A flat runner drawn on a one-unit grid: fringe, dark border, cream
-    /// band, red field with a small diamond. The sheet's round rug read as a
-    /// pizza from above.
-    private func drawRug(in g: inout GraphicsContext, x: CGFloat, y: CGFloat, u: CGFloat) {
-        let w = 28, h = 24
-        func fill(_ px: Int, _ py: Int, _ pw: Int, _ ph: Int, _ colour: Color) {
-            g.fill(Path(CGRect(x: (x + CGFloat(px)) * u, y: (y + CGFloat(py)) * u, width: CGFloat(pw) * u, height: CGFloat(ph) * u)),
-                   with: .color(colour))
-        }
-        let fringe = Color(red: 0.91, green: 0.86, blue: 0.75)
-        for py in stride(from: 2, to: h - 2, by: 2) { fill(0, py, 2, 1, fringe); fill(w - 2, py, 2, 1, fringe) }
-        fill(2, 0, w - 4, h, Color(red: 0.24, green: 0.16, blue: 0.23))
-        fill(3, 1, w - 6, h - 2, Color(red: 0.85, green: 0.76, blue: 0.6))
-        let field = Color(red: 0.56, green: 0.18, blue: 0.18)
-        fill(5, 3, w - 10, h - 6, field)
-        let dot = Color(red: 0.42, green: 0.13, blue: 0.15)
-        for py in stride(from: 4, to: h - 4, by: 2) {
-            for px in stride(from: 6 + (py % 4 != 0 ? 1 : 0), to: w - 6, by: 4) { fill(px, py, 1, 1, dot) }
-        }
-        let cx = w / 2, cy = h / 2, r = h / 4
-        for (radius, colour) in [(r, Color(red: 0.85, green: 0.7, blue: 0.35)), (r - 2, field)] {
-            for dy in -radius...radius {
-                let half = radius - abs(dy)
-                fill(cx - half, cy + dy, 2 * half + 1, 1, colour)
-            }
         }
     }
 

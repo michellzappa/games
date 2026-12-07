@@ -67,10 +67,10 @@ const LYING = 14;
 const ROOMS = {
   'Kitchen': ['checker', 'kitchenTile'], 'Parlour': ['redCarpet', 'redDamask'], 'Bedroom': ['blueCarpet', 'floral'],
   'Study': ['walnut', 'panelling'], 'Pantry': ['stone', 'stone'], 'Porch': ['deck', 'brick'],
-  'Library': ['greenCarpet', 'panelling'], 'Dining room': ['oak', 'greenDamask'], 'Drawing room': ['redCarpet', 'cream'],
+  'Library': ['oak', 'panelling'], 'Dining room': ['oak', 'greenDamask'], 'Drawing room': ['redCarpet', 'cream'],
   'Conservatory': ['flagstone', 'teal'], 'Gallery': ['ballroom', 'bluePlaster'],
   'Lobby': ['marble', 'cream'], 'Bar': ['walnut', 'redDamask'], 'Ballroom': ['ballroom', 'pink'],
-  'Suite': ['blueCarpet', 'floral'], 'Spa': ['bathTiles', 'teal'], 'Reading room': ['greenCarpet', 'panelling'],
+  'Suite': ['blueCarpet', 'floral'], 'Spa': ['bathTiles', 'teal'], 'Reading room': ['oak', 'panelling'],
   'Lounge': ['redCarpet', 'greenDamask'], 'Terrace': ['brick', 'brick'],
 };
 
@@ -251,8 +251,7 @@ function drawCase(kase, art, opts) {
     const c = r * n + col;
     const kind = kase.furniture[c];
     if (kind != null && FURNITURE[kind] != null) {
-      if (kind === 'rug') g.drawImage(rugArt(k), X(c) + 2, Y(c) + 5, ART - 4, ART - 8);
-      else tile(art.furniture[FURNITURE[kind]], X(c), Y(c) - 3);
+      tile(art.furniture[FURNITURE[kind]], X(c), Y(c) - (kind === 'rug' ? 0 : 3));
     }
     if (at.has(c)) {
       const p = at.get(c);
@@ -368,32 +367,6 @@ function floorPattern(g, tile, k) {
   const pattern = g.createPattern(entry.crop, 'repeat');
   pattern.setTransform(new DOMMatrix().scale(1 / k));
   return pattern;
-}
-
-const rugCache = new Map();
-/** A flat runner drawn at art resolution: fringe, dark border, cream band, red field with a
- *  small diamond. The sheet's round rug read as a pizza from above. */
-function rugArt(k) {
-  if (rugCache.has(k)) return rugCache.get(k);
-  const w = (ART - 4) * k, h = (ART - 8) * k;
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
-  const g = c.getContext('2d');
-  const u = Math.max(1, Math.round(k));
-  g.fillStyle = '#e8dcc0';                                   // fringe
-  for (let y = 2 * u; y < h - 2 * u; y += 2 * u) { g.fillRect(0, y, 2 * u, u); g.fillRect(w - 2 * u, y, 2 * u, u); }
-  g.fillStyle = '#3d2a3a'; g.fillRect(2 * u, 0, w - 4 * u, h);          // border
-  g.fillStyle = '#d8c39a'; g.fillRect(3 * u, u, w - 6 * u, h - 2 * u);  // cream band
-  g.fillStyle = '#8e2f2f'; g.fillRect(5 * u, 3 * u, w - 10 * u, h - 6 * u); // field
-  g.fillStyle = '#6b2027';
-  for (let y = 4 * u; y < h - 4 * u; y += 2 * u) for (let x = 6 * u + (y / u % 4 ? u : 0); x < w - 6 * u; x += 4 * u) g.fillRect(x, y, u, u);
-  const cx = Math.round(w / 2 / u) * u, cy = Math.round(h / 2 / u) * u, r = Math.round(h / 4 / u) * u;
-  g.fillStyle = '#d8b25a';
-  for (let dy = -r; dy <= r; dy += u) { const half = r - Math.abs(dy); g.fillRect(cx - half, cy + dy, 2 * half + u, u); }
-  g.fillStyle = '#8e2f2f';
-  const r2 = r - 2 * u;
-  for (let dy = -r2; dy <= r2; dy += u) { const half = r2 - Math.abs(dy); g.fillRect(cx - half, cy + dy, 2 * half + u, u); }
-  rugCache.set(k, c);
-  return c;
 }
 
 function renderClues(kase, art) {

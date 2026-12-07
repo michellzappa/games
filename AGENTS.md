@@ -533,6 +533,10 @@ and progress log is `docs/alibi.md`.
   red ground ring instead of a shadow. ALIBI installs `GameLook.alibi`
   (brick, ivy, brass, parchment, pixel buttons); titles use `PixelText`, a
   5 by 7 bitmap font in code.
+  Doors are decoration chosen from the plan alone (`AlibiPixelBoardView.doors(in:)`,
+  studio `doorsOf`): one per pair of touching rooms, in a north wall face
+  if one is free of blocking furniture, else a gap in a side wall. No rule
+  or clue reads them; do not add one without a generator version bump.
 - A local type check without Xcode: emit `GridKit` and `GameShell` modules
   with `xcrun swiftc -emit-module` against the iphonesimulator SDK, then
   `swiftc -typecheck -I <dir>` the `ALIBI` sources.

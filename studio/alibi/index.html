@@ -183,11 +183,33 @@ function drawCase(kase, art, opts) {
     for (let c = n; c < n * n; c++) if (room(c) !== room(c - n)) g.fillRect(X(c), Y(c) - 2, ART, SIDE);
   }
 
-  // Walls between rooms side by side, seen from above as a cap strip.
-  g.fillStyle = capColour;
-  for (let c = 0; c < n * n; c++) {
-    if (c % n > 0 && room(c) !== room(c - 1)) g.fillRect(X(c) - SIDE / 2, Y(c) - (opts.depth ? 0 : 2), SIDE, ART + 2);
+  // One door between every two rooms that touch: a wooden door in a north wall face, or a gap
+  // in a wall between rooms side by side.
+  const doors = doorsOf(kase);
+  if (opts.depth) for (const c of doors.faces) {
+    const dx = X(c) + ART / 2 - 6;
+    g.fillStyle = '#2a1a14'; g.fillRect(dx - 1, Y(c) + 2, 14, INNER - 2);
+    g.fillStyle = '#734524'; g.fillRect(dx + 1, Y(c) + 4, 10, INNER - 4);
+    g.fillStyle = '#8c572e'; g.fillRect(dx + 2.5, Y(c) + 5.5, 7, 3);
+    g.fillStyle = '#d6942e'; g.fillRect(dx + 8, Y(c) + 9, 1.5, 1.5);
   }
+
+  // Walls between rooms side by side, seen from above as a cap strip.
+  for (let c = 0; c < n * n; c++) {
+    if (!(c % n > 0 && room(c) !== room(c - 1))) continue;
+    const top = Y(c) - (opts.depth ? 0 : 2);
+    g.fillStyle = capColour;
+    if (doors.gaps.has(c)) {
+      g.fillRect(X(c) - SIDE / 2, top, SIDE, Y(c) + 9 - top);
+      g.fillRect(X(c) - SIDE / 2, Y(c) + 23, SIDE, ART - 21);
+      g.fillStyle = '#2a1a14';
+      g.fillRect(X(c) - SIDE / 2 - 0.5, Y(c) + 8, SIDE + 1, 1.5);
+      g.fillRect(X(c) - SIDE / 2 - 0.5, Y(c) + 22.5, SIDE + 1, 1.5);
+    } else {
+      g.fillRect(X(c) - SIDE / 2, top, SIDE, ART + 2 + (Y(c) - top));
+    }
+  }
+  g.fillStyle = capColour;
   // Outer walls: left, right, bottom, with windows as pale glass.
   g.fillRect(0, BACK - 6, SIDE, n * ART + 6 + SIDE);
   g.fillRect(W - SIDE, BACK - 6, SIDE, n * ART + 6 + SIDE);
@@ -296,6 +318,35 @@ function labelSpots(kase, windows, busy, depth, g) {
     const spot = corners.find(c => !placed.some(p => hits(p, frame(c)))) ?? corners[0];
     placed.push(frame(spot));
     out.push({ text, x: spot.x, y: spot.y, w, row: spot.row });
+  }
+  return out;
+}
+
+/** Where the doors go: one per pair of rooms that touch, chosen from the plan alone. A door in
+ *  a north wall face (faces: the cell below the wall) beats a gap in a side wall (gaps: the cell
+ *  east of the wall); a door with free floor on both sides beats one beside blocking furniture;
+ *  of those, the middle one. Decoration only: no rule reads doors. Same rule as
+ *  AlibiPixelBoardView.doors(in:). */
+const BLOCKS = new Set(['table', 'bookcase', 'plant', 'piano', 'stove', 'bath', 'desk']);
+function doorsOf(kase) {
+  const n = kase.size, rooms = kase.rooms;
+  const free = c => !BLOCKS.has(kase.furniture[c]);
+  const key = (a, b) => Math.min(a, b) * 64 + Math.max(a, b);
+  const faces = new Map(), gaps = new Map();
+  const add = (m, k, c) => { if (!m.has(k)) m.set(k, []); m.get(k).push(c); };
+  for (let c = 0; c < n * n; c++) {
+    if (c >= n && rooms[c] !== rooms[c - n]) add(faces, key(rooms[c], rooms[c - n]), c);
+    if (c % n > 0 && rooms[c] !== rooms[c - 1]) add(gaps, key(rooms[c], rooms[c - 1]), c);
+  }
+  const out = { faces: new Set(), gaps: new Set() };
+  const mid = a => a[Math.floor(a.length / 2)];
+  for (const k of [...new Set([...faces.keys(), ...gaps.keys()])].sort((a, b) => a - b)) {
+    const f = faces.get(k) ?? [], s = gaps.get(k) ?? [];
+    const cf = f.filter(c => free(c) && free(c - n)), cs = s.filter(c => free(c) && free(c - 1));
+    if (cf.length) out.faces.add(mid(cf));
+    else if (cs.length) out.gaps.add(mid(cs));
+    else if (f.length) out.faces.add(mid(f));
+    else if (s.length) out.gaps.add(mid(s));
   }
   return out;
 }

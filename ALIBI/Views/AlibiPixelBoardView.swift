@@ -314,17 +314,22 @@ struct AlibiPixelBoardView: View {
             }
         }
 
-        // The grid: one art pixel of ink between cells, on the floor and
-        // under walls and sprites, so it reads as tile seams, not a cage.
+        // The grid: a seam between cells, on the floor and under walls and
+        // sprites. A dark line with a light line beside it, so it reads on
+        // pale checker and dark stone alike. At least 1.5 pt each, so it
+        // shows on the small tutorial boards too.
         if scene.grid && showGrid {
-            var lines = Path()
-            let w = max(1, pixel * 0.75) / u
+            let w = max(1.5, pixel * 1.5) / u
+            var dark = Path(), light = Path()
             for i in 1..<n {
                 let t = CGFloat(i) * cell
-                lines.addRect(rect(side + t - w / 2, back, w, CGFloat(n) * cell))
-                lines.addRect(rect(side, back + t - w / 2, CGFloat(n) * cell, w))
+                dark.addRect(rect(side + t - w, back, w, CGFloat(n) * cell))
+                dark.addRect(rect(side, back + t - w, CGFloat(n) * cell, w))
+                light.addRect(rect(side + t, back, w, CGFloat(n) * cell))
+                light.addRect(rect(side, back + t, CGFloat(n) * cell, w))
             }
-            g.fill(lines, with: .color(AlibiInk.color.opacity(0.22)))
+            g.fill(dark, with: .color(AlibiInk.color.opacity(0.5)))
+            g.fill(light, with: .color(Color(red: 0.95, green: 0.92, blue: 0.85).opacity(0.35)))
         }
 
         // A wall face: shared cap, the room's paper, shared skirting, each

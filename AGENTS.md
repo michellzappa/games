@@ -541,7 +541,7 @@ and progress log is `docs/alibi.md`.
   seat or a rug lies flat (app and studio). VoiceOver reads the pixel board
   cell by cell through `AlibiAccessibleCell`, with the same words as the
   plain plan (`AlibiGame.accessibilityLabel(cell:)`).
-  A faint grid (one art pixel of ink between cells) sits on the floor,
+  A grid (a dark and a light line, 1.5 art pixels each, between cells) sits on the floor,
   under walls and sprites, in cases, the tutorial and the explainer; never
   on the title screen. Settings turns it off (`alibiGrid`).
 - ALIBI's shell mirrors DIG: `AlibiTutorialView` (five steps, the last a

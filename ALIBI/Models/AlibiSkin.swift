@@ -11,8 +11,10 @@ import Foundation
 struct AlibiSkin: Equatable, Identifiable {
     let id: String
     let title: String
-    /// One line for the house list.
+    /// One line for the theme list.
     let tagline: String
+    /// The small, medium and large house.
+    let houses: [String]
     /// Asset name prefix: "alibi" for the classic art, "alibi-neon" and so on.
     let assetPrefix: String
     /// A to J: the name for each initial.
@@ -35,12 +37,12 @@ struct AlibiSkin: Equatable, Identifiable {
     }
 
     static let classic = AlibiSkin(
-        id: "classic", title: "Country house", tagline: "", assetPrefix: "alibi",
+        id: "classic", title: "Country house", tagline: "Cottages, manors and grand hotels.", houses: ["Cottage", "Manor", "Grand Hotel"], assetPrefix: "alibi",
         names: [:], rooms: [:], nouns: [:], window: "a window", house: "the house"
     )
 
     static let neon = AlibiSkin(
-        id: "neon", title: "Neon megablock", tagline: "A rainy tower block at night.", assetPrefix: "alibi-neon",
+        id: "neon", title: "Neon megablock", tagline: "A rainy tower block at night.", houses: ["Capsule hotel", "Megablock", "Arcology"], assetPrefix: "alibi-neon",
         names: ["A": "Axel", "B": "Bree", "C": "Cruz", "D": "Dahlia", "E": "Eve", "F": "Freya", "G": "Gage", "H": "Hana", "I": "Ivy", "J": "Jax"],
         rooms: [
             "Kitchen": ("Noodle bar", "in"), "Parlour": ("Lounge pod", "in"), "Bedroom": ("Capsule", "in"),
@@ -60,7 +62,7 @@ struct AlibiSkin: Equatable, Identifiable {
     )
 
     static let space = AlibiSkin(
-        id: "space", title: "Space station", tagline: "An orbital station, far from help.", assetPrefix: "alibi-space",
+        id: "space", title: "Space station", tagline: "An orbital station, far from help.", houses: ["Outpost", "Station", "Mothership"], assetPrefix: "alibi-space",
         names: ["A": "Apollo", "B": "Bix", "C": "Cassie", "D": "Delia", "E": "Esme", "F": "Flora", "G": "Gideon", "H": "Hera", "I": "Iris", "J": "Jonas"],
         rooms: [
             "Kitchen": ("Galley", "in"), "Parlour": ("Rec room", "in"), "Bedroom": ("Bunks", "in"),
@@ -80,7 +82,7 @@ struct AlibiSkin: Equatable, Identifiable {
     )
 
     static let liner = AlibiSkin(
-        id: "liner", title: "Ocean liner", tagline: "A 1920s ocean liner at sea.", assetPrefix: "alibi-liner",
+        id: "liner", title: "Ocean liner", tagline: "A 1920s ocean liner at sea.", houses: ["Steam yacht", "Ocean liner", "Flagship"], assetPrefix: "alibi-liner",
         names: ["A": "Albert", "B": "Blanche", "C": "Cornelius", "D": "Daisy", "E": "Ernest", "F": "Fitz", "G": "Gilbert", "H": "Hazel", "I": "Isaac", "J": "Julius"],
         rooms: [
             "Kitchen": ("Galley", "in"), "Parlour": ("Smoking room", "in"), "Bedroom": ("Stateroom", "in"),
@@ -100,7 +102,7 @@ struct AlibiSkin: Equatable, Identifiable {
     )
 
     static let masque = AlibiSkin(
-        id: "masque", title: "Masquerade", tagline: "A masked ball in a Venetian palazzo.", assetPrefix: "alibi-masque",
+        id: "masque", title: "Masquerade", tagline: "A masked ball in a Venetian palazzo.", houses: ["Ridotto", "Palazzo", "Ducal palace"], assetPrefix: "alibi-masque",
         names: ["A": "Alvise", "B": "Bianca", "C": "Cosimo", "D": "Domenico", "E": "Elena", "F": "Fabrizio", "G": "Giacomo", "H": "Hortensia", "I": "Ippolito", "J": "Jacopo"],
         rooms: [
             "Kitchen": ("Cucina", "in"), "Parlour": ("Salotto", "in"), "Bedroom": ("Bedchamber", "in"),
@@ -120,7 +122,7 @@ struct AlibiSkin: Equatable, Identifiable {
     )
 
     static let west = AlibiSkin(
-        id: "west", title: "Frontier town", tagline: "A dusty frontier town.", assetPrefix: "alibi-west",
+        id: "west", title: "Frontier town", tagline: "A dusty frontier town.", houses: ["Trading post", "Saloon", "Railroad hotel"], assetPrefix: "alibi-west",
         names: ["A": "Abner", "B": "Belle", "C": "Cody", "D": "Dolly", "E": "Etta", "F": "Floyd", "G": "Gus", "H": "Hattie", "I": "Ike", "J": "Jeb"],
         rooms: [
             "Kitchen": ("Cookhouse", "in"), "Parlour": ("Front room", "in"), "Bedroom": ("Bunkhouse", "in"),
@@ -140,7 +142,7 @@ struct AlibiSkin: Equatable, Identifiable {
     )
 
     static let tomb = AlibiSkin(
-        id: "tomb", title: "Desert dig", tagline: "A desert dig in a painted tomb.", assetPrefix: "alibi-tomb",
+        id: "tomb", title: "Desert dig", tagline: "A desert dig in a painted tomb.", houses: ["Dig camp", "Tomb", "Pyramid"], assetPrefix: "alibi-tomb",
         names: ["A": "Archie", "B": "Bea", "C": "Cyrus", "D": "Daphne", "E": "Esther", "F": "Farida", "G": "Gideon", "H": "Hester", "I": "Ishaq", "J": "Jasper"],
         rooms: [
             "Kitchen": ("Cook tent", "in"), "Parlour": ("Mess tent", "in"), "Bedroom": ("Sleeping tent", "in"),
@@ -160,7 +162,7 @@ struct AlibiSkin: Equatable, Identifiable {
     )
 
     static let haunt = AlibiSkin(
-        id: "haunt", title: "Haunted castle", tagline: "A gothic castle on a stormy night.", assetPrefix: "alibi-haunt",
+        id: "haunt", title: "Haunted castle", tagline: "A gothic castle on a stormy night.", houses: ["Gatehouse", "Castle", "Citadel"], assetPrefix: "alibi-haunt",
         names: ["A": "Ambrose", "B": "Beatrix", "C": "Crispin", "D": "Drusilla", "E": "Euphemia", "F": "Fergus", "G": "Grimsby", "H": "Hecate", "I": "Ignatius", "J": "Jeremiah"],
         rooms: [
             "Kitchen": ("Scullery", "in"), "Parlour": ("Seance room", "in"), "Bedroom": ("Tower room", "in"),
@@ -180,7 +182,7 @@ struct AlibiSkin: Equatable, Identifiable {
     )
 
     static let chalet = AlibiSkin(
-        id: "chalet", title: "Ski chalet", tagline: "A snowed-in chalet at Christmas.", assetPrefix: "alibi-chalet",
+        id: "chalet", title: "Ski chalet", tagline: "A snowed-in chalet at Christmas.", houses: ["Mountain hut", "Chalet", "Grand lodge"], assetPrefix: "alibi-chalet",
         names: ["A": "Anders", "B": "Britta", "C": "Clio", "D": "Dagny", "E": "Elsa", "F": "Fritz", "G": "Greta", "H": "Hugo", "I": "Ingrid", "J": "Jakob"],
         rooms: [
             "Kitchen": ("Kitchen", "in"), "Parlour": ("Snug", "in"), "Bedroom": ("Bunk room", "in"),

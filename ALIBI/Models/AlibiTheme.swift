@@ -178,6 +178,12 @@ struct AlibiTheme: Equatable {
         names: manor.names
     )
 
+    /// The themes of the themed packs, by `AlibiSkin` id.
+    static let themed: [String: AlibiTheme] = [
+        "neon": .neon, "space": .space, "liner": .liner, "masque": .masque,
+        "west": .west, "tomb": .tomb, "haunt": .haunt, "chalet": .chalet,
+    ]
+
     /// The country-house themes: the daily and the title house draw from these.
     static let all: [AlibiTheme] = [.cottage, .manor, .hotel]
 }

@@ -12,9 +12,13 @@ struct AlibiTitleView: View {
     @State private var showExplainer = false
     @State private var showPlayStyle = false
     @State private var scene = AlibiTitleView.scene(for: .now)
-    @State private var showThemed = false
+    @State private var showThemes = false
+    /// The chosen theme: its three houses show here, and the daily is
+    /// drawn in it.
+    @AppStorage("alibiTheme") private var themeID = AlibiSkin.classic.id
     private let progress = AlibiProgress.shared
-    private var today: AlibiLevel { .daily() }
+    private var theme: AlibiSkin { AlibiSkin.all.first { $0.id == themeID } ?? .classic }
+    private var today: AlibiLevel { .daily(skin: theme) }
 
     private var dailyDone: Bool {
         if case .daily(let day) = today.kind { return progress.dailySolved(day) }
@@ -32,19 +36,14 @@ struct AlibiTitleView: View {
         .background(Appearance.shared.gameBackground)
         .sheet(isPresented: $showExplainer) { AlibiExplainerView() }
         .sheet(isPresented: $showPlayStyle) { AlibiPlayStyleView() }
-        .sheet(isPresented: $showThemed) {
-            AlibiThemedHousesView { level in
-                showThemed = false
-                onPlay(level)
+        .sheet(isPresented: $showThemes) {
+            AlibiThemePickerView(selected: themeID) { skin in
+                themeID = skin.id
+                showThemes = false
             }
         }
-        .onAppear {
-            // Back from a themed house: the title is the country house again.
-            if AlibiSkin.current != .classic {
-                AlibiSkin.current = .classic
-                scene = AlibiTitleView.scene(for: .now)
-            }
-        }
+        .onAppear { showTheme() }
+        .onChange(of: themeID) { showTheme() }
     }
 
     private var content: some View {
@@ -62,7 +61,9 @@ struct AlibiTitleView: View {
             Spacer(minLength: 8)
 
             VStack(spacing: 12) {
-                ForEach(AlibiPack.houses) { pack in
+                themeRow
+
+                ForEach(AlibiPack.packs(in: theme)) { pack in
                     Button {
                         onPlay(.pack(pack, index: progress.nextIndex(in: pack)))
                     } label: {
@@ -76,12 +77,9 @@ struct AlibiTitleView: View {
                                 .opacity(0.8)
                         }
                     }
-                    .buttonStyle(.game(pack == .cottage ? .primary : .secondary, tint: pack == .manor ? .third : .second, size: .large))
+                    .buttonStyle(.game(pack.size == .small ? .primary : .secondary, tint: pack.size == .medium ? .third : .second, size: .large))
                     .accessibilityLabel("\(pack.name), \(pack.subtitle), \(progress.solvedCount(in: pack)) of \(AlibiPack.levels) solved")
                 }
-
-                Button("More houses") { showThemed = true }
-                    .buttonStyle(.game(.secondary, tint: .third, size: .large))
 
                 Button {
                     onPlay(today)
@@ -117,16 +115,38 @@ struct AlibiTitleView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
+    /// The title draws in the chosen theme: the house, its art and words.
+    private func showTheme() {
+        AlibiSkin.current = theme
+        scene = AlibiTitleView.scene(for: .now)
+    }
+
+    /// The theme, and the way to change it. The three houses below are
+    /// this theme's.
+    private var themeRow: some View {
+        Button { showThemes = true } label: {
+            HStack(spacing: 10) {
+                if let face = AlibiPixelArt.art(for: theme).person(0) {
+                    face.resizable().frame(width: 30, height: 30)
+                }
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Theme").font(.caption2).opacity(0.7)
+                    Text(theme.title)
+                }
+                Spacer()
+                Text("Change").font(.system(.footnote, weight: .semibold)).opacity(0.8)
+            }
+        }
+        .buttonStyle(.game(.quiet, size: .large))
+        .accessibilityLabel("Theme, \(theme.title)")
+        .accessibilityHint("Opens the list of themes.")
+    }
+
     /// A square of the pack's signature floor, from the board art.
     @ViewBuilder
     private func swatch(_ pack: AlibiPack) -> some View {
-        let floor: AlibiPixelArt.Floor = switch pack {
-        case .cottage: .redCarpet
-        case .manor: .ballroom
-        case .hotel: .marble
-        default: .checker
-        }
-        let art = AlibiPixelArt.shared
+        let floor: AlibiPixelArt.Floor = [.redCarpet, .ballroom, .marble][pack.size.rawValue]
+        let art = AlibiPixelArt.art(for: pack.skin)
         if art.floors.indices.contains(floor.rawValue) {
             Image(decorative: art.floors[floor.rawValue], scale: 1)
                 .interpolation(.none)

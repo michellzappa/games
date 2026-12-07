@@ -11,11 +11,11 @@ struct AlibiPlayStyleView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    ForEach(AlibiPack.allCases) { pack in
+                    ForEach(AlibiPack.all.filter { $0.isRanked || progress.solvedCount(in: $0) > 0 }) { pack in
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(pack.name).font(.system(.subheadline, design: .monospaced, weight: .bold))
-                                Text(pack.subtitle).font(.caption).foregroundStyle(.secondary)
+                                Text(pack.isRanked ? pack.subtitle : "\(pack.skin.title), \(pack.subtitle)").font(.caption).foregroundStyle(.secondary)
                             }
                             Spacer()
                             VStack(alignment: .trailing, spacing: 2) {

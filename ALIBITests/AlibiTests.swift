@@ -39,7 +39,7 @@ final class AlibiTests: XCTestCase {
     }
 
     func testEveryRoomGetsOneLabelInsideIt() {
-        for pack in AlibiPack.allCases {
+        for pack in AlibiPack.all {
             let floor = AlibiLevel.pack(pack, index: 0).makeCase().floor
             let anchors = floor.labelAnchors()
             XCTAssertEqual(anchors.map(\.room), Array(0..<floor.roomCount))
@@ -70,8 +70,8 @@ final class AlibiTests: XCTestCase {
     }
 
     func testGeneratedCasesSolveToOneAnswer() {
-        for pack in AlibiPack.allCases {
-            let count = pack == .hotel ? 3 : 6
+        for pack in AlibiPack.all {
+            let count = pack.isRanked ? (pack.size == .large ? 3 : 6) : (pack.size == .large ? 1 : 2)
             for index in 0..<count {
                 let alibi = AlibiLevel.pack(pack, index: index).makeCase()
                 let solver = AlibiSolver(alibi)
@@ -127,13 +127,16 @@ final class AlibiTests: XCTestCase {
     /// ranked.
     func testThemedHousesAreTheirOwn() {
         let manor = AlibiLevel.pack(.manor, index: 0).makeCase()
-        for pack in AlibiPack.themed {
+        // The country houses keep their ids, so progress and leaderboards hold.
+        XCTAssertEqual(AlibiPack.houses.map(\.storeID), ["cottage.v1", "manor.v1", "hotel.v1"])
+        XCTAssertEqual(Set(AlibiPack.all.map(\.storeID)).count, AlibiPack.all.count)
+        for pack in AlibiPack.all where !pack.isRanked {
             let level = AlibiLevel.pack(pack, index: 0)
             XCTAssertEqual(level.skin, pack.skin)
             let alibi = level.makeCase()
-            XCTAssertNotEqual(alibi.solution, manor.solution, pack.rawValue)
-            XCTAssertEqual(alibi.names, alibi.names.map { pack.skin.names[$0.first!]! }, pack.rawValue)
-            XCTAssertTrue(alibi.floor.artRoomNames.allSatisfy { pack.skin.rooms[$0] != nil }, pack.rawValue)
+            XCTAssertNotEqual(alibi.solution, manor.solution, pack.key)
+            XCTAssertEqual(alibi.names, alibi.names.map { pack.skin.names[$0.first!]! }, pack.key)
+            XCTAssertTrue(alibi.floor.artRoomNames.allSatisfy { pack.skin.rooms[$0] != nil }, pack.key)
             XCTAssertNil(AlibiLeaderboard.score(for: pack))
         }
     }

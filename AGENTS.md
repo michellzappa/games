@@ -525,7 +525,8 @@ and progress log is `docs/alibi.md`.
   The atlas cell order is the sheet order; the studio page draws the same
   board, so a layout change goes in both (issue #20). Room labels avoid
   furniture only: a label that avoided the solution would leak it. The
-  chrome toggles to the plain plan (`alibiPixelBoard`).
+  plain plan is only a fallback for missing art; there is no toggle (MZ,
+  2026-12-07).
   The bake applies the art rules: one palette, one outline, furniture inside
   its cell, one camera for every sprite (orthographic, facing north, square
   on). Floors are quiet (less colour) while a case is in play.
@@ -561,8 +562,9 @@ and progress log is `docs/alibi.md`.
   map lights the victim's room. The result waits 1.6 s so the
   stamp is seen first; the tutorial adds confetti and a line pointing to
   Play.
-- ALIBI's shell mirrors DIG: `AlibiTutorialView` (five steps, the last a
-  4 by 4 practice case the learner closes) opens on the first launch and
+- ALIBI's shell mirrors DIG: `AlibiTutorialView` (seven steps, the last a
+  4 by 4 practice case the learner closes; the steps before it animate
+  the rules on the plan) opens on the first launch and
   from How to play; `AlibiExplainerView` steps through the solver's own
   deductions; `AlibiPlayStyleView`, `AlibiSettingsView`,
   `AlibiLeaderboardView`. The game screen and the tutorial share

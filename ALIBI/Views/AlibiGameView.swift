@@ -48,7 +48,6 @@ private struct AlibiPlayView: View {
     @State private var noHint = false
     @State private var showRules = false
     @State private var countedHint = false
-    @AppStorage("alibiPixelBoard") private var pixelBoard = true
 
     private var alibi: AlibiCase { game.alibi }
 
@@ -139,9 +138,6 @@ private struct AlibiPlayView: View {
             Button { showRules = true } label: { Image(systemName: "questionmark") }
                 .buttonStyle(.game(.quiet, tint: .second, size: .icon))
                 .accessibilityLabel("How to play")
-            Button { pixelBoard.toggle() } label: { Image(systemName: pixelBoard ? "square.grid.2x2" : "photo") }
-                .buttonStyle(.game(.quiet, tint: .second, size: .icon))
-                .accessibilityLabel(pixelBoard ? "Show plain plan" : "Show pixel board")
             Button { game.undo() } label: { Image(systemName: "arrow.uturn.backward") }
                 .buttonStyle(.game(.quiet, tint: .second, size: .icon))
                 .disabled(!game.canUndo)
@@ -159,7 +155,9 @@ private struct AlibiPlayView: View {
 
     // MARK: People and clues
 
-    private var showsPixel: Bool { pixelBoard && AlibiPixelArt.shared.isAvailable }
+    /// The plain plan is only a fallback for missing art: the pixel house
+    /// is the game, and VoiceOver reads it cell by cell.
+    private var showsPixel: Bool { AlibiPixelArt.shared.isAvailable }
 
     /// The roster and the case file; once the case is closed, the result
     /// takes their place, so the solved map with its stamp, the lit room

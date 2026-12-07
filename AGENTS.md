@@ -505,6 +505,13 @@ and progress log is `docs/alibi.md`.
   `Furniture.allCases` or sort first.
 - 8 by 8 generation can take a second. Build a case off the main actor, as
   `AlibiGameView` does.
+- The pixel board (`AlibiPixelBoardView`) draws art baked into
+  `ALIBI/Resources/Pixel` by `swift scripts/alibi-bake-pixel.swift` from
+  the Codex sheets in `studio/alibi/sheets`. Rebake after a sheet changes.
+  The atlas cell order is the sheet order; the studio page draws the same
+  board, so a layout change goes in both (issue #20). Room labels avoid
+  furniture only: a label that avoided the solution would leak it. The
+  chrome toggles to the plain plan (`alibiPixelBoard`).
 - A local type check without Xcode: emit `GridKit` and `GameShell` modules
   with `xcrun swiftc -emit-module` against the iphonesimulator SDK, then
   `swiftc -typecheck -I <dir>` the `ALIBI` sources.

@@ -355,6 +355,7 @@ from Codex image generation (floors, walls, furniture, people, prompts in
 `studio/alibi/sheets/*.txt`); the board is composed from the case grid, so
 it is the same picture for the same seed. See `studio/alibi/README.md`.
 
-Not in the app yet. Bringing it in means baking the cut tiles into an asset
-atlas and adding a pixel board view next to `AlibiBoardView`, with the
-tray, conflicts and hints on top.
+In the app since build 4 (2026-12-07): `AlibiPixelBoardView` draws the same
+board from tiles baked by `scripts/alibi-bake-pixel.swift`, with crosses,
+person badges, conflicts and hints on top. A chrome button switches to the
+plain plan. Follow-ups are issues #12 to #21.

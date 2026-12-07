@@ -26,6 +26,7 @@ struct AlibiGameView: View {
         .background(Appearance.shared.gameBackground)
         .task {
             let level = level
+            AlibiSkin.current = level.skin
             let alibi = await Task.detached(priority: .userInitiated) { level.makeCase() }.value
             game = AlibiGame(level: level, alibi: alibi)
         }
@@ -33,7 +34,7 @@ struct AlibiGameView: View {
 }
 
 /// One case: chrome row, the board, the people and their clues, the
-/// accusation and the end card.
+/// end card.
 private struct AlibiPlayView: View {
     @Bindable var game: AlibiGame
     let onExit: () -> Void
@@ -47,7 +48,6 @@ private struct AlibiPlayView: View {
     @State private var noHint = false
     @State private var showRules = false
     @State private var countedHint = false
-    @AppStorage("alibiPixelBoard") private var pixelBoard = true
 
     private var alibi: AlibiCase { game.alibi }
 
@@ -76,20 +76,22 @@ private struct AlibiPlayView: View {
             .padding(.vertical, 10)
         }
         .overlay {
-            if game.phase == .accusing { accuseCard }
-            if game.phase == .solved && showEndCard { endCard }
+            if game.phase == .solved && showEndCard {
+                ConfettiView().ignoresSafeArea().allowsHitTesting(false)
+            }
         }
         .haptic(game.haptic)
         .onChange(of: game.phase) { _, phase in
             guard phase == .solved, !recorded else { return }
             recorded = true
+            GameAudio.shared.play(.completion)
             Task {
-                try? await Task.sleep(for: .seconds(1.3))
-                withAnimation(.easeOut(duration: 0.25)) { showEndCard = true }
+                try? await Task.sleep(for: .seconds(1.6))
+                withAnimation(.spring(duration: 0.5)) { showEndCard = true }
             }
             newBest = AlibiProgress.shared.record(
                 level: game.level, centiseconds: game.centiseconds, stars: game.stars,
-                hintUsed: game.hintUsed, wrongAccusations: game.wrongAccusations
+                hintUsed: game.hintUsed
             )
             AlibiEvent.gameCompleted.record()
             AlibiEvent.caseSolved.record()
@@ -136,9 +138,6 @@ private struct AlibiPlayView: View {
             Button { showRules = true } label: { Image(systemName: "questionmark") }
                 .buttonStyle(.game(.quiet, tint: .second, size: .icon))
                 .accessibilityLabel("How to play")
-            Button { pixelBoard.toggle() } label: { Image(systemName: pixelBoard ? "square.grid.2x2" : "photo") }
-                .buttonStyle(.game(.quiet, tint: .second, size: .icon))
-                .accessibilityLabel(pixelBoard ? "Show plain plan" : "Show pixel board")
             Button { game.undo() } label: { Image(systemName: "arrow.uturn.backward") }
                 .buttonStyle(.game(.quiet, tint: .second, size: .icon))
                 .disabled(!game.canUndo)
@@ -156,39 +155,33 @@ private struct AlibiPlayView: View {
 
     // MARK: People and clues
 
-    private var showsPixel: Bool { pixelBoard && AlibiPixelArt.shared.isAvailable }
+    /// The plain plan is only a fallback for missing art: the pixel house
+    /// is the game, and VoiceOver reads it cell by cell.
+    private var showsPixel: Bool { AlibiPixelArt.shared.isAvailable }
 
+    /// The roster and the case file; once the case is closed, the result
+    /// takes their place, so the solved map with its stamp, the lit room
+    /// and the ringed killer stays in view as long as the player likes.
     private func sidePanel(width: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            AlibiRoster(game: game, width: width, pixel: showsPixel)
-            ScrollView {
-                VStack(alignment: .leading, spacing: 8) {
-                    AlibiCaseFile(game: game, pixel: showsPixel)
-                    AlibiStatusLine(game: game, noHint: noHint)
+            if game.phase == .solved && showEndCard {
+                ScrollView { endCard }
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            } else {
+                AlibiRoster(game: game, width: width, pixel: showsPixel)
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 8) {
+                        AlibiCaseFile(game: game, pixel: showsPixel)
+                        AlibiStatusLine(game: game, noHint: noHint)
+                    }
+                    .padding(.bottom, 8)
                 }
-                .padding(.bottom, 8)
             }
         }
         .frame(maxWidth: .infinity)
     }
 
-    // MARK: Accusation and end
-
-    private var accuseCard: some View {
-        ZStack {
-            Color.black.opacity(0.3).ignoresSafeArea()
-            VStack(spacing: 16) {
-                Text("Who did it?")
-                    .font(.system(size: 30, weight: .black, design: .monospaced))
-                AlibiAccusePanel(game: game, pixel: showsPixel) { AlibiEvent.wrongAccusation.record() }
-            }
-            .padding(24)
-            .frame(maxWidth: 380)
-            .alibiPanel()
-            .padding(24)
-        }
-        .transition(.opacity)
-    }
+    // MARK: End
 
     private var nextLevel: AlibiLevel? {
         guard case .pack(let pack, let index) = game.level.kind, index + 1 < AlibiPack.levels else { return nil }
@@ -197,15 +190,24 @@ private struct AlibiPlayView: View {
 
     private var endCard: some View {
         ZStack {
-            Color.black.opacity(0.35).ignoresSafeArea()
-            ConfettiView().ignoresSafeArea()
-            VStack(spacing: 16) {
-                Text(newBest ? "New best" : "Case closed")
-                    .font(.system(size: 32, weight: .black, design: .monospaced))
-                Text("\(alibi.names[alibi.murderer]) did it.")
-                    .font(.headline)
+            VStack(spacing: 12) {
+                if newBest {
+                    Text("New best")
+                        .font(.system(size: 22, weight: .black, design: .monospaced))
+                        .foregroundStyle(GameAccent.third.color)
+                }
+                HStack(spacing: 10) {
+                    PersonGlyph(alibi: alibi, person: alibi.murderer, size: 44, pixel: showsPixel)
+                    Text("\(alibi.names[alibi.murderer]) did it.")
+                        .font(.system(size: 24, weight: .black, design: .monospaced))
+                }
+                Text(AlibiRules.verdict(in: alibi))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(TimeFormat.clock(game.elapsed()))
-                    .font(.system(size: 40, weight: .black, design: .monospaced))
+                    .font(.system(size: 34, weight: .black, design: .monospaced))
                     .monospacedDigit()
                 HStack(spacing: 6) {
                     ForEach(0..<3, id: \.self) { index in
@@ -224,11 +226,12 @@ private struct AlibiPlayView: View {
                         .buttonStyle(.game(nextLevel == nil ? .primary : .quiet, tint: .second, size: .large))
                 }
             }
-            .padding(24)
-            .frame(maxWidth: 360)
+            .padding(20)
+            .frame(maxWidth: 420)
             .alibiPanel()
-            .padding(24)
+            .padding(.horizontal, 4)
+            .padding(.vertical, 6)
         }
-        .transition(.opacity)
+        .frame(maxWidth: .infinity)
     }
 }

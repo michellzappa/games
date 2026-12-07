@@ -33,8 +33,11 @@ enum Furniture: String, CaseIterable, Codable, Hashable {
         }
     }
 
-    /// "a chair", for clue text.
-    var noun: String {
+    /// "a chair", for clue text, in the current skin.
+    var noun: String { AlibiSkin.current.nouns[self] ?? classicNoun }
+
+    /// "a chair" in the country house.
+    var classicNoun: String {
         switch self {
         case .table: "a table"
         case .bookcase: "a bookcase"
@@ -60,8 +63,12 @@ enum Furniture: String, CaseIterable, Codable, Hashable {
         }
     }
 
-    /// "Chair", for the legend.
-    var name: String { rawValue.prefix(1).uppercased() + rawValue.dropFirst() }
+    /// "Chair", for the legend: the noun without its article.
+    var name: String {
+        let words = noun.split(separator: " ", maxSplits: 1)
+        let bare = words.count == 2 ? String(words[1]) : noun
+        return bare.prefix(1).uppercased() + bare.dropFirst()
+    }
 
     var symbol: String {
         switch self {
@@ -91,6 +98,9 @@ struct Floor: Equatable {
     /// Edge cells that have a window.
     let windows: CellMask
     let roomNames: [String]
+    /// The country-house room names, which pick each room's floor and wall
+    /// art whatever the skin calls the room.
+    var artRoomNames: [String]
     /// "in" or "on", per room: on the terrace, in the kitchen.
     let roomPrepositions: [String]
 
@@ -108,6 +118,7 @@ struct Floor: Equatable {
         self.furniture = furniture
         self.windows = windows
         self.roomNames = roomNames
+        self.artRoomNames = roomNames
         self.roomPrepositions = roomPrepositions ?? roomNames.map { _ in "in" }
 
         var standable: CellMask = 0
@@ -269,8 +280,8 @@ enum Clue: Hashable, Codable {
         case .notInRoom(let room): "\(owner) was not \(floor.roomPhrase(room))."
         case .onFurniture(let kind): "\(owner) \(kind.onPhrase)."
         case .besideFurniture(let kind): "\(owner) was next to \(kind.noun)."
-        case .byWindow: "\(owner) was by a window."
-        case .inCorner: "\(owner) was in a corner of the house."
+        case .byWindow: "\(owner) was by \(AlibiSkin.current.window)."
+        case .inCorner: "\(owner) was in a corner of \(AlibiSkin.current.house)."
         case .alone: "\(owner) was alone in the room."
         case .inCompany(let k): k == 1
             ? "\(owner) was in a room with one other person."

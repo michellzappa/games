@@ -5,7 +5,7 @@
   "panels": [
     { "id": "board", "source": "board.png", "headline": "Who was *where?*", "accent": "#b34030", "background": "#b34030", "text": "#ffffff", "alt": "An ALIBI pixel house with suspects placed and the case file below" },
     { "id": "title", "source": "title.png", "headline": "Three houses. *A daily case.*", "accent": "#2b736b", "background": "#2b736b", "text": "#ffffff", "alt": "The ALIBI title screen with Cottage, Manor, Grand Hotel and Today's case" },
-    { "id": "tutorial", "source": "tutorial.png", "headline": "Read the clues. *Name the killer.*", "accent": "#d6942e", "background": "#d6942e", "text": "#111111", "alt": "The ALIBI tutorial with a clue lit on the plan" },
+    { "id": "tutorial", "source": "tutorial.png", "headline": "Read the clues. *Find the killer.*", "accent": "#d6942e", "background": "#d6942e", "text": "#111111", "alt": "The ALIBI tutorial with a clue lit on the plan" },
     { "id": "idea", "source": "idea.png", "headline": "One answer. *No guessing.*", "accent": "#2a1a14", "background": "#2a1a14", "text": "#ffffff", "alt": "The ALIBI idea screen stepping through a deduction" }
   ]
 }

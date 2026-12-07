@@ -1,0 +1,7 @@
+Use the image generation tool to make one image, then copy the generated PNG file to ./OUTNAME.png in the current directory. Do nothing else.
+
+The attached image is one board of ALIBI, a murder-mystery logic puzzle: a 6 by 6 grid floor plan seen top-down at a 3/4 angle, drawn in detailed pixel art. Redraw this exact board as a mockup in a new theme. Output one image, 802 by 912 pixels, the same framing as the attached board.
+
+Keep exactly: the 6 by 6 grid of square cells and a faint grid line between cells; every room shape and every wall, the back wall band along the top with its two windows, the two doors; the position of every furniture piece and every person, cell for cell; the camera (orthographic, facing north, looking down at about 45 degrees); one person lying on the floor as the victim near the middle bottom; the five room-name plaques in the same corners, with the new names below in blocky pixel capitals.
+
+Style: detailed high-resolution pixel art, a modern indie game interior, hard edges, no anti-aliasing, no blur, 3 to 4 tones per colour, a 1 pixel dark outline on furniture and people, each person a small full-body character with a clear face. No other text, no UI, no borders.

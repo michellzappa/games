@@ -39,7 +39,7 @@ final class AlibiTests: XCTestCase {
     }
 
     func testEveryRoomGetsOneLabelInsideIt() {
-        for pack in AlibiPack.allCases {
+        for pack in AlibiPack.all {
             let floor = AlibiLevel.pack(pack, index: 0).makeCase().floor
             let anchors = floor.labelAnchors()
             XCTAssertEqual(anchors.map(\.room), Array(0..<floor.roomCount))
@@ -70,8 +70,8 @@ final class AlibiTests: XCTestCase {
     }
 
     func testGeneratedCasesSolveToOneAnswer() {
-        for pack in AlibiPack.allCases {
-            let count = pack == .hotel ? 3 : 6
+        for pack in AlibiPack.all {
+            let count = pack.isRanked ? (pack.size == .large ? 3 : 6) : (pack.size == .large ? 1 : 2)
             for index in 0..<count {
                 let alibi = AlibiLevel.pack(pack, index: index).makeCase()
                 let solver = AlibiSolver(alibi)
@@ -104,6 +104,41 @@ final class AlibiTests: XCTestCase {
         }
         let demo = AlibiLevel.practice(1, size: 5).makeCase()
         XCTAssertTrue(demo.allClues.contains { demo.floor.mask(for: $0.clue) != nil })
+    }
+
+    /// A skin changes words only: same solution, same rooms, same
+    /// initials, and every classic room and noun has a name in every skin.
+    func testSkinsKeepTheCase() {
+        let alibi = AlibiLevel.practice(1, size: 5).makeCase()
+        let rooms = Set(AlibiTheme.all.flatMap { $0.rooms.map(\.name) })
+        for skin in AlibiSkin.all where skin != .classic {
+            let told = alibi.skinned(skin)
+            XCTAssertEqual(told.solution, alibi.solution)
+            XCTAssertEqual(told.floor.rooms, alibi.floor.rooms)
+            XCTAssertEqual(told.floor.artRoomNames, alibi.floor.artRoomNames)
+            XCTAssertEqual(told.names.map(\.first), alibi.names.map(\.first), skin.id)
+            XCTAssertEqual(Set(skin.rooms.keys), rooms, skin.id)
+            XCTAssertEqual(skin.nouns.count, Furniture.allCases.count, skin.id)
+            XCTAssertEqual(Set(skin.names.keys), Set("ABCDEFGHIJ"), skin.id)
+        }
+    }
+
+    /// A themed house builds its own cases, told in its skin, and is never
+    /// ranked.
+    func testThemedHousesAreTheirOwn() {
+        let manor = AlibiLevel.pack(.manor, index: 0).makeCase()
+        // The country houses keep their ids, so progress and leaderboards hold.
+        XCTAssertEqual(AlibiPack.houses.map(\.storeID), ["cottage.v1", "manor.v1", "hotel.v1"])
+        XCTAssertEqual(Set(AlibiPack.all.map(\.storeID)).count, AlibiPack.all.count)
+        for pack in AlibiPack.all where !pack.isRanked {
+            let level = AlibiLevel.pack(pack, index: 0)
+            XCTAssertEqual(level.skin, pack.skin)
+            let alibi = level.makeCase()
+            XCTAssertNotEqual(alibi.solution, manor.solution, pack.key)
+            XCTAssertEqual(alibi.names, alibi.names.map { pack.skin.names[$0.first!]! }, pack.key)
+            XCTAssertTrue(alibi.floor.artRoomNames.allSatisfy { pack.skin.rooms[$0] != nil }, pack.key)
+            XCTAssertNil(AlibiLeaderboard.score(for: pack))
+        }
     }
 
     /// A second tap on a placed person puts them down; only remove takes
@@ -154,11 +189,10 @@ final class AlibiTests: XCTestCase {
             let hint = try! XCTUnwrap(game.hint)
             game.place(hint.person, at: hint.cell)
         }
-        XCTAssertEqual(game.phase, .accusing)
-        let wrong = (0..<game.alibi.people).first { $0 != game.alibi.victim && $0 != game.alibi.murderer }!
-        XCTAssertFalse(game.accuse(wrong))
-        XCTAssertTrue(game.accuse(game.alibi.murderer))
+        // The last person in place closes the case: no accusation step.
         XCTAssertEqual(game.phase, .solved)
-        XCTAssertEqual(game.stars, 1)
+        XCTAssertEqual(game.haptic.haptic, .success)
+        XCTAssertEqual(AlibiRules.accused(in: game.alibi, placement: game.placement), game.alibi.murderer)
+        XCTAssertEqual(game.stars, 2)
     }
 }

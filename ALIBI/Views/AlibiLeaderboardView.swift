@@ -5,7 +5,7 @@ struct AlibiLeaderboardView: View {
     private let progress = AlibiProgress.shared
 
     var body: some View {
-        LeaderboardView(boards: AlibiPack.allCases.map { pack in
+        LeaderboardView(boards: AlibiPack.houses.map { pack in
             LeaderboardBoard(
                 id: AlibiLeaderboard.id(for: pack),
                 title: pack.name,

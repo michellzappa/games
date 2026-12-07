@@ -90,7 +90,7 @@ enum AlibiRules {
         }
     }
 
-    /// The suspect alone with the victim, once every person stands. Nil
+    /// The person alone with the victim, once every person stands. Nil
     /// while the board is incomplete or the murder rule does not hold.
     static func accused(in alibi: AlibiCase, placement: [Int?]) -> Int? {
         guard !placement.contains(nil), let victimCell = placement[alibi.victim] else { return nil }
@@ -99,16 +99,9 @@ enum AlibiRules {
         return others.count == 1 ? others[0] : nil
     }
 
-    /// The line a wrong accusation shows.
-    static func wrongAccusationText(_ suspect: Int, in alibi: AlibiCase, placement: [Int?]) -> String {
-        let floor = alibi.floor
-        guard let victimCell = placement[alibi.victim], let cell = placement[suspect] else {
-            return "\(alibi.names[suspect]) is not on the board."
-        }
-        let victimRoom = floor.rooms[victimCell]
-        if floor.rooms[cell] != victimRoom {
-            return "\(alibi.names[suspect]) was \(floor.roomPhrase(floor.rooms[cell])), not with the victim."
-        }
-        return "\(alibi.names[suspect]) was not alone with the victim."
+    /// Why the killer is the killer, once the case is solved.
+    static func verdict(in alibi: AlibiCase) -> String {
+        let room = alibi.floor.rooms[alibi.solution[alibi.victim]]
+        return "\(alibi.names[alibi.murderer]) was alone with \(alibi.names[alibi.victim]) \(alibi.floor.roomPhrase(room))."
     }
 }

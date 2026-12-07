@@ -8,7 +8,7 @@ import GridKit
 /// score. The daily is never ranked.
 enum AlibiLeaderboard {
     static func id(for pack: AlibiPack) -> String {
-        "alibi.\(pack.rawValue).time"
+        "alibi.\(pack.key).time"
     }
 
     /// The fastest a person could read and place a whole pack: two seconds
@@ -18,7 +18,7 @@ enum AlibiLeaderboard {
     }
 
     static func score(for pack: AlibiPack, progress: AlibiProgress = .shared) -> GameCenterScore? {
-        guard let total = progress.cleanTotal(in: pack), total >= minimumCentiseconds(for: pack) else { return nil }
+        guard pack.isRanked, let total = progress.cleanTotal(in: pack), total >= minimumCentiseconds(for: pack) else { return nil }
         return GameCenterScore(leaderboardID: id(for: pack), value: total)
     }
 }

@@ -505,7 +505,7 @@ The fourth app, a murder-mystery placement puzzle. `ALIBI/` mirrors
 and progress log is `docs/alibi.md`.
 
 - `AlibiRules` is the one judge of a placement (conflicts, the murder rule,
-  the accusation). `AlibiSolver` is the one source for hints, difficulty
+  the verdict). `AlibiSolver` is the one source for hints, difficulty
   tiers and generator checks. Do not restate a rule or a clue in a view;
   clue text comes from `Clue.text`.
 - Cell sets are `UInt64` masks, so a board is at most 8 by 8.
@@ -525,7 +525,8 @@ and progress log is `docs/alibi.md`.
   The atlas cell order is the sheet order; the studio page draws the same
   board, so a layout change goes in both (issue #20). Room labels avoid
   furniture only: a label that avoided the solution would leak it. The
-  chrome toggles to the plain plan (`alibiPixelBoard`).
+  plain plan is only a fallback for missing art; there is no toggle (MZ,
+  2026-12-07).
   The bake applies the art rules: one palette, one outline, furniture inside
   its cell, one camera for every sprite (orthographic, facing north, square
   on). Floors are quiet (less colour) while a case is in play.
@@ -535,8 +536,8 @@ and progress log is `docs/alibi.md`.
   Room names sit at a room corner, a little off the floor: top left first,
   then top right, bottom left, bottom right, the first that touches no
   other name. People show as sprites everywhere (`PersonGlyph`); the letter
-  token is only for the plain plan. A person stays in their roster slot
-  until placed, so nobody is shown twice. A person who breaks a rule gets a
+  token is only for the plain plan. A placed person leaves a shadow at 20
+  percent in their roster slot. A person who breaks a rule gets a
   red ground ring instead of a shadow. ALIBI installs `GameLook.alibi`
   (brick, ivy, brass, parchment, pixel buttons); titles use `PixelText`, a
   5 by 7 bitmap font in code.
@@ -551,22 +552,53 @@ and progress log is `docs/alibi.md`.
   A grid (a dark and a light line, 1.5 art pixels each, between cells) sits on the floor,
   under walls and sprites, in cases, the tutorial and the explainer; never
   on the title screen. Settings turns it off (`alibiGrid`).
+  When the last person stands and no rule breaks, the case is solved:
+  there is no accusation step. The map dims everything but the victim's
+  room, the killer gets the red ring, and the result replaces the roster
+  under the map, so the solved map stays in view.
   The solved moment is one view, `AlibiCaseClosedStamp`, drawn by
   `AlibiMap` in a case and in the tutorial: a red pixel stamp that lands
   on the map with a success haptic. From the moment everyone stands, the
-  map lights the victim's room. The game's end card waits 1.3 s so the
+  map lights the victim's room. The result waits 1.6 s so the
   stamp is seen first; the tutorial adds confetti and a line pointing to
   Play.
-- ALIBI's shell mirrors DIG: `AlibiTutorialView` (five steps, the last a
-  4 by 4 practice case the learner closes) opens on the first launch and
+- ALIBI's shell mirrors DIG: `AlibiTutorialView` (seven steps, the last a
+  4 by 4 practice case the learner closes; the steps before it animate
+  the rules on the plan) opens on the first launch and
   from How to play; `AlibiExplainerView` steps through the solver's own
   deductions; `AlibiPlayStyleView`, `AlibiSettingsView`,
   `AlibiLeaderboardView`. The game screen and the tutorial share
-  `AlibiCaseParts.swift` (map, roster, case file, status line, accusation).
+  `AlibiCaseParts.swift` (map, roster, case file, status line).
+  A case opens with the first person in hand (`selected = 0`), matching
+  the open case file, so the first tap on the map places them.
   The case file shows one person's clues (`AlibiGame.reading`); the roster
   is its tab strip. A second tap on a person never removes them: removing
   is Back to roster or a long press.
   Tutorial cases are `AlibiLevel.practice(n, size:)`, never recorded.
+- Themed houses (`AlibiPack.themed`, opened from More houses on the
+  title): neon, space station, liner, masquerade, frontier, desert dig,
+  haunted castle, ski chalet. Each is its own pack of 30 cases with its own
+  `AlibiTheme` (room choice and furniture mix), drawn and told in its
+  `AlibiSkin`. Never ranked; free for now, one purchase each later. Theme
+  rooms carry country-house names so each keeps its art slots
+  (`Floor.artRoomNames`); the skin renames rooms, people (by initial, so
+  the sprite and token letter stay) and furniture nouns, and blocking is
+  unchanged. `AlibiSkin.current` is the skin of the case on screen: the
+  game view sets it before the case draws, the title sets it back.
+  Each skin has sheets in `studio/alibi/sheets/<id>`, baked with
+  `swift scripts/alibi-bake-pixel.swift <id>` to `alibi-<id>-*` at 128 art
+  pixels and 128 colours (the country house stays 64 and 48): at 64 and 48
+  the themed art lost its faces, glows and trims, and looked nothing like
+  the mockups. Floors and walls are drawn with the skin's mockup
+  (`studio/alibi/mockups`) attached as the style reference.
+  `AlibiSkin.chrome` holds the colours drawn in code (trim, doors, glass,
+  plaques, how quiet floors go in play). Sprite slots keep their roles,
+  with two rules: the victim (slot 14) always lies the same way, face up,
+  head at the top, arms out, feet toward the viewer; and slot E is never a
+  stock chef (Codex draws every chef as the same moustached cook). Names
+  follow each sprite's gender (`AlibiSkin.genders`). Fix one sprite by
+  generating it alone with its sheet attached and pasting it into its
+  cell, then rebake.
   `GameLook.alibi` sets `hasThemes: false`, so Settings hides the theme
   picker and the supporter screens do not offer Dusk.
 - Leaderboards `alibi.cottage.time`, `alibi.manor.time`,

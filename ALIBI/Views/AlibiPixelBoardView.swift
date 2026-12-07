@@ -7,11 +7,79 @@ import UIKit
 /// sheets: 64 px tiles for walls, furniture and people, and one repeat crop
 /// per floor. The cell order in each atlas is the sheet order fixed by the
 /// prompts in `studio/alibi/sheets`.
-final class AlibiPixelArt {
-    static let shared = AlibiPixelArt()
+/// The colours a skin draws in code, around its baked art: the wall trim
+/// and frame, doors, window glass, the room plaques, and how quiet the
+/// floors go during play.
+struct AlibiChrome {
+    var trim = Color(red: 0.36, green: 0.2, blue: 0.11)
+    var door = Color(red: 0.45, green: 0.27, blue: 0.14)
+    var doorPanel = Color(red: 0.55, green: 0.34, blue: 0.18)
+    var glass = Color(red: 0.66, green: 0.85, blue: 0.94)
+    var plaque = Color(red: 0.48, green: 0.29, blue: 0.16)
+    /// Plaque borders, one per room in turn. With `plaqueText` nil the
+    /// name takes its border colour, as a neon sign does.
+    var plaqueEdges: [Color] = [AlibiInk.color]
+    var plaqueText: Color? = Color(red: 0.95, green: 0.92, blue: 0.85)
+    /// Floor saturation while a case is in play.
+    var quietSaturation = 0.55
+}
 
-    /// Art pixels per tile.
-    static let res = 64
+extension AlibiSkin {
+    var chrome: AlibiChrome {
+        func c(_ r: Double, _ g: Double, _ b: Double) -> Color { Color(red: r, green: g, blue: b) }
+        let gold = c(0.9, 0.74, 0.36)
+        switch id {
+        case "neon":
+            return AlibiChrome(trim: c(0.11, 0.08, 0.17), door: c(0.2, 0.16, 0.28), doorPanel: c(0.3, 0.24, 0.42),
+                               glass: c(0.3, 0.85, 1), plaque: c(0.06, 0.05, 0.11),
+                               plaqueEdges: [c(1, 0.3, 0.7), c(0.25, 0.9, 1), c(1, 0.9, 0.25)], plaqueText: nil, quietSaturation: 0.9)
+        case "space":
+            return AlibiChrome(trim: c(0.3, 0.33, 0.38), door: c(0.5, 0.53, 0.58), doorPanel: c(0.72, 0.75, 0.78),
+                               glass: c(0.1, 0.13, 0.3), plaque: c(0.9, 0.92, 0.94),
+                               plaqueEdges: [c(0.15, 0.17, 0.2)], plaqueText: c(0.05, 0.42, 0.47), quietSaturation: 0.8)
+        case "liner":
+            return AlibiChrome(trim: c(0.3, 0.12, 0.08), door: c(0.42, 0.18, 0.1), doorPanel: c(0.55, 0.26, 0.14),
+                               glass: c(0.35, 0.6, 0.75), plaque: c(0.07, 0.19, 0.23),
+                               plaqueEdges: [gold], plaqueText: gold, quietSaturation: 0.75)
+        case "masque":
+            return AlibiChrome(trim: c(0.22, 0.11, 0.08), door: c(0.35, 0.17, 0.1), doorPanel: c(0.46, 0.25, 0.12),
+                               glass: c(0.14, 0.18, 0.38), plaque: c(0.48, 0.07, 0.1),
+                               plaqueEdges: [gold], plaqueText: gold, quietSaturation: 0.8)
+        case "tomb":
+            return AlibiChrome(trim: c(0.58, 0.43, 0.27), door: c(0.42, 0.28, 0.16), doorPanel: c(0.55, 0.38, 0.22),
+                               glass: c(0.62, 0.8, 0.95), plaque: c(0.12, 0.2, 0.45),
+                               plaqueEdges: [gold], plaqueText: gold, quietSaturation: 0.75)
+        case "haunt":
+            return AlibiChrome(trim: c(0.17, 0.15, 0.21), door: c(0.28, 0.17, 0.12), doorPanel: c(0.37, 0.23, 0.16),
+                               glass: c(0.25, 0.28, 0.45), plaque: c(0.2, 0.11, 0.26),
+                               plaqueEdges: [c(0.6, 0.92, 0.72)], plaqueText: c(0.6, 0.92, 0.72), quietSaturation: 0.8)
+        case "chalet":
+            return AlibiChrome(trim: c(0.48, 0.29, 0.14), glass: c(0.82, 0.9, 0.98), plaque: c(0.6, 0.12, 0.14),
+                               plaqueText: c(0.98, 0.95, 0.88), quietSaturation: 0.7)
+        default:
+            return AlibiChrome()
+        }
+    }
+}
+
+final class AlibiPixelArt {
+    /// The art of the current skin. A skin whose tiles are not in the
+    /// bundle falls back to the country house.
+    static var shared: AlibiPixelArt { art(for: AlibiSkin.current) }
+
+    private static var cache: [String: AlibiPixelArt] = [:]
+
+    static func art(for skin: AlibiSkin) -> AlibiPixelArt {
+        if let art = cache[skin.id] { return art }
+        var art = AlibiPixelArt(prefix: skin.assetPrefix)
+        if !art.isAvailable, skin != .classic { art = AlibiPixelArt(prefix: AlibiSkin.classic.assetPrefix) }
+        cache[skin.id] = art
+        return art
+    }
+
+    /// Art pixels per tile: 64 for the country house, 128 for a themed
+    /// house (see the bake script).
+    let res: Int
 
     let walls: [CGImage]
     let furniture: [CGImage]
@@ -29,7 +97,7 @@ final class AlibiPixelArt {
 
     var isAvailable: Bool { walls.count == 16 && furniture.count == 16 && people.count == 16 && floors.count == 16 }
 
-    private init() {
+    private init(prefix: String) {
         func atlas(_ name: String) -> [CGImage] {
             guard let image = UIImage(named: name)?.cgImage else { return [] }
             let side = image.width / 4
@@ -37,12 +105,13 @@ final class AlibiPixelArt {
                 image.cropping(to: CGRect(x: ($0 % 4) * side, y: ($0 / 4) * side, width: side, height: side))
             }
         }
-        walls = atlas("alibi-walls")
-        furniture = atlas("alibi-furniture")
-        people = atlas("alibi-people")
-        floors = (0..<16).compactMap { UIImage(named: String(format: "alibi-floor-%02d", $0))?.cgImage }
+        walls = atlas("\(prefix)-walls")
+        furniture = atlas("\(prefix)-furniture")
+        people = atlas("\(prefix)-people")
+        floors = (0..<16).compactMap { UIImage(named: String(format: "\(prefix)-floor-%02d", $0))?.cgImage }
 
-        let res = Double(Self.res)
+        res = walls.first?.width ?? 64
+        let res = Double(res)
         func band(_ tile: CGImage?, _ y0: Double, _ y1: Double) -> CGImage? {
             tile?.cropping(to: CGRect(x: res * 0.25, y: res * y0, width: res * 0.5, height: res * (y1 - y0)).integral)
         }
@@ -154,6 +223,9 @@ struct AlibiScene {
     var hintCell: Int?
     /// Cells lit in brass, for the tutorial and the explainer.
     var highlight: CellMask = 0
+    /// After the solve: everything outside `highlight` goes dark, so the
+    /// victim's room is the stage.
+    var spotlight = false
     /// Quiet floors while a case is in play.
     var quiet = false
     var labels = true
@@ -184,7 +256,8 @@ struct AlibiScene {
                 sprite: isVictim ? AlibiPixelArt.lying : AlibiPixelArt.sprite(for: alibi.names[person]),
                 lying: isVictim,
                 isSelected: game.selected == person,
-                isWrong: wrong.contains(person)
+                // Solved: the killer wears the red ring.
+                isWrong: wrong.contains(person) || (game.phase == .solved && person == alibi.murderer)
             )
         }
         crosses = game.crosses
@@ -194,6 +267,7 @@ struct AlibiScene {
         // rule reads the killer from it.
         if game.phase != .placing {
             highlight = alibi.floor.roomMasks[alibi.floor.rooms[alibi.solution[alibi.victim]]]
+            spotlight = true
         }
     }
 
@@ -290,7 +364,7 @@ struct AlibiPixelBoardView: View {
     private func draw(in g: inout GraphicsContext, u: CGFloat) {
         let n = floor.size
         let cell = Self.cell, side = Self.side, back = Self.back, inner = Self.inner
-        let pixel = u * cell / CGFloat(AlibiPixelArt.res)   // points per art pixel
+        let pixel = u * cell / CGFloat(art.res)   // points per art pixel
         func X(_ c: Int) -> CGFloat { side + CGFloat(c % n) * cell }
         func Y(_ c: Int) -> CGFloat { back + CGFloat(c / n) * cell }
         func rect(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat) -> CGRect {
@@ -298,9 +372,10 @@ struct AlibiPixelBoardView: View {
         }
         func image(_ cg: CGImage) -> Image { Image(decorative: cg, scale: 1).interpolation(.none) }
         func roomArt(_ c: Int) -> (floor: AlibiPixelArt.Floor, wall: AlibiPixelArt.Wall) {
-            AlibiPixelArt.room(floor.roomNames[floor.rooms[c]])
+            AlibiPixelArt.room(floor.artRoomNames[floor.rooms[c]])
         }
-        let trimColour = Color(red: 0.36, green: 0.2, blue: 0.11)
+        let chrome = AlibiSkin.current.chrome
+        let trimColour = chrome.trim
 
         // Floors: each floor repeats its own period, anchored to the board,
         // so a room reads as one surface instead of a stamp per cell.
@@ -308,7 +383,7 @@ struct AlibiPixelBoardView: View {
         // contrast), so crosses and people are the loudest thing on the board.
         g.drawLayer { layer in
             if scene.quiet {
-                layer.addFilter(.saturation(0.55))
+                layer.addFilter(.saturation(chrome.quietSaturation))
                 layer.addFilter(.contrast(0.8))
                 layer.addFilter(.brightness(0.03))
             }
@@ -393,8 +468,8 @@ struct AlibiPixelBoardView: View {
         for c in doors.faces {
             let dx = X(c) + cell / 2 - 6
             g.fill(Path(rect(dx - 1, Y(c) + 2, 14, inner - 2)), with: .color(AlibiInk.color))
-            g.fill(Path(rect(dx + 1, Y(c) + 4, 10, inner - 4)), with: .color(Color(red: 0.45, green: 0.27, blue: 0.14)))
-            g.fill(Path(rect(dx + 2.5, Y(c) + 5.5, 7, 3)), with: .color(Color(red: 0.55, green: 0.34, blue: 0.18)))
+            g.fill(Path(rect(dx + 1, Y(c) + 4, 10, inner - 4)), with: .color(chrome.door))
+            g.fill(Path(rect(dx + 2.5, Y(c) + 5.5, 7, 3)), with: .color(chrome.doorPanel))
             g.fill(Path(rect(dx + 8, Y(c) + 9, 1.5, 1.5)), with: .color(GameAccent.third.color))
         }
 
@@ -413,7 +488,7 @@ struct AlibiPixelBoardView: View {
         g.fill(Path(rect(0, back - 6, side, CGFloat(n) * cell + 6 + side)), with: .color(trimColour))
         g.fill(Path(rect(width - side, back - 6, side, CGFloat(n) * cell + 6 + side)), with: .color(trimColour))
         g.fill(Path(rect(0, height - side, width, side)), with: .color(trimColour))
-        let glass = Color(red: 0.66, green: 0.85, blue: 0.94)
+        let glass = chrome.glass
         for c in 0..<(n * n) where floor.windows.contains(cell: c) {
             let r = c / n, col = c % n
             if col == 0 { g.fill(Path(rect(1, Y(c) + 8, side - 2, cell - 16)), with: .color(glass)) }
@@ -474,6 +549,11 @@ struct AlibiPixelBoardView: View {
             }
         }
 
+        if scene.spotlight {
+            for c in 0..<(n * n) where !scene.highlight.contains(cell: c) {
+                g.fill(Path(rect(X(c), Y(c) - 10, cell, cell + 10)), with: .color(.black.opacity(0.5)))
+            }
+        }
         for c in 0..<(n * n) where scene.highlight.contains(cell: c) {
             g.fill(Path(rect(X(c) + 1, Y(c) + 1, cell - 2, cell - 2)), with: .color(brass.opacity(0.32)))
             g.stroke(Path(rect(X(c) + 1.5, Y(c) + 1.5, cell - 3, cell - 3)), with: .color(brass), lineWidth: 1.5 * u)
@@ -484,7 +564,7 @@ struct AlibiPixelBoardView: View {
         // plan only, so a label never moves with the solution; a label over
         // a person fades.
         if scene.labels {
-            for spot in labelSpots(u: u, in: g) {
+            for (index, spot) in labelSpots(u: u, in: g).enumerated() {
                 var covered = false
                 if spot.row >= 0 {
                     for col in 0..<n {
@@ -495,8 +575,8 @@ struct AlibiPixelBoardView: View {
                 }
                 var plaque = g
                 plaque.opacity = covered ? 0.35 : 1
-                plaque.fill(Path(rect(spot.x - 1, spot.y - 1, spot.w + 2, 10)), with: .color(AlibiInk.color))
-                plaque.fill(Path(rect(spot.x, spot.y, spot.w, 8)), with: .color(Color(red: 0.48, green: 0.29, blue: 0.16)))
+                plaque.fill(Path(rect(spot.x - 1, spot.y - 1, spot.w + 2, 10)), with: .color(chrome.plaqueEdges[index % chrome.plaqueEdges.count]))
+                plaque.fill(Path(rect(spot.x, spot.y, spot.w, 8)), with: .color(chrome.plaque))
                 plaque.draw(spot.text, at: CGPoint(x: (spot.x + 3) * u, y: (spot.y + 4) * u), anchor: .leading)
             }
         }
@@ -558,13 +638,14 @@ struct AlibiPixelBoardView: View {
         let cell = Self.cell, side = Self.side, back = Self.back
         let right = CGFloat(n) * cell + 2 * side
         var placed: [CGRect] = []
-        return Array(Set(floor.rooms)).sorted().compactMap { room in
+        let chrome = AlibiSkin.current.chrome
+        return Array(Set(floor.rooms)).sorted().enumerated().compactMap { index, room in
             let cells = (0..<(n * n)).filter { floor.rooms[$0] == room }
             guard let first = cells.first, let last = cells.last else { return nil }
             let text = g.resolve(
                 Text(floor.roomNames[room].uppercased())
                     .font(.system(size: 6 * u, weight: .heavy, design: .monospaced))
-                    .foregroundStyle(Color(red: 0.95, green: 0.92, blue: 0.85))
+                    .foregroundStyle(chrome.plaqueText ?? chrome.plaqueEdges[index % chrome.plaqueEdges.count])
             )
             let w = ceil(text.measure(in: CGSize(width: 1000, height: 1000)).width / u) + 6
             let top = first / n, bottom = last / n

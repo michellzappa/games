@@ -4,6 +4,8 @@ import GameShell
 enum DIGEvent: String {
     case gameStarted = "games_started"
     case gameCompleted = "games_completed"
+    case dailyStarted = "daily_started"
+    case dailyCompleted = "daily_completed"
     case boardWon = "boards_won"
     case boardLost = "boards_lost"
     case guess = "guesses"

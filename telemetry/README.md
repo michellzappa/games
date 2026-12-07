@@ -8,6 +8,20 @@ whitelists that game's keys, D1 rows carry the product, and
 product parameter is the EST 1.0.0 client and gets EST.
 
 Adding a game: add its entry to `PRODUCTS`, deploy. No schema change.
+A key family with an open-ended id (ALIBI's `theme_<id>_started`) goes in
+`activityPatterns`, so a new theme needs no Worker change.
+
+Reading it: `node telemetry/report.mjs [product|all] [weeks]` prints one
+line per week per game: devices, devices that played, new and returning,
+games started and completed, the completion rate, daily, tutorial and
+hints, then the week's other keys. It reads only, through
+`telemetry/wrangler.local.toml`.
+
+When a record is sent: at launch, a few seconds after any count, and when
+the app goes to the background. Each send replaces the install's row for
+the week. The cohort (`new`, `returning`, `reactivated`) is decided at the
+week's first send and kept. A simulator never sends, so CI test runs do
+not count.
 It also forwards the app's optional free-text feedback form to
 `mz@centaur-labs.io`. Feedback is not stored in D1 and does not require
 anonymous-diagnostics consent.

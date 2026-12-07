@@ -611,6 +611,13 @@ and progress log is `docs/alibi.md`.
   never ranked.
 - Telemetry keys are `AlibiEvent`; the Worker whitelists them under
   `alibi`. Adding a key means editing both.
+- Telemetry (every game): the week's record is resent 5 s after any count
+  (`TelemetryCoordinator.scheduleFlush`) and when the app goes to the
+  background; the cohort is fixed at the week's first send. Every game
+  counts `games_started`, `games_completed`, `daily_started`,
+  `daily_completed`; ALIBI adds `theme_<skin id>_started` and
+  `house_<size>_started`. Read it with `node telemetry/report.mjs`. The
+  house rule is the factory's `standards/telemetry.md` §5.
 - The icon is drawn from the baked tiles:
   `swift scripts/generate-alibi-icon.swift ALIBI/Resources/Assets.xcassets/AppIcon.appiconset/Icon-1024.png`.
   Rerun it after a rebake. ALIBI has no alternate icons.

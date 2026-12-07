@@ -47,7 +47,6 @@ private struct AlibiPlayView: View {
     @State private var noHint = false
     @State private var showRules = false
     @State private var countedHint = false
-    @AppStorage("hapticsEnabled") private var hapticsEnabled = true
     @AppStorage("alibiPixelBoard") private var pixelBoard = true
 
     private var alibi: AlibiCase { game.alibi }
@@ -80,7 +79,7 @@ private struct AlibiPlayView: View {
             if game.phase == .accusing { accuseCard }
             if game.phase == .solved && showEndCard { endCard }
         }
-        .sensoryFeedback(.selection, trigger: FeedbackTrigger(value: game.moveToken, enabled: hapticsEnabled))
+        .haptic(game.haptic)
         .onChange(of: game.phase) { _, phase in
             guard phase == .solved, !recorded else { return }
             recorded = true

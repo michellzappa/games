@@ -41,7 +41,7 @@ Every card is a point in four-dimensional space and every set is a line. Build a
 
 MAKE IT YOURS
 
-Pick a color theme and a fill style. Turn sound and haptics off when you want quiet.
+Pick a color theme and a fill style. Turn the sound off when you want quiet.
 
 EST has no ads and no subscription, and nothing in the game is locked. There is one optional support purchase. It pays for maintenance and gives you a supporter mark, the Dusk card colors, a warm background setting, and early TestFlight builds when they are available.
 

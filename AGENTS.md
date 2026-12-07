@@ -55,6 +55,13 @@ becoming a monorepo for a small library of games; EST is the first.
   `Appearance.gameBackground` and `GameButtonStyle` read it. A game with no
   look (EST, SEEP, DIG) is unchanged. Do not write a game's own buttons or
   colours to get a different look: extend `GameLook`.
+- Haptics follow the factory standard (`docs/haptics.md`). Play them by
+  name through `GameHaptics.swift` (`.haptic(.on, trigger:)`, or a model's
+  `HapticPulse`); it is the only file that may call `sensoryFeedback`.
+  CI runs `node vendor/factory/haptics.mjs --check`. No game has a haptics
+  setting: the system setting is the switch. `vendor/factory/` is synced
+  from the factory repo with `node ~/Dev/factory/tools/sync.mjs .`; never
+  edit it here.
 
 Versioning: `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` live in
 `project.yml`. Before every agent validation/build, bump

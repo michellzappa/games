@@ -285,15 +285,3 @@ public final class GameAudio {
         return buffer
     }
 }
-
-/// Equatable trigger that lets SwiftUI sensory feedback respect the app's
-/// haptics preference without firing when the preference itself changes.
-public struct FeedbackTrigger<Value: Equatable>: Equatable {
-    public let value: Value
-    public let enabled: Bool
-
-    public init(value: Value, enabled: Bool) {
-        self.value = value
-        self.enabled = enabled
-    }
-}

@@ -32,7 +32,6 @@ struct SoloGameView: View {
     @State private var isWide = false
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    @AppStorage("hapticsEnabled") private var hapticsEnabled = true
     @AppStorage("showSoloTimer") private var showSoloTimer = true
     /// Which trait Quick 27 holds constant, chosen on the Solo menu.
     @AppStorage("quickTrait") private var quickTraitRaw = Card.Trait.fill.rawValue
@@ -162,30 +161,12 @@ struct SoloGameView: View {
                 saveRun()
             }
         }
-        .sensoryFeedback(
-            trigger: FeedbackTrigger(value: engine.matchToken, enabled: hapticsEnabled)
-        ) { oldValue, newValue in
-            guard newValue.enabled, oldValue.value != newValue.value else { return nil }
-            return .success
+        .haptic(.success, trigger: engine.matchToken)
+        .haptic(.error, trigger: engine.mismatchToken)
+        .haptic(trigger: engine.isFinished) { old, new in
+            !old && new ? .success : nil
         }
-        .sensoryFeedback(
-            trigger: FeedbackTrigger(value: engine.mismatchToken, enabled: hapticsEnabled)
-        ) { oldValue, newValue in
-            guard newValue.enabled, oldValue.value != newValue.value else { return nil }
-            return .error
-        }
-        .sensoryFeedback(
-            trigger: FeedbackTrigger(value: engine.isFinished, enabled: hapticsEnabled)
-        ) { oldValue, newValue in
-            guard newValue.enabled, !oldValue.value, newValue.value else { return nil }
-            return .success
-        }
-        .sensoryFeedback(
-            trigger: FeedbackTrigger(value: hintedIDs, enabled: hapticsEnabled)
-        ) { oldValue, newValue in
-            guard newValue.enabled, oldValue.value != newValue.value else { return nil }
-            return .impact(flexibility: .rigid, intensity: 0.5)
-        }
+        .haptic(.tap, trigger: hintedIDs)
         .overlay {
             if engine.isFinished {
                 SoloGameOverView(

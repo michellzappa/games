@@ -92,6 +92,7 @@ struct AlibiTutorialView: View {
         Group {
             TutorialText.heading("Your turn", "A small house with four people. Pick someone from the roster, then a cell.")
             AlibiMap(game: practice)
+                .haptic(practice.haptic)
                 .frame(width: Self.boardWidth, height: AlibiMap.height(width: Self.boardWidth, size: practice.alibi.size, pixel: true))
                 .frame(maxWidth: .infinity)
                 .overlay {

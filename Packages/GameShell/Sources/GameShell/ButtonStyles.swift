@@ -79,7 +79,6 @@ public struct GameButtonStyle: ButtonStyle {
 
         @Environment(\.isEnabled) private var isEnabled
         @Environment(\.colorScheme) private var colorScheme
-        @AppStorage("hapticsEnabled") private var hapticsEnabled = true
         @ScaledMetric(relativeTo: .body) private var horizontalPadding: CGFloat = 14
         @ScaledMetric(relativeTo: .body) private var verticalPadding: CGFloat = 8
 
@@ -113,12 +112,6 @@ public struct GameButtonStyle: ButtonStyle {
                 .contentShape(Rectangle())
                 .opacity(isEnabled ? 1 : 0.35)
                 .animation(.linear(duration: 0.05), value: pressed)
-                .sensoryFeedback(
-                    trigger: FeedbackTrigger(value: pressed, enabled: hapticsEnabled)
-                ) { oldValue, newValue in
-                    guard newValue.enabled, !oldValue.value, newValue.value else { return nil }
-                    return .impact(flexibility: .rigid, intensity: 0.5)
-                }
         }
 
         @ViewBuilder
@@ -148,7 +141,6 @@ public struct GameButtonStyle: ButtonStyle {
         public let size: Size
 
         @Environment(\.isEnabled) private var isEnabled
-        @AppStorage("hapticsEnabled") private var hapticsEnabled = true
         @ScaledMetric(relativeTo: .body) private var horizontalPadding: CGFloat = 14
         @ScaledMetric(relativeTo: .body) private var verticalPadding: CGFloat = 8
 
@@ -185,12 +177,6 @@ public struct GameButtonStyle: ButtonStyle {
                 .scaleEffect(pressed ? 0.96 : 1)
                 .opacity(isEnabled ? 1 : 0.35)
                 .animation(.spring(duration: 0.22), value: pressed)
-                .sensoryFeedback(
-                    trigger: FeedbackTrigger(value: pressed, enabled: hapticsEnabled)
-                ) { oldValue, newValue in
-                    guard newValue.enabled, !oldValue.value, newValue.value else { return nil }
-                    return .impact(flexibility: .soft, intensity: 0.4)
-                }
         }
 
         @ViewBuilder

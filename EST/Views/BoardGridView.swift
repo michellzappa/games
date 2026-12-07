@@ -105,7 +105,6 @@ struct BoardGridView: View {
     @State private var flights: [DepartureFlight] = []
     @State private var departureOrigins: [DepartureOrigin] = []
     @State private var playedOpeningDeal = false
-    @AppStorage("hapticsEnabled") private var hapticsEnabled = true
 
     private struct DepartureOrigin: Equatable {
         let card: Card
@@ -260,12 +259,6 @@ struct BoardGridView: View {
                 }
             }
         }
-        .sensoryFeedback(
-            trigger: FeedbackTrigger(value: table, enabled: hapticsEnabled)
-        ) { oldValue, newValue in
-            guard newValue.enabled, oldValue.value != newValue.value else { return nil }
-            return .impact(flexibility: .soft, intensity: 0.6)
-        }
         .onAppear {
             if !table.isEmpty, !playedOpeningDeal {
                 playedOpeningDeal = true
@@ -359,7 +352,6 @@ private struct CardCell: View {
     let mismatchToken: Int
 
     @State private var dealt = false
-    @AppStorage("hapticsEnabled") private var hapticsEnabled = true
     /// Local shake progress. Bumped by exactly 1 per mismatch this card is
     /// part of, so cards from earlier mismatches stay still.
     @State private var shakes: CGFloat = 0
@@ -411,11 +403,6 @@ private struct CardCell: View {
                     dealt = true
                 }
             }
-            .sensoryFeedback(
-                trigger: FeedbackTrigger(value: isSelected, enabled: hapticsEnabled)
-            ) { oldValue, newValue in
-                guard newValue.enabled, !oldValue.value, newValue.value else { return nil }
-                return .selection
-            }
+            .haptic(trigger: isSelected) { _, selected in selected ? .on : .off }
     }
 }

@@ -23,7 +23,6 @@ public struct SettingsView<Look: View, Game: View, AfterPrivacy: View>: View {
     @Environment(SupportStore.self) private var supportStore
     @Bindable private var appearance = Appearance.shared
     @AppStorage("soundEffectsEnabled") private var soundEffectsEnabled = true
-    @AppStorage("hapticsEnabled") private var hapticsEnabled = true
     @AppStorage(ESTTelemetry.enabledKey) private var telemetryEnabled = true
     @State private var showFeedback = false
     @State private var showSupport = false
@@ -61,9 +60,8 @@ public struct SettingsView<Look: View, Game: View, AfterPrivacy: View>: View {
                 }
                 accessibilitySection
 
-                Section("Sound & touch") {
+                Section("Sound") {
                     Toggle("Sound effects", isOn: $soundEffectsEnabled)
-                    Toggle("Haptics", isOn: $hapticsEnabled)
                 }
 
                 Section("Feedback & support") {

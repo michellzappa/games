@@ -555,7 +555,10 @@ and progress log is `docs/alibi.md`.
   from How to play; `AlibiExplainerView` steps through the solver's own
   deductions; `AlibiPlayStyleView`, `AlibiSettingsView`,
   `AlibiLeaderboardView`. The game screen and the tutorial share
-  `AlibiCaseParts.swift` (map, roster, status line, clue grid, accusation).
+  `AlibiCaseParts.swift` (map, roster, case file, status line, accusation).
+  The case file shows one person's clues (`AlibiGame.reading`); the roster
+  is its tab strip. A second tap on a person never removes them: removing
+  is Back to roster or a long press.
   Tutorial cases are `AlibiLevel.practice(n, size:)`, never recorded.
   `GameLook.alibi` sets `hasThemes: false`, so Settings hides the theme
   picker and the supporter screens do not offer Dusk.

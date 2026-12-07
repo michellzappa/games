@@ -338,8 +338,12 @@ Phases 1 to 3, 2026-12-06:
   255 ms median and 1 s worst. The case builds off the main actor behind a
   "Setting the scene" spinner. Generated cases measured: 0 of 90 with more
   than one answer; Grand Hotel needs tier 3 in 19 of 30.
-- The board: tap a person (tray or clue row), then a cell. Tap an empty cell
-  to cross it out; hold a cell to clear it. Drag from the tray is not built:
+- The board: tap a person in the roster, then a cell. The roster is also
+  the tab strip for the case file: one person's clues show at a time, the
+  last person tapped, picked up or named by a hint. Tapping a placed
+  person's own cell again puts them down; it never removes them. Removing
+  is Back to roster in the case file, or a long press on the cell. Tap an
+  empty cell to cross it out. Drag from the tray is not built:
   it needs a drop API on `GridBoardView`.
 - Furniture uses SF Symbols for now. The icon is a placeholder drawn by a
   script. Both are replaced before the store.

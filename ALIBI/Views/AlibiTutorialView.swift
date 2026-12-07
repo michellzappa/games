@@ -100,6 +100,7 @@ struct AlibiTutorialView: View {
                     }
                 }
             AlibiRoster(game: practice, width: Self.boardWidth, maxSide: 52)
+            AlibiCaseFile(game: practice)
             switch practice.phase {
             case .placing:
                 AlibiStatusLine(game: practice)
@@ -115,7 +116,6 @@ struct AlibiTutorialView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            AlibiClueGrid(game: practice)
             Button("New case") {
                 let level = AlibiLevel.practice(Int.random(in: 3...999), size: 4)
                 practice = AlibiGame(level: level, alibi: level.makeCase())

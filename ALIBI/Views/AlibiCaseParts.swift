@@ -31,7 +31,8 @@ struct AlibiMap: View {
 
 /// One slot per person, every slot the same square, sized so the whole
 /// roster fits one row. A person waits in their slot until they go on the
-/// map; then the slot is empty, so nobody is ever shown twice.
+/// map; then the slot is empty, so nobody is ever shown twice. Every slot
+/// is also a tab: tapping it opens that person's case file below.
 struct AlibiRoster: View {
     let game: AlibiGame
     let width: CGFloat
@@ -56,6 +57,7 @@ struct AlibiRoster: View {
         let waiting = game.placement[person] == nil
         let selected = waiting && game.selected == person
         let hinted = game.hint?.person == person
+        let reading = game.reading == person
         return Button {
             game.select(person)
         } label: {
@@ -64,8 +66,8 @@ struct AlibiRoster: View {
                     .fill(selected ? GameAccent.third.color.opacity(0.45) : Color.primary.opacity(waiting ? 0.06 : 0.02))
                 Rectangle()
                     .strokeBorder(
-                        hinted ? GameAccent.third.color : AlibiInk.color.opacity(waiting ? 0.9 : 0.2),
-                        style: StrokeStyle(lineWidth: hinted || selected ? 2.5 : 1.5, dash: waiting ? [] : [3, 3])
+                        hinted || reading ? GameAccent.third.color : AlibiInk.color.opacity(waiting ? 0.9 : 0.2),
+                        style: StrokeStyle(lineWidth: hinted || selected || reading ? 2.5 : 1.5, dash: waiting ? [] : [3, 3])
                     )
                 if waiting {
                     PersonGlyph(alibi: alibi, person: person, size: side * 0.84, pixel: pixel)
@@ -75,10 +77,9 @@ struct AlibiRoster: View {
             .frame(width: side, height: side)
         }
         .buttonStyle(.plain)
-        .disabled(!waiting || game.phase != .placing)
         .accessibilityLabel(waiting ? alibi.names[person] : "\(alibi.names[person]), on the map")
-        .accessibilityHint(waiting ? "Picks this person up. Then tap a cell on the map." : "")
-        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityHint(waiting ? "Opens their clues and picks them up. Then tap a cell on the map." : "Opens their clues and picks them up from the map.")
+        .accessibilityAddTraits(selected || reading ? .isSelected : [])
     }
 }
 
@@ -102,7 +103,7 @@ struct AlibiStatusLine: View {
         } else if let person = game.selected {
             text = "Tap a cell to put \(alibi.names[person]) there."
         } else {
-            text = "Pick someone from the roster, then a cell. Tap an empty cell to cross it out. Hold a cell to clear it."
+            text = "Tap someone in the roster to read their clues, then tap a cell to place them. Tap an empty cell to cross it out."
         }
         return Text(text)
             .font(.footnote)
@@ -112,59 +113,51 @@ struct AlibiStatusLine: View {
     }
 }
 
-/// The case file: one card per person in two columns, the person's
-/// sprite and name, then their clues. Tap a card to pick the person up.
-struct AlibiClueGrid: View {
+/// The open case file: one person at a time, the one in `game.reading`.
+/// The roster above is the tab strip. When the person stands on the map,
+/// Back to roster takes them off: removing someone is a choice, never the
+/// side effect of a second tap.
+struct AlibiCaseFile: View {
     let game: AlibiGame
     var pixel = true
 
     private var alibi: AlibiCase { game.alibi }
 
     var body: some View {
-        LazyVGrid(
-            columns: [GridItem(.flexible(), spacing: 8, alignment: .top), GridItem(.flexible(), spacing: 8, alignment: .top)],
-            alignment: .leading,
-            spacing: 8
-        ) {
-            ForEach(0..<alibi.people, id: \.self) { person in
-                card(person)
-            }
-        }
-    }
-
-    private func card(_ person: Int) -> some View {
-        let selected = game.selected == person
-        return VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 6) {
-                PersonGlyph(alibi: alibi, person: person, size: 26, pixel: pixel)
+        let person = min(game.reading, alibi.people - 1)
+        let placed = game.placement[person] != nil
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
+                PersonGlyph(alibi: alibi, person: person, size: 32, pixel: pixel)
                 Text(alibi.names[person])
-                    .font(.system(.subheadline, design: .monospaced, weight: .bold))
+                    .font(.system(.headline, design: .monospaced, weight: .bold))
                     .lineLimit(1)
-                    .minimumScaleFactor(0.8)
                 if person == alibi.victim {
                     Text("VICTIM")
                         .font(.system(.caption2, design: .monospaced, weight: .bold))
                         .foregroundStyle(GameAccent.danger.color)
                 }
                 Spacer(minLength: 0)
+                if placed && game.phase == .placing {
+                    Button("Back to roster") { game.remove(person) }
+                        .buttonStyle(.game(.quiet, tint: .first, size: .inline))
+                }
             }
             ForEach(Array(alibi.clues[person].enumerated()), id: \.offset) { _, clue in
-                Text(alibi.text(clue, of: person))
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text("·").font(.body.weight(.black))
+                    Text(alibi.text(clue, of: person))
+                        .font(.subheadline)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
         }
-        .padding(8)
+        .padding(10)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Rectangle().fill(Color.primary.opacity(selected ? 0.1 : 0.04)))
-        .overlay(
-            Rectangle().strokeBorder(selected ? GameAccent.third.color : AlibiInk.color.opacity(0.25), lineWidth: selected ? 2.5 : 1)
-        )
-        .contentShape(Rectangle())
-        .onTapGesture { game.select(person) }
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
+        .background(Rectangle().fill(Color.primary.opacity(0.06)))
+        .overlay(Rectangle().strokeBorder(GameAccent.third.color, lineWidth: 2))
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Case file, \(alibi.names[person])")
     }
 }
 

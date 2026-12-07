@@ -5,6 +5,7 @@ struct AlibiSettingsView: View {
     @AppStorage("immersiveGameMode") private var immersiveGameMode = true
     @AppStorage("keepScreenAwake") private var keepScreenAwake = false
     @AppStorage("alibiPixelBoard") private var pixelBoard = true
+    @AppStorage("alibiGrid") private var grid = true
     @State private var showReset = false
 
     private static let about = SettingsAbout(
@@ -18,6 +19,10 @@ struct AlibiSettingsView: View {
             Section("Game") {
                 Toggle("Pixel house", isOn: $pixelBoard)
                 Text("Off shows the plain plan: flat rooms, symbols and lettered tokens.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                Toggle("Grid", isOn: $grid)
+                Text("Faint lines between cells on the pixel house.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                 Toggle("Immersive game mode", isOn: $immersiveGameMode)

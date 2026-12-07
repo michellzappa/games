@@ -29,7 +29,7 @@
   <label>Case <select id="case"></select></label>
   <label><input type="checkbox" id="solved" checked> People placed</label>
   <label><input type="checkbox" id="labels" checked> Room names</label>
-  <label><input type="checkbox" id="grid"> Grid</label>
+  <label><input type="checkbox" id="grid" checked> Grid</label>
   <label><input type="checkbox" id="depth" checked> Walls with depth</label>
   <label><input type="checkbox" id="quiet" checked> In play (quiet floors)</label>
   <label><input type="checkbox" id="raw"> Show source sheets</label>
@@ -129,6 +129,16 @@ function drawCase(kase, art, opts) {
     g.fillRect(X(c), Y(c), ART, ART);
   }
   g.filter = 'none';
+
+  // The grid: faint ink between cells, on the floor and under walls and sprites, so it reads
+  // as tile seams. Same rule as AlibiPixelBoardView.
+  if (opts.grid) {
+    g.fillStyle = 'rgba(42,26,20,0.22)';
+    for (let i = 1; i < n; i++) {
+      g.fillRect(SIDE + i * ART - 0.5, BACK, 1, n * ART);
+      g.fillRect(SIDE, BACK + i * ART - 0.5, n * ART, 1);
+    }
+  }
 
   // A wall face is three bands drawn as one continuous run: a shared wooden cap, the room's
   // paper, a shared skirting. Each band repeats the middle of a sheet cell, so the dark
@@ -275,13 +285,6 @@ function drawCase(kase, art, opts) {
     }
   }
 
-  if (opts.grid) {
-    g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 0.5;
-    for (let i = 0; i <= n; i++) {
-      g.beginPath(); g.moveTo(SIDE + i * ART, BACK); g.lineTo(SIDE + i * ART, BACK + n * ART); g.stroke();
-      g.beginPath(); g.moveTo(SIDE, BACK + i * ART); g.lineTo(SIDE + n * ART, BACK + i * ART); g.stroke();
-    }
-  }
 }
 
 /** The same sprite for the same name in every case: the theme's name list order. */

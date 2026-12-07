@@ -578,11 +578,16 @@ and progress log is `docs/alibi.md`.
   is its tab strip. A second tap on a person never removes them: removing
   is Back to roster or a long press.
   Tutorial cases are `AlibiLevel.practice(n, size:)`, never recorded.
-- Themed houses (`AlibiPack.themed`, opened from More houses on the
-  title): neon, space station, liner, masquerade, frontier, desert dig,
-  haunted castle, ski chalet. Each is its own pack of 30 cases with its own
-  `AlibiTheme` (room choice and furniture mix), drawn and told in its
-  `AlibiSkin`. Never ranked; free for now, one purchase each later. Theme
+- Themes: a pack is a theme and a size (`AlibiPack(theme:size:)`). The
+  title shows the chosen theme (`alibiTheme`) and its three houses, small,
+  medium and large; Change opens every theme, the country house first
+  (Cottage, Manor, Grand Hotel, the only ranked packs, ids unchanged).
+  The others: neon, space station, liner, masquerade, frontier, desert
+  dig, haunted castle, ski chalet, each house named in `AlibiSkin.houses`.
+  A themed pack has its own 30 cases with its own `AlibiTheme` (room
+  choice and furniture mix), drawn and told in its `AlibiSkin`; the daily
+  is drawn in the chosen theme and is the same case for everyone. Themed
+  packs are free for now, one purchase per theme later. Theme
   rooms carry country-house names so each keeps its art slots
   (`Floor.artRoomNames`); the skin renames rooms, people (by initial, so
   the sprite and token letter stay) and furniture nouns, and blocking is

@@ -637,7 +637,10 @@ Live pages, served from the repo root (`python3 -m http.server 8765`):
 - `studio/appstore/`: every app's App Store panels, drawn by
   `appstore/panel.mjs`, the same module `render-product-page.mjs` uses, so
   the page shows what the export writes. It also shows the store search
-  result and the name, subtitle and keyword limits. Edits stay in the
+  result and the name, subtitle and keyword limits. Panel colours are
+  palette names from `appstore/<app>/palette.json`, which
+  `node appstore/palette.mjs` writes from the Swift source; rerun it after
+  a colour changes in `Appearance.swift` or `GameLook.alibi` (CI checks). Edits stay in the
   browser until "Copy product-page.json" is pasted into the repo.
 - `studio/alibi/`: the pixel board. `studio/alibi/icon.html`: icon concepts
   drawn from the baked tiles; the chosen one goes into

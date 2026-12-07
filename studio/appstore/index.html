@@ -40,7 +40,9 @@
   .frame iframe { border: 0; transform-origin: 0 0; position: absolute; top: 0; left: 0; pointer-events: none; }
   .edit { margin-top: 8px; display: grid; gap: 6px; font-size: 12px; }
   .edit input[type=text] { width: 100%; box-sizing: border-box; padding: 5px 7px; border: 1px solid #ddd; border-radius: 6px; }
-  .edit .line { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+  .edit .line { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .edit select { font-size: 12px; max-width: 110px; }
+  .chip { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,.25); margin-right: 4px; vertical-align: -2px; }
   .edit .line input[type=color] { width: 30px; height: 22px; padding: 0; border: 1px solid #ccc; border-radius: 4px; background: none; }
   .tag { font-size: 11px; color: #888; }
   .tag.missing { color: #b34030; font-weight: 600; }
@@ -57,6 +59,7 @@ before a capture exists; dropped screens never reach the export.</p>
 <div class="bar">
   <label>App <select id="app"></select></label>
   <label>Device <select id="device"></select></label>
+  <label>Style <select id="style"><option>glow</option><option>flat</option><option>pixel</option></select></label>
   <label>Size <select id="zoom"><option value="0.2">S</option><option value="0.27" selected>M</option><option value="0.4">L</option></select></label>
   <button id="copy" class="primary">Copy product-page.json</button>
   <button id="reset">Reset edits</button>
@@ -74,7 +77,7 @@ before a capture exists; dropped screens never reach the export.</p>
 <pre id="json"></pre>
 
 <script type="module">
-import { panelHTML } from '../../appstore/panel.mjs';
+import { panelHTML, offPalette, resolveColor } from '../../appstore/panel.mjs';
 import { DEVICES, device as lookupDevice } from '../../appstore/devices.mjs';
 
 const APPS = ['est', 'seep', 'dig', 'alibi'];
@@ -103,11 +106,13 @@ const exists = url => new Promise(ok => { const i = new Image(); i.onload = () =
 
 async function loadApp() {
   const base = new URL(`appstore/${state.app}/`, root);
-  const [config, appJson, md] = await Promise.all([
+  const [config, appJson, md, palette] = await Promise.all([
     fetch(new URL('product-page.json', base)).then(r => r.json()),
     fetch(new URL('app.json', base)).then(r => r.json()),
     fetch(new URL('appstore.md', base)).then(r => r.text()),
+    fetch(new URL('palette.json', base)).then(r => r.json()),
   ]);
+  state.palette = palette;
   state.original = config;
   const saved = localStorage.getItem('studio.' + state.app);
   state.config = saved ? JSON.parse(saved) : structuredClone(config);
@@ -125,6 +130,27 @@ async function loadCaptures() {
   }));
 }
 
+function look() {
+  const style = state.config.style || state.palette.style;
+  return { palette: state.palette, style, font: state.palette.font };
+}
+
+// A select of the game's palette names, each with its colour.
+function swatchSelect(value, onChange, allowNone) {
+  const sel = document.createElement('select');
+  if (allowNone) sel.add(new Option('auto', ''));
+  for (const [name, c] of Object.entries(state.palette.colors)) {
+    sel.add(new Option(name, name));
+  }
+  if (value && !state.palette.colors[value]) sel.add(new Option(`${value} (off palette)`, value));
+  sel.value = value ?? '';
+  sel.addEventListener('change', () => onChange(sel.value || undefined));
+  const chip = document.createElement('span'); chip.className = 'chip';
+  chip.style.background = resolveColor(value, state.palette) ?? 'transparent';
+  const wrap = document.createElement('span'); wrap.append(chip, sel);
+  return wrap;
+}
+
 function screenFor(panel) {
   return state.dropped[`${state.device}/${panel.source}`] ?? state.captures[panel.source] ?? null;
 }
@@ -135,7 +161,7 @@ function frame(panel, scale) {
   box.style.width = d.designWidth * scale + 'px'; box.style.height = d.designHeight * scale + 'px';
   const f = document.createElement('iframe');
   f.width = d.designWidth; f.height = d.designHeight; f.style.transform = `scale(${scale})`;
-  f.srcdoc = panelHTML(panel, screenFor(panel), d);
+  f.srcdoc = panelHTML(panel, screenFor(panel), d, look());
   box.append(f);
   return box;
 }
@@ -183,15 +209,20 @@ function drawPanels() {
     edit.innerHTML = `
       <span class="tag ${screen ? '' : 'missing'}">${index + 1}. ${panel.id} · ${dropped ? 'dropped screen (not exported)' : screen ? panel.source : 'no capture: ' + panel.source}</span>
       <input type="text" class="headline" value="">
-      <div class="line"><label>Background <input type="color" class="bg"></label><label>Text <input type="color" class="fg"></label>
-        <span><button class="left" title="Earlier">←</button> <button class="right" title="Later">→</button></span></div>`;
+      <div class="line colours"></div>
+      <div class="line"><span class="tag"></span><span><button class="left" title="Earlier">←</button> <button class="right" title="Later">→</button></span></div>`;
     edit.querySelector('.headline').value = panel.headline;
-    edit.querySelector('.bg').value = panel.background ?? panel.accent;
-    edit.querySelector('.fg').value = panel.text ?? '#ffffff';
     const redraw = () => { save(); drawPanels(); drawSearch(); };
+    const colours = edit.querySelector('.colours');
+    const pick = (label, key, allowNone, also) => {
+      const l = document.createElement('label'); l.textContent = label + ' ';
+      l.append(swatchSelect(panel[key], v => { if (v === undefined) delete panel[key]; else panel[key] = v; if (also && v) panel[also] = v; redraw(); }, allowNone));
+      colours.append(l);
+    };
+    pick('Bg', 'background', false, 'accent'); pick('Text', 'text', false); pick('Em', 'emphasis', true);
+    const strays = offPalette(panel, state.palette);
+    if (strays.length) edit.querySelector('.line .tag').innerHTML = `<span class="warn">Off palette: ${strays.join(', ')}</span>`;
     edit.querySelector('.headline').addEventListener('change', e => { panel.headline = e.target.value; redraw(); });
-    edit.querySelector('.bg').addEventListener('change', e => { panel.background = e.target.value; panel.accent = e.target.value; redraw(); });
-    edit.querySelector('.fg').addEventListener('change', e => { panel.text = e.target.value; redraw(); });
     const move = by => { const p = state.config.panels; const j = index + by; if (j < 0 || j >= p.length) return; [p[index], p[j]] = [p[j], p[index]]; redraw(); };
     edit.querySelector('.left').addEventListener('click', () => move(-1));
     edit.querySelector('.right').addEventListener('click', () => move(1));
@@ -216,6 +247,7 @@ function drawPanels() {
 
 async function refresh(reload = true) {
   if (reload) await loadApp(); else await loadCaptures();
+  $('style').value = state.config.style || state.palette.style;
   save(); drawSearch(); drawPanels();
   history.replaceState(null, '', `?app=${state.app}&device=${state.device}`);
 }
@@ -223,6 +255,7 @@ async function refresh(reload = true) {
 $('app').addEventListener('change', e => { state.app = e.target.value; state.dropped = {}; refresh(); });
 $('device').addEventListener('change', e => { state.device = e.target.value; refresh(false); });
 $('zoom').addEventListener('change', drawPanels);
+$('style').addEventListener('change', e => { state.config.style = e.target.value; save(); drawSearch(); drawPanels(); });
 $('reset').addEventListener('click', () => { localStorage.removeItem('studio.' + state.app); state.config = structuredClone(state.original); save(); drawSearch(); drawPanels(); });
 $('copy').addEventListener('click', async () => {
   await navigator.clipboard.writeText(JSON.stringify(state.config, null, 2) + '\n');

@@ -22,11 +22,19 @@ import { join } from "node:path";
 import { chromium } from "playwright";
 import { device as lookupDevice, DEVICE_KEYS } from "./devices.mjs";
 import { appFromArgs } from "./app.mjs";
-import { panelHTML } from "./panel.mjs";
+import { panelHTML, offPalette } from "./panel.mjs";
 
 const APP = appFromArgs();
 const ROOT = APP.dir;
 const config = JSON.parse(readFileSync(join(ROOT, "product-page.json"), "utf8"));
+// The game's palette (appstore/palette.mjs writes it from the Swift source).
+// Every panel colour must be a palette name, so store art cannot drift.
+const palette = JSON.parse(readFileSync(join(ROOT, "palette.json"), "utf8"));
+const look = { palette, style: config.style ?? palette.style, font: palette.font };
+const strays = config.panels.flatMap((panel) => offPalette(panel, palette));
+if (strays.length) {
+  throw new Error(`Colours outside the ${APP.key} palette: ${strays.join(", ")}. Use a name from appstore/${APP.key}/palette.json.`);
+}
 const arg = (name, fallback) => {
   const index = process.argv.indexOf(`--${name}`);
   return index === -1 ? fallback : process.argv[index + 1];
@@ -82,7 +90,7 @@ const manifest = [];
 for (const [index, panel] of config.panels.entries()) {
   const sourcePath = join(rawDir, panel.source);
   const image = existsSync(sourcePath) ? dataURL(sourcePath) : null;
-  await page.setContent(panelHTML(panel, image, device), { waitUntil: "load" });
+  await page.setContent(panelHTML(panel, image, device, look), { waitUntil: "load" });
   const outputName = `${String(index + 1).padStart(2, "0")}-${panel.id}-${width}x${height}.png`;
   const outputPath = join(productDir, outputName);
   await page.screenshot({ path: outputPath });

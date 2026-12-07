@@ -19,6 +19,7 @@ jobs:
           node --check appstore/metadata.mjs
           node --check appstore/render-product-page.mjs
           node --check appstore/validate.mjs
+          node appstore/palette.mjs --check
           node appstore/metadata.mjs
           node appstore/validate.mjs --metadata-only
       - name: Haptics by name only (factory standards/haptics.md)

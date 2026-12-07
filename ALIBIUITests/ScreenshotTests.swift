@@ -40,6 +40,25 @@ final class ScreenshotTests: XCTestCase {
         for _ in 0..<3 { tapFirst(app, labels: ["Next step"]) }
         capture(app, "idea")
 
+        // Themed houses: the picker, then a case in one theme. The theme
+        // persists, so the last step puts the country house back for the
+        // next run.
+        app.terminate()
+        launch(app)
+        tapPrefix(app, "Theme,")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Space station")).firstMatch.waitForExistence(timeout: 5))
+        capture(app, "themes")
+        tapPrefix(app, "Space station")
+        tapPrefix(app, "Station,")
+        XCTAssertTrue(app.buttons["Leave case"].waitForExistence(timeout: 10))
+        Thread.sleep(forTimeInterval: 1.0)
+        for _ in 0..<2 { tapFirst(app, labels: ["Hint"]) }
+        capture(app, "themed")
+        app.terminate()
+        launch(app)
+        tapPrefix(app, "Theme,")
+        tapPrefix(app, "Country house")
+
         // The in-app purchase review screenshot; not a marketing panel.
         app.terminate()
         launch(app)

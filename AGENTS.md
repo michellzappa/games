@@ -551,10 +551,14 @@ and progress log is `docs/alibi.md`.
   A grid (a dark and a light line, 1.5 art pixels each, between cells) sits on the floor,
   under walls and sprites, in cases, the tutorial and the explainer; never
   on the title screen. Settings turns it off (`alibiGrid`).
+  When the last person stands and no rule breaks, the case is solved:
+  there is no accusation step. The map dims everything but the victim's
+  room, the killer gets the red ring, and the result replaces the roster
+  under the map, so the solved map stays in view.
   The solved moment is one view, `AlibiCaseClosedStamp`, drawn by
   `AlibiMap` in a case and in the tutorial: a red pixel stamp that lands
   on the map with a success haptic. From the moment everyone stands, the
-  map lights the victim's room. The game's end card waits 1.3 s so the
+  map lights the victim's room. The result waits 1.6 s so the
   stamp is seen first; the tutorial adds confetti and a line pointing to
   Play.
 - ALIBI's shell mirrors DIG: `AlibiTutorialView` (five steps, the last a
@@ -569,28 +573,30 @@ and progress log is `docs/alibi.md`.
   is its tab strip. A second tap on a person never removes them: removing
   is Back to roster or a long press.
   Tutorial cases are `AlibiLevel.practice(n, size:)`, never recorded.
-- House styles (`AlibiSkin`): the same cases, drawn and told in another
-  setting (neon, space station, liner, masquerade, frontier, desert dig,
-  haunted castle, ski chalet). A skin
-  changes words and art only: names keep their initial (sprite and token
-  letter), rooms keep their art slots through `Floor.artRoomNames`, and
-  furniture keeps whether it blocks. `AlibiLevel.makeCase()` applies the
-  current skin, so a change shows from the next case. Each skin has its
-  own sheets in `studio/alibi/sheets/<id>`, baked with
-  `swift scripts/alibi-bake-pixel.swift <id>` to `alibi-<id>-*`, in the
-  same slot order as the country house. All skins are free for now; a
-  later sale gates the picker, never a case.
-  Each skin's floors and walls are drawn with its mockup
-  (`studio/alibi/mockups`) attached as the style reference: without it
-  Codex drew bright, busy floors that looked nothing like the mockup.
+- Themed houses (`AlibiPack.themed`, opened from More houses on the
+  title): neon, space station, liner, masquerade, frontier, desert dig,
+  haunted castle, ski chalet. Each is its own pack of 30 cases with its own
+  `AlibiTheme` (room choice and furniture mix), drawn and told in its
+  `AlibiSkin`. Never ranked; free for now, one purchase each later. Theme
+  rooms carry country-house names so each keeps its art slots
+  (`Floor.artRoomNames`); the skin renames rooms, people (by initial, so
+  the sprite and token letter stay) and furniture nouns, and blocking is
+  unchanged. `AlibiSkin.current` is the skin of the case on screen: the
+  game view sets it before the case draws, the title sets it back.
+  Each skin has sheets in `studio/alibi/sheets/<id>`, baked with
+  `swift scripts/alibi-bake-pixel.swift <id>` to `alibi-<id>-*` at 128 art
+  pixels and 128 colours (the country house stays 64 and 48): at 64 and 48
+  the themed art lost its faces, glows and trims, and looked nothing like
+  the mockups. Floors and walls are drawn with the skin's mockup
+  (`studio/alibi/mockups`) attached as the style reference.
   `AlibiSkin.chrome` holds the colours drawn in code (trim, doors, glass,
   plaques, how quiet floors go in play). Sprite slots keep their roles,
   with two rules: the victim (slot 14) always lies the same way, face up,
   head at the top, arms out, feet toward the viewer; and slot E is never a
-  stock chef (Codex draws every chef as the same moustached cook). The
-  sprite comes from the name's initial, so names follow the sprite's
-  gender (`AlibiSkin.genders`). Fix one sprite by generating it alone with
-  its sheet attached and pasting it into its cell, then rebake.
+  stock chef (Codex draws every chef as the same moustached cook). Names
+  follow each sprite's gender (`AlibiSkin.genders`). Fix one sprite by
+  generating it alone with its sheet attached and pasting it into its
+  cell, then rebake.
   `GameLook.alibi` sets `hasThemes: false`, so Settings hides the theme
   picker and the supporter screens do not offer Dusk.
 - Leaderboards `alibi.cottage.time`, `alibi.manor.time`,

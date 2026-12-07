@@ -6,7 +6,6 @@ struct AlibiSettingsView: View {
     @AppStorage("keepScreenAwake") private var keepScreenAwake = false
     @AppStorage("alibiPixelBoard") private var pixelBoard = true
     @AppStorage("alibiGrid") private var grid = true
-    @AppStorage(AlibiSkin.storageKey) private var skin = AlibiSkin.classic.id
     @State private var showReset = false
 
     private static let about = SettingsAbout(
@@ -17,14 +16,6 @@ struct AlibiSettingsView: View {
     var body: some View {
         SettingsView(about: Self.about) {
         } game: {
-            Section("House style") {
-                Picker("Setting", selection: $skin) {
-                    ForEach(AlibiSkin.all) { Text($0.title).tag($0.id) }
-                }
-                Text("The same cases, drawn and told in another place. Starts with the next case you open.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
             Section("Game") {
                 Toggle("Pixel house", isOn: $pixelBoard)
                 Text("Off shows the plain plan: flat rooms, symbols and lettered tokens.")

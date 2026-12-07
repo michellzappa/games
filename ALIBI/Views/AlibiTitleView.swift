@@ -12,7 +12,7 @@ struct AlibiTitleView: View {
     @State private var showExplainer = false
     @State private var showPlayStyle = false
     @State private var scene = AlibiTitleView.scene(for: .now)
-    @AppStorage(AlibiSkin.storageKey) private var skinID = AlibiSkin.classic.id
+    @State private var showThemed = false
     private let progress = AlibiProgress.shared
     private var today: AlibiLevel { .daily() }
 
@@ -32,7 +32,19 @@ struct AlibiTitleView: View {
         .background(Appearance.shared.gameBackground)
         .sheet(isPresented: $showExplainer) { AlibiExplainerView() }
         .sheet(isPresented: $showPlayStyle) { AlibiPlayStyleView() }
-        .onChange(of: skinID) { scene = AlibiTitleView.scene(for: .now) }
+        .sheet(isPresented: $showThemed) {
+            AlibiThemedHousesView { level in
+                showThemed = false
+                onPlay(level)
+            }
+        }
+        .onAppear {
+            // Back from a themed house: the title is the country house again.
+            if AlibiSkin.current != .classic {
+                AlibiSkin.current = .classic
+                scene = AlibiTitleView.scene(for: .now)
+            }
+        }
     }
 
     private var content: some View {
@@ -50,7 +62,7 @@ struct AlibiTitleView: View {
             Spacer(minLength: 8)
 
             VStack(spacing: 12) {
-                ForEach(AlibiPack.allCases) { pack in
+                ForEach(AlibiPack.houses) { pack in
                     Button {
                         onPlay(.pack(pack, index: progress.nextIndex(in: pack)))
                     } label: {
@@ -67,6 +79,9 @@ struct AlibiTitleView: View {
                     .buttonStyle(.game(pack == .cottage ? .primary : .secondary, tint: pack == .manor ? .third : .second, size: .large))
                     .accessibilityLabel("\(pack.name), \(pack.subtitle), \(progress.solvedCount(in: pack)) of \(AlibiPack.levels) solved")
                 }
+
+                Button("More houses") { showThemed = true }
+                    .buttonStyle(.game(.secondary, tint: .third, size: .large))
 
                 Button {
                     onPlay(today)
@@ -109,6 +124,7 @@ struct AlibiTitleView: View {
         case .cottage: .redCarpet
         case .manor: .ballroom
         case .hotel: .marble
+        default: .checker
         }
         let art = AlibiPixelArt.shared
         if art.floors.indices.contains(floor.rawValue) {

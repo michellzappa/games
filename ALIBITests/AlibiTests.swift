@@ -123,6 +123,21 @@ final class AlibiTests: XCTestCase {
         }
     }
 
+    /// A themed house builds its own cases, told in its skin, and is never
+    /// ranked.
+    func testThemedHousesAreTheirOwn() {
+        let manor = AlibiLevel.pack(.manor, index: 0).makeCase()
+        for pack in AlibiPack.themed {
+            let level = AlibiLevel.pack(pack, index: 0)
+            XCTAssertEqual(level.skin, pack.skin)
+            let alibi = level.makeCase()
+            XCTAssertNotEqual(alibi.solution, manor.solution, pack.rawValue)
+            XCTAssertEqual(alibi.names, alibi.names.map { pack.skin.names[$0.first!]! }, pack.rawValue)
+            XCTAssertTrue(alibi.floor.artRoomNames.allSatisfy { pack.skin.rooms[$0] != nil }, pack.rawValue)
+            XCTAssertNil(AlibiLeaderboard.score(for: pack))
+        }
+    }
+
     /// A second tap on a placed person puts them down; only remove takes
     /// them off. Picking someone opens their case file.
     func testSecondTapNeverRemoves() {

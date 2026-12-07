@@ -77,8 +77,9 @@ final class AlibiPixelArt {
         return art
     }
 
-    /// Art pixels per tile.
-    static let res = 64
+    /// Art pixels per tile: 64 for the country house, 128 for a themed
+    /// house (see the bake script).
+    let res: Int
 
     let walls: [CGImage]
     let furniture: [CGImage]
@@ -109,7 +110,8 @@ final class AlibiPixelArt {
         people = atlas("\(prefix)-people")
         floors = (0..<16).compactMap { UIImage(named: String(format: "\(prefix)-floor-%02d", $0))?.cgImage }
 
-        let res = Double(Self.res)
+        res = walls.first?.width ?? 64
+        let res = Double(res)
         func band(_ tile: CGImage?, _ y0: Double, _ y1: Double) -> CGImage? {
             tile?.cropping(to: CGRect(x: res * 0.25, y: res * y0, width: res * 0.5, height: res * (y1 - y0)).integral)
         }
@@ -221,6 +223,9 @@ struct AlibiScene {
     var hintCell: Int?
     /// Cells lit in brass, for the tutorial and the explainer.
     var highlight: CellMask = 0
+    /// After the solve: everything outside `highlight` goes dark, so the
+    /// victim's room is the stage.
+    var spotlight = false
     /// Quiet floors while a case is in play.
     var quiet = false
     var labels = true
@@ -251,7 +256,8 @@ struct AlibiScene {
                 sprite: isVictim ? AlibiPixelArt.lying : AlibiPixelArt.sprite(for: alibi.names[person]),
                 lying: isVictim,
                 isSelected: game.selected == person,
-                isWrong: wrong.contains(person)
+                // Solved: the killer wears the red ring.
+                isWrong: wrong.contains(person) || (game.phase == .solved && person == alibi.murderer)
             )
         }
         crosses = game.crosses
@@ -261,6 +267,7 @@ struct AlibiScene {
         // rule reads the killer from it.
         if game.phase != .placing {
             highlight = alibi.floor.roomMasks[alibi.floor.rooms[alibi.solution[alibi.victim]]]
+            spotlight = true
         }
     }
 
@@ -293,8 +300,6 @@ struct AlibiPixelBoardView: View {
     /// The case in play, for VoiceOver's cell by cell reading.
     var game: AlibiGame?
     @AppStorage("alibiGrid") private var showGrid = true
-    /// Read so the board redraws in the new art when the skin changes.
-    @AppStorage(AlibiSkin.storageKey) private var skinID = AlibiSkin.classic.id
 
     init(scene: AlibiScene, onTap: ((Int) -> Void)? = nil, onLongPress: ((Int) -> Void)? = nil) {
         self.scene = scene
@@ -359,7 +364,7 @@ struct AlibiPixelBoardView: View {
     private func draw(in g: inout GraphicsContext, u: CGFloat) {
         let n = floor.size
         let cell = Self.cell, side = Self.side, back = Self.back, inner = Self.inner
-        let pixel = u * cell / CGFloat(AlibiPixelArt.res)   // points per art pixel
+        let pixel = u * cell / CGFloat(art.res)   // points per art pixel
         func X(_ c: Int) -> CGFloat { side + CGFloat(c % n) * cell }
         func Y(_ c: Int) -> CGFloat { back + CGFloat(c / n) * cell }
         func rect(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat) -> CGRect {
@@ -544,6 +549,11 @@ struct AlibiPixelBoardView: View {
             }
         }
 
+        if scene.spotlight {
+            for c in 0..<(n * n) where !scene.highlight.contains(cell: c) {
+                g.fill(Path(rect(X(c), Y(c) - 10, cell, cell + 10)), with: .color(.black.opacity(0.5)))
+            }
+        }
         for c in 0..<(n * n) where scene.highlight.contains(cell: c) {
             g.fill(Path(rect(X(c) + 1, Y(c) + 1, cell - 2, cell - 2)), with: .color(brass.opacity(0.32)))
             g.stroke(Path(rect(X(c) + 1.5, Y(c) + 1.5, cell - 3, cell - 3)), with: .color(brass), lineWidth: 1.5 * u)

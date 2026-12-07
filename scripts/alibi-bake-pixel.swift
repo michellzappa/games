@@ -2,6 +2,9 @@
 // studio/alibi/sheets. Run from the repo root:
 //   swift scripts/alibi-bake-pixel.swift          the country house
 //   swift scripts/alibi-bake-pixel.swift neon     a skin, from sheets/neon, as alibi-neon-*
+// The country house bakes at 64 art pixels per tile and 48 colours. A skin
+// bakes at 128 and 128 colours: its sheets are drawn from a mockup, and at
+// 64 and 48 the faces, glows and fine trims of that art turned to mush.
 // It writes ALIBI/Resources/Pixel: three 4x4 atlases of 64 px tiles
 // (walls, furniture, people) and one repeat crop per floor (floor-NN.png).
 // Each art pixel is the most common colour among 16 taps in the middle of its
@@ -18,10 +21,11 @@ import CoreGraphics
 import ImageIO
 import UniformTypeIdentifiers
 
-let res = 64
 let skin = CommandLine.arguments.dropFirst().first
 let sheets = URL(fileURLWithPath: "studio/alibi/sheets" + (skin.map { "/\($0)" } ?? ""))
 let prefix = "alibi" + (skin.map { "-\($0)" } ?? "")
+let res = skin == nil ? 64 : 128
+let colours = skin == nil ? 48 : 128
 let out = URL(fileURLWithPath: "ALIBI/Resources/Pixel")
 
 struct Pixels {
@@ -58,7 +62,7 @@ func blank(_ w: Int, _ h: Int) -> Pixels { Pixels(width: w, height: h, data: [UI
 
 /// Furniture stays in its cell: the sprite's bounding box moves to the
 /// bottom centre with a margin, scaled down (nearest neighbour) if needed.
-func fitInCell(_ tile: Pixels, margin: Int = 3) -> Pixels {
+func fitInCell(_ tile: Pixels, margin: Int = res * 3 / 64) -> Pixels {
     var minX = res, minY = res, maxX = -1, maxY = -1
     for y in 0..<res { for x in 0..<res where tile[x, y, 3] > 0 {
         minX = min(minX, x); maxX = max(maxX, x); minY = min(minY, y); maxY = max(maxY, y)
@@ -239,7 +243,7 @@ let floors = cut(load("floors"), key: false)
 let walls = cut(load("walls"), key: false)
 let furniture = cut(load("furniture"), key: true).map { fitInCell($0) }
 let people = cut(load("people"), key: true)
-let palette = buildPalette(floors + walls + furniture + people, size: 48)
+let palette = buildPalette(floors + walls + furniture + people, size: colours)
 print("palette: \(palette.count) colours")
 write(atlas(walls.map { snap($0, palette) }), "\(prefix)-walls.png")
 write(atlas(furniture.map { outlined(snap($0, palette)) }), "\(prefix)-furniture.png")

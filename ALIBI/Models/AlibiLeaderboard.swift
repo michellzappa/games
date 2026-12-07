@@ -18,7 +18,7 @@ enum AlibiLeaderboard {
     }
 
     static func score(for pack: AlibiPack, progress: AlibiProgress = .shared) -> GameCenterScore? {
-        guard let total = progress.cleanTotal(in: pack), total >= minimumCentiseconds(for: pack) else { return nil }
+        guard AlibiPack.houses.contains(pack), let total = progress.cleanTotal(in: pack), total >= minimumCentiseconds(for: pack) else { return nil }
         return GameCenterScore(leaderboardID: id(for: pack), value: total)
     }
 }

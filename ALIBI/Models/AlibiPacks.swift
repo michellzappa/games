@@ -1,13 +1,24 @@
 import Foundation
 import GridKit
 
-/// The three packs. A case is `Seed.level(pack:index:)` run through the
+/// The packs: three country houses, ranked, and the themed houses, each
+/// its own set of cases drawn and told in its setting (`AlibiSkin`). A case is `Seed.level(pack:index:)` run through the
 /// generator, so a pack is a formula. Changing the pack id, the level
 /// count, a theme, the clue vocabulary or the generator changes every case
 /// players have seen: bump `generatorVersion`, which gives every pack a new
 /// id and the daily a new salt.
 enum AlibiPack: String, CaseIterable, Identifiable, Codable {
     case cottage, manor, hotel
+    case neon, space, liner, masque, west, tomb, haunt, chalet
+
+    /// The country houses: on the title screen and on the leaderboards.
+    static let houses: [AlibiPack] = [.cottage, .manor, .hotel]
+    /// The themed houses: free for now, one purchase each later.
+    static let themed: [AlibiPack] = allCases.filter { !houses.contains($0) }
+
+    var skin: AlibiSkin {
+        AlibiSkin.all.first { $0.id == rawValue } ?? .classic
+    }
 
     static let generatorVersion = 1
     static let levels = 30
@@ -22,6 +33,7 @@ enum AlibiPack: String, CaseIterable, Identifiable, Codable {
         case .cottage: "Cottage"
         case .manor: "Manor"
         case .hotel: "Grand Hotel"
+        default: skin.title
         }
     }
 
@@ -30,6 +42,14 @@ enum AlibiPack: String, CaseIterable, Identifiable, Codable {
         case .cottage: .init(size: 5, rooms: 4, theme: .cottage, minTier: 1, maxTier: 1, attempts: 20)
         case .manor: .init(size: 6, rooms: 5, theme: .manor, minTier: 1, maxTier: 2, attempts: 20)
         case .hotel: .init(size: 8, rooms: 7, theme: .hotel, minTier: 2, maxTier: 3, attempts: 10)
+        case .neon: .init(size: 6, rooms: 5, theme: .neon, minTier: 1, maxTier: 2, attempts: 20)
+        case .space: .init(size: 6, rooms: 5, theme: .space, minTier: 1, maxTier: 2, attempts: 20)
+        case .liner: .init(size: 6, rooms: 5, theme: .liner, minTier: 1, maxTier: 2, attempts: 20)
+        case .masque: .init(size: 6, rooms: 5, theme: .masque, minTier: 1, maxTier: 2, attempts: 20)
+        case .west: .init(size: 6, rooms: 5, theme: .west, minTier: 1, maxTier: 2, attempts: 20)
+        case .tomb: .init(size: 6, rooms: 5, theme: .tomb, minTier: 1, maxTier: 2, attempts: 20)
+        case .haunt: .init(size: 6, rooms: 5, theme: .haunt, minTier: 1, maxTier: 2, attempts: 20)
+        case .chalet: .init(size: 6, rooms: 5, theme: .chalet, minTier: 1, maxTier: 2, attempts: 20)
         }
     }
 
@@ -84,11 +104,17 @@ struct AlibiLevel: Hashable, Identifiable {
         return AlibiLevel(kind: .daily(day), seed: Seed.daily(date, salt: "alibi.v\(AlibiPack.generatorVersion)"), spec: spec)
     }
 
+    /// The setting the case is drawn and told in.
+    var skin: AlibiSkin {
+        if case .pack(let pack, _) = kind { return pack.skin }
+        return .classic
+    }
+
     /// Builds the case. 8 by 8 can take a second: call it off the main
     /// actor.
     func makeCase() -> AlibiCase {
         var generator = SeededGenerator(seed: seed)
-        return AlibiGenerator.generate(spec, using: &generator).skinned(.current)
+        return AlibiGenerator.generate(spec, using: &generator).skinned(skin)
     }
 
     static func dayKey(_ date: Date) -> String {

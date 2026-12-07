@@ -46,6 +46,7 @@ private struct AlibiPlayView: View {
     @State private var showRules = false
     @AppStorage("alibiHasSeenRules") private var hasSeenRules = false
     @AppStorage("hapticsEnabled") private var hapticsEnabled = true
+    @AppStorage("alibiPixelBoard") private var pixelBoard = true
 
     private var alibi: AlibiCase { game.alibi }
 
@@ -56,13 +57,13 @@ private struct AlibiPlayView: View {
                 chrome
                 if wide {
                     HStack(alignment: .top, spacing: 20) {
-                        AlibiBoardView(game: game)
+                        board
                             .frame(maxWidth: proxy.size.height * 0.85)
                         sidePanel
                     }
                     .padding(.horizontal, 20)
                 } else {
-                    AlibiBoardView(game: game)
+                    board
                         .padding(.horizontal, 12)
                     sidePanel
                         .padding(.horizontal, 16)
@@ -96,6 +97,16 @@ private struct AlibiPlayView: View {
         }
     }
 
+    /// The pixel board when its art is in the bundle and the player has not
+    /// switched to the plain plan.
+    @ViewBuilder private var board: some View {
+        if pixelBoard && AlibiPixelArt.shared.isAvailable {
+            AlibiPixelBoardView(game: game)
+        } else {
+            AlibiBoardView(game: game)
+        }
+    }
+
     // MARK: Chrome
 
     private var chrome: some View {
@@ -121,6 +132,9 @@ private struct AlibiPlayView: View {
             Button { showRules = true } label: { Image(systemName: "questionmark") }
                 .buttonStyle(.game(.quiet, tint: .second, size: .icon))
                 .accessibilityLabel("How to play")
+            Button { pixelBoard.toggle() } label: { Image(systemName: pixelBoard ? "square.grid.2x2" : "photo") }
+                .buttonStyle(.game(.quiet, tint: .second, size: .icon))
+                .accessibilityLabel(pixelBoard ? "Show plain plan" : "Show pixel board")
             Button { game.undo() } label: { Image(systemName: "arrow.uturn.backward") }
                 .buttonStyle(.game(.quiet, tint: .second, size: .icon))
                 .disabled(!game.canUndo)

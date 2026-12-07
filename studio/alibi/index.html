@@ -227,6 +227,22 @@ function drawCase(kase, art, opts) {
     if (r === n - 1) g.fillRect(X(c) + 8, H - SIDE + 1, ART - 16, SIDE - 2);
   }
 
+  // Room names, before the sprites, so a person standing below a plaque overlaps it.
+  if (opts.labels) {
+    g.font = 'bold 6px ui-rounded, system-ui, sans-serif';
+    // Only furniture counts as in the way: in the app the solution must not move a label.
+    const busy = c => kase.furniture[c] != null;
+    for (const spot of labelSpots(kase, windows, busy, opts.depth, g)) {
+      const { text, x, y, w } = spot;
+      g.fillStyle = '#3b2416';
+      g.fillRect(x - 1, y - 1, w + 2, 10);
+      g.fillStyle = '#7a4a2a';
+      g.fillRect(x, y, w, 8);
+      g.fillStyle = '#f3ead8';
+      g.fillText(text, x + 3, y + 6.2);
+    }
+  }
+
   // Sprites, row by row, so a lower sprite overlaps the one above it.
   const people = opts.solved ? kase.people : [];
   const at = new Map(people.map((p, i) => [p.cell, i]));
@@ -248,21 +264,6 @@ function drawCase(kase, art, opts) {
       }
       tile(sprite, X(c), Y(c) - (isVictim ? 0 : 8));
       badge(g, kase.people[p].name[0], colours[p], X(c) + ART - 9, Y(c) + ART - 9);
-    }
-  }
-
-  if (opts.labels) {
-    g.font = 'bold 6px ui-rounded, system-ui, sans-serif';
-    const solvedAt = new Set(kase.people.map(p => p.cell));
-    const busy = c => solvedAt.has(c) || (kase.furniture[c] != null);
-    for (const spot of labelSpots(kase, windows, busy, opts.depth, g)) {
-      const { text, x, y, w } = spot;
-      g.fillStyle = '#3b2416';
-      g.fillRect(x - 1, y - 1, w + 2, 10);
-      g.fillStyle = '#7a4a2a';
-      g.fillRect(x, y, w, 8);
-      g.fillStyle = '#f3ead8';
-      g.fillText(text, x + 3, y + 6.2);
     }
   }
 
@@ -296,7 +297,7 @@ function sampleCap(wallTile, res) {
 
 /** A room name sits on a small plaque where it covers nothing: on the room's own north wall
  *  over cells with no person or furniture, else on an empty stretch of its floor. Cells are
- *  judged with the solution placed, so a label does not move when people are shown. */
+ *  judged by furniture only, so a label never depends on the solution. */
 function labelSpots(kase, windows, busy, depth, g) {
   const n = kase.size, out = [];
   const X = c => SIDE + (c % n) * ART, Y = c => BACK + Math.floor(c / n) * ART;

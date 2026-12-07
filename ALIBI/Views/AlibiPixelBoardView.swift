@@ -192,10 +192,19 @@ struct AlibiPixelBoardView: View {
 
         // Floors: each floor repeats its own period, anchored to the board,
         // so a room reads as one surface instead of a stamp per cell.
-        for c in 0..<(n * n) {
-            let tile = art.floors[roomArt(c).floor.rawValue]
-            g.fill(Path(rect(X(c), Y(c), cell, cell)),
-                   with: .tiledImage(image(tile), origin: .zero, sourceRect: CGRect(x: 0, y: 0, width: 1, height: 1), scale: pixel))
+        // While the case is in play the floors are quiet (less colour and
+        // contrast), so crosses and people are the loudest thing on the board.
+        g.drawLayer { layer in
+            if game.phase != .solved {
+                layer.addFilter(.saturation(0.55))
+                layer.addFilter(.contrast(0.8))
+                layer.addFilter(.brightness(0.03))
+            }
+            for c in 0..<(n * n) {
+                let tile = art.floors[roomArt(c).floor.rawValue]
+                layer.fill(Path(rect(X(c), Y(c), cell, cell)),
+                           with: .tiledImage(image(tile), origin: .zero, sourceRect: CGRect(x: 0, y: 0, width: 1, height: 1), scale: pixel))
+            }
         }
 
         // A wall face: shared cap, the room's paper, shared skirting, each
@@ -264,20 +273,11 @@ struct AlibiPixelBoardView: View {
             if r == n - 1 { g.fill(Path(rect(X(c) + 8, height - side + 1, cell - 16, side - 2)), with: .color(glass)) }
         }
 
-        // Room names, before the sprites: on a plaque on the room's north
-        // wall, else on an empty stretch of floor. Only furniture counts as
-        // in the way; the solution must not move a label.
-        for spot in labelSpots(u: u, in: g) {
-            g.fill(Path(rect(spot.x - 1, spot.y - 1, spot.w + 2, 10)), with: .color(Color(red: 0.23, green: 0.14, blue: 0.09)))
-            g.fill(Path(rect(spot.x, spot.y, spot.w, 8)), with: .color(Color(red: 0.48, green: 0.29, blue: 0.16)))
-            g.draw(spot.text, at: CGPoint(x: (spot.x + 3) * u, y: (spot.y + 4) * u), anchor: .leading)
-        }
-
         // Sprites, row by row, so a lower sprite overlaps the one above.
         for c in 0..<(n * n) {
             if let kind = floor.furniture[c] {
-                // A rug lies flat; everything else stands a little into the cell above.
-                g.draw(image(art.furniture[AlibiPixelArt.index(of: kind)]), in: rect(X(c), Y(c) - (kind == .rug ? 0 : 3), cell, cell))
+                // The bake fits furniture inside its cell: it never rises into the cell above.
+                g.draw(image(art.furniture[AlibiPixelArt.index(of: kind)]), in: rect(X(c), Y(c), cell, cell))
             }
             if game.crosses.contains(cell: c) {
                 var x = Path()
@@ -301,6 +301,25 @@ struct AlibiPixelBoardView: View {
             }
         }
 
+        // Room names, after the sprites. The spot depends on furniture only (the
+        // solution must not move a label); a label over a person fades.
+        for spot in labelSpots(u: u, in: g) {
+            var covered = false
+            if spot.y >= back {
+                let row = Int((spot.y - back) / cell)
+                var col = Int((spot.x - side) / cell)
+                while col <= Int((spot.x + spot.w - side) / cell), col < n {
+                    if game.occupant(of: row * n + col) != nil { covered = true }
+                    col += 1
+                }
+            }
+            var plaque = g
+            plaque.opacity = covered ? 0.35 : 1
+            plaque.fill(Path(rect(spot.x - 1, spot.y - 1, spot.w + 2, 10)), with: .color(Color(red: 0.23, green: 0.14, blue: 0.09)))
+            plaque.fill(Path(rect(spot.x, spot.y, spot.w, 8)), with: .color(Color(red: 0.48, green: 0.29, blue: 0.16)))
+            plaque.draw(spot.text, at: CGPoint(x: (spot.x + 3) * u, y: (spot.y + 4) * u), anchor: .leading)
+        }
+
         if game.hint?.showsCell == true, let c = game.hint?.cell {
             g.stroke(Path(roundedRect: rect(X(c) + 1.5, Y(c) + 1.5, cell - 3, cell - 3), cornerRadius: 3 * u),
                      with: .color(GameAccent.third.color), lineWidth: 2.5 * u)
@@ -312,8 +331,8 @@ struct AlibiPixelBoardView: View {
         let x: CGFloat, y: CGFloat, w: CGFloat
     }
 
-    /// Where each room's name goes: on its north wall over cells with no
-    /// furniture (or the back wall away from windows), else on the first
+    /// Where each room's name goes: on the back wall's top trim, or on its
+    /// north wall over cells with no furniture, else on the first
     /// empty stretch of floor wide enough, else the widest stretch found.
     private func labelSpots(u: CGFloat, in g: GraphicsContext) -> [LabelSpot] {
         let n = floor.size
@@ -344,11 +363,10 @@ struct AlibiPixelBoardView: View {
                 return found
             }
             var candidates: [(len: Int, x: CGFloat, y: CGFloat)] = []
-            let ok: (Int) -> Bool = top == 0
-                ? { !floor.windows.contains(cell: $0) }
-                : { floor.furniture[$0] == nil }
+            // On the back wall the plaque sits on the top trim, above the windows.
+            let ok: (Int) -> Bool = top == 0 ? { _ in true } : { floor.furniture[$0] == nil }
             for (c, len) in stretches(top, ok) {
-                candidates.append((len, X(c) + 2, top == 0 ? 10 : Y(c) + 3))
+                candidates.append((len, X(c) + 2, top == 0 ? 1 : Y(c) + 3))
             }
             for row in top..<n {
                 for (c, len) in stretches(row, { floor.furniture[$0] == nil }) {

@@ -512,6 +512,9 @@ and progress log is `docs/alibi.md`.
   board, so a layout change goes in both (issue #20). Room labels avoid
   furniture only: a label that avoided the solution would leak it. The
   chrome toggles to the plain plan (`alibiPixelBoard`).
+  The bake applies the art rules: one palette, one outline, furniture inside
+  its cell, one camera for every sprite (orthographic, facing north, square
+  on). Floors are quiet (less colour) while a case is in play.
 - A local type check without Xcode: emit `GridKit` and `GameShell` modules
   with `xcrun swiftc -emit-module` against the iphonesimulator SDK, then
   `swiftc -typecheck -I <dir>` the `ALIBI` sources.

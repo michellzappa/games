@@ -565,6 +565,9 @@ and progress log is `docs/alibi.md`.
   there is no accusation step. The map dims everything but the victim's
   room, the killer gets the red ring, and the result replaces the roster
   under the map, so the solved map stays in view.
+  The result never scrolls (MZ, 2026-12-08): verdict, then time and
+  stars on one line, then Back and Next case side by side. Confetti is a
+  burst of about 3 s over the map, gone before anyone reaches a button.
   The solved moment is one view, `AlibiCaseClosedStamp`, drawn by
   `AlibiMap` in a case and in the tutorial: a red pixel stamp that lands
   on the map with a success haptic. From the moment everyone stands, the

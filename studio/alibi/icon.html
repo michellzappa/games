@@ -15,6 +15,16 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
   .card { background: #2a2735; border-radius: 16px; padding: 16px; cursor: pointer; border: 2px solid transparent; }
   .card.on { border-color: #d6942e; }
+  .card .choose { float: right; font-size: 12px; padding: 4px 10px; background: transparent; color: #d6942e; border: 1px solid #d6942e; }
+  .card.on .choose { background: #d6942e; color: #111; }
+  .pick { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 0 -24px 20px;
+    padding: 12px 24px; background: #1d1b26ee; backdrop-filter: blur(8px); border-bottom: 1px solid #333; font-size: 14px; }
+  .pick .icon { width: 56px; height: 56px; }
+  .pickText { display: flex; flex-direction: column; min-width: 220px; }
+  .pickText small { color: #aaa; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+  .pickText span { color: #aaa; font-size: 12px; }
+  .pick button.ghost { background: transparent; color: #eee; border: 1px solid #555; }
+  .pickStatus { color: #9fd49f; font-size: 13px; }
   .card h2 { font-size: 15px; margin: 0 0 2px; }
   .card p { font-size: 12px; color: #aaa; margin: 0 0 12px; min-height: 32px; }
   .card .opts { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; margin-bottom: 12px; }
@@ -43,18 +53,23 @@
 </style>
 </head>
 <body>
+<script src="../nav.js"></script>
 <h1>ALIBI · icon study</h1>
 <p class="lede">Every concept is drawn live from the tiles the app ships (ALIBI/Resources/Pixel), at the art resolution
-named on its card, then scaled with nearest neighbour. Pick one to see it large and on a home screen.</p>
+named on its card, then scaled with nearest neighbour. Choose a card, tune its options, then press Use this icon.</p>
 
-<div class="bar">
+<div class="pick">
+  <canvas class="icon alibi" id="pickIcon" width="256" height="256"></canvas>
+  <div class="pickText"><small>Your pick</small><b id="pickName"></b><span id="pickOptions"></span></div>
+  <button id="use" class="use">Use this icon</button>
+  <button id="download" class="ghost">Download PNG</button>
   <label>Home screen <select id="mode">
     <option value="default">Default</option>
     <option value="dark">Dark</option>
     <option value="tinted">Tinted</option>
     <option value="light">Light wallpaper</option>
   </select></label>
-  <button id="download">Download chosen PNG (1024)</button>
+  <span id="pickStatus" class="pickStatus"></span>
 </div>
 
 <div class="grid" id="grid"></div>
@@ -276,7 +291,7 @@ function buildGrid() {
   for (const c of CONCEPTS) {
     const card = document.createElement('div');
     card.className = 'card' + (state.chosen === c.id ? ' on' : '');
-    card.innerHTML = `<h2>${c.name}</h2><p>${c.note} <span style="opacity:.6">(${c.art} art px)</span></p>`;
+    card.innerHTML = `<button class="choose">${state.chosen === c.id ? 'Chosen' : 'Choose'}</button><h2>${c.name}</h2><p>${c.note} <span style="opacity:.6">(${c.art} art px)</span></p>`;
     const opts = document.createElement('div'); opts.className = 'opts';
     for (const [key, values] of Object.entries(c.options)) {
       const label = document.createElement('label'); label.textContent = key + ' ';
@@ -314,8 +329,20 @@ function buildHome() {
   for (let i = 0; i < 7; i++) { const b = document.createElement('div'); b.className = 'blank'; add('', b); }
 }
 
+// The pick as one line: what the icon is, and the link that redraws it.
+function pickLine() {
+  const c = CONCEPTS.find(c => c.id === state.chosen);
+  const opts = Object.entries(state.options[c.id]).map(([k, v]) => `${k} ${v}`).join(', ');
+  return { c, opts, line: `ALIBI icon: ${c.name}${opts ? ` (${opts})` : ''}. ${location.href}` };
+}
+
 function refresh() {
   buildGrid();
+  const { c, opts } = pickLine();
+  render(c, document.getElementById('pickIcon'));
+  document.getElementById('pickName').textContent = c.name;
+  document.getElementById('pickOptions').textContent = opts || 'no options';
+  document.getElementById('pickStatus').textContent = '';
   render(CONCEPTS.find(c => c.id === state.chosen), document.getElementById('hero'));
   buildHome();
   const q = new URLSearchParams({ concept: state.chosen, ...state.options[state.chosen] });
@@ -323,6 +350,13 @@ function refresh() {
 }
 
 document.getElementById('mode').addEventListener('change', buildHome);
+// A static page cannot write the app's icon. Use this icon copies the pick;
+// pasted into the agent chat, it goes into scripts/generate-alibi-icon.swift.
+document.getElementById('use').addEventListener('click', async () => {
+  const { line } = pickLine();
+  try { await navigator.clipboard.writeText(line); } catch { prompt('Copy this line', line); return; }
+  document.getElementById('pickStatus').textContent = 'Copied. Paste it in the chat and it becomes the app icon.';
+});
 document.getElementById('download').addEventListener('click', () => {
   document.getElementById('hero').toBlob(b => {
     const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `alibi-icon-${state.chosen}.png`; a.click();

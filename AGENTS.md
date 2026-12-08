@@ -632,7 +632,9 @@ and progress log is `docs/alibi.md`.
 
 ## Studios
 
-Live pages, served from the repo root (`python3 -m http.server 8765`):
+Live pages, served from the repo root (`python3 -m http.server 8765`),
+starting at `studio/`. `studio/nav.js` holds the one page list and draws
+the bar on every page; a new page loads it and gets a line there.
 
 - `studio/appstore/`: every app's App Store panels, drawn by
   `appstore/panel.mjs`, the same module `render-product-page.mjs` uses, so
@@ -643,8 +645,8 @@ Live pages, served from the repo root (`python3 -m http.server 8765`):
   a colour changes in `Appearance.swift` or `GameLook.alibi` (CI checks). Edits stay in the
   browser until "Copy product-page.json" is pasted into the repo.
 - `studio/alibi/`: the pixel board. `studio/alibi/icon.html`: icon concepts
-  drawn from the baked tiles; the chosen one goes into
-  `scripts/generate-alibi-icon.swift`.
+  drawn from the baked tiles. Use this icon copies the pick and its link;
+  the chosen concept then goes into `scripts/generate-alibi-icon.swift`.
 
 ## Not built yet
 

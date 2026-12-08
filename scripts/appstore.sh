@@ -17,7 +17,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TEAM_ID="${EST_TEAM_ID:-}"
-ASC_SECRETS="${EST_ASC_SECRETS:-$HOME/.est-asc-secrets}"
+ASC_SECRETS="${EST_ASC_SECRETS:-$HOME/.cartogram-secrets}"
 
 APP="${1:-}"
 [ -n "$APP" ] && [ -f "$ROOT/appstore/$APP/app.json" ] || {
@@ -184,26 +184,17 @@ setup_app() {
 # age rating, or the leaderboards.
 configure_availability() {
   local app_id="$1"
-  if ! asc pricing availability create \
-    --app "$app_id" \
-    --territory USA \
-    --available true \
-    --available-in-new-territories true >/dev/null 2>&1; then
-    echo "⚠ Could not initialize availability through the public API." >&2
-    echo "  Set Pricing and Availability in App Store Connect by hand:" >&2
-    echo "  free, all territories, China mainland excluded." >&2
-    return 0
-  fi
-  echo "· availability initialized"
-  # A fresh availability lists only USA, so these edits can find nothing to
-  # change (ALIBI, 2026-12-08: "territory availability not found for CHN").
-  # Warn and go on: availability must never stop the leaderboards.
-  asc app-setup availability edit --app "$app_id" --all-territories --available true ||
-    echo "⚠ Could not open every territory. Set it in Pricing and Availability." >&2
+  asc pricing availability create --app "$app_id" --territory USA --available true \
+    --available-in-new-territories true >/dev/null 2>&1 || true
+  # `asc app-setup availability edit` finds nothing to change on a fresh
+  # record; `asc pricing availability edit` opens every territory.
+  asc pricing availability edit --app "$app_id" --all-territories --available true >/dev/null ||
+    echo "⚠ Could not open every territory. Rerun setup or scripts/release.sh." >&2
   # China mainland requires a government ISBN for games that carry an in-app
   # purchase. Every app here has the support purchase, so it stays out.
-  asc app-setup availability edit --app "$app_id" --territory CHN --available false ||
-    echo "⚠ Could not close China mainland. Check Pricing and Availability." >&2
+  asc pricing availability edit --app "$app_id" --territory CHN --available false >/dev/null ||
+    echo "⚠ Could not close China mainland." >&2
+  echo "· availability: every territory except China mainland"
 }
 
 # One entry of app.json's leaderboards array, by index. The formatter and
@@ -355,6 +346,8 @@ submit_app() {
 
 review_details() {
   local app_id="$1"
+  # The contact lives in the secrets file next to the API key.
+  load_asc_credentials
   local first_name="${EST_REVIEW_FIRST_NAME:-Michell}"
   local last_name="${EST_REVIEW_LAST_NAME:-Zappa}"
   local contact_email="${EST_REVIEW_EMAIL:-}"

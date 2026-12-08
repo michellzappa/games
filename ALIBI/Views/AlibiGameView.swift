@@ -28,7 +28,9 @@ struct AlibiGameView: View {
             let level = level
             AlibiSkin.current = level.skin
             let alibi = await Task.detached(priority: .userInitiated) { level.makeCase() }.value
-            game = AlibiGame(level: level, alibi: alibi)
+            let started = AlibiGame(level: level, alibi: alibi)
+            AlibiGame.stageForScreenshot(started)
+            game = started
         }
     }
 }

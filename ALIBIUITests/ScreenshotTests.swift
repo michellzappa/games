@@ -18,12 +18,21 @@ final class ScreenshotTests: XCTestCase {
 
         // A pack button's label starts with the pack name, then its
         // subtitle and progress. The Manor shows a bigger house than the
-        // Cottage. Two hint taps give the reason, then the cell.
+        // Cottage. -ALIBIScreenshotPlace stages the case
+        // (AlibiGame.stageForScreenshot): all but two people placed, then
+        // everyone, which closes the case.
+        app.terminate()
+        launch(app, place: "2")
         tapPrefix(app, "Manor")
         XCTAssertTrue(app.buttons["Leave case"].waitForExistence(timeout: 10))
-        Thread.sleep(forTimeInterval: 1.0)
-        for _ in 0..<2 { tapFirst(app, labels: ["Hint"]) }
+        Thread.sleep(forTimeInterval: 1.5)
         capture(app, "board")
+
+        app.terminate()
+        launch(app, place: "all")
+        tapPrefix(app, "Manor")
+        Thread.sleep(forTimeInterval: 3.0)
+        capture(app, "solved")
 
         app.terminate()
         launch(app)
@@ -37,22 +46,28 @@ final class ScreenshotTests: XCTestCase {
         launch(app)
         tapFirst(app, labels: ["The idea"])
         XCTAssertTrue(app.staticTexts["Every clue rules out cells"].waitForExistence(timeout: 5))
-        for _ in 0..<3 { tapFirst(app, labels: ["Next step"]) }
+        // On iPad the step button can sit below the fold of the sheet; the
+        // first step is enough there.
+        for _ in 0..<3 {
+            let next = app.buttons["Next step"]
+            guard next.waitForExistence(timeout: 2), next.isHittable else { break }
+            next.tap()
+            Thread.sleep(forTimeInterval: 0.6)
+        }
         capture(app, "idea")
 
         // Themed houses: the picker, then a case in one theme. The theme
         // persists, so the last step puts the country house back for the
         // next run.
         app.terminate()
-        launch(app)
+        launch(app, place: "2")
         tapPrefix(app, "Theme,")
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Space station")).firstMatch.waitForExistence(timeout: 5))
         capture(app, "themes")
         tapPrefix(app, "Space station")
         tapPrefix(app, "Station,")
         XCTAssertTrue(app.buttons["Leave case"].waitForExistence(timeout: 10))
-        Thread.sleep(forTimeInterval: 1.0)
-        for _ in 0..<2 { tapFirst(app, labels: ["Hint"]) }
+        Thread.sleep(forTimeInterval: 1.5)
         capture(app, "themed")
         app.terminate()
         launch(app)
@@ -69,8 +84,8 @@ final class ScreenshotTests: XCTestCase {
     }
 
     @MainActor
-    private func launch(_ app: XCUIApplication) {
-        app.launchArguments = ["-ALIBIScreenshotMode"]
+    private func launch(_ app: XCUIApplication, place: String? = nil) {
+        app.launchArguments = ["-ALIBIScreenshotMode"] + (place.map { ["-ALIBIScreenshotPlace", $0] } ?? [])
         app.launch()
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20))
         Thread.sleep(forTimeInterval: 1.2)

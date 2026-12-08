@@ -240,3 +240,21 @@ final class AlibiGame {
         return nil
     }
 }
+
+extension AlibiGame {
+    /// App Store screenshots only. With `-ALIBIScreenshotMode` and
+    /// `-ALIBIScreenshotPlace <n|all>`, a new case opens with people already
+    /// at their solution cells: all but `n` of them, or everyone (the solved
+    /// case). Without both arguments this does nothing.
+    static func stageForScreenshot(_ game: AlibiGame) {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard arguments.contains("-ALIBIScreenshotMode"),
+              let value = UserDefaults.standard.string(forKey: "ALIBIScreenshotPlace") else { return }
+        let open = (0..<game.alibi.people).filter { game.placement[$0] == nil }
+        let leave = value == "all" ? 0 : max(0, Int(value) ?? 0)
+        for person in open.dropLast(min(leave, open.count)) {
+            game.place(person, at: game.alibi.solution[person])
+        }
+        if let next = open.dropFirst(open.count - min(leave, open.count)).first { game.select(next) }
+    }
+}

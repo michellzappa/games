@@ -213,8 +213,11 @@ struct AlibiScene {
         let sprite: Int
         var lying = false
         var isSelected = false
-        /// A rule this person breaks where they stand.
+        /// A clue (or the murder rule) this person breaks: a red ring.
         var isWrong = false
+        /// A row or column this person shares with someone: a brass ring,
+        /// with the shared line marked across the board.
+        var sharesLine = false
     }
 
     let floor: Floor
@@ -223,6 +226,8 @@ struct AlibiScene {
     var hintCell: Int?
     /// Cells lit in brass, for the tutorial and the explainer.
     var highlight: CellMask = 0
+    /// Rows and columns two people share: a brass dashed edge on each cell.
+    var sharedLines: CellMask = 0
     /// After the solve: everything outside `highlight` goes dark, so the
     /// victim's room is the stage.
     var spotlight = false
@@ -230,7 +235,7 @@ struct AlibiScene {
     var quiet = false
     var labels = true
     /// Faint lines between cells, so rows and columns read at a glance.
-    /// Off on the title screen, which is a picture, not a case.
+    /// On everywhere a board shows, the title house included.
     var grid = true
 
     init(floor: Floor, figures: [Figure] = [], crosses: CellMask = 0, hintCell: Int? = nil, highlight: CellMask = 0, quiet: Bool = false, labels: Bool = true, grid: Bool = true) {
@@ -246,8 +251,10 @@ struct AlibiScene {
 
     init(game: AlibiGame) {
         let alibi = game.alibi
-        let wrong = game.conflictPeople
+        let wrong = game.cluePeople
+        let sharing = game.houseRulePeople
         floor = alibi.floor
+        sharedLines = game.phase == .placing ? game.sharedLines : 0
         figures = (0..<alibi.people).compactMap { person in
             guard let cell = game.placement[person] else { return nil }
             let isVictim = person == alibi.victim
@@ -257,7 +264,8 @@ struct AlibiScene {
                 lying: isVictim,
                 isSelected: game.selected == person,
                 // Solved: the killer wears the red ring.
-                isWrong: wrong.contains(person) || (game.phase == .solved && person == alibi.murderer)
+                isWrong: wrong.contains(person) || (game.phase == .solved && person == alibi.murderer),
+                sharesLine: sharing.contains(person)
             )
         }
         crosses = game.crosses
@@ -499,15 +507,37 @@ struct AlibiPixelBoardView: View {
         let brass = GameAccent.third.color
         let wrongColour = GameAccent.danger.color
 
+        // A shared row or column: a brass wash and a dashed brass edge on
+        // every cell of it, so the clash reads as a line, not a person.
+        for c in 0..<(n * n) where scene.sharedLines.contains(cell: c) {
+            g.fill(Path(rect(X(c), Y(c), cell, cell)), with: .color(brass.opacity(0.16)))
+            g.stroke(Path(rect(X(c) + 2, Y(c) + 2, cell - 4, cell - 4)), with: .color(brass.opacity(0.8)),
+                     style: StrokeStyle(lineWidth: 1.2 * u, dash: [3 * u, 2 * u]))
+        }
+
         // Sprites, row by row, so a lower sprite overlaps the one above.
         for c in 0..<(n * n) {
             if let kind = floor.furniture[c] {
                 // The bake fits furniture inside its cell. A piece nobody can
-                // stand on sits on a dark contact shadow and stands a little
-                // taller; a seat or a rug lies flat, so a free cell reads at
-                // a glance.
+                // stand on fills its cell with ink hatching (the usual mark
+                // for "out of bounds") under the sprite, and stands a little
+                // taller; a seat or a rug lies flat on bare floor, so a free
+                // cell reads at a glance.
                 if kind.blocks {
-                    g.fill(Path(rect(X(c) + 3, Y(c) + cell - 7, cell - 6, 5)), with: .color(AlibiInk.color.opacity(0.45)))
+                    if scene.grid {
+                        var hatch = Path()
+                        let x0 = X(c) + 1, y0 = Y(c) + 1, side = cell - 2
+                        for k in stride(from: CGFloat(-side), through: side, by: 5) {
+                            // 45-degree lines, clipped to the cell by hand.
+                            let a = CGPoint(x: x0 + max(0, k), y: y0 + max(0, -k))
+                            let b = CGPoint(x: x0 + min(side, side + k), y: y0 + min(side, side - k))
+                            hatch.move(to: CGPoint(x: a.x * u, y: a.y * u))
+                            hatch.addLine(to: CGPoint(x: b.x * u, y: b.y * u))
+                        }
+                        g.fill(Path(rect(x0, y0, side, side)), with: .color(AlibiInk.color.opacity(0.12)))
+                        g.stroke(hatch, with: .color(AlibiInk.color.opacity(0.35)), lineWidth: 1.2 * u)
+                    }
+                    g.fill(Path(ellipseIn: rect(X(c) + 5, Y(c) + cell - 7, cell - 10, 5)), with: .color(.black.opacity(0.3)))
                     g.draw(image(art.furniture[AlibiPixelArt.index(of: kind)]), in: rect(X(c), Y(c) - 2, cell, cell))
                 } else {
                     g.draw(image(art.furniture[AlibiPixelArt.index(of: kind)]), in: rect(X(c), Y(c), cell, cell))
@@ -541,6 +571,9 @@ struct AlibiPixelBoardView: View {
                 if figure.isWrong {
                     g.fill(Path(ellipseIn: ground), with: .color(wrongColour.opacity(0.45)))
                     g.stroke(Path(ellipseIn: ground), with: .color(wrongColour), lineWidth: 1.2 * u)
+                } else if figure.sharesLine {
+                    g.fill(Path(ellipseIn: ground), with: .color(brass.opacity(0.4)))
+                    g.stroke(Path(ellipseIn: ground), with: .color(brass), lineWidth: 1.2 * u)
                 } else if !figure.lying {
                     g.fill(Path(ellipseIn: rect(X(c) + cell / 2 - 9, Y(c) + cell - 8, 18, 6)), with: .color(.black.opacity(0.28)))
                 }

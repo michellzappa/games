@@ -46,6 +46,7 @@ private struct AlibiPlayView: View {
     @State private var recorded = false
     /// The end card waits a beat after the solve, so the stamp lands first.
     @State private var showEndCard = false
+    @State private var showConfetti = true
     @State private var newBest = false
     @State private var noHint = false
     @State private var showRules = false
@@ -78,8 +79,11 @@ private struct AlibiPlayView: View {
             .padding(.vertical, 10)
         }
         .overlay {
-            if game.phase == .solved && showEndCard {
+            // A short burst over the map as the stamp lands, then gone:
+            // falling dots must never sit on the result or its buttons.
+            if game.phase == .solved && showConfetti {
                 ConfettiView().ignoresSafeArea().allowsHitTesting(false)
+                    .transition(.opacity)
             }
         }
         .haptic(game.haptic)
@@ -90,6 +94,8 @@ private struct AlibiPlayView: View {
             Task {
                 try? await Task.sleep(for: .seconds(1.6))
                 withAnimation(.spring(duration: 0.5)) { showEndCard = true }
+                try? await Task.sleep(for: .seconds(1.4))
+                withAnimation(.easeOut(duration: 0.8)) { showConfetti = false }
             }
             newBest = AlibiProgress.shared.record(
                 level: game.level, centiseconds: game.centiseconds, stars: game.stars,
@@ -166,7 +172,7 @@ private struct AlibiPlayView: View {
     private func sidePanel(width: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             if game.phase == .solved && showEndCard {
-                ScrollView { endCard }
+                endCard
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             } else {
                 AlibiRoster(game: game, width: width, pixel: showsPixel)
@@ -189,50 +195,58 @@ private struct AlibiPlayView: View {
         return .pack(pack, index: index + 1)
     }
 
+    /// The result, in the space the roster and the case file had. It must
+    /// fit without scrolling on the smallest phone under an 8 by 8 map:
+    /// the verdict, then time and stars on one line, then the two buttons
+    /// side by side, both plainly buttons.
     private var endCard: some View {
-        ZStack {
-            VStack(spacing: 12) {
-                if newBest {
-                    Text("New best")
-                        .font(.system(size: 22, weight: .black, design: .monospaced))
-                        .foregroundStyle(GameAccent.third.color)
-                }
-                HStack(spacing: 10) {
-                    PersonGlyph(alibi: alibi, person: alibi.murderer, size: 44, pixel: showsPixel)
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .center, spacing: 10) {
+                PersonGlyph(alibi: alibi, person: alibi.murderer, size: 40, pixel: showsPixel)
+                VStack(alignment: .leading, spacing: 2) {
                     Text("\(alibi.names[alibi.murderer]) did it.")
-                        .font(.system(size: 24, weight: .black, design: .monospaced))
+                        .font(.system(size: 22, weight: .black, design: .monospaced))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                    Text(AlibiRules.verdict(in: alibi))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.8)
                 }
-                Text(AlibiRules.verdict(in: alibi))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
+            }
+            HStack(spacing: 10) {
                 Text(TimeFormat.clock(game.elapsed()))
-                    .font(.system(size: 34, weight: .black, design: .monospaced))
+                    .font(.system(size: 22, weight: .black, design: .monospaced))
                     .monospacedDigit()
-                HStack(spacing: 6) {
+                HStack(spacing: 4) {
                     ForEach(0..<3, id: \.self) { index in
                         Image(systemName: index < game.stars ? "star.fill" : "star")
                             .foregroundStyle(GameAccent.third.color)
                     }
                 }
-                .font(.title2)
+                .font(.title3)
+                .accessibilityElement(children: .ignore)
                 .accessibilityLabel("\(game.stars) of 3 stars")
-                VStack(spacing: 10) {
-                    if let nextLevel {
-                        Button("Next case") { onNext(nextLevel) }
-                            .buttonStyle(.game(.primary, tint: .second, size: .large))
-                    }
-                    Button("Back", action: onExit)
-                        .buttonStyle(.game(nextLevel == nil ? .primary : .quiet, tint: .second, size: .large))
+                Spacer(minLength: 0)
+                if newBest {
+                    Text("New best")
+                        .font(.system(.footnote, design: .monospaced, weight: .black))
+                        .foregroundStyle(GameAccent.third.color)
                 }
             }
-            .padding(20)
-            .frame(maxWidth: 420)
-            .alibiPanel()
-            .padding(.horizontal, 4)
-            .padding(.vertical, 6)
+            HStack(spacing: 10) {
+                Button("Back", action: onExit)
+                    .buttonStyle(.game(nextLevel == nil ? .primary : .secondary, tint: .second, size: .large))
+                if let nextLevel {
+                    Button("Next case") { onNext(nextLevel) }
+                        .buttonStyle(.game(.primary, tint: .second, size: .large))
+                }
+            }
         }
+        .padding(14)
+        .frame(maxWidth: 480, alignment: .leading)
+        .alibiPanel()
         .frame(maxWidth: .infinity)
     }
 }

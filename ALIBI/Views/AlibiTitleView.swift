@@ -25,15 +25,36 @@ struct AlibiTitleView: View {
         return false
     }
 
+    /// Home asks one thing at a time, as EST's does: the root offers
+    /// today's case or the houses; the houses page shows the theme's three.
+    private enum Menu { case root, houses }
+    @State private var menu: Menu = .root
+
     var body: some View {
-        Group {
-            if dynamicTypeSize.isAccessibilitySize {
-                ScrollView { content }
-            } else {
-                content
+        // A NavigationStack only for its toolbar: the system puts How to
+        // play, The idea, Play style, Leaderboards and Settings in the top
+        // bar, under the status bar and clear of the camera.
+        NavigationStack {
+            Group {
+                if dynamicTypeSize.isAccessibilitySize {
+                    ScrollView { content }
+                } else {
+                    content
+                }
+            }
+            .background(Appearance.shared.gameBackground)
+            .toolbarBackground(.hidden, for: .navigationBar)
+            .tint(GameAccent.third.color)
+            .toolbar {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Button("How to play", systemImage: "questionmark.circle", action: onHowToPlay)
+                    Button("The idea", systemImage: "book") { showExplainer = true }
+                    Button("Play style", systemImage: "chart.bar.xaxis") { showPlayStyle = true }
+                    Button("Leaderboards", systemImage: "trophy", action: onLeaderboards)
+                    Button("Settings", systemImage: "gearshape", action: onSettings)
+                }
             }
         }
-        .background(Appearance.shared.gameBackground)
         .sheet(isPresented: $showExplainer) { AlibiExplainerView() }
         .sheet(isPresented: $showPlayStyle) { AlibiPlayStyleView() }
         .sheet(isPresented: $showThemes) {
@@ -46,100 +67,124 @@ struct AlibiTitleView: View {
         .onChange(of: themeID) { showTheme() }
     }
 
+    /// Two parts, as on EST's home: the hero (name, tagline, today's
+    /// house) on the plain background, and every choice in one panel.
     private var content: some View {
-        VStack(spacing: 14) {
-            Spacer(minLength: 8)
-            PixelText(text: "ALIBI", pixel: 9, color: GameAccent.first.color)
+        VStack(spacing: 12) {
+            Spacer(minLength: 0)
+            PixelText(text: "ALIBI", pixel: 8, color: GameAccent.first.color)
             PixelText(text: "Who was where?", pixel: 2, color: .secondary, shadow: nil)
-
             if let scene, AlibiPixelArt.shared.isAvailable {
+                // Sized like a board in a case: the width sets the scale
+                // and the height follows the board's own proportion.
                 AlibiPixelBoardView(scene: scene)
-                    .frame(maxWidth: 260, maxHeight: 240)
+                    .frame(width: 190, height: 190 * AlibiPixelBoardView.aspect(size: scene.floor.size))
+                    .frame(maxWidth: .infinity)
                     .accessibilityHidden(true)
             }
-
-            Spacer(minLength: 8)
-
-            VStack(spacing: 12) {
-                themeRow
-
-                ForEach(AlibiPack.packs(in: theme)) { pack in
-                    Button {
-                        onPlay(.pack(pack, index: progress.nextIndex(in: pack)))
-                    } label: {
-                        HStack(spacing: 12) {
-                            swatch(pack)
-                            Text(pack.name)
-                            Spacer()
-                            Text("\(progress.solvedCount(in: pack))/\(AlibiPack.levels)")
-                                .font(.system(.footnote, design: .monospaced, weight: .semibold))
-                                .monospacedDigit()
-                                .opacity(0.8)
-                        }
-                    }
-                    .buttonStyle(.game(pack.size == .small ? .primary : .secondary, tint: pack.size == .medium ? .third : .second, size: .large))
-                    .accessibilityLabel("\(pack.name), \(pack.subtitle), \(progress.solvedCount(in: pack)) of \(AlibiPack.levels) solved")
-                }
-
-                Button {
-                    onPlay(today)
-                } label: {
-                    Text(dailyDone ? "Daily solved, play again" : "Today's case")
-                }
-                .buttonStyle(.game(.secondary, tint: .first, size: .large))
-
-                if progress.dailyStreak > 0 {
-                    Text("Daily streak: \(progress.dailyStreak)")
-                        .font(.system(.caption, design: .monospaced, weight: .semibold))
-                        .foregroundStyle(.secondary)
-                }
-
-            }
-
-            VStack(spacing: 8) {
-                HStack(spacing: 8) {
-                    Button("How to play", action: onHowToPlay)
-                    Button("The idea") { showExplainer = true }
-                    Button("Play style") { showPlayStyle = true }
-                }
-                HStack(spacing: 8) {
-                    Button("Leaderboards", action: onLeaderboards)
-                    Button("Settings", action: onSettings)
-                }
-            }
-            .buttonStyle(.game(.quiet, size: .compact))
-            .padding(.bottom, 16)
+            Spacer(minLength: 0)
+            menuPanel
         }
-        .padding(.horizontal, 24)
+        .padding(.horizontal, 20)
+        .padding(.bottom, 12)
         .frame(maxWidth: 480)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private var menuPanel: some View {
+        VStack(spacing: 12) {
+            // Back sits in the panel header, next to the choices it leaves.
+            HStack(spacing: 10) {
+                if menu != .root {
+                    Button { menu = .root } label: { Image(systemName: "chevron.backward") }
+                        .buttonStyle(.game(.quiet, size: .icon))
+                        .accessibilityLabel("Back")
+                }
+                Text(menu == .root ? "Play" : theme.title)
+                    .font(.system(.headline, design: .monospaced))
+                Spacer()
+                if menu == .houses {
+                    Button("Change theme") { showThemes = true }
+                        .buttonStyle(.game(.quiet, size: .compact))
+                }
+            }
+            .frame(minHeight: GameButtonStyle.Size.icon.height)
+            Group {
+                switch menu {
+                case .root: rootButtons
+                case .houses: houseButtons
+                }
+            }
+            .id(menu)
+            .transition(.asymmetric(
+                insertion: .move(edge: menu == .root ? .leading : .trailing).combined(with: .opacity),
+                removal: .opacity
+            ))
+        }
+        .animation(.spring(duration: 0.35), value: menu)
+        .padding(14)
+        .alibiPanel()
+    }
+
+    @ViewBuilder
+    private var rootButtons: some View {
+        VStack(spacing: 10) {
+            Button { onPlay(today) } label: {
+                HStack {
+                    Text(dailyDone ? "Daily solved, play again" : "Today's case")
+                    Spacer()
+                    if progress.dailyStreak > 0 {
+                        Text("Streak \(progress.dailyStreak)")
+                            .font(.system(.footnote, design: .monospaced, weight: .semibold))
+                            .opacity(0.8)
+                    }
+                }
+            }
+            .buttonStyle(.game(dailyDone ? .secondary : .primary, tint: .first, size: .large))
+            Button { menu = .houses } label: {
+                HStack(spacing: 10) {
+                    if let face = AlibiPixelArt.art(for: theme).person(0) {
+                        face.resizable().frame(width: 28, height: 28)
+                    }
+                    Text("Houses")
+                    Spacer()
+                    Text(theme.title)
+                        .font(.system(.footnote, weight: .semibold))
+                        .opacity(0.8)
+                    Image(systemName: "chevron.forward").font(.footnote.weight(.bold))
+                }
+            }
+            .buttonStyle(.game(dailyDone ? .primary : .secondary, tint: .second, size: .large))
+            .accessibilityLabel("Houses, \(theme.title)")
+        }
+    }
+
+    private var houseButtons: some View {
+        VStack(spacing: 10) {
+            ForEach(AlibiPack.packs(in: theme)) { pack in
+                Button {
+                    onPlay(.pack(pack, index: progress.nextIndex(in: pack)))
+                } label: {
+                    HStack(spacing: 12) {
+                        swatch(pack)
+                        Text(pack.name)
+                        Spacer()
+                        Text("\(progress.solvedCount(in: pack))/\(AlibiPack.levels)")
+                            .font(.system(.footnote, design: .monospaced, weight: .semibold))
+                            .monospacedDigit()
+                            .opacity(0.8)
+                    }
+                }
+                .buttonStyle(.game(pack.size == .small ? .primary : .secondary, tint: pack.size == .medium ? .third : .second, size: .large))
+                .accessibilityLabel("\(pack.name), \(pack.subtitle), \(progress.solvedCount(in: pack)) of \(AlibiPack.levels) solved")
+            }
+        }
     }
 
     /// The title draws in the chosen theme: the house, its art and words.
     private func showTheme() {
         AlibiSkin.current = theme
         scene = AlibiTitleView.scene(for: .now)
-    }
-
-    /// The theme, and the way to change it. The three houses below are
-    /// this theme's.
-    private var themeRow: some View {
-        Button { showThemes = true } label: {
-            HStack(spacing: 10) {
-                if let face = AlibiPixelArt.art(for: theme).person(0) {
-                    face.resizable().frame(width: 30, height: 30)
-                }
-                VStack(alignment: .leading, spacing: 1) {
-                    Text("Theme").font(.caption2).opacity(0.7)
-                    Text(theme.title)
-                }
-                Spacer()
-                Text("Change").font(.system(.footnote, weight: .semibold)).opacity(0.8)
-            }
-        }
-        .buttonStyle(.game(.quiet, size: .large))
-        .accessibilityLabel("Theme, \(theme.title)")
-        .accessibilityHint("Opens the list of themes.")
     }
 
     /// A square of the pack's signature floor, from the board art.
@@ -176,7 +221,9 @@ struct AlibiTitleView: View {
                     lying: index == 0
                 )
             }
-            return AlibiScene(floor: floor.skinned(.current), figures: figures, grid: false)
+            // The grid on, as in a case, so the title house reads as the same
+            // square board of cells (MZ, 2026-12-08).
+            return AlibiScene(floor: floor.skinned(.current), figures: figures)
         }
         return nil
     }

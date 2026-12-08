@@ -244,11 +244,18 @@ function drawCase(kase, art, opts) {
     const c = r * n + col;
     const kind = kase.furniture[c];
     if (kind != null && FURNITURE[kind] != null) {
-      // A piece nobody can stand on sits on a dark contact shadow and stands a little taller;
-      // a seat or a rug lies flat. Same rule as AlibiPixelBoardView.
+      // A piece nobody can stand on fills its cell with ink hatching and stands a little
+      // taller; a seat or a rug lies flat on bare floor. Same rule as AlibiPixelBoardView.
       if (BLOCKS.has(kind)) {
-        g.fillStyle = 'rgba(42,26,20,0.45)';
-        g.fillRect(X(c) + 3, Y(c) + ART - 7, ART - 6, 5);
+        const x0 = X(c) + 1, y0 = Y(c) + 1, side = ART - 2;
+        g.fillStyle = 'rgba(42,26,20,0.12)';
+        g.fillRect(x0, y0, side, side);
+        g.save(); g.beginPath(); g.rect(x0, y0, side, side); g.clip();
+        g.strokeStyle = 'rgba(42,26,20,0.35)'; g.lineWidth = 1.2; g.beginPath();
+        for (let k = -side; k <= side; k += 5) { g.moveTo(x0 + k, y0); g.lineTo(x0 + k + side, y0 + side); }
+        g.stroke(); g.restore();
+        g.fillStyle = 'rgba(0,0,0,0.3)';
+        g.beginPath(); g.ellipse(X(c) + ART / 2, Y(c) + ART - 4.5, ART / 2 - 5, 2.5, 0, 0, Math.PI * 2); g.fill();
         tile(art.furniture[FURNITURE[kind]], X(c), Y(c) - 2);
       } else {
         tile(art.furniture[FURNITURE[kind]], X(c), Y(c));

@@ -13,7 +13,8 @@ extension AlibiGame {
         if floor.windows.contains(cell: cell) { parts.append("by a window") }
         if let person = occupant(of: cell) {
             var who = person == alibi.victim ? "\(alibi.names[person]), the victim, lies here" : "\(alibi.names[person]) stands here"
-            if conflictPeople.contains(person) { who += ", breaking a rule" }
+            if houseRulePeople.contains(person) { who += ", sharing a row or column" }
+            if cluePeople.contains(person) { who += ", breaking a clue" }
             if selected == person { who += ", picked up" }
             parts.append(who)
         } else if crosses.contains(cell: cell) {

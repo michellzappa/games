@@ -160,6 +160,32 @@ final class AlibiTests: XCTestCase {
         XCTAssertNil(game.placement[2])
     }
 
+    /// Blocking furniture refuses a person: nobody lands, the person stays
+    /// in hand, and the status says why. Row and column clashes are told
+    /// apart from broken clues.
+    func testBlockedCellsRefuseAndRuleSetsSplit() {
+        let level = AlibiLevel.pack(.manor, index: 0)
+        let game = AlibiGame(level: level, alibi: level.makeCase())
+        let floor = game.alibi.floor
+        let blocked = (0..<floor.cellCount).first { floor.furniture[$0]?.blocks == true }!
+        game.select(1)
+        game.tap(blocked)
+        XCTAssertNil(game.placement[1])
+        XCTAssertEqual(game.selected, 1)
+        XCTAssertNotNil(game.refusal)
+        XCTAssertEqual(game.haptic.haptic, .warning)
+
+        let free = (0..<floor.cellCount).filter { floor.furniture[$0]?.blocks != true }
+        let first = free[0]
+        let sameRow = free.first { $0 != first && floor.row($0) == floor.row(first) }!
+        game.place(1, at: first)
+        XCTAssertNil(game.refusal)
+        game.place(2, at: sameRow)
+        XCTAssertEqual(game.houseRulePeople, [1, 2])
+        XCTAssertTrue(game.sharedLines.contains(cell: first))
+        XCTAssertNotNil(game.houseRuleText)
+    }
+
     /// Each move plays its house haptic: place is on, remove is off, undo
     /// plays the opposite of the move it takes back.
     func testMovesPlayTheirHaptic() {

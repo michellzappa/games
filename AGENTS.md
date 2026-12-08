@@ -540,25 +540,34 @@ and progress log is `docs/alibi.md`.
   then top right, bottom left, bottom right, the first that touches no
   other name. People show as sprites everywhere (`PersonGlyph`); the letter
   token is only for the plain plan. A placed person leaves a shadow at 20
-  percent in their roster slot. A person who breaks a rule gets a
-  red ground ring instead of a shadow. ALIBI installs `GameLook.alibi`
+  percent in their roster slot. Two rule sets show apart
+  (`Conflict.Kind.isHouseRule`): a shared row or column gives both people
+  a brass ground ring and marks the line with a dashed brass edge; a
+  broken clue or murder rule gives a red ring and turns the clue red in
+  the case file. Blocking furniture refuses a person
+  (`AlibiGame.refusal`): nobody lands and they stay in hand. ALIBI installs `GameLook.alibi`
   (brick, ivy, brass, parchment, pixel buttons); titles use `PixelText`, a
   5 by 7 bitmap font in code.
   Doors are decoration chosen from the plan alone (`AlibiPixelBoardView.doors(in:)`,
   studio `doorsOf`): one per pair of touching rooms, in a north wall face
   if one is free of blocking furniture, else a gap in a side wall. No rule
   or clue reads them; do not add one without a generator version bump.
-  Blocking furniture sits on a dark contact shadow, two units taller; a
-  seat or a rug lies flat (app and studio). VoiceOver reads the pixel board
+  Blocking furniture fills its cell with ink hatching (not on the title
+  picture) and stands two units taller; a seat or a rug lies flat on bare
+  floor (app and studio). MZ, 2026-12-08: the old square contact shadow
+  did not read as "not here". VoiceOver reads the pixel board
   cell by cell through `AlibiAccessibleCell`, with the same words as the
   plain plan (`AlibiGame.accessibilityLabel(cell:)`).
   A grid (a dark and a light line, 1.5 art pixels each, between cells) sits on the floor,
-  under walls and sprites, in cases, the tutorial and the explainer; never
-  on the title screen. Settings turns it off (`alibiGrid`).
+  under walls and sprites, in cases, the tutorial, the explainer and the
+  title house (MZ, 2026-12-08: the title reads as the same square board). Settings turns it off (`alibiGrid`).
   When the last person stands and no rule breaks, the case is solved:
   there is no accusation step. The map dims everything but the victim's
   room, the killer gets the red ring, and the result replaces the roster
   under the map, so the solved map stays in view.
+  The result never scrolls (MZ, 2026-12-08): verdict, then time and
+  stars on one line, then Back and Next case side by side. Confetti is a
+  burst of about 3 s over the map, gone before anyone reaches a button.
   The solved moment is one view, `AlibiCaseClosedStamp`, drawn by
   `AlibiMap` in a case and in the tutorial: a red pixel stamp that lands
   on the map with a success haptic. From the moment everyone stands, the
@@ -578,8 +587,13 @@ and progress log is `docs/alibi.md`.
   is its tab strip. A second tap on a person never removes them: removing
   is Back to roster or a long press.
   Tutorial cases are `AlibiLevel.practice(n, size:)`, never recorded.
+- Home follows EST's (MZ, 2026-12-08): everything fits one screen, the
+  secondary screens are icons in the top bar (a NavigationStack for its
+  toolbar, which also keeps the title clear of the camera), and one panel
+  asks one thing at a time: Play (today's case, Houses), then the
+  theme's houses with Back and Change theme.
 - Themes: a pack is a theme and a size (`AlibiPack(theme:size:)`). The
-  title shows the chosen theme (`alibiTheme`) and its three houses, small,
+  houses page shows the chosen theme (`alibiTheme`) and its three houses, small,
   medium and large; Change opens every theme, the country house first
   (Cottage, Manor, Grand Hotel, the only ranked packs, ids unchanged).
   The others: neon, space station, liner, masquerade, frontier, desert

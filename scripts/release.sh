@@ -98,13 +98,15 @@ if [ -n "$PRODUCT_ID" ]; then
     pj "','.join(t['relationships']['territory']['data']['id'] for t in d['data'] if t['attributes']['available'])")"
   asc iap pricing availability set --iap-id "$iap_id" --territories "$territories" --available-in-new-territories >/dev/null
   echo "· purchase sold where the app is"
-  if asc iap view --id "$iap_id" --output json | pj "1 if d['data']['relationships'].get('appStoreReviewScreenshot',{}).get('data') else 0" | grep -q 1; then
+  shot="appstore/$APP/raw/iphone69/light/support.png"
+  [ -f "$shot" ] || { echo "✗ $shot is missing: run appstore/capture.sh $APP iphone69"; exit 1; }
+  # Apple refuses a second review screenshot; that refusal means it is there.
+  if out="$(asc iap review-screenshots create --iap-id "$iap_id" --file "$shot" 2>&1)"; then
+    echo "· review screenshot uploaded"
+  elif grep -q "already exists" <<<"$out"; then
     echo "· review screenshot present"
   else
-    shot="appstore/$APP/raw/iphone69/light/support.png"
-    [ -f "$shot" ] || { echo "✗ $shot is missing: run appstore/capture.sh $APP iphone69"; exit 1; }
-    asc iap review-screenshots create --iap-id "$iap_id" --file "$shot" >/dev/null
-    echo "· review screenshot uploaded"
+    echo "$out"; exit 1
   fi
 fi
 

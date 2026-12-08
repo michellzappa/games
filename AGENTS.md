@@ -625,7 +625,12 @@ and progress log is `docs/alibi.md`.
   house rule is the factory's `standards/telemetry.md` §5.
 - The icon is drawn from the baked tiles:
   `swift scripts/generate-alibi-icon.swift ALIBI/Resources/Assets.xcassets/AppIcon.appiconset/Icon-1024.png`.
-  Rerun it after a rebake. ALIBI has no alternate icons.
+  Rerun it after a rebake. The alternate icons (Settings > App icon) are
+  the same scene in a themed house: `swift scripts/generate-alibi-icon.swift
+  alibi-<skin> ALIBI/Resources/Assets.xcassets/AppIcon<Skin>.appiconset/Icon-1024.png`,
+  then a 180 px copy into `IconPreview<Skin>.imageset` (`sips -Z 180`). The list
+  lives in `ALIBI/Models/AlibiAppIcon.swift` and in project.yml's
+  `ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES`; change both together.
 - A local type check without Xcode: emit `GridKit` and `GameShell` modules
   with `xcrun swiftc -emit-module` against the iphonesimulator SDK, then
   `swiftc -typecheck -I <dir>` the `ALIBI` sources.

@@ -12,6 +12,17 @@ enum AlibiRules {
             case blocked(Furniture)
             case clue(Clue)
             case murderRule
+
+            /// The grid's own rules (a shared row or column, standing on
+            /// blocking furniture), as against what the clues and the
+            /// murder say. The board and the status line show the two
+            /// sets differently.
+            var isHouseRule: Bool {
+                switch self {
+                case .sharedRow, .sharedColumn, .blocked: true
+                case .clue, .murderRule: false
+                }
+            }
         }
 
         /// The person the conflict is about.

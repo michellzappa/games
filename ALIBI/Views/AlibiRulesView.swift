@@ -61,7 +61,9 @@ struct AlibiRulesView: View {
                     section("Playing") {
                         line("Tap a person in the roster under the plan, then a cell. They leave the roster while they are on the plan. Tap a person on the plan to move them.")
                         line("Tap someone in the roster to read their clues. Tap an empty cell to cross it out. To take someone off the map, open their clues and tap Back to roster, or hold their cell.")
-                        line("A red ring under a person means they break a rule where they stand.")
+                        line("A brass ring and a dashed line: two people share that row or column.")
+                        line("A red ring: that person breaks one of their clues. The clue turns red in their case file.")
+                        line("Tables, plants and other solid furniture refuse a person. Pick another cell.")
                         line("The bulb gives a hint in two steps: first the reason, then the cell.")
                     }
                 }

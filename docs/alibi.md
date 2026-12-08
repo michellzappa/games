@@ -374,6 +374,14 @@ two columns, each headed by the person's sprite. Letters are gone from the
 pixel board. A person who breaks a rule stands on a red ring. Room names
 seek a corner of their room, off the floor.
 
+Build 25 (2026-12-08): two sets of rules, shown apart. The grid's rules
+(one per row and column) mark the shared row or column with a dashed
+brass edge and give both people a brass ring; the status line says "Row
+or column". A broken clue (or the murder rule) gives a red ring, turns
+the clue red in the case file, and the status line says "Clue broken".
+Blocking furniture refuses a person: nobody lands, they stay in hand, and
+the status line says why.
+
 Build 9: the chrome shows only the clock; the map is sized from the screen
 width; roster slots are one fixed square. Every two rooms that touch get
 one door (decoration only, from the plan).

@@ -540,8 +540,12 @@ and progress log is `docs/alibi.md`.
   then top right, bottom left, bottom right, the first that touches no
   other name. People show as sprites everywhere (`PersonGlyph`); the letter
   token is only for the plain plan. A placed person leaves a shadow at 20
-  percent in their roster slot. A person who breaks a rule gets a
-  red ground ring instead of a shadow. ALIBI installs `GameLook.alibi`
+  percent in their roster slot. Two rule sets show apart
+  (`Conflict.Kind.isHouseRule`): a shared row or column gives both people
+  a brass ground ring and marks the line with a dashed brass edge; a
+  broken clue or murder rule gives a red ring and turns the clue red in
+  the case file. Blocking furniture refuses a person
+  (`AlibiGame.refusal`): nobody lands and they stay in hand. ALIBI installs `GameLook.alibi`
   (brick, ivy, brass, parchment, pixel buttons); titles use `PixelText`, a
   5 by 7 bitmap font in code.
   Doors are decoration chosen from the plan alone (`AlibiPixelBoardView.doors(in:)`,

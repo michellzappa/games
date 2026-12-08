@@ -213,8 +213,11 @@ struct AlibiScene {
         let sprite: Int
         var lying = false
         var isSelected = false
-        /// A rule this person breaks where they stand.
+        /// A clue (or the murder rule) this person breaks: a red ring.
         var isWrong = false
+        /// A row or column this person shares with someone: a brass ring,
+        /// with the shared line marked across the board.
+        var sharesLine = false
     }
 
     let floor: Floor
@@ -223,6 +226,8 @@ struct AlibiScene {
     var hintCell: Int?
     /// Cells lit in brass, for the tutorial and the explainer.
     var highlight: CellMask = 0
+    /// Rows and columns two people share: a brass dashed edge on each cell.
+    var sharedLines: CellMask = 0
     /// After the solve: everything outside `highlight` goes dark, so the
     /// victim's room is the stage.
     var spotlight = false
@@ -246,8 +251,10 @@ struct AlibiScene {
 
     init(game: AlibiGame) {
         let alibi = game.alibi
-        let wrong = game.conflictPeople
+        let wrong = game.cluePeople
+        let sharing = game.houseRulePeople
         floor = alibi.floor
+        sharedLines = game.phase == .placing ? game.sharedLines : 0
         figures = (0..<alibi.people).compactMap { person in
             guard let cell = game.placement[person] else { return nil }
             let isVictim = person == alibi.victim
@@ -257,7 +264,8 @@ struct AlibiScene {
                 lying: isVictim,
                 isSelected: game.selected == person,
                 // Solved: the killer wears the red ring.
-                isWrong: wrong.contains(person) || (game.phase == .solved && person == alibi.murderer)
+                isWrong: wrong.contains(person) || (game.phase == .solved && person == alibi.murderer),
+                sharesLine: sharing.contains(person)
             )
         }
         crosses = game.crosses
@@ -499,6 +507,14 @@ struct AlibiPixelBoardView: View {
         let brass = GameAccent.third.color
         let wrongColour = GameAccent.danger.color
 
+        // A shared row or column: a brass wash and a dashed brass edge on
+        // every cell of it, so the clash reads as a line, not a person.
+        for c in 0..<(n * n) where scene.sharedLines.contains(cell: c) {
+            g.fill(Path(rect(X(c), Y(c), cell, cell)), with: .color(brass.opacity(0.16)))
+            g.stroke(Path(rect(X(c) + 2, Y(c) + 2, cell - 4, cell - 4)), with: .color(brass.opacity(0.8)),
+                     style: StrokeStyle(lineWidth: 1.2 * u, dash: [3 * u, 2 * u]))
+        }
+
         // Sprites, row by row, so a lower sprite overlaps the one above.
         for c in 0..<(n * n) {
             if let kind = floor.furniture[c] {
@@ -541,6 +557,9 @@ struct AlibiPixelBoardView: View {
                 if figure.isWrong {
                     g.fill(Path(ellipseIn: ground), with: .color(wrongColour.opacity(0.45)))
                     g.stroke(Path(ellipseIn: ground), with: .color(wrongColour), lineWidth: 1.2 * u)
+                } else if figure.sharesLine {
+                    g.fill(Path(ellipseIn: ground), with: .color(brass.opacity(0.4)))
+                    g.stroke(Path(ellipseIn: ground), with: .color(brass), lineWidth: 1.2 * u)
                 } else if !figure.lying {
                     g.fill(Path(ellipseIn: rect(X(c) + cell / 2 - 9, Y(c) + cell - 8, 18, 6)), with: .color(.black.opacity(0.28)))
                 }

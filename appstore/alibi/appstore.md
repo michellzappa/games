@@ -44,7 +44,7 @@ Your phone builds every case, and a solver checks it before you see it. If logic
 
 A HINT THAT EXPLAINS ITSELF
 
-The hint is the solver's next step, in words. It tells you the reason first, then the cell. A red ring under a person shows a broken rule.
+The hint is the solver's next step, in words. It tells you the reason first, then the cell. Two people in one row or column get a brass ring and a dashed line. A broken clue gets a red ring.
 
 THREE HOUSES AND A DAILY CASE
 

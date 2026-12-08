@@ -12,10 +12,10 @@ The genre is open: many apps play it (Roomers, Roomdoku, Crimoku, Detective
 Sudoku, Verdict). The best-known version is Manuel Garand's Murdoku. ALIBI
 uses the mechanic only. It never uses Murdoku's cases, its clue wording, its
 characters or its art. Every case, name, room theme and icon in ALIBI is our
-own. The store listing names Murdoku for search (MZ, 2026-12-07): "murdoku"
-in the keyword field, a plain comparison in the description and a
-not-affiliated line, as EST does for SET. Never in the app name, the
-subtitle or the app itself. MURDOKU is a filed trademark (UK00004336152).
+own. The store listing names Murdoku for search only (MZ, 2026-12-07):
+"murdoku" in the keyword field. Never in the promotional text or the
+description (MZ, 2026-12-08), the app name, the subtitle or the app
+itself. MURDOKU is a filed trademark (UK00004336152).
 
 ## 1. Identity
 

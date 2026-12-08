@@ -53,9 +53,9 @@ for y in stride(from: 48, to: art, by: checker.height) {
     for x in stride(from: 0, to: art, by: checker.width) { draw(checker, x: x, y: y) }
 }
 // Lift the dark squares to a warm mid brown (lighten keeps the cream ones), so the
-// floor does not shimmer at small sizes. The studio's "soft" (studio/alibi/icon.html).
+// floor does not shimmer at small sizes. The studio's "softer" (studio/alibi/icon.html).
 canvas.setBlendMode(.lighten)
-fill(0x6e / 255, 0x5a / 255, 0x48 / 255, 0, 48, art, art - 48)
+fill(0x8f / 255, 0x7a / 255, 0x64 / 255, 0, 48, art, art - 48)
 canvas.setBlendMode(.normal)
 // Wall: cap and skirting from the panelling tile, paper from red damask,
 // each the middle half of its sheet cell, repeated every 32 art pixels.

@@ -309,7 +309,7 @@ const CONCEPTS = [
   {
     id: 'current', name: 'The scene',
     note: 'The wall, a window, a checker floor, a body and a lady. The dark squares are lifted so the floor does not shimmer at small sizes.',
-    art: 128, options: { dark: ['soft', 'softer', 'original'] },
+    art: 128, options: { dark: ['softer', 'soft', 'original'] },
     draw(ctx, art, o) {
       floor(ctx, 'checker', 0, 48, art, art - 48);
       // Lift only the dark squares: lighten keeps the cream ones as they are.

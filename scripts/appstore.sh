@@ -195,10 +195,15 @@ configure_availability() {
     return 0
   fi
   echo "· availability initialized"
-  asc app-setup availability edit --app "$app_id" --all-territories --available true
+  # A fresh availability lists only USA, so these edits can find nothing to
+  # change (ALIBI, 2026-12-08: "territory availability not found for CHN").
+  # Warn and go on: availability must never stop the leaderboards.
+  asc app-setup availability edit --app "$app_id" --all-territories --available true ||
+    echo "⚠ Could not open every territory. Set it in Pricing and Availability." >&2
   # China mainland requires a government ISBN for games that carry an in-app
   # purchase. Every app here has the support purchase, so it stays out.
-  asc app-setup availability edit --app "$app_id" --territory CHN --available false
+  asc app-setup availability edit --app "$app_id" --territory CHN --available false ||
+    echo "⚠ Could not close China mainland. Check Pricing and Availability." >&2
 }
 
 # One entry of app.json's leaderboards array, by index. The formatter and

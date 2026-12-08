@@ -681,5 +681,6 @@ The internal TestFlight group "Team" gets every build.
 
 ## Not built yet
 
-- ALIBI: App Privacy (`appstore/alibi/privacy.json`) and the review
-  submission (`./scripts/release.sh alibi --submit`).
+- Nothing for ALIBI 1.0.0: it went to App Review on 2026-12-08 with manual
+  release. App Privacy lives in `appstore/<app>/privacy.json`
+  (pulled from EST's published answers; every game sends the same telemetry).

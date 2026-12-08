@@ -95,7 +95,7 @@ const FLOORS = { checker: 0, oak: 2, walnut: 3, redCarpet: 4, blueCarpet: 5, gre
 const WALL = { greenDamask: 1, redDamask: 2, panelling: 5, creamWindow: 12 };
 const PEOPLE = { butler: 0, maid: 1, colonel: 2, lady: 3, chef: 4, gardener: 5, heir: 6, actress: 7,
   doctor: 8, vicar: 9, governess: 10, musician: 11, chauffeur: 12, duchess: 13 };
-const LYING = 14, CHALK = 15;
+const LYING = 14;
 
 // GameLook.alibi: brick, ivy, brass, parchment and the dark screen.
 const LOOK = { brick: '#b34030', ivy: '#2b736b', brass: '#d6942e', parchment: '#f0e6cf', night: '#1f1a17' };
@@ -137,6 +137,33 @@ function sprite(ctx, atlasKey, index, x, y, scale = 1) {
   return { w: b.w * scale, h: b.h * scale };
 }
 function spriteSize(atlasKey, index, scale = 1) { const b = bounds(atlasKey, index); return { w: b.w * scale, h: b.h * scale }; }
+// The chalk outline is traced from the lying victim sprite, so it always
+// has the body's shape: a ring `line` art pixels wide just outside it.
+const chalkCache = {};
+function chalkArt(line = 2) {
+  if (chalkCache[line]) return chalkCache[line];
+  const b = bounds('people', LYING), pad = line + 1, w = b.w + pad * 2, h = b.h + pad * 2;
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d');
+  x.drawImage(img.people, b.x, b.y, b.w, b.h, pad, pad, b.w, b.h);
+  const src = x.getImageData(0, 0, w, h).data;
+  let mask = Array.from({ length: w * h }, (_, k) => src[k * 4 + 3] > 20);
+  const body = mask;
+  for (let n = 0; n < line; n++) {
+    const prev = mask;
+    mask = prev.map((on, k) => on || (k % w > 0 && prev[k - 1]) || (k % w < w - 1 && prev[k + 1]) || prev[k - w] || prev[k + w]);
+  }
+  const out = x.createImageData(w, h);
+  mask.forEach((on, k) => { if (on && !body[k]) out.data.set([239, 233, 220, 255], k * 4); });
+  x.clearRect(0, 0, w, h); x.putImageData(out, 0, 0);
+  return chalkCache[line] = c;
+}
+const chalkSize = (scale = 1, line = 2) => ({ w: chalkArt(line).width * scale, h: chalkArt(line).height * scale });
+function drawChalk(ctx, x, y, scale = 1, line = 2) {
+  const c = chalkArt(line);
+  ctx.drawImage(c, 0, 0, c.width, c.height, x, y, c.width * scale, c.height * scale);
+}
+
 function floor(ctx, name, x0, y0, w, h, scale = 1) {
   const f = img['floor' + FLOORS[name]];
   ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, w, h); ctx.clip();
@@ -192,12 +219,14 @@ const CONCEPTS = [
   },
   {
     id: 'chalk', name: 'Chalk outline',
-    note: 'One shape everyone reads as murder. The chalk sprite at 2x on a plain ground or a floor tile, lit from above.',
-    art: 128, options: { floor: ['night', 'brick', 'ivy', 'redCarpet', 'greenCarpet', 'walnut', 'oak', 'checker', 'marble'], light: ['spot', 'flat'] },
+    note: 'One shape everyone reads as murder, traced from the game\'s own victim. At 2x on a plain ground or a floor tile, lit from above.',
+    art: 128, options: { floor: ['night', 'brick', 'ivy', 'redCarpet', 'greenCarpet', 'walnut', 'oak', 'checker', 'marble'], light: ['spot', 'flat'], line: ['2', '1', '3'], victim: ['on', 'off'] },
     draw(ctx, art, o) {
       if (LOOK[o.floor]) { ctx.fillStyle = LOOK[o.floor]; ctx.fillRect(0, 0, art, art); } else floor(ctx, o.floor, 0, 0, art, art);
-      const s = spriteSize('people', CHALK, 2);
-      sprite(ctx, 'people', CHALK, Math.round((art - s.w) / 2), Math.round((art - s.h) / 2), 2);
+      const line = +o.line, s = chalkSize(2, line);
+      const x = Math.round((art - s.w) / 2), y = Math.round((art - s.h) / 2);
+      if (o.victim === 'on') sprite(ctx, 'people', LYING, x + (line + 1) * 2, y + (line + 1) * 2, 2);
+      drawChalk(ctx, x, y, 2, line);
       if (o.light === 'spot') vignette(ctx, art, art / 2, art / 2, 26, .72);
     },
   },
@@ -237,8 +266,8 @@ const CONCEPTS = [
         sprite(ctx, 'people', index, c * cell + Math.round((cell - s.w) / 2), r * cell + cell - s.h - 4);
       };
       place(PEOPLE.butler, 0, 1); place(PEOPLE.lady, 1, 3); place(PEOPLE.colonel, 3, 0);
-      const s = spriteSize('people', CHALK);
-      sprite(ctx, 'people', CHALK, 2 * cell + Math.round((cell - s.w) / 2), 2 * cell + Math.round((cell - s.h) / 2));
+      const s = chalkSize();
+      drawChalk(ctx, 2 * cell + Math.round((cell - s.w) / 2), 2 * cell + Math.round((cell - s.h) / 2));
     },
   },
   {
@@ -248,8 +277,8 @@ const CONCEPTS = [
     draw(ctx, art, o) {
       ctx.fillStyle = LOOK[o.ground]; ctx.fillRect(0, 0, art, art);
       if (o.ghost === 'on') {
-        ctx.globalAlpha = .22; const s = spriteSize('people', CHALK, 2);
-        sprite(ctx, 'people', CHALK, Math.round((art - s.w) / 2), Math.round((art - s.h) / 2) + 18, 2); ctx.globalAlpha = 1;
+        ctx.globalAlpha = .22; const s = chalkSize(2);
+        drawChalk(ctx, Math.round((art - s.w) / 2), Math.round((art - s.h) / 2) + 18, 2); ctx.globalAlpha = 1;
       }
       const cell = 14, w = 5 * cell, h = 7 * cell;
       glyph(ctx, o.mark, Math.round((art - w) / 2), Math.round((art - h) / 2) - 4, cell,

@@ -648,26 +648,19 @@ the bar on every page; a new page loads it and gets a line there.
   drawn from the baked tiles. Use this icon copies the pick and its link;
   the chosen concept then goes into `scripts/generate-alibi-icon.swift`.
 
-ALIBI TestFlight (1.0.0 build 24, 2026-12-08). The record is
-`6844567834`; the internal group "Team" has access to every build. Xcode
-on this Mac has no signed-in account, and the API key has no cloud-signing
-permission, so automatic export fails ("No Accounts", "Cloud signing
-permission error"). Export with a manual App Store profile instead:
-
-1. `asc profiles create --profile-type IOS_APP_STORE --bundle <bundle id
-   resource> --certificate CW795XP8J6` (the Apple Distribution
-   certificate whose private key is in this Mac's keychain), then
-   `asc profiles download` and copy it to
-   `~/Library/Developer/Xcode/UserData/Provisioning Profiles/<UUID>.mobileprovision`.
-   ALIBI's is "ALIBI App Store" (`992J797BMQ`).
-2. Archive (`asc publish testflight ... --upload-only` archives, then
-   fails at export; the archive is in `.asc/artifacts/`).
-3. `xcodebuild -exportArchive` with `signingStyle manual` and
-   `provisioningProfiles` naming that UUID.
-4. `asc publish testflight --app APP_ID --ipa ALIBI.ipa --group Team --wait`.
+Releases follow the factory store standard §11: one rerunnable command,
+`./scripts/release.sh <app>` (add `--submit` for the review submission).
+It runs setup, availability (every territory but China mainland), the
+support purchase, the build (`scripts/upload-build.sh`: archive, export with
+a manual "<app> App Store" profile, because Xcode here has no account and
+the API key cannot cloud-sign), the listing and panels, review details,
+App Privacy from `appstore/<app>/privacy.json`, and `asc validate`. Render
+panels first with `appstore/render.sh <app>` (Playwright on the mini). The
+review contact (`EST_REVIEW_EMAIL`, `EST_REVIEW_PHONE`) lives in
+`~/.cartogram-secrets`. App Privacy needs `asc web auth login` once per Mac.
+The internal TestFlight group "Team" gets every build.
 
 ## Not built yet
 
-- ALIBI: Pricing and Availability (only USA is set; open every territory
-  except China mainland in the web UI), privacy declarations, age rating
-  review, and the App Store screenshots upload.
+- ALIBI: App Privacy (`appstore/alibi/privacy.json`) and the review
+  submission (`./scripts/release.sh alibi --submit`).

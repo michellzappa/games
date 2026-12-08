@@ -27,10 +27,10 @@ NAME="$(j .displayName) App Store"
 
 # The Apple Distribution certificate this keychain can sign with.
 serial="$(security find-certificate -c "Apple Distribution: " -p | openssl x509 -noout -serial | cut -d= -f2)"
-cert_id="$(asc certificates list --output json | pj "next(c['id'] for c in d['data'] if c['attributes']['serialNumber'].upper()=='$serial'.upper())")"
+cert_id="$(asc certificates list --paginate --output json | pj "next(c['id'] for c in d['data'] if c['attributes']['serialNumber'].upper()=='$serial'.upper())")"
 bundle_res="$(asc bundle-ids list --paginate --output json | pj "next(b['id'] for b in d['data'] if b['attributes']['identifier']=='$BUNDLE_ID')")"
 
-profile_id="$(asc profiles list --output json | pj "next((p['id'] for p in d['data'] if p['attributes']['name']=='$NAME' and p['attributes']['profileState']=='ACTIVE'), '')")"
+profile_id="$(asc profiles list --paginate --output json | pj "next((p['id'] for p in d['data'] if p['attributes']['name']=='$NAME' and p['attributes']['profileState']=='ACTIVE'), '')")"
 if [ -z "$profile_id" ]; then
   profile_id="$(asc profiles create --name "$NAME" --profile-type IOS_APP_STORE --bundle "$bundle_res" --certificate "$cert_id" --output json | pj "d['data']['id']")"
   echo "· profile \"$NAME\" created"

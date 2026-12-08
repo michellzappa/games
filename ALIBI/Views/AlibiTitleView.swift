@@ -53,8 +53,13 @@ struct AlibiTitleView: View {
             PixelText(text: "Who was where?", pixel: 2, color: .secondary, shadow: nil)
 
             if let scene, AlibiPixelArt.shared.isAvailable {
+                // Sized like a board in a case: the width sets the scale
+                // and the height follows the board's own proportion. A
+                // fixed 260 by 240 box shrank the house to the height and
+                // pinned it to the left.
                 AlibiPixelBoardView(scene: scene)
-                    .frame(maxWidth: 260, maxHeight: 240)
+                    .frame(width: 220, height: 220 * AlibiPixelBoardView.aspect(size: scene.floor.size))
+                    .frame(maxWidth: .infinity)
                     .accessibilityHidden(true)
             }
 

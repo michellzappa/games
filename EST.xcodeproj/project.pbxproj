@@ -80,6 +80,7 @@
 		4389E06F922E7A7EB9ED93D9 /* alibi-haunt-floor-03.png in Resources */ = {isa = PBXBuildFile; fileRef = AD6E4D488A94CD2C18DCE60E /* alibi-haunt-floor-03.png */; };
 		455AB690FC27BD6421FE1B68 /* PlayStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76F1379D58115CE598C68C6B /* PlayStyleView.swift */; };
 		45D5DE849C1F9A54C925D4D8 /* TutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16F37FAA2DCF8DD1E0761D68 /* TutorialView.swift */; };
+		45FE385A3CFC30845E471699 /* AlibiAppIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = A965E80D2338527FE6BE6ABF /* AlibiAppIcon.swift */; };
 		4619120236EE10ECECB2F9E1 /* LevelGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1806A20E0E31070593D2A3A /* LevelGridView.swift */; };
 		4631BFF1472DA0674511DCFF /* alibi-masque-floor-02.png in Resources */ = {isa = PBXBuildFile; fileRef = D82F28B72F3167EDDF2EE1AD /* alibi-masque-floor-02.png */; };
 		4703FC6868E1DDD6347DDF4B /* alibi-masque-floor-06.png in Resources */ = {isa = PBXBuildFile; fileRef = 0F454B28E60257D021FF00DE /* alibi-masque-floor-06.png */; };
@@ -520,6 +521,7 @@
 		A6FF0549F08DB5E747EEF066 /* alibi-west-floor-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-12.png"; sourceTree = "<group>"; };
 		A7BD2319787D7BA196F629F4 /* alibi-space-furniture.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-furniture.png"; sourceTree = "<group>"; };
 		A8FC7F684428CCA85471E1AF /* DIG.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DIG.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A965E80D2338527FE6BE6ABF /* AlibiAppIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiAppIcon.swift; sourceTree = "<group>"; };
 		A96AD2C4F7AFE4DAF05CB9AF /* alibi-chalet-floor-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-07.png"; sourceTree = "<group>"; };
 		A9DD0020E0107BD97DF1AB0B /* AlibiSkin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiSkin.swift; sourceTree = "<group>"; };
 		AA0614839F36F75A8DF549E6 /* AlibiLeaderboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiLeaderboard.swift; sourceTree = "<group>"; };
@@ -781,6 +783,7 @@
 		50269BA3964AD52082052B84 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				A965E80D2338527FE6BE6ABF /* AlibiAppIcon.swift */,
 				651411A5A3DD5D87ECB8A63E /* AlibiCase.swift */,
 				C75216AADC004632035750FA /* AlibiGame.swift */,
 				8B942C4C319A448382EA7EFD /* AlibiGenerator.swift */,
@@ -1714,6 +1717,7 @@
 			files = (
 				B339B5AD2409E1CA46DB51CF /* ALIBIApp.swift in Sources */,
 				B75D2333210AB570C63B3281 /* AlibiAccessibility.swift in Sources */,
+				45FE385A3CFC30845E471699 /* AlibiAppIcon.swift in Sources */,
 				C1F19D8CE34378769F33552D /* AlibiBoardView.swift in Sources */,
 				F5B23F26F5B53D156A916E05 /* AlibiCase.swift in Sources */,
 				AA95FD66EB1EC9E8445A4E02 /* AlibiCaseParts.swift in Sources */,
@@ -2057,10 +2061,11 @@
 		55A4C40F75BE40A3A52236A9 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIconNeon AppIconHaunt AppIconSpace AppIconChalet";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = ALIBI/ALIBI.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 25;
+				CURRENT_PROJECT_VERSION = 31;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_ALIBIFeedbackEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/feedback";
 				INFOPLIST_KEY_ALIBITelemetryEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/batches";
@@ -2439,10 +2444,11 @@
 		FB738B818F9A5502B74A50E7 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIconNeon AppIconHaunt AppIconSpace AppIconChalet";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = ALIBI/ALIBI.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 25;
+				CURRENT_PROJECT_VERSION = 31;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_ALIBIFeedbackEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/feedback";
 				INFOPLIST_KEY_ALIBITelemetryEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/batches";

@@ -6,6 +6,7 @@ struct AlibiSettingsView: View {
     @AppStorage("keepScreenAwake") private var keepScreenAwake = false
     @AppStorage("alibiGrid") private var grid = true
     @State private var showReset = false
+    @State private var appIcon = AlibiAppIcon.all[0]
 
     private static let about = SettingsAbout(
         description: "A free, open-source murder-mystery logic puzzle by Michell Zappa at Centaur Labs.",
@@ -14,6 +15,14 @@ struct AlibiSettingsView: View {
 
     var body: some View {
         SettingsView(about: Self.about) {
+            Section("App icon") {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 64), spacing: 12)], spacing: 12) {
+                    ForEach(AlibiAppIcon.all) { icon in
+                        iconButton(icon)
+                    }
+                }
+                .padding(.vertical, 4)
+            }
         } game: {
             Section("Game") {
                 Toggle("Grid", isOn: $grid)
@@ -34,9 +43,31 @@ struct AlibiSettingsView: View {
             }
         } afterPrivacy: {
         }
+        .onAppear { appIcon = AlibiAppIcon.current }
         .confirmationDialog("Reset local progress?", isPresented: $showReset, titleVisibility: .visible) {
             Button("Reset", role: .destructive) { AlibiProgress.shared.reset() }
             Button("Cancel", role: .cancel) {}
         }
+    }
+
+    private func iconButton(_ icon: AlibiAppIcon) -> some View {
+        let selected = icon == appIcon
+        return Button {
+            appIcon = icon
+            Task { await AlibiAppIcon.set(icon) }
+        } label: {
+            Image(icon.preview)
+                .resizable()
+                .interpolation(.none)
+                .aspectRatio(1, contentMode: .fit)
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .strokeBorder(selected ? GameAccent.second.color : .clear, lineWidth: 3)
+                }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(icon.title)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

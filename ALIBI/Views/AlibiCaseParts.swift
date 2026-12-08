@@ -95,9 +95,15 @@ struct AlibiStatusLine: View {
         if let hint = game.hint {
             text = hint.showsCell ? hint.text : hint.text + " Tap the bulb again to see where."
             color = .primary
-        } else if let conflict = game.conflictText {
-            text = conflict
+        } else if let refusal = game.refusal {
+            text = refusal
             color = GameAccent.danger.color
+        } else if game.houseRuleText != nil || game.clueText != nil {
+            return AnyView(VStack(alignment: .leading, spacing: 4) {
+                if let line = game.houseRuleText { ruleLine("Row or column", line, GameAccent.third.color) }
+                if let line = game.clueText { ruleLine("Clue broken", line, GameAccent.danger.color) }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading))
         } else if noHint {
             text = "No hint left to give."
         } else if let person = game.selected {
@@ -105,10 +111,19 @@ struct AlibiStatusLine: View {
         } else {
             text = "Tap someone in the roster to read their clues, then tap a cell to place them. Tap an empty cell to cross it out."
         }
-        return Text(text)
+        return AnyView(Text(text)
             .font(.footnote)
             .foregroundStyle(color)
             .frame(maxWidth: .infinity, alignment: .leading)
+            .fixedSize(horizontal: false, vertical: true))
+    }
+
+    /// One broken rule, named by its set: the grid's rows and columns, or
+    /// a clue. Each set keeps its colour on the board and here.
+    private func ruleLine(_ label: String, _ text: String, _ color: Color) -> some View {
+        (Text(label + ". ").fontWeight(.bold) + Text(text))
+            .font(.footnote)
+            .foregroundStyle(color)
             .fixedSize(horizontal: false, vertical: true)
     }
 }
@@ -143,13 +158,17 @@ struct AlibiCaseFile: View {
                         .buttonStyle(.game(.quiet, tint: .first, size: .inline))
                 }
             }
+            let broken = game.brokenClues(of: person)
             ForEach(Array(alibi.clues[person].enumerated()), id: \.offset) { _, clue in
+                let isBroken = broken.contains(clue)
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text("·").font(.body.weight(.black))
+                    Text(isBroken ? "×" : "·").font(.body.weight(.black))
                     Text(alibi.text(clue, of: person))
                         .font(.subheadline)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                .foregroundStyle(isBroken ? GameAccent.danger.color : Color.primary)
+                .accessibilityLabel(isBroken ? "Broken: \(alibi.text(clue, of: person))" : alibi.text(clue, of: person))
             }
         }
         .padding(10)

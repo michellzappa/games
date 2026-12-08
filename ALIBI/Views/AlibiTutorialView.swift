@@ -136,7 +136,7 @@ struct AlibiTutorialView: View {
                 return scene
             }())
             TutorialText.paragraph("The victim was alone with the murderer, so their room holds exactly two people. When everyone is placed and no rule breaks, the case closes and the other person in that room is the killer. Here it is \(demo.names[demo.murderer]).")
-            TutorialText.paragraph("A red ring under someone means they break a rule where they stand. Crosses are your own notes: tap an empty cell to cross it out.")
+            TutorialText.paragraph("A brass ring and a dashed line mean two people share a row or column. A red ring means someone breaks one of their clues. Crosses are your own notes: tap an empty cell to cross it out.")
         }
     }
 

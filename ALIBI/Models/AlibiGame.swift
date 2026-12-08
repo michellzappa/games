@@ -60,10 +60,50 @@ final class AlibiGame {
 
     var conflictPeople: Set<Int> { Set(conflicts.map(\.person)) }
 
-    /// The first broken rule, in one line.
-    var conflictText: String? {
-        conflicts.first.map { AlibiRules.text($0, in: alibi) }
+    /// People who share a row or a column with someone.
+    var houseRulePeople: Set<Int> { Set(conflicts.filter(\.kind.isHouseRule).map(\.person)) }
+    /// People who break one of their clues, or the victim when the murder
+    /// rule breaks.
+    var cluePeople: Set<Int> { Set(conflicts.filter { !$0.kind.isHouseRule }.map(\.person)) }
+
+    /// The rows and columns two people share, for the board to mark.
+    var sharedLines: CellMask {
+        conflicts.reduce(CellMask(0)) { mask, conflict in
+            guard let cell = placement[conflict.person] else { return mask }
+            switch conflict.kind {
+            case .sharedRow: return mask | alibi.floor.rowMasks[alibi.floor.row(cell)]
+            case .sharedColumn: return mask | alibi.floor.columnMasks[alibi.floor.column(cell)]
+            default: return mask
+            }
+        }
     }
+
+    /// The first broken row or column rule, in one line.
+    var houseRuleText: String? {
+        conflicts.first(where: \.kind.isHouseRule).map { AlibiRules.text($0, in: alibi) }
+    }
+
+    /// The first broken clue or murder rule, in one line.
+    var clueText: String? {
+        guard let conflict = conflicts.first(where: { !$0.kind.isHouseRule }) else { return nil }
+        if case .clue(let clue) = conflict.kind { return alibi.text(clue, of: conflict.person) }
+        return AlibiRules.text(conflict, in: alibi)
+    }
+
+    /// The first broken rule, in one line.
+    var conflictText: String? { houseRuleText ?? clueText }
+
+    /// The clues of `person` that the board already proves wrong.
+    func brokenClues(of person: Int) -> [Clue] {
+        conflicts.compactMap { conflict in
+            guard conflict.person == person, case .clue(let clue) = conflict.kind else { return nil }
+            return clue
+        }
+    }
+
+    /// Why the last tap put nobody down: the cell holds furniture nobody
+    /// can stand on. Cleared by the next move or selection.
+    private(set) var refusal: String?
 
     func occupant(of cell: Int) -> Int? {
         placement.firstIndex(of: cell)
@@ -96,6 +136,7 @@ final class AlibiGame {
             // (`remove`: Back to roster, or a long press).
             if placement[person] != cell {
                 place(person, at: cell)
+                if refusal != nil { return }
             } else {
                 haptic.play(.tick)
             }
@@ -126,6 +167,7 @@ final class AlibiGame {
     }
 
     func select(_ person: Int) {
+        refusal = nil
         reading = person
         guard phase == .placing else { return }
         selected = selected == person ? nil : person
@@ -134,6 +176,16 @@ final class AlibiGame {
 
     func place(_ person: Int, at cell: Int) {
         guard phase == .placing else { return }
+        // Blocking furniture is never a place to stand, so the map refuses
+        // it instead of letting the person land and then flagging them.
+        // The person stays in hand for the next tap.
+        if let kind = alibi.floor.furniture[cell], kind.blocks {
+            refusal = "Nobody can stand on \(kind.noun)."
+            selected = person
+            haptic.play(.warning)
+            return
+        }
+        refusal = nil
         record()
         if let other = occupant(of: cell), other != person { placement[other] = nil }
         placement[person] = cell
@@ -182,6 +234,7 @@ final class AlibiGame {
     }
 
     private func afterMove() {
+        refusal = nil
         hint = nil
         moveToken += 1
         if !placement.contains(nil), conflicts.isEmpty {

@@ -12,10 +12,10 @@ The genre is open: many apps play it (Roomers, Roomdoku, Crimoku, Detective
 Sudoku, Verdict). The best-known version is Manuel Garand's Murdoku. ALIBI
 uses the mechanic only. It never uses Murdoku's cases, its clue wording, its
 characters or its art. Every case, name, room theme and icon in ALIBI is our
-own. The store listing names Murdoku for search (MZ, 2026-12-07): "murdoku"
-in the keyword field, a plain comparison in the description and a
-not-affiliated line, as EST does for SET. Never in the app name, the
-subtitle or the app itself. MURDOKU is a filed trademark (UK00004336152).
+own. The store listing names Murdoku for search only (MZ, 2026-12-07):
+"murdoku" in the keyword field. Never in the promotional text or the
+description (MZ, 2026-12-08), the app name, the subtitle or the app
+itself. MURDOKU is a filed trademark (UK00004336152).
 
 ## 1. Identity
 
@@ -373,6 +373,14 @@ per person, empty while that person is on the map; under that the clues in
 two columns, each headed by the person's sprite. Letters are gone from the
 pixel board. A person who breaks a rule stands on a red ring. Room names
 seek a corner of their room, off the floor.
+
+Build 25 (2026-12-08): two sets of rules, shown apart. The grid's rules
+(one per row and column) mark the shared row or column with a dashed
+brass edge and give both people a brass ring; the status line says "Row
+or column". A broken clue (or the murder rule) gives a red ring, turns
+the clue red in the case file, and the status line says "Clue broken".
+Blocking furniture refuses a person: nobody lands, they stay in hand, and
+the status line says why.
 
 Build 9: the chrome shows only the clock; the map is sized from the screen
 width; roster slots are one fixed square. Every two rooms that touch get

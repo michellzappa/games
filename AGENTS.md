@@ -587,8 +587,13 @@ and progress log is `docs/alibi.md`.
   is its tab strip. A second tap on a person never removes them: removing
   is Back to roster or a long press.
   Tutorial cases are `AlibiLevel.practice(n, size:)`, never recorded.
+- Home follows EST's (MZ, 2026-12-08): everything fits one screen, the
+  secondary screens are icons in the top bar (a NavigationStack for its
+  toolbar, which also keeps the title clear of the camera), and one panel
+  asks one thing at a time: Play (today's case, Houses), then the
+  theme's houses with Back and Change theme.
 - Themes: a pack is a theme and a size (`AlibiPack(theme:size:)`). The
-  title shows the chosen theme (`alibiTheme`) and its three houses, small,
+  houses page shows the chosen theme (`alibiTheme`) and its three houses, small,
   medium and large; Change opens every theme, the country house first
   (Cottage, Manor, Grand Hotel, the only ranked packs, ids unchanged).
   The others: neon, space station, liner, masquerade, frontier, desert

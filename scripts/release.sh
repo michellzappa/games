@@ -82,7 +82,7 @@ esac
 
 if [ -n "$PRODUCT_ID" ]; then
   step "purchase"
-  iap_id="$(asc iap list --app "$APP_ID" --output json | pj "next((i['id'] for i in d['data'] if i['attributes']['productId']=='$PRODUCT_ID'), '')")"
+  iap_id="$(asc iap list --app "$APP_ID" --paginate --output json | pj "next((i['id'] for i in d['data'] if i['attributes']['productId']=='$PRODUCT_ID'), '')")"
   if [ -z "$iap_id" ]; then
     # Same price and words as every game's support purchase. The version
     # localization description is capped at 45 characters.
@@ -111,20 +111,20 @@ if [ -n "$PRODUCT_ID" ]; then
 fi
 
 step "build"
-build_id="$(asc builds list --app "$APP_ID" --output json | pj "next((b['id'] for b in d['data'] if b['attributes']['version']=='$BUILD' and b['attributes']['processingState']=='VALID'), '')")"
+build_id="$(asc builds list --app "$APP_ID" --paginate --output json | pj "next((b['id'] for b in d['data'] if b['attributes']['version']=='$BUILD' and b['attributes']['processingState']=='VALID'), '')")"
 if [ -n "$build_id" ]; then
   echo "· build $BUILD is in App Store Connect ($build_id)"
 else
   "$ROOT/scripts/upload-build.sh" "$APP"
-  build_id="$(asc builds list --app "$APP_ID" --output json | pj "next((b['id'] for b in d['data'] if b['attributes']['version']=='$BUILD'), '')")"
+  build_id="$(asc builds list --app "$APP_ID" --paginate --output json | pj "next((b['id'] for b in d['data'] if b['attributes']['version']=='$BUILD'), '')")"
 fi
 
 step "listing"
-version_id="$(asc versions list --app "$APP_ID" --platform IOS --output json | pj "next((v['id'] for v in d['data'] if v['attributes']['appStoreState'] in ('PREPARE_FOR_SUBMISSION','DEVELOPER_REJECTED','REJECTED','METADATA_REJECTED')), '')")"
+version_id="$(asc versions list --app "$APP_ID" --platform IOS --paginate --output json | pj "next((v['id'] for v in d['data'] if v['attributes']['appStoreState'] in ('PREPARE_FOR_SUBMISSION','DEVELOPER_REJECTED','REJECTED','METADATA_REJECTED')), '')")"
 [ -n "$version_id" ] || { echo "✗ No editable App Store version. Create $VERSION: asc versions create --app $APP_ID --version $VERSION --platform IOS"; exit 1; }
 # The web form names the first version "1.0"; the binary says MARKETING_VERSION.
 asc versions update --version-id "$version_id" --version "$VERSION" >/dev/null
-released="$(asc versions list --app "$APP_ID" --platform IOS --output json | pj "sum(1 for v in d['data'] if v['attributes']['appStoreState']=='READY_FOR_SALE')")"
+released="$(asc versions list --app "$APP_ID" --platform IOS --paginate --output json | pj "sum(1 for v in d['data'] if v['attributes']['appStoreState']=='READY_FOR_SALE')")"
 if [ "$released" = "0" ]; then export INITIAL_RELEASE=1; fi
 node appstore/metadata.mjs --app "$APP"
 node appstore/validate.mjs --app "$APP"
@@ -165,17 +165,17 @@ echo "· ready to submit"
 [ "$SUBMIT" = "--submit" ] || { echo; echo "Ready. Submit with: $0 $APP --submit"; exit 0; }
 
 step "submit"
-open_sub="$(asc review submissions-list --app "$APP_ID" --output json | pj "next((s['id'] for s in d['data'] if s['attributes']['state']=='READY_FOR_REVIEW'), '')")"
+open_sub="$(asc review submissions-list --app "$APP_ID" --paginate --output json | pj "next((s['id'] for s in d['data'] if s['attributes']['state']=='READY_FOR_REVIEW'), '')")"
 sub="${open_sub:-$(asc review submissions-create --app "$APP_ID" --platform IOS --output json | pj "d['data']['id']")}"
 add() { asc review items-add --submission "$sub" --item-type "$1" --item-id "$2" --if-exists skip >/dev/null && echo "· $1 $2"; }
 add appStoreVersions "$version_id"
 if [ -n "$PRODUCT_ID" ]; then
-  iap_version="$(asc iap versions list --iap-id "$iap_id" --output json | pj "next((v['id'] for v in d['data'] if v['attributes']['state'] in ('PREPARE_FOR_SUBMISSION','READY_TO_SUBMIT','DEVELOPER_ACTION_NEEDED','REJECTED')), '')")"
+  iap_version="$(asc iap versions list --iap-id "$iap_id" --paginate --output json | pj "next((v['id'] for v in d['data'] if v['attributes']['state'] in ('PREPARE_FOR_SUBMISSION','READY_TO_SUBMIT','DEVELOPER_ACTION_NEEDED','REJECTED')), '')")"
   [ -z "$iap_version" ] || add inAppPurchaseVersions "$iap_version"
 fi
 # A new leaderboard goes live only inside a review submission.
-for lb in $(asc game-center leaderboards list --app "$APP_ID" --output json | pj "' '.join(l['id'] for l in d['data'])"); do
-  lv="$(asc game-center leaderboards v2 versions list --leaderboard-id "$lb" --output json | pj "next((v['id'] for v in d['data'] if v['attributes']['state']=='PREPARE_FOR_SUBMISSION'), '')")"
+for lb in $(asc game-center leaderboards list --app "$APP_ID" --paginate --output json | pj "' '.join(l['id'] for l in d['data'])"); do
+  lv="$(asc game-center leaderboards v2 versions list --leaderboard-id "$lb" --paginate --output json | pj "next((v['id'] for v in d['data'] if v['attributes']['state']=='PREPARE_FOR_SUBMISSION'), '')")"
   [ -z "$lv" ] || add gameCenterLeaderboardVersions "$lv"
 done
 # MZ releases by hand after approval.

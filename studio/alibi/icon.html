@@ -218,6 +218,7 @@ const HOUSE = {
   cross: [2, 1],
 };
 const INK = '#2a1a14';
+const CHECKER_LIFT = { soft: '#6e5a48', softer: '#8f7a64' };
 function wallFace(ctx, wallIndex, x, y, w, h) {
   const [sx, sy, side] = sub(img.walls, wallIndex);
   for (let dx = 0; dx < w; dx += side) {
@@ -306,11 +307,18 @@ const CONCEPTS = [
     },
   },
   {
-    id: 'current', name: 'Current: the scene',
-    note: 'What ships today. A wall, a window, a checker floor, a body and a lady. Busy at 40 pt.',
-    art: 128, options: {},
-    draw(ctx, art) {
+    id: 'current', name: 'The scene',
+    note: 'The wall, a window, a checker floor, a body and a lady. The dark squares are lifted so the floor does not shimmer at small sizes.',
+    art: 128, options: { dark: ['soft', 'softer', 'original'] },
+    draw(ctx, art, o) {
       floor(ctx, 'checker', 0, 48, art, art - 48);
+      // Lift only the dark squares: lighten keeps the cream ones as they are.
+      // Same colours as scripts/generate-alibi-icon.swift.
+      if (o.dark !== 'original') {
+        ctx.globalCompositeOperation = 'lighten';
+        ctx.fillStyle = CHECKER_LIFT[o.dark]; ctx.fillRect(0, 48, art, art - 48);
+        ctx.globalCompositeOperation = 'source-over';
+      }
       wallStrip(ctx, WALL.redDamask, 0, art, true);
       ctx.drawImage(img.people, ...sub(img.people, LYING), 30, 62, 64, 64);
       ctx.drawImage(img.people, ...sub(img.people, PEOPLE.lady), 62, 30, 64, 64);
@@ -400,7 +408,7 @@ const CONCEPTS = [
   },
 ];
 
-const state = { chosen: 'house', options: {} };
+const state = { chosen: 'current', options: {} };
 CONCEPTS.forEach(c => { state.options[c.id] = Object.fromEntries(Object.entries(c.options).map(([k, v]) => [k, v[0]])); });
 
 // Render a concept to a 1024 canvas through its art canvas.

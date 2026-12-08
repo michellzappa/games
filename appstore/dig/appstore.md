@@ -59,7 +59,7 @@ https://github.com/michellzappa/games/issues
 
 ### marketing_url
 
-https://github.com/michellzappa/games
+https://centaur-labs.io/games
 
 ### privacy_url
 

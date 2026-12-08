@@ -552,8 +552,10 @@ and progress log is `docs/alibi.md`.
   studio `doorsOf`): one per pair of touching rooms, in a north wall face
   if one is free of blocking furniture, else a gap in a side wall. No rule
   or clue reads them; do not add one without a generator version bump.
-  Blocking furniture sits on a dark contact shadow, two units taller; a
-  seat or a rug lies flat (app and studio). VoiceOver reads the pixel board
+  Blocking furniture fills its cell with ink hatching (not on the title
+  picture) and stands two units taller; a seat or a rug lies flat on bare
+  floor (app and studio). MZ, 2026-12-08: the old square contact shadow
+  did not read as "not here". VoiceOver reads the pixel board
   cell by cell through `AlibiAccessibleCell`, with the same words as the
   plain plan (`AlibiGame.accessibilityLabel(cell:)`).
   A grid (a dark and a light line, 1.5 art pixels each, between cells) sits on the floor,

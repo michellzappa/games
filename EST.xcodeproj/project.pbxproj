@@ -2060,7 +2060,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = ALIBI/ALIBI.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 24;
+				CURRENT_PROJECT_VERSION = 25;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_ALIBIFeedbackEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/feedback";
 				INFOPLIST_KEY_ALIBITelemetryEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/batches";
@@ -2442,7 +2442,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = ALIBI/ALIBI.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 24;
+				CURRENT_PROJECT_VERSION = 25;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_ALIBIFeedbackEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/feedback";
 				INFOPLIST_KEY_ALIBITelemetryEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/batches";

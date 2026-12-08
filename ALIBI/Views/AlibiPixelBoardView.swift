@@ -519,11 +519,25 @@ struct AlibiPixelBoardView: View {
         for c in 0..<(n * n) {
             if let kind = floor.furniture[c] {
                 // The bake fits furniture inside its cell. A piece nobody can
-                // stand on sits on a dark contact shadow and stands a little
-                // taller; a seat or a rug lies flat, so a free cell reads at
-                // a glance.
+                // stand on fills its cell with ink hatching (the usual mark
+                // for "out of bounds") under the sprite, and stands a little
+                // taller; a seat or a rug lies flat on bare floor, so a free
+                // cell reads at a glance. The title picture keeps bare floor.
                 if kind.blocks {
-                    g.fill(Path(rect(X(c) + 3, Y(c) + cell - 7, cell - 6, 5)), with: .color(AlibiInk.color.opacity(0.45)))
+                    if scene.grid {
+                        var hatch = Path()
+                        let x0 = X(c) + 1, y0 = Y(c) + 1, side = cell - 2
+                        for k in stride(from: CGFloat(-side), through: side, by: 5) {
+                            // 45-degree lines, clipped to the cell by hand.
+                            let a = CGPoint(x: x0 + max(0, k), y: y0 + max(0, -k))
+                            let b = CGPoint(x: x0 + min(side, side + k), y: y0 + min(side, side - k))
+                            hatch.move(to: CGPoint(x: a.x * u, y: a.y * u))
+                            hatch.addLine(to: CGPoint(x: b.x * u, y: b.y * u))
+                        }
+                        g.fill(Path(rect(x0, y0, side, side)), with: .color(AlibiInk.color.opacity(0.12)))
+                        g.stroke(hatch, with: .color(AlibiInk.color.opacity(0.35)), lineWidth: 1.2 * u)
+                    }
+                    g.fill(Path(ellipseIn: rect(X(c) + 5, Y(c) + cell - 7, cell - 10, 5)), with: .color(.black.opacity(0.3)))
                     g.draw(image(art.furniture[AlibiPixelArt.index(of: kind)]), in: rect(X(c), Y(c) - 2, cell, cell))
                 } else {
                     g.draw(image(art.furniture[AlibiPixelArt.index(of: kind)]), in: rect(X(c), Y(c), cell, cell))

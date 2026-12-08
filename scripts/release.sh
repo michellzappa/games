@@ -130,6 +130,12 @@ node appstore/metadata.mjs --app "$APP"
 node appstore/validate.mjs --app "$APP"
 asc release stage --app "$APP_ID" --version "$VERSION" --build-id "$build_id" \
   --metadata-dir "appstore/$APP/metadata" --confirm --output json >/dev/null 2>&1 || true
+# A build with the Game Center entitlement needs Game Center on the version,
+# or App Review refuses the version. Apple refuses a second one: that is fine.
+if grep -q "com.apple.developer.game-center" "$SCHEME/$SCHEME.entitlements" 2>/dev/null; then
+  asc game-center app-versions create --app-store-version-id "$version_id" --output json >/dev/null 2>&1 || true
+  echo "· Game Center on for $VERSION"
+fi
 for device in $(node --input-type=module -e 'import { DEVICE_KEYS } from "./appstore/devices.mjs"; console.log(DEVICE_KEYS.join(" "))'); do
   type="$(node --input-type=module -e 'import { device } from "./appstore/devices.mjs"; console.log(device(process.argv[1]).ascDeviceType)' "$device")"
   asc screenshots upload --app "$APP_ID" --version "$VERSION" --path "appstore/$APP/screenshots/$device" \

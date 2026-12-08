@@ -92,10 +92,11 @@ const SIBLINGS = [['EST', '../../EST/Resources/Assets.xcassets/AppIcon.appiconse
 
 // Sheet cells, row-major 4 by 4. Same order as studio/alibi/index.html.
 const FLOORS = { checker: 0, oak: 2, walnut: 3, redCarpet: 4, blueCarpet: 5, greenCarpet: 6, marble: 8, ballroom: 13 };
-const WALL = { greenDamask: 1, redDamask: 2, panelling: 5, creamWindow: 12 };
+const FURNITURE = { table: 0, bookcase: 1, plant: 2, piano: 3, stove: 4, bath: 5, desk: 6, chair: 7, sofa: 8, bed: 9, rug: 10, bench: 11 };
+const WALL = { cream: 0, greenDamask: 1, redDamask: 2, panelling: 5, kitchenTile: 7, creamWindow: 12, panellingWindow: 13 };
 const PEOPLE = { butler: 0, maid: 1, colonel: 2, lady: 3, chef: 4, gardener: 5, heir: 6, actress: 7,
   doctor: 8, vicar: 9, governess: 10, musician: 11, chauffeur: 12, duchess: 13 };
-const LYING = 14, CHALK = 15;
+const LYING = 14;
 
 // GameLook.alibi: brick, ivy, brass, parchment and the dark screen.
 const LOOK = { brick: '#b34030', ivy: '#2b736b', brass: '#d6942e', parchment: '#f0e6cf', night: '#1f1a17' };
@@ -137,6 +138,33 @@ function sprite(ctx, atlasKey, index, x, y, scale = 1) {
   return { w: b.w * scale, h: b.h * scale };
 }
 function spriteSize(atlasKey, index, scale = 1) { const b = bounds(atlasKey, index); return { w: b.w * scale, h: b.h * scale }; }
+// The chalk outline is traced from the lying victim sprite, so it always
+// has the body's shape: a ring `line` art pixels wide just outside it.
+const chalkCache = {};
+function chalkArt(line = 2) {
+  if (chalkCache[line]) return chalkCache[line];
+  const b = bounds('people', LYING), pad = line + 1, w = b.w + pad * 2, h = b.h + pad * 2;
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d');
+  x.drawImage(img.people, b.x, b.y, b.w, b.h, pad, pad, b.w, b.h);
+  const src = x.getImageData(0, 0, w, h).data;
+  let mask = Array.from({ length: w * h }, (_, k) => src[k * 4 + 3] > 20);
+  const body = mask;
+  for (let n = 0; n < line; n++) {
+    const prev = mask;
+    mask = prev.map((on, k) => on || (k % w > 0 && prev[k - 1]) || (k % w < w - 1 && prev[k + 1]) || prev[k - w] || prev[k + w]);
+  }
+  const out = x.createImageData(w, h);
+  mask.forEach((on, k) => { if (on && !body[k]) out.data.set([239, 233, 220, 255], k * 4); });
+  x.clearRect(0, 0, w, h); x.putImageData(out, 0, 0);
+  return chalkCache[line] = c;
+}
+const chalkSize = (scale = 1, line = 2) => ({ w: chalkArt(line).width * scale, h: chalkArt(line).height * scale });
+function drawChalk(ctx, x, y, scale = 1, line = 2) {
+  const c = chalkArt(line);
+  ctx.drawImage(c, 0, 0, c.width, c.height, x, y, c.width * scale, c.height * scale);
+}
+
 function floor(ctx, name, x0, y0, w, h, scale = 1) {
   const f = img['floor' + FLOORS[name]];
   ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, w, h); ctx.clip();
@@ -177,14 +205,120 @@ function posterise(ctx, art) {
   ctx.putImageData(d, 0, 0);
 }
 
+
+// ---- The house: a small case drawn the way the game draws one ------------------------------
+// 3 by 3 cells of 64 art px under a back wall, inside outer walls. Three rooms, three people
+// (one per row and column), furniture, one crossed-out cell. Art 224 = 16 + 3 * 64 + 16.
+const HOUSE = {
+  side: 16, back: 32, cell: 64,
+  rooms: [['P', 'P', 'L'], ['P', 'K', 'L'], ['K', 'K', 'L']],
+  look: { P: ['redCarpet', WALL.redDamask], K: ['checker', WALL.kitchenTile], L: ['oak', WALL.panelling] },
+  furniture: [[0, 0, 'sofa'], [0, 2, 'bookcase'], [1, 0, 'plant'], [1, 1, 'stove'], [2, 2, 'piano']],
+  people: [[0, 1, 'butler'], [1, 2, 'lady'], [2, 0, 'colonel']],
+  cross: [2, 1],
+};
+const INK = '#2a1a14';
+const CHECKER_LIFT = { soft: '#6e5a48', softer: '#8f7a64' };
+function wallFace(ctx, wallIndex, x, y, w, h) {
+  const [sx, sy, side] = sub(img.walls, wallIndex);
+  for (let dx = 0; dx < w; dx += side) {
+    const part = Math.min(side, w - dx);
+    ctx.drawImage(img.walls, sx, sy + 8, part, side - 16, x + dx, y, part, h);
+  }
+  ctx.fillStyle = INK; ctx.fillRect(x, y, w, 2); ctx.fillRect(x, y + h - 2, w, 2);
+}
+function drawHouse(ctx, o) {
+  const { side, back, cell, rooms, look } = HOUSE;
+  const X = c => side + c * cell, Y = r => back + r * cell, room = (r, c) => rooms[r][c];
+  ctx.fillStyle = INK; ctx.fillRect(0, 0, 224, 224);
+  rooms.forEach((row, r) => row.forEach((k, c) => floor(ctx, look[k][0], X(c), Y(r), cell, cell, o.scale === 'big' ? 2 : 1)));
+  if (o.grid === 'on') {
+    ctx.fillStyle = 'rgba(42,26,20,.35)';
+    for (let i = 1; i < 3; i++) { ctx.fillRect(X(i) - 1, Y(0), 2, 3 * cell); ctx.fillRect(X(0), Y(i) - 1, 3 * cell, 2); }
+  }
+  // Back wall, one face per room run.
+  for (let c = 0; c < 3;) { let e = c; while (e + 1 < 3 && room(0, e + 1) === room(0, c)) e++;
+    wallFace(ctx, look[room(0, c)][1], X(c), 0, (e - c + 1) * cell, back); c = e + 1; }
+  // Inner wall faces where a room meets another to its north.
+  for (let r = 1; r < 3; r++) for (let c = 0; c < 3; c++)
+    if (room(r, c) !== room(r - 1, c)) wallFace(ctx, look[room(r, c)][1], X(c), Y(r), cell, 14);
+  // Side walls between rooms, seen from above.
+  ctx.fillStyle = INK;
+  for (let r = 0; r < 3; r++) for (let c = 1; c < 3; c++)
+    if (room(r, c) !== room(r, c - 1)) ctx.fillRect(X(c) - 3, Y(r) - (r === 0 ? back : 0), 6, cell + (r === 0 ? back : 0));
+  // Furniture: blocking pieces on a contact shadow, row by row with the people.
+  for (let r = 0; r < 3; r++) {
+    for (const [fr, fc, kind] of HOUSE.furniture) if (fr === r) {
+      ctx.fillStyle = 'rgba(42,26,20,.45)'; ctx.fillRect(X(fc) + 4, Y(fr) + cell - 8, cell - 8, 5);
+      ctx.drawImage(img.furniture, ...sub(img.furniture, FURNITURE[kind]), X(fc), Y(fr) - 3, cell, cell);
+    }
+    if (o.cross === 'on' && HOUSE.cross[0] === r) {
+      const cx = X(HOUSE.cross[1]) + cell / 2, cy = Y(r) + cell / 2;
+      for (let i = -10; i <= 10; i++) { ctx.fillStyle = LOOK.brick; ctx.fillRect(cx + i - 2, cy + i - 2, 4, 4); ctx.fillRect(cx - i - 2, cy + i - 2, 4, 4); }
+    }
+    for (const [pr, pc, who] of HOUSE.people) if (pr === r) {
+      shadow(ctx, X(pc) + cell / 2, Y(pr) + cell - 5, 10, 3, .3);
+      ctx.drawImage(img.people, ...sub(img.people, PEOPLE[who]), X(pc), Y(pr) - 8, cell, cell);
+    }
+  }
+}
+// A crisp ring and disc on the art grid, for the lens.
+function disc(ctx, cx, cy, r, fill) {
+  ctx.fillStyle = fill;
+  for (let y = -r; y <= r; y++) { const h = Math.floor(Math.sqrt(r * r - y * y)); ctx.fillRect(cx - h, cy + y, h * 2, 1); }
+}
+
 // ---- Concepts. Each draws on an art canvas of its own size. -----------------------------------
 const CONCEPTS = [
   {
-    id: 'current', name: 'Current: the scene',
-    note: 'What ships today. A wall, a window, a checker floor, a body and a lady. Busy at 40 pt.',
-    art: 128, options: {},
-    draw(ctx, art) {
+    id: 'house', name: 'The house',
+    note: 'A small case, drawn the way the game draws one: three rooms, walls, furniture, three people standing, one cell crossed out.',
+    art: 224, options: { grid: ['on', 'off'], cross: ['on', 'off'], scale: ['small', 'big'] },
+    draw(ctx, art, o) { drawHouse(ctx, o); },
+  },
+  {
+    id: 'lens', name: 'The house, under the lens',
+    note: 'The same house, dimmed, with a brass magnifier on one suspect. The lens is the shape that reads at 40 pt.',
+    art: 224, options: { on: ['lady', 'butler', 'colonel'], zoom: ['1.5', '2'], dim: ['on', 'off'] },
+    draw(ctx, art, o) {
+      const base = document.createElement('canvas'); base.width = base.height = art;
+      const b = base.getContext('2d'); b.imageSmoothingEnabled = false;
+      drawHouse(b, { grid: 'on', cross: 'on', scale: 'small' });
+      ctx.drawImage(base, 0, 0);
+      if (o.dim === 'on') { ctx.fillStyle = 'rgba(20,12,10,.55)'; ctx.fillRect(0, 0, art, art); }
+      const [pr, pc] = HOUSE.people.find(p => p[2] === o.on);
+      const fx = HOUSE.side + pc * HOUSE.cell + HOUSE.cell / 2, fy = HOUSE.back + pr * HOUSE.cell + HOUSE.cell / 2 - 6;
+      const R = 54, z = +o.zoom;
+      const cx = Math.min(Math.max(fx, R + 14), art - R - 40), cy = Math.min(Math.max(fy, R + 14), art - R - 40);
+      // Handle first, so the ring sits on top of it.
+      for (let i = 0; i < 46; i++) {
+        const hx = cx + R * .62 + i, hy = cy + R * .62 + i;
+        ctx.fillStyle = INK; ctx.fillRect(hx - 9, hy - 9, 18, 18);
+        ctx.fillStyle = i < 10 ? LOOK.brass : '#8c572e'; ctx.fillRect(hx - 6, hy - 6, 12, 12);
+      }
+      disc(ctx, cx, cy, R + 10, INK); disc(ctx, cx, cy, R + 7, LOOK.brass); disc(ctx, cx, cy, R + 2, '#8a5a1c');
+      ctx.save(); ctx.beginPath();
+      for (let y = -R; y <= R; y++) { const h = Math.floor(Math.sqrt(R * R - y * y)); ctx.rect(cx - h, cy + y, h * 2, 1); }
+      ctx.clip();
+      ctx.drawImage(base, fx - R / z, fy - R / z, 2 * R / z, 2 * R / z, cx - R, cy - R, 2 * R, 2 * R);
+      ctx.fillStyle = 'rgba(255,255,255,.14)';
+      for (let i = 0; i < 18; i++) ctx.fillRect(cx - R + 14 + i, cy - R * .55 - i + 4, 6, 3);
+      ctx.restore();
+    },
+  },
+  {
+    id: 'current', name: 'The scene',
+    note: 'The wall, a window, a checker floor, a body and a lady. The dark squares are lifted so the floor does not shimmer at small sizes.',
+    art: 128, options: { dark: ['softer', 'soft', 'original'] },
+    draw(ctx, art, o) {
       floor(ctx, 'checker', 0, 48, art, art - 48);
+      // Lift only the dark squares: lighten keeps the cream ones as they are.
+      // Same colours as scripts/generate-alibi-icon.swift.
+      if (o.dark !== 'original') {
+        ctx.globalCompositeOperation = 'lighten';
+        ctx.fillStyle = CHECKER_LIFT[o.dark]; ctx.fillRect(0, 48, art, art - 48);
+        ctx.globalCompositeOperation = 'source-over';
+      }
       wallStrip(ctx, WALL.redDamask, 0, art, true);
       ctx.drawImage(img.people, ...sub(img.people, LYING), 30, 62, 64, 64);
       ctx.drawImage(img.people, ...sub(img.people, PEOPLE.lady), 62, 30, 64, 64);
@@ -192,12 +326,14 @@ const CONCEPTS = [
   },
   {
     id: 'chalk', name: 'Chalk outline',
-    note: 'One shape everyone reads as murder. The chalk sprite at 2x on a plain ground or a floor tile, lit from above.',
-    art: 128, options: { floor: ['night', 'brick', 'ivy', 'redCarpet', 'greenCarpet', 'walnut', 'oak', 'checker', 'marble'], light: ['spot', 'flat'] },
+    note: 'One shape everyone reads as murder, traced from the game\'s own victim. At 2x on a plain ground or a floor tile, lit from above.',
+    art: 128, options: { floor: ['night', 'brick', 'ivy', 'redCarpet', 'greenCarpet', 'walnut', 'oak', 'checker', 'marble'], light: ['spot', 'flat'], line: ['2', '1', '3'], victim: ['on', 'off'] },
     draw(ctx, art, o) {
       if (LOOK[o.floor]) { ctx.fillStyle = LOOK[o.floor]; ctx.fillRect(0, 0, art, art); } else floor(ctx, o.floor, 0, 0, art, art);
-      const s = spriteSize('people', CHALK, 2);
-      sprite(ctx, 'people', CHALK, Math.round((art - s.w) / 2), Math.round((art - s.h) / 2), 2);
+      const line = +o.line, s = chalkSize(2, line);
+      const x = Math.round((art - s.w) / 2), y = Math.round((art - s.h) / 2);
+      if (o.victim === 'on') sprite(ctx, 'people', LYING, x + (line + 1) * 2, y + (line + 1) * 2, 2);
+      drawChalk(ctx, x, y, 2, line);
       if (o.light === 'spot') vignette(ctx, art, art / 2, art / 2, 26, .72);
     },
   },
@@ -237,8 +373,8 @@ const CONCEPTS = [
         sprite(ctx, 'people', index, c * cell + Math.round((cell - s.w) / 2), r * cell + cell - s.h - 4);
       };
       place(PEOPLE.butler, 0, 1); place(PEOPLE.lady, 1, 3); place(PEOPLE.colonel, 3, 0);
-      const s = spriteSize('people', CHALK);
-      sprite(ctx, 'people', CHALK, 2 * cell + Math.round((cell - s.w) / 2), 2 * cell + Math.round((cell - s.h) / 2));
+      const s = chalkSize();
+      drawChalk(ctx, 2 * cell + Math.round((cell - s.w) / 2), 2 * cell + Math.round((cell - s.h) / 2));
     },
   },
   {
@@ -248,8 +384,8 @@ const CONCEPTS = [
     draw(ctx, art, o) {
       ctx.fillStyle = LOOK[o.ground]; ctx.fillRect(0, 0, art, art);
       if (o.ghost === 'on') {
-        ctx.globalAlpha = .22; const s = spriteSize('people', CHALK, 2);
-        sprite(ctx, 'people', CHALK, Math.round((art - s.w) / 2), Math.round((art - s.h) / 2) + 18, 2); ctx.globalAlpha = 1;
+        ctx.globalAlpha = .22; const s = chalkSize(2);
+        drawChalk(ctx, Math.round((art - s.w) / 2), Math.round((art - s.h) / 2) + 18, 2); ctx.globalAlpha = 1;
       }
       const cell = 14, w = 5 * cell, h = 7 * cell;
       glyph(ctx, o.mark, Math.round((art - w) / 2), Math.round((art - h) / 2) - 4, cell,
@@ -272,7 +408,7 @@ const CONCEPTS = [
   },
 ];
 
-const state = { chosen: 'chalk', options: {} };
+const state = { chosen: 'current', options: {} };
 CONCEPTS.forEach(c => { state.options[c.id] = Object.fromEntries(Object.entries(c.options).map(([k, v]) => [k, v[0]])); });
 
 // Render a concept to a 1024 canvas through its art canvas.
@@ -366,7 +502,7 @@ document.getElementById('download').addEventListener('click', () => {
 (async () => {
   const floorFiles = [...new Set(Object.values(FLOORS))];
   await Promise.all([
-    load('people', PIXEL + 'alibi-people.png'), load('walls', PIXEL + 'alibi-walls.png'),
+    load('people', PIXEL + 'alibi-people.png'), load('walls', PIXEL + 'alibi-walls.png'), load('furniture', PIXEL + 'alibi-furniture.png'),
     ...floorFiles.map(n => load('floor' + n, PIXEL + `alibi-floor-${String(n).padStart(2, '0')}.png`)),
     ...SIBLINGS.map(([name, src]) => load('sib' + name, src)),
   ]);

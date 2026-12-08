@@ -4,9 +4,9 @@ import ImageIO
 import UniformTypeIdentifiers
 
 // Renders ALIBI's 1024x1024 app icon from the baked pixel tiles: a corner
-// of a room with a damask wall and a window, a checker floor, a body on the
-// floor and one person standing over it. One art pixel is 8 icon pixels, so
-// the icon is the board's own art, not a redraw.
+// of a room with a damask wall and a window, a checker floor with its dark
+// squares lifted, a body on the floor and one person standing over it. One
+// art pixel is 8 icon pixels, so the icon is the board's own art, not a redraw.
 //
 // swift scripts/generate-alibi-icon.swift ALIBI/Resources/Assets.xcassets/AppIcon.appiconset/Icon-1024.png
 
@@ -52,6 +52,11 @@ func fill(_ r: CGFloat, _ g: CGFloat, _ b: CGFloat, _ x: Int, _ y: Int, _ w: Int
 for y in stride(from: 48, to: art, by: checker.height) {
     for x in stride(from: 0, to: art, by: checker.width) { draw(checker, x: x, y: y) }
 }
+// Lift the dark squares to a warm mid brown (lighten keeps the cream ones), so the
+// floor does not shimmer at small sizes. The studio's "softer" (studio/alibi/icon.html).
+canvas.setBlendMode(.lighten)
+fill(0x8f / 255, 0x7a / 255, 0x64 / 255, 0, 48, art, art - 48)
+canvas.setBlendMode(.normal)
 // Wall: cap and skirting from the panelling tile, paper from red damask,
 // each the middle half of its sheet cell, repeated every 32 art pixels.
 let panelling = tile(walls, 5), damask = tile(walls, 2), window = tile(walls, 12)

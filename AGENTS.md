@@ -648,8 +648,26 @@ the bar on every page; a new page loads it and gets a line there.
   drawn from the baked tiles. Use this icon copies the pick and its link;
   the chosen concept then goes into `scripts/generate-alibi-icon.swift`.
 
+ALIBI TestFlight (1.0.0 build 24, 2026-12-08). The record is
+`6844567834`; the internal group "Team" has access to every build. Xcode
+on this Mac has no signed-in account, and the API key has no cloud-signing
+permission, so automatic export fails ("No Accounts", "Cloud signing
+permission error"). Export with a manual App Store profile instead:
+
+1. `asc profiles create --profile-type IOS_APP_STORE --bundle <bundle id
+   resource> --certificate CW795XP8J6` (the Apple Distribution
+   certificate whose private key is in this Mac's keychain), then
+   `asc profiles download` and copy it to
+   `~/Library/Developer/Xcode/UserData/Provisioning Profiles/<UUID>.mobileprovision`.
+   ALIBI's is "ALIBI App Store" (`992J797BMQ`).
+2. Archive (`asc publish testflight ... --upload-only` archives, then
+   fails at export; the archive is in `.asc/artifacts/`).
+3. `xcodebuild -exportArchive` with `signingStyle manual` and
+   `provisioningProfiles` naming that UUID.
+4. `asc publish testflight --app APP_ID --ipa ALIBI.ipa --group Team --wait`.
+
 ## Not built yet
 
-- ALIBI: the App Store record and the first captures. `ALIBIUITests`
-  exists but has not run yet (`appstore/capture.sh alibi iphone69`).
-  The listing copy is in `appstore/alibi/`.
+- ALIBI: Pricing and Availability (only USA is set; open every territory
+  except China mainland in the web UI), privacy declarations, age rating
+  review, and the App Store screenshots upload.

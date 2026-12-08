@@ -559,8 +559,8 @@ and progress log is `docs/alibi.md`.
   cell by cell through `AlibiAccessibleCell`, with the same words as the
   plain plan (`AlibiGame.accessibilityLabel(cell:)`).
   A grid (a dark and a light line, 1.5 art pixels each, between cells) sits on the floor,
-  under walls and sprites, in cases, the tutorial and the explainer; never
-  on the title screen. Settings turns it off (`alibiGrid`).
+  under walls and sprites, in cases, the tutorial, the explainer and the
+  title house (MZ, 2026-12-08: the title reads as the same square board). Settings turns it off (`alibiGrid`).
   When the last person stands and no rule breaks, the case is solved:
   there is no accusation step. The map dims everything but the victim's
   room, the killer gets the red ring, and the result replaces the roster

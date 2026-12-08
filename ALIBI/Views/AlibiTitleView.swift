@@ -181,7 +181,9 @@ struct AlibiTitleView: View {
                     lying: index == 0
                 )
             }
-            return AlibiScene(floor: floor.skinned(.current), figures: figures, grid: false)
+            // The grid on, as in a case, so the title house reads as the same
+            // square board of cells (MZ, 2026-12-08).
+            return AlibiScene(floor: floor.skinned(.current), figures: figures)
         }
         return nil
     }

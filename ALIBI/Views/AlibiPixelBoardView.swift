@@ -235,7 +235,7 @@ struct AlibiScene {
     var quiet = false
     var labels = true
     /// Faint lines between cells, so rows and columns read at a glance.
-    /// Off on the title screen, which is a picture, not a case.
+    /// On everywhere a board shows, the title house included.
     var grid = true
 
     init(floor: Floor, figures: [Figure] = [], crosses: CellMask = 0, hintCell: Int? = nil, highlight: CellMask = 0, quiet: Bool = false, labels: Bool = true, grid: Bool = true) {
@@ -522,7 +522,7 @@ struct AlibiPixelBoardView: View {
                 // stand on fills its cell with ink hatching (the usual mark
                 // for "out of bounds") under the sprite, and stands a little
                 // taller; a seat or a rug lies flat on bare floor, so a free
-                // cell reads at a glance. The title picture keeps bare floor.
+                // cell reads at a glance.
                 if kind.blocks {
                     if scene.grid {
                         var hatch = Path()

@@ -13,7 +13,7 @@ public struct SettingsAbout {
 
 /// The settings Form every game shares. It owns the universal sections:
 /// appearance, colors, accessibility, sound and touch, feedback, privacy,
-/// community, support, about, and the version footer. A game adds its own
+/// community, support, more games, about, and the version footer. A game adds its own
 /// sections in three slots: `look` after Appearance (EST: card fill), `game`
 /// after Feedback (EST: game options, data), and `afterPrivacy`. Community
 /// is the shell's own row: every game gets it, with its own numbers.
@@ -78,6 +78,7 @@ public struct SettingsView<Look: View, Game: View, AfterPrivacy: View>: View {
                 afterPrivacy
                 communitySection
                 supportSection
+                MoreGamesSection()
                 aboutSection
 
                 Section {

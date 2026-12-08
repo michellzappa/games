@@ -26,6 +26,11 @@ becoming a monorepo for a small library of games; EST is the first.
 - `Packages/GameShell`: chrome, `Appearance`, `GameAccent`, buttons, glass,
   audio, confetti, telemetry, feedback, support purchase, Game Center,
   `LeaderboardView`, `RunStore`, `GameIdentity`. No game logic, no `Card`.
+  `CatalogGame` (MoreGames.swift) lists the games live in the App Store for
+  Settings > More games, with a 120 px icon each in `Resources/`. Add a game
+  there when it goes live, and to the Games group on centaur-labs.io
+  (michellzappa/blog, `lib/apps.ts`). The local type check below cannot
+  see `Bundle.module`; CI can.
 - `Packages/GridKit`: grid primitives for square-cell puzzle games.
   `GridLayout` is the one copy of the cell-fit math; every board view in
   EST reads its side, frames and centers from it. `GridBoardView` reports

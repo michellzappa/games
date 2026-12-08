@@ -8,6 +8,6 @@ let package = Package(
         .library(name: "GameShell", targets: ["GameShell"])
     ],
     targets: [
-        .target(name: "GameShell")
+        .target(name: "GameShell", resources: [.process("Resources")])
     ]
 )

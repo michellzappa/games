@@ -83,8 +83,12 @@ final class TideTests: XCTestCase {
     }
 
     func testPlacingSendsTheOtherTileToTheBottomAndUndoRestores() throws {
-        let game = TideGame(level: TideLevel(kind: .random, shore: .coral, seed: 3))
-        let spot = try XCTUnwrap(game.legalSpots.first, "seed 3 starts with a legal spot")
+        // The first seed whose opening hand has a legal move; some hands
+        // open with nothing that fits.
+        let game = try XCTUnwrap((1...50).lazy
+            .map { TideGame(level: TideLevel(kind: .random, shore: .coral, seed: UInt64($0))) }
+            .first { !$0.legalSpots.isEmpty })
+        let spot = try XCTUnwrap(game.legalSpots.first)
         let other = game.hand[1 - game.selected]
         let before = game.turn
         XCTAssertTrue(game.place(at: spot))

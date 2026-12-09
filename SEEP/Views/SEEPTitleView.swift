@@ -44,6 +44,7 @@ struct SEEPTitleView: View {
             }
         }
         .background(Appearance.shared.gameBackground)
+        .homeToolbar(onHowToPlay: onHowToPlay, onIdea: { showExplainer = true }, onLeaderboards: onLeaderboards, onSettings: onSettings)
         .sheet(isPresented: $showExplainer) {
             FloodExplainerView()
         }
@@ -107,20 +108,7 @@ struct SEEPTitleView: View {
                 }
             }
 
-            // Help, Leaderboards, Settings: the same three in every game.
-            // Play style lives in Settings.
-            HStack(spacing: 10) {
-                HelpMenu(onHowToPlay: onHowToPlay) { showExplainer = true }
-                    .menuStyle(.button)
-                Button(action: onLeaderboards) {
-                    Label("Leaderboards", systemImage: "trophy")
-                }
-                Button(action: onSettings) {
-                    Label("Settings", systemImage: "gearshape")
-                }
-            }
-            .buttonStyle(.game(.quiet, size: .compact))
-            .padding(.bottom, 20)
+            Spacer(minLength: 20)
         }
         .padding(.horizontal, 24)
         .frame(maxWidth: 480)

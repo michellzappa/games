@@ -37,28 +37,17 @@ struct AlibiTitleView: View {
     @State private var menu: Menu = .root
 
     var body: some View {
-        // A NavigationStack only for its toolbar: the system puts Help,
-        // Leaderboards and Settings in the top bar, under the status bar
-        // and clear of the camera. Play style lives in Settings.
-        NavigationStack {
-            Group {
-                if dynamicTypeSize.isAccessibilitySize {
-                    ScrollView { content }
-                } else {
-                    content
-                }
-            }
-            .background(Appearance.shared.gameBackground)
-            .toolbarBackground(.hidden, for: .navigationBar)
-            .tint(GameAccent.third.color)
-            .toolbar {
-                ToolbarItemGroup(placement: .topBarTrailing) {
-                    HelpMenu(onHowToPlay: onHowToPlay) { showExplainer = true }
-                    Button("Leaderboards", systemImage: "trophy", action: onLeaderboards)
-                    Button("Settings", systemImage: "gearshape", action: onSettings)
-                }
+        // Help, Leaderboards and Settings in the top bar, as in every
+        // game. Play style lives in Settings.
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                ScrollView { content }
+            } else {
+                content
             }
         }
+        .background(Appearance.shared.gameBackground)
+        .homeToolbar(onHowToPlay: onHowToPlay, onIdea: { showExplainer = true }, onLeaderboards: onLeaderboards, onSettings: onSettings)
         .sheet(isPresented: $showExplainer) { AlibiExplainerView() }
         .sheet(isPresented: $showThemes) {
             AlibiThemePickerView(selected: theme.id) { skin in

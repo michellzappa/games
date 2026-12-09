@@ -28,6 +28,7 @@ struct TIDETitleView: View {
             }
         }
         .background(Appearance.shared.gameBackground)
+        .homeToolbar(onHowToPlay: onHowToPlay, onIdea: { showIdea = true }, onLeaderboards: onLeaderboards, onSettings: onSettings)
         .sheet(isPresented: $showIdea) { TIDEIdeaView() }
     }
 
@@ -71,15 +72,7 @@ struct TIDETitleView: View {
                 }
             }
 
-            // Help, Leaderboards, Settings: the same three in every game.
-            HStack(spacing: 10) {
-                HelpMenu(onHowToPlay: onHowToPlay) { showIdea = true }
-                    .menuStyle(.button)
-                Button(action: onLeaderboards) { Label("Leaderboards", systemImage: "trophy") }
-                Button(action: onSettings) { Label("Settings", systemImage: "gearshape") }
-            }
-            .buttonStyle(.game(.quiet, size: .compact))
-            .padding(.bottom, 16)
+            Spacer(minLength: 16)
         }
         .padding(.horizontal, 24)
         .frame(maxWidth: 480)

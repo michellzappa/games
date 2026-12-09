@@ -332,9 +332,11 @@ The third app, a minesweeper. `DIG/` mirrors `SEEP/`. Build with
 - `GridBoardView` gained `onLongPress`; a long press cancels the tap.
 - `TimeFormat` moved from EST into the shell.
 - Home has three secondary controls in every game (MZ, 2026-12-09): Help,
-  Leaderboards, Settings. `HelpMenu` (GameShell) holds How to play and The
-  idea; Play style is a Settings row, `PlayStyleSettingsRow`, in Data. Do
-  not add a fourth control to home.
+  Leaderboards, Settings, as icons in the top bar, in that order.
+  `homeToolbar(onHowToPlay:onIdea:onLeaderboards:onSettings:)` (GameShell)
+  draws them; EST keeps its own Rules button in the same place and order.
+  `HelpMenu` holds How to play and The idea; Play style is a Settings row,
+  `PlayStyleSettingsRow`, in Data. Do not add a fourth control to home.
 
 ## TIDE
 

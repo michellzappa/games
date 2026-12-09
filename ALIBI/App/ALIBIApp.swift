@@ -7,7 +7,12 @@ extension GameIdentity {
         name: "ALIBI",
         product: "alibi",
         bundleID: "com.centaur-labs.alibi",
-        supportProductID: "alibi.support"
+        supportProductID: "alibi.support",
+        supportPerks: [
+            SupportPerk(systemImage: "house.fill", text: "Every themed house, each with its own cases"),
+            SupportPerk(systemImage: "app.badge.fill", text: "Every app icon"),
+        ],
+        supportNote: "The country house, its leaderboards and the daily case stay free for everyone."
     )
 }
 

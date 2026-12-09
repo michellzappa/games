@@ -88,7 +88,7 @@ if [ -n "$PRODUCT_ID" ]; then
     # localization description is capped at 45 characters.
     iap_id="$(asc iap setup --app "$APP_ID" --type NON_CONSUMABLE --product-id "$PRODUCT_ID" \
       --reference-name "Support $DISPLAY" --locale en-US --display-name "Support $DISPLAY" \
-      --description "A one-time gift. Unlocks no gameplay." --price 9.99 --base-territory USA \
+      --description "$(j '.supportDescription // "A one-time gift. Unlocks no gameplay."')" --price 9.99 --base-territory USA \
       --output json | pj "d['steps'][0]['id']")"
     echo "· created $PRODUCT_ID ($iap_id)"
   else

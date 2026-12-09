@@ -16,6 +16,7 @@
     "primarySubcategoryTwo": "GAMES_BOARD"
   },
   "supportProductId": "alibi.support",
+  "supportDescription": "Every themed house and app icon",
   "leaderboards": [
     { "referenceName": "Cottage", "vendorId": "alibi.cottage.time", "formatter": "ELAPSED_TIME_CENTISECOND", "scoreRangeStart": 6000, "scoreRangeEnd": 36000000 },
     { "referenceName": "Manor", "vendorId": "alibi.manor.time", "formatter": "ELAPSED_TIME_CENTISECOND", "scoreRangeStart": 6000, "scoreRangeEnd": 36000000 },

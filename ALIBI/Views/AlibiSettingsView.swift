@@ -8,6 +8,8 @@ struct AlibiSettingsView: View {
     @AppStorage(AlibiHelpLevel.storageKey) private var helpLevelRaw = AlibiHelpLevel.standard.rawValue
     @State private var showReset = false
     @State private var appIcon = AlibiAppIcon.all[0]
+    @State private var showSupport = false
+    @Environment(SupportStore.self) private var supportStore
 
     private var helpLevel: AlibiHelpLevel {
         AlibiHelpLevel(rawValue: helpLevelRaw) ?? .standard
@@ -69,6 +71,9 @@ struct AlibiSettingsView: View {
         } afterPrivacy: {
         }
         .onAppear { appIcon = AlibiAppIcon.current }
+        .sheet(isPresented: $showSupport) {
+            SupportView(confetti: { AnyView(ConfettiView()) })
+        }
         .confirmationDialog("Reset local progress?", isPresented: $showReset, titleVisibility: .visible) {
             Button("Reset", role: .destructive) { AlibiProgress.shared.reset() }
             Button("Cancel", role: .cancel) {}
@@ -77,7 +82,11 @@ struct AlibiSettingsView: View {
 
     private func iconButton(_ icon: AlibiAppIcon) -> some View {
         let selected = icon == appIcon
+        // The default icon is free; the others open with the support
+        // purchase, like the themes they show.
+        let open = icon.skin.isOpen(supporter: supportStore.isSupporter)
         return Button {
+            guard open else { showSupport = true; return }
             appIcon = icon
             Task { await AlibiAppIcon.set(icon) }
         } label: {
@@ -90,9 +99,19 @@ struct AlibiSettingsView: View {
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
                         .strokeBorder(selected ? GameAccent.second.color : .clear, lineWidth: 3)
                 }
+                .overlay(alignment: .bottomTrailing) {
+                    if !open {
+                        Image(systemName: "lock.fill")
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(.white)
+                            .padding(5)
+                            .background(.black.opacity(0.6), in: Circle())
+                            .padding(4)
+                    }
+                }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(icon.title)
+        .accessibilityLabel(open ? icon.title : "\(icon.title), locked. Opens with Support ALIBI.")
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

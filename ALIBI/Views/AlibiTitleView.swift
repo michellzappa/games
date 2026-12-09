@@ -9,6 +9,7 @@ struct AlibiTitleView: View {
     let onHowToPlay: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(SupportStore.self) private var supportStore
     @State private var showExplainer = false
     @State private var showPlayStyle = false
     @State private var scene = AlibiTitleView.scene(for: .now)
@@ -17,7 +18,13 @@ struct AlibiTitleView: View {
     /// drawn in it.
     @AppStorage("alibiTheme") private var themeID = AlibiSkin.classic.id
     private let progress = AlibiProgress.shared
-    private var theme: AlibiSkin { AlibiSkin.all.first { $0.id == themeID } ?? .classic }
+    /// A theme the player cannot open (the purchase was refunded, or the
+    /// store has not loaded yet) shows the country house. The stored choice
+    /// stays, so it comes back when the purchase is there.
+    private var theme: AlibiSkin {
+        let chosen = AlibiSkin.all.first { $0.id == themeID } ?? .classic
+        return chosen.isOpen(supporter: supportStore.isSupporter) ? chosen : .classic
+    }
     private var today: AlibiLevel { .daily(skin: theme) }
 
     private var dailyDone: Bool {
@@ -58,13 +65,14 @@ struct AlibiTitleView: View {
         .sheet(isPresented: $showExplainer) { AlibiExplainerView() }
         .sheet(isPresented: $showPlayStyle) { AlibiPlayStyleView() }
         .sheet(isPresented: $showThemes) {
-            AlibiThemePickerView(selected: themeID) { skin in
+            AlibiThemePickerView(selected: theme.id) { skin in
                 themeID = skin.id
                 showThemes = false
             }
         }
         .onAppear { showTheme() }
         .onChange(of: themeID) { showTheme() }
+        .onChange(of: supportStore.isSupporter) { showTheme() }
     }
 
     /// Two parts, as on EST's home: the hero (name, tagline, today's

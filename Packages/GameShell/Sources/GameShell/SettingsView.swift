@@ -253,7 +253,11 @@ public struct SettingsView<Look: View, Game: View, AfterPrivacy: View>: View {
                     Text("Support")
                 },
                 footer: {
-                    Text("\(name) is free and open source. Support is optional and unlocks no gameplay; it adds only supporter thanks and cosmetics.")
+                    if let note = GameIdentity.current.supportNote {
+                        Text("\(name) is free and open source. Support is optional. \(note)")
+                    } else {
+                        Text("\(name) is free and open source. Support is optional and unlocks no gameplay; it adds only supporter thanks and cosmetics.")
+                    }
                 }
             )
         }

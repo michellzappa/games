@@ -604,8 +604,15 @@ and progress log is `docs/alibi.md`.
   dig, haunted castle, ski chalet, each house named in `AlibiSkin.houses`.
   A themed pack has its own 30 cases with its own `AlibiTheme` (room
   choice and furniture mix), drawn and told in its `AlibiSkin`; the daily
-  is drawn in the chosen theme and is the same case for everyone. Themed
-  packs are free for now, one purchase per theme later. Theme
+  is drawn in the chosen theme and is the same case for everyone. The
+  country house is free; every other theme and every alternate app icon
+  opens with the support purchase (`AlibiSkin.isOpen(supporter:)`, MZ,
+  2026-12-09, before 1.0 shipped, so nothing free became paid). A locked
+  theme or icon shows a lock and opens `SupportView`; the title falls
+  back to the country house without overwriting the stored choice.
+  Screenshot runs open every theme. The shell's support screen lists a
+  game's own perks and what stays free (`GameIdentity.supportPerks`,
+  `supportNote`). Theme
   rooms carry country-house names so each keeps its art slots
   (`Floor.artRoomNames`); the skin renames rooms, people (by initial, so
   the sprite and token letter stay) and furniture nouns, and blocking is

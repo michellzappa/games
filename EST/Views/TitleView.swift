@@ -60,12 +60,8 @@ struct TitleView: View {
     /// screen still has exactly one primary button.
     @State private var savedRun: GameEngine.SavedRun?
     @State private var showRules = false
-    @State private var showPlayStyle = false
     @State private var showTraining = false
     @State private var menu: HomeMenu = .root
-    /// Set by the Stats sheet's Leaderboard button. The app root presents
-    /// the leaderboard, so it opens only after the Stats sheet is gone.
-    @State private var opensLeaderboardsAfterStats = false
     @AppStorage("quickTrait") private var quickTraitRaw = Card.Trait.fill.rawValue
 
     private enum HomeMenu {
@@ -79,8 +75,8 @@ struct TitleView: View {
     }
 
     var body: some View {
-        // A NavigationStack only for its toolbar: the system places Rules,
-        // Stats and Settings in the top bar on iPhone and iPad, and in the
+        // A NavigationStack only for its toolbar: the system places
+        // Leaderboards, Rules and Settings in the top bar on iPhone and iPad, and in the
         // side rail on iPhone Duo.
         NavigationStack {
             GeometryReader { proxy in
@@ -106,7 +102,6 @@ struct TitleView: View {
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     Button("Leaderboards", systemImage: "trophy", action: onLeaderboards)
                     Button("Rules", systemImage: "questionmark.circle") { showRules = true }
-                    Button("Stats", systemImage: "chart.bar.xaxis") { showPlayStyle = true }
                     Button("Settings", systemImage: "gearshape") { showSettings = true }
                 }
             }
@@ -119,17 +114,6 @@ struct TitleView: View {
         }
         .sheet(isPresented: $showTraining) {
             TrainingView()
-        }
-        .sheet(isPresented: $showPlayStyle, onDismiss: {
-            if opensLeaderboardsAfterStats {
-                opensLeaderboardsAfterStats = false
-                onLeaderboards()
-            }
-        }) {
-            PlayStyleView {
-                opensLeaderboardsAfterStats = true
-                showPlayStyle = false
-            }
         }
         .onAppear {
             // Marketing captures need the same title screen on every run, so

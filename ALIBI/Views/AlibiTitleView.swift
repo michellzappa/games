@@ -10,7 +10,6 @@ struct AlibiTitleView: View {
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var showExplainer = false
-    @State private var showPlayStyle = false
     @State private var scene = AlibiTitleView.scene(for: .now)
     @State private var showThemes = false
     /// The chosen theme: its three houses show here, and the daily is
@@ -31,9 +30,9 @@ struct AlibiTitleView: View {
     @State private var menu: Menu = .root
 
     var body: some View {
-        // A NavigationStack only for its toolbar: the system puts How to
-        // play, The idea, Play style, Leaderboards and Settings in the top
-        // bar, under the status bar and clear of the camera.
+        // A NavigationStack only for its toolbar: the system puts Help,
+        // Leaderboards and Settings in the top bar, under the status bar
+        // and clear of the camera. Play style lives in Settings.
         NavigationStack {
             Group {
                 if dynamicTypeSize.isAccessibilitySize {
@@ -47,16 +46,13 @@ struct AlibiTitleView: View {
             .tint(GameAccent.third.color)
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
-                    Button("How to play", systemImage: "questionmark.circle", action: onHowToPlay)
-                    Button("The idea", systemImage: "book") { showExplainer = true }
-                    Button("Play style", systemImage: "chart.bar.xaxis") { showPlayStyle = true }
+                    HelpMenu(onHowToPlay: onHowToPlay) { showExplainer = true }
                     Button("Leaderboards", systemImage: "trophy", action: onLeaderboards)
                     Button("Settings", systemImage: "gearshape", action: onSettings)
                 }
             }
         }
         .sheet(isPresented: $showExplainer) { AlibiExplainerView() }
-        .sheet(isPresented: $showPlayStyle) { AlibiPlayStyleView() }
         .sheet(isPresented: $showThemes) {
             AlibiThemePickerView(selected: themeID) { skin in
                 themeID = skin.id

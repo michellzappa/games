@@ -11,7 +11,6 @@ struct SEEPTitleView: View {
     let onHowToPlay: () -> Void
 
     @State private var showExplainer = false
-    @State private var showPlayStyle = false
     @State private var demo = FloodLevel(kind: .practice, size: 8, colorCount: 4, seed: 7).board()
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.estReduceMotion) private var reduceMotion
@@ -47,9 +46,6 @@ struct SEEPTitleView: View {
         .background(Appearance.shared.gameBackground)
         .sheet(isPresented: $showExplainer) {
             FloodExplainerView()
-        }
-        .sheet(isPresented: $showPlayStyle) {
-            SEEPPlayStyleView()
         }
         .task {
             guard !reduceMotion else { return }
@@ -111,20 +107,11 @@ struct SEEPTitleView: View {
                 }
             }
 
+            // Help, Leaderboards, Settings: the same three in every game.
+            // Play style lives in Settings.
             HStack(spacing: 10) {
-                Button(action: onHowToPlay) {
-                    Label("How to play", systemImage: "questionmark.circle")
-                }
-                Button { showExplainer = true } label: {
-                    Label("The idea", systemImage: "function")
-                }
-                Button { showPlayStyle = true } label: {
-                    Label("Play style", systemImage: "chart.bar.xaxis")
-                }
-            }
-            .buttonStyle(.game(.quiet, size: .compact))
-
-            HStack(spacing: 10) {
+                HelpMenu(onHowToPlay: onHowToPlay) { showExplainer = true }
+                    .menuStyle(.button)
                 Button(action: onLeaderboards) {
                     Label("Leaderboards", systemImage: "trophy")
                 }

@@ -22,6 +22,7 @@ struct SEEPSettingsView: View {
                 Toggle("Keep screen awake", isOn: $keepScreenAwake)
             }
             Section("Data") {
+                PlayStyleSettingsRow { SEEPPlayStyleView() }
                 Button("Reset progress", role: .destructive) { showReset = true }
                 Text("Clears board progress, stars, streaks and play-style stats on this device. Game Center scores are not affected.")
                     .font(.footnote)

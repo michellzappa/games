@@ -331,6 +331,10 @@ The third app, a minesweeper. `DIG/` mirrors `SEEP/`. Build with
   daily never submit.
 - `GridBoardView` gained `onLongPress`; a long press cancels the tap.
 - `TimeFormat` moved from EST into the shell.
+- Home has three secondary controls in every game (MZ, 2026-12-09): Help,
+  Leaderboards, Settings. `HelpMenu` (GameShell) holds How to play and The
+  idea; Play style is a Settings row, `PlayStyleSettingsRow`, in Data. Do
+  not add a fourth control to home.
 
 ## App Store Connect
 
@@ -436,8 +440,8 @@ above is for Xcode 26.x builds only, and those are not Duo-ready.
   width and height, so EST gets its iPad layouts there. Size decisions read
   the window, never `UIScreen.main`: the window changes when the player opens
   or closes the device.
-- Toolbar items move into the Duo side rail on their own. Home puts Rules,
-  Stats and Settings in `.toolbar` for that reason.
+- Toolbar items move into the Duo side rail on their own. Home puts
+  Leaderboards, Rules and Settings in `.toolbar` for that reason.
 - The Duo simulator needs the iOS 27.1 runtime, and that runtime runs only
   the Duo; other iPhones use the 27.0 runtime. `simctl` cannot fold or
   unfold: MZ does it in DeviceHub (`Xcode.app/Contents/Applications`), which

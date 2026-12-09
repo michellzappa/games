@@ -11,7 +11,6 @@ struct ESTSettingsView: View {
     @AppStorage("bestSoloTime") private var bestSoloTime: Double = 0
     @AppStorage("bestQuickTime") private var bestQuickTime: Double = 0
     @State private var showResetStatsConfirmation = false
-    @State private var showPlayStyle = false
 
     private static let about = SettingsAbout(
         description: "A free, open-source iPhone game by Michell Zappa at Centaur Labs, inspired by SET.",
@@ -25,9 +24,6 @@ struct ESTSettingsView: View {
             gameSection
             dataSection
         } afterPrivacy: {
-        }
-        .sheet(isPresented: $showPlayStyle) {
-            PlayStyleView()
         }
         .confirmationDialog(
             "Reset local stats?",
@@ -85,17 +81,7 @@ struct ESTSettingsView: View {
 
     private var dataSection: some View {
         Section("Data") {
-            Button {
-                showPlayStyle = true
-            } label: {
-                HStack {
-                    Text("Your play style")
-                        .foregroundStyle(.primary)
-                    Spacer()
-                    Image(systemName: "chart.bar.xaxis")
-                        .foregroundStyle(.secondary)
-                }
-            }
+            PlayStyleSettingsRow { PlayStyleView() }
 
             Button("Reset local stats", role: .destructive) {
                 showResetStatsConfirmation = true

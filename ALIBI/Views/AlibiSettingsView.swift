@@ -61,6 +61,7 @@ struct AlibiSettingsView: View {
                 Toggle("Keep screen awake", isOn: $keepScreenAwake)
             }
             Section("Data") {
+                PlayStyleSettingsRow { AlibiPlayStyleView() }
                 Button("Reset local progress", role: .destructive) { showReset = true }
                 Text("Clears solved cases, best times, stars, streaks and play-style counts on this device. Game Center scores are not affected.")
                     .font(.footnote)

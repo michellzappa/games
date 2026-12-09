@@ -48,6 +48,7 @@ final class ScreenshotTests: XCTestCase {
 
         app.terminate()
         launch(app)
+        tapFirst(app, labels: ["Help"])
         tapFirst(app, labels: ["How to play"])
         XCTAssertTrue(app.staticTexts["One color"].waitForExistence(timeout: 5))
         for _ in 0..<3 { tapFirst(app, labels: ["Next"]) }
@@ -56,6 +57,7 @@ final class ScreenshotTests: XCTestCase {
 
         app.terminate()
         launch(app)
+        tapFirst(app, labels: ["Help"])
         tapFirst(app, labels: ["The idea"])
         XCTAssertTrue(app.staticTexts["A move is a search"].waitForExistence(timeout: 5))
         for _ in 0..<3 { tapFirst(app, labels: ["Step"]) }

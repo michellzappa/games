@@ -84,6 +84,21 @@ const PRODUCTS = {
       modes: [],
     },
   },
+  tide: {
+    label: "TIDE",
+    activity: new Set([
+      ...CORE_ACTIVITY,
+      "pools_won", "pools_ebbed", "anemones_opened", "tiles_washed", "undos_used",
+    ]),
+    // Wins and losses per shore retune the tile counts (docs/tide.md §5).
+    // The id is the TideShore raw value: lowercase letters only.
+    activityPatterns: [/^shore_[a-z]{2,16}_(won|lost)$/],
+    features: new Set(CORE_FEATURES),
+    community: {
+      totals: ["games_started", "pools_won", "anemones_opened"],
+      modes: [],
+    },
+  },
 };
 const DEFAULT_PRODUCT = "est";
 

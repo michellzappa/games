@@ -30,7 +30,7 @@ game; a game that fails one line is not ready, whatever its art.
    glow; an illegal move is impossible, not punished. iPad is the same
    game with more room.
 6. **One hero moment.** Each game has one moment the whole look and sound
-   serve (EST's trio, ALIBI's reveal, Tide Pools' bloom). Everything else
+   serve (EST's trio, ALIBI's reveal, TIDE's bloom). Everything else
    stays quiet.
 7. **A daily.** One seeded round per UTC day, the same for everyone
    (`Seed.daily(salt:)`), with a local streak.
@@ -84,15 +84,15 @@ Candidates that the next games make real:
 
 - **Daily share card.** Every game has a daily and none can share it. One
   shell view renders a daily result to an image with `ImageRenderer` and
-  hands it to `ShareLink`; each game supplies the picture. Tide Pools is
+  hands it to `ShareLink`; each game supplies the picture. TIDE is
   the first consumer, then EST, SEEP, DIG and ALIBI.
-- **Growing board.** Tide Pools' pool grows in every direction.
+- **Growing board.** TIDE's pool grows in every direction.
   `GridLayout` fits a rectangle, so the pool view fits the pool's bounding
   box plus one ring of spots. Extract a type only if a second open-board
   game appears.
 - **Per-game sound bank.** `GameAudio` synthesizes notes. A game that
-  needs its own scale (Tide Pools' one note per colour) passes notes, not
-  a new player.
+  needs its own scale (TIDE's anemone scale) adds a note effect to `GameAudio`
+  (`.chime(step:)`), not a new player.
 
 ## The roster
 
@@ -102,7 +102,7 @@ Candidates that the next games make real:
 | ALIBI | Place every person so each row and column holds one, and every clue is true | In App Review |
 | SEEP | Flood the board to one colour from the corner | Built, no store record |
 | DIG | Clear the field without a mine, no guessing | Built, no store record |
-| Tide Pools | Match tile edges; close 2 by 2 squares to open one anemone per colour | Spec and rule probe (`docs/tidepools.md`) |
+| TIDE | Match tile edges; close 2 by 2 squares to open one anemone per colour | Grey box, no store record (`docs/tide.md`) |
 
 Ideas not yet pitched: THIRD (find the card that completes two shown
 cards, on EST's trit algebra) and SIGNAL (a multiplayer reflex game on

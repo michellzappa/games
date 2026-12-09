@@ -24,7 +24,7 @@ without a regenerate.
 the monorepo for the Centaur Labs games. `docs/game-factory.md` is the bar
 every game must pass and the pipeline a new game follows (pitch, rule
 probe in `studio/<game>/sim.mjs`, grey box, look, store). The next game is
-Tide Pools, spec only: `docs/tidepools.md`.
+TIDE, in grey box: `docs/tide.md`.
 
 - `Packages/GameShell`: chrome, `Appearance`, `GameAccent`, buttons, glass,
   audio, confetti, telemetry, feedback, support purchase, Game Center,
@@ -335,6 +335,30 @@ The third app, a minesweeper. `DIG/` mirrors `SEEP/`. Build with
   Leaderboards, Settings. `HelpMenu` (GameShell) holds How to play and The
   idea; Play style is a Settings row, `PlayStyleSettingsRow`, in Data. Do
   not add a fourth control to home.
+
+## TIDE
+
+The fifth app, an edge-matching tile puzzle. `TIDE/` mirrors `DIG/`.
+Build with `-scheme TIDE`; `TIDETests` is its unit target. Spec and
+progress: `docs/tide.md`.
+
+- `TidePool` is the one judge of a placement, of a closed square and of
+  its free colours. `TideGame` owns the turn: the hand of two, the other
+  tile to the bottom of the stack, washing when nothing fits, colour
+  choice, one step of undo. Do not restate a rule in a view or a bot.
+- A pool is a seed: `TideLevel.stack()`. A shore's colour and tile counts
+  freeze at release; changing them, the stack generator or the shore
+  order changes every pool players have seen.
+- `TideBot` (in `TIDETests`) is the rule probe on the real model.
+  `testShoreWinRatesMatchTheProbe` fails when a rule or count change moves
+  Coral Cove out of its band. Retune tile counts, never the rule.
+- `GridLayout` is ambiguous with SwiftUI's: write `GridKit.GridLayout`.
+- The bloom plays `GameAudio.chime(step:)`, one note up the scale per
+  anemone, so a finished pool plays a small tune.
+- Telemetry keys are `TIDEEvent`, plus `shore_<id>_won` and
+  `shore_<id>_lost`; the Worker whitelists them under `tide`.
+- No support purchase and no app record yet. Grey-box art: SF Symbols and
+  flat colours; the look stage moves it to the house pixel style.
 
 ## App Store Connect
 

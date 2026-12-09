@@ -1,27 +1,29 @@
-# Tide Pools spec
+# TIDE spec
 
-Status: spec v1.1 and rule probe, 2026-12-09. No app target yet. MZ wrote
-v1; v1.1 keeps it and adds the probe results (§5) and the rule details
-the probe had to decide (§2.2). It follows the bar and the pipeline in
+Status: phases 1 and 2 built on 2026-12-09 (model, Swift bot test, grey
+box). MZ wrote v1 as "TIDE"; the product name is TIDE for now (MZ,
+2026-12-09). v1.1 adds the probe results (§5) and the rule details the
+probe had to decide (§2.2). It follows the bar and the pipeline in
 `docs/game-factory.md`.
 
 Pitch: match the creatures, open the anemones, finish the pool before the
 tide goes out. One rule, one screen, no ads.
 
-The genre is open: edge-matching tile games are old and common. Tide Pools
+The genre is open: edge-matching tile games are old and common. TIDE
 uses the mechanic only. The tile set is generated, and every name, shore,
 creature and picture is our own (the same line as `docs/alibi.md`).
 
-## 1. Identity (defaults, not built)
+## 1. Identity
 
 | Item | Value |
 | --- | --- |
-| Target and folder | `TidePools`, `TidePools/` (mirrors `DIG/`) |
-| Bundle id | `com.centaur-labs.tidepools` |
-| Defaults prefix | `tidepools` |
-| Support purchase | `tidepools.support` |
-| Telemetry product | `tidepools` |
-| Daily salt | `Seed.daily(salt: "tidepools")` |
+| Target and folder | `TIDE`, `TIDE/` (mirrors `DIG/`); unit tests `TIDETests` |
+| Bundle id | `com.centaur-labs.tide` |
+| Defaults prefix | `tide` |
+| Support purchase | none yet (waits on `docs/centaur-club.md`); `tide.support` when it comes |
+| Telemetry product | `tide` |
+| Daily salt | `Seed.daily(salt: "tide")` |
+| Leaderboards | `tide.<shore>.score`, integer, descending (not created yet) |
 | Devices | iPhone and iPad, portrait on iPhone |
 
 ## 2. Rules
@@ -105,8 +107,10 @@ A new shore each month is the "monthly something" between game releases.
 
 ## 5. Rule probe
 
-`node studio/tidepools/sim.mjs [games]` plays both ladders with two bots;
-`... 300 sweep` sweeps tile counts. The smart bot looks one move ahead and
+The first probe was a Node script (`studio/tidepools/sim.mjs`, deleted
+once the Swift model reproduced it; it is in git history). `TideBot` in
+`TIDETests` is now the probe: the same smart bot on the real model. The
+smart bot looks one move ahead and
 knows which tiles are left in the stack, which a human does not; treat it
 as a strong human. The random bot places any legal tile anywhere. Results at
 400 games per row:
@@ -151,15 +155,23 @@ a month, €19.99 a year) are a proposal there, not a decision.
 
 ## 7. Build phases
 
-1. Model and generator (`TidePools/Models`): tiles, pool, placement,
-   anemones, seeded stack. A generator test reproduces §5's win rates with
-   a Swift smart bot; then `studio/tidepools/sim.mjs` is deleted.
-2. Grey box: board on `GridLayout` (the pool's bounding box plus one ring
-   of spots), hand of two, buds, tide line, undo, daily. Flat colours and
-   letters, no art. TestFlight to MZ.
+1. **Built.** Model (`TIDE/Models`): `TidePool` is the one judge of a
+   placement, `TideGame` owns the turn and undo, `TideShore` the ladder.
+   `testShoreWinRatesMatchTheProbe` runs `TideBot`; natively at 300 pools
+   it gives 93, 77, 56, 25, 16 and 9 percent, the probe's numbers.
+2. **Built.** Grey box: board on `GridLayout` (the pool's bounding box
+   plus one ring of spots), hand of two, buds, tide line, undo, daily,
+   tutorial, shore unlocks, telemetry. Flat colours and SF Symbols, a
+   placeholder icon (`scripts/generate-tide-icon.swift`), `GameLook.tide`
+   (pixel buttons, house ink). Next: TestFlight to MZ.
 3. Daily share card in `GameShell` (see `docs/game-factory.md`), shared by
    every game.
-4. Look and sound: studio page `studio/tidepools/`, sheets generated with
-   the ALIBI art script under a Tide Pools house prompt, one sheet set per
+4. Look and sound: studio page `studio/tide/`, sheets generated with
+   the ALIBI art script under a TIDE house prompt, one sheet set per
    shore (palette and texture), the bloom.
-5. Store: `appstore/tidepools/`, screenshots, review notes.
+5. Store: `appstore/tide/`, screenshots, review notes.
+
+Known in the grey box: undo shows the next two tiles and then takes the
+move back, so a player can peek one hand ahead. Decide before release:
+keep it (gentle), or deal the same hand again after undo but count the
+pool as unranked.

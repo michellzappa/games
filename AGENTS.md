@@ -529,15 +529,14 @@ and progress log is `docs/alibi.md`.
   `AlibiGameView` does.
 - The pixel board (`AlibiPixelBoardView`) draws art baked into
   `ALIBI/Resources/Pixel` by `swift scripts/alibi-bake-pixel.swift` from
-  the Codex sheets in `studio/alibi/sheets`. Rebake after a sheet changes.
+  the Nano Banana 3 sheets in `studio/alibi/sheets` (see `.claude/skills/alibi-pixel-art/SKILL.md`
+  and `scripts/alibi-art-nb3.py`). Rebake after a sheet changes.
   The atlas cell order is the sheet order; the studio page draws the same
   board, so a layout change goes in both (issue #20). Room labels avoid
   furniture only: a label that avoided the solution would leak it. The
   plain plan is only a fallback for missing art; there is no toggle (MZ,
   2026-12-07).
-  The bake applies the art rules: one palette, one outline, furniture inside
-  its cell, one camera for every sprite (orthographic, facing north, square
-  on). Floors are quiet (less colour) while a case is in play.
+  The bake (`128 px` across all themes) applies the art rules: one shared 128-colour palette, crisp 1-px `#1E1822` outline on light/mid foreground edges, furniture inside its cell, big-headed chibi people (`~80%` cell height, horizontal 45-degree victim), and a locked Plan-Oblique Top-Down Orthographic camera (square grid, parallel lines, head-on front faces, zero converging lines or 3/4 rotation). Floors stay muted (`0.42`–`0.55` saturation, `0.76` contrast) while a case is in play. Windows spawn and draw only on the north back wall (`r == 0`).
   `AlibiScene` is what the board draws (floor, figures, crosses, marks); a
   case builds it from `AlibiGame`, the title screen from a floor generated
   from the UTC day (never a playable case, so it spoils nothing).
@@ -554,8 +553,8 @@ and progress log is `docs/alibi.md`.
   (brick, ivy, brass, parchment, pixel buttons); titles use `PixelText`, a
   5 by 7 bitmap font in code.
   Doors are decoration chosen from the plan alone (`AlibiPixelBoardView.doors(in:)`,
-  studio `doorsOf`): one per pair of touching rooms, in a north wall face
-  if one is free of blocking furniture, else a gap in a side wall. No rule
+  studio `doorsOf`): one per pair of north-south touching rooms, in a north wall face
+  (vertical walls remain unbroken; no vertical door gaps). No rule
   or clue reads them; do not add one without a generator version bump.
   Blocking furniture fills its cell with ink hatching (not on the title
   picture) and stands two units taller; a seat or a rug lies flat on bare
@@ -617,15 +616,16 @@ and progress log is `docs/alibi.md`.
   pixels and 128 colours (the country house stays 64 and 48): at 64 and 48
   the themed art lost its faces, glows and trims, and looked nothing like
   the mockups. Floors and walls are drawn with the skin's mockup
-  (`studio/alibi/mockups`) attached as the style reference.
+  (`studio/alibi/mockups`) attached as the style reference, and furniture
+  and people chain the mockup plus `floors-hd.png` and `walls-hd.png`.
   `AlibiSkin.chrome` holds the colours drawn in code (trim, doors, glass,
-  plaques, how quiet floors go in play). Sprite slots keep their roles,
-  with two rules: the victim (slot 14) always lies the same way, face up,
-  head at the top, arms out, feet toward the viewer; and slot E is never a
-  stock chef (Codex draws every chef as the same moustached cook). Names
-  follow each sprite's gender (`AlibiSkin.genders`). Fix one sprite by
-  generating it alone with its sheet attached and pasting it into its
-  cell, then rebake.
+  plaques, shadows, floor reflections, and how quiet floors go in play). Sprite slots keep their roles,
+  with two rules: the victim (slot 14) and floor outline (slot 15) lie flat horizontally left-to-right
+  on the floor plane in the same 45-degree head-on orthographic view as the furniture; and never put the words
+  `cook`, `chef`, `hat`, or `moustache` in `people` prompts (even negative
+  mentions trigger the cartoon chef sprite). Names
+  follow each sprite's gender (`AlibiSkin.genders`). Fix one sprite with
+  `scripts/alibi-art-nb3.py --edit`, then rebake.
   `GameLook.alibi` sets `hasThemes: false`, so Settings hides the theme
   picker and the supporter screens do not offer Dusk.
 - Leaderboards `alibi.cottage.time`, `alibi.manor.time`,

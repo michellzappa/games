@@ -3,13 +3,13 @@ import GridKit
 import SwiftUI
 import UIKit
 
-/// The pixel art baked by `scripts/alibi-bake-pixel.swift` from the Codex
-/// sheets: 64 px tiles for walls, furniture and people, and one repeat crop
-/// per floor. The cell order in each atlas is the sheet order fixed by the
-/// prompts in `studio/alibi/sheets`.
+/// The pixel art baked by `scripts/alibi-bake-pixel.swift` from the Nano
+/// Banana 3 sheets: 64 or 128 px tiles for walls, furniture and people,
+/// and one repeat crop per floor. The cell order in each atlas is the
+/// sheet order fixed by the prompts in `studio/alibi/sheets`.
 /// The colours a skin draws in code, around its baked art: the wall trim
-/// and frame, doors, window glass, the room plaques, and how quiet the
-/// floors go during play.
+/// and frame, doors, window glass, the room plaques, shadows, floor light
+/// spill, and how quiet the floors go during play.
 struct AlibiChrome {
     var trim = Color(red: 0.36, green: 0.2, blue: 0.11)
     var door = Color(red: 0.45, green: 0.27, blue: 0.14)
@@ -21,43 +21,87 @@ struct AlibiChrome {
     var plaqueEdges: [Color] = [AlibiInk.color]
     var plaqueText: Color? = Color(red: 0.95, green: 0.92, blue: 0.85)
     /// Floor saturation while a case is in play.
-    var quietSaturation = 0.55
+    var quietSaturation = 0.42
+    /// Wall-to-floor ambient occlusion opacity, vertical floor reflections,
+    /// wall cap highlight, and plaque corner rounding/glow.
+    var wallShadowOpacity = 0.26
+    var wallSpillColors: [Color] = []
+    var wallRimColor: Color? = nil
+    var plaqueRadius: CGFloat = 1.2
+    var plaqueGlow = false
+    var roomAccents: [String: Color] = [:]
+
+    func plaqueAccent(for artRoom: String, fallbackIndex: Int) -> Color {
+        if let specific = roomAccents[artRoom] { return specific }
+        return plaqueEdges[fallbackIndex % plaqueEdges.count]
+    }
 }
 
 extension AlibiSkin {
     var chrome: AlibiChrome {
         func c(_ r: Double, _ g: Double, _ b: Double) -> Color { Color(red: r, green: g, blue: b) }
         let gold = c(0.9, 0.74, 0.36)
+        let warmRooms: [String: Color] = [
+            "Kitchen": c(0.84, 0.48, 0.24), "Parlour": c(0.78, 0.30, 0.42), "Bedroom": c(0.36, 0.56, 0.80),
+            "Study": c(0.28, 0.62, 0.64), "Pantry": c(0.58, 0.42, 0.66), "Porch": c(0.76, 0.46, 0.26),
+            "Library": c(0.78, 0.62, 0.26), "Dining room": c(0.66, 0.58, 0.26), "Drawing room": c(0.72, 0.32, 0.36),
+            "Conservatory": c(0.28, 0.62, 0.40), "Gallery": c(0.46, 0.52, 0.72), "Lobby": c(0.68, 0.52, 0.36),
+            "Bar": c(0.72, 0.26, 0.34), "Ballroom": c(0.78, 0.42, 0.52), "Suite": c(0.80, 0.64, 0.28),
+            "Spa": c(0.26, 0.62, 0.56), "Reading room": c(0.48, 0.58, 0.74), "Lounge": c(0.76, 0.44, 0.28),
+            "Terrace": c(0.64, 0.46, 0.32),
+        ]
+        let neonRooms: [String: Color] = [
+            "Kitchen": c(1.0, 0.76, 0.22), "Parlour": c(1.0, 0.30, 0.70), "Bedroom": c(0.30, 0.72, 1.0),
+            "Study": c(0.18, 0.90, 1.0), "Pantry": c(0.72, 0.42, 1.0), "Porch": c(1.0, 0.48, 0.24),
+            "Library": c(0.36, 0.62, 1.0), "Dining room": c(1.0, 0.86, 0.26), "Drawing room": c(1.0, 0.36, 0.60),
+            "Conservatory": c(0.24, 0.88, 0.52), "Gallery": c(0.62, 0.52, 1.0), "Lobby": c(0.62, 0.90, 1.0),
+            "Bar": c(1.0, 0.36, 0.42), "Ballroom": c(0.92, 0.32, 1.0), "Suite": c(1.0, 0.88, 0.40),
+            "Spa": c(0.26, 0.95, 0.78), "Reading room": c(0.46, 0.82, 1.0), "Lounge": c(1.0, 0.58, 0.30),
+            "Terrace": c(1.0, 0.46, 0.28),
+        ]
         switch id {
         case "neon":
             return AlibiChrome(trim: c(0.11, 0.08, 0.17), door: c(0.2, 0.16, 0.28), doorPanel: c(0.3, 0.24, 0.42),
                                glass: c(0.3, 0.85, 1), plaque: c(0.06, 0.05, 0.11),
-                               plaqueEdges: [c(1, 0.3, 0.7), c(0.25, 0.9, 1), c(1, 0.9, 0.25)], plaqueText: nil, quietSaturation: 0.9)
+                               plaqueEdges: [c(1, 0.3, 0.7), c(0.25, 0.9, 1), c(1, 0.9, 0.25)], plaqueText: nil, quietSaturation: 0.55,
+                               wallShadowOpacity: 0.40,
+                               wallSpillColors: [c(1, 0.25, 0.72), c(0.2, 0.88, 1), c(1, 0.86, 0.28)],
+                               wallRimColor: c(1, 0.3, 0.7), plaqueRadius: 2.0, plaqueGlow: true, roomAccents: neonRooms)
         case "space":
             return AlibiChrome(trim: c(0.3, 0.33, 0.38), door: c(0.5, 0.53, 0.58), doorPanel: c(0.72, 0.75, 0.78),
-                               glass: c(0.1, 0.13, 0.3), plaque: c(0.9, 0.92, 0.94),
-                               plaqueEdges: [c(0.15, 0.17, 0.2)], plaqueText: c(0.05, 0.42, 0.47), quietSaturation: 0.8)
+                               glass: c(0.1, 0.13, 0.3), plaque: c(0.08, 0.12, 0.18),
+                               plaqueEdges: [c(0.25, 0.82, 1)], plaqueText: c(0.92, 0.96, 1.0), quietSaturation: 0.50,
+                               wallShadowOpacity: 0.32, wallSpillColors: [c(0.25, 0.82, 1), c(0.65, 0.9, 1)],
+                               wallRimColor: c(0.55, 0.75, 0.85), plaqueRadius: 1.8, plaqueGlow: true, roomAccents: neonRooms)
         case "liner":
             return AlibiChrome(trim: c(0.3, 0.12, 0.08), door: c(0.42, 0.18, 0.1), doorPanel: c(0.55, 0.26, 0.14),
                                glass: c(0.35, 0.6, 0.75), plaque: c(0.07, 0.19, 0.23),
-                               plaqueEdges: [gold], plaqueText: gold, quietSaturation: 0.75)
+                               plaqueEdges: [gold], plaqueText: c(0.97, 0.93, 0.84), quietSaturation: 0.45,
+                               wallShadowOpacity: 0.32, wallSpillColors: [c(0.95, 0.78, 0.44)],
+                               wallRimColor: gold, roomAccents: warmRooms)
         case "masque":
             return AlibiChrome(trim: c(0.22, 0.11, 0.08), door: c(0.35, 0.17, 0.1), doorPanel: c(0.46, 0.25, 0.12),
-                               glass: c(0.14, 0.18, 0.38), plaque: c(0.48, 0.07, 0.1),
-                               plaqueEdges: [gold], plaqueText: gold, quietSaturation: 0.8)
+                               glass: c(0.14, 0.18, 0.38), plaque: c(0.18, 0.08, 0.12),
+                               plaqueEdges: [gold], plaqueText: c(0.98, 0.93, 0.84), quietSaturation: 0.50,
+                               wallShadowOpacity: 0.36, wallSpillColors: [c(1, 0.74, 0.34)],
+                               wallRimColor: gold, plaqueRadius: 1.6, roomAccents: warmRooms)
         case "tomb":
             return AlibiChrome(trim: c(0.58, 0.43, 0.27), door: c(0.42, 0.28, 0.16), doorPanel: c(0.55, 0.38, 0.22),
-                               glass: c(0.62, 0.8, 0.95), plaque: c(0.12, 0.2, 0.45),
-                               plaqueEdges: [gold], plaqueText: gold, quietSaturation: 0.75)
+                               glass: c(0.62, 0.8, 0.95), plaque: c(0.14, 0.18, 0.32),
+                               plaqueEdges: [gold], plaqueText: c(0.98, 0.94, 0.85), quietSaturation: 0.45,
+                               wallShadowOpacity: 0.26, wallSpillColors: [c(0.95, 0.8, 0.52)], roomAccents: warmRooms)
         case "haunt":
             return AlibiChrome(trim: c(0.17, 0.15, 0.21), door: c(0.28, 0.17, 0.12), doorPanel: c(0.37, 0.23, 0.16),
-                               glass: c(0.25, 0.28, 0.45), plaque: c(0.2, 0.11, 0.26),
-                               plaqueEdges: [c(0.6, 0.92, 0.72)], plaqueText: c(0.6, 0.92, 0.72), quietSaturation: 0.8)
+                               glass: c(0.25, 0.28, 0.45), plaque: c(0.14, 0.10, 0.20),
+                               plaqueEdges: [c(0.6, 0.92, 0.72)], plaqueText: c(0.92, 0.96, 0.92), quietSaturation: 0.50,
+                               wallShadowOpacity: 0.40, wallSpillColors: [c(0.45, 0.88, 0.68), c(0.45, 0.52, 0.95)],
+                               wallRimColor: c(0.42, 0.45, 0.6), plaqueRadius: 1.6, plaqueGlow: true, roomAccents: neonRooms)
         case "chalet":
-            return AlibiChrome(trim: c(0.48, 0.29, 0.14), glass: c(0.82, 0.9, 0.98), plaque: c(0.6, 0.12, 0.14),
-                               plaqueText: c(0.98, 0.95, 0.88), quietSaturation: 0.7)
+            return AlibiChrome(trim: c(0.48, 0.29, 0.14), glass: c(0.82, 0.9, 0.98), plaque: c(0.16, 0.11, 0.10),
+                               plaqueText: c(0.98, 0.95, 0.88), quietSaturation: 0.45,
+                               wallShadowOpacity: 0.26, wallSpillColors: [c(0.95, 0.78, 0.46)], plaqueRadius: 1.4, roomAccents: warmRooms)
         default:
-            return AlibiChrome()
+            return AlibiChrome(plaque: c(0.18, 0.12, 0.09), wallShadowOpacity: 0.26, wallSpillColors: [c(0.95, 0.82, 0.58)], roomAccents: warmRooms)
         }
     }
 }
@@ -77,8 +121,7 @@ final class AlibiPixelArt {
         return art
     }
 
-    /// Art pixels per tile: 64 for the country house, 128 for a themed
-    /// house (see the bake script).
+    /// Art pixels per tile: 128 px pixel art across all themes (see the bake script).
     let res: Int
 
     let walls: [CGImage]
@@ -392,7 +435,7 @@ struct AlibiPixelBoardView: View {
         g.drawLayer { layer in
             if scene.quiet {
                 layer.addFilter(.saturation(chrome.quietSaturation))
-                layer.addFilter(.contrast(0.8))
+                layer.addFilter(.contrast(0.76))
                 layer.addFilter(.brightness(0.03))
             }
             for c in 0..<(n * n) {
@@ -420,6 +463,38 @@ struct AlibiPixelBoardView: View {
             g.fill(light, with: .color(Color(red: 0.95, green: 0.92, blue: 0.85).opacity(0.35)))
         }
 
+        let half = inner / 2
+        // Wall-to-floor ambient occlusion and subtle vertical floor reflections (back & outer walls).
+        let ao = chrome.wallShadowOpacity
+        func drawHorizontalShadow(x: CGFloat, y: CGFloat, w: CGFloat) {
+            g.fill(Path(rect(x, y, w, 3)), with: .color(.black.opacity(ao * 0.68)))
+            g.fill(Path(rect(x, y + 3, w, 3)), with: .color(.black.opacity(ao * 0.36)))
+            g.fill(Path(rect(x, y + 6, w, 3)), with: .color(.black.opacity(ao * 0.14)))
+        }
+        drawHorizontalShadow(x: side, y: back, w: CGFloat(n) * cell)
+        let boardH = CGFloat(n) * cell
+        g.fill(Path(rect(side, back, 2.5, boardH)), with: .color(.black.opacity(ao * 0.42)))
+        g.fill(Path(rect(side + 2.5, back, 2.5, boardH)), with: .color(.black.opacity(ao * 0.16)))
+        g.fill(Path(rect(side + CGFloat(n) * cell - 2.5, back, 2.5, boardH)), with: .color(.black.opacity(ao * 0.42)))
+        g.fill(Path(rect(side + CGFloat(n) * cell - 5.0, back, 2.5, boardH)), with: .color(.black.opacity(ao * 0.16)))
+        g.fill(Path(rect(side, back + boardH - 4, CGFloat(n) * cell, 4)), with: .color(.black.opacity(ao * 0.34)))
+        for c in 0..<(n * n) where c % n > 0 && floor.rooms[c] != floor.rooms[c - 1] {
+            g.fill(Path(rect(X(c) - 3.5, Y(c), 2, cell)), with: .color(.black.opacity(ao * 0.24)))
+            g.fill(Path(rect(X(c) + 1.5, Y(c), 2.5, cell)), with: .color(.black.opacity(ao * 0.34)))
+        }
+        func drawSpill(x: CGFloat, y: CGFloat, w: CGFloat, color: Color, strength: Double) {
+            g.fill(Path(rect(x, y, w, 4)), with: .color(color.opacity(0.16 * strength)))
+            g.fill(Path(rect(x, y + 4, w, 5)), with: .color(color.opacity(0.09 * strength)))
+            g.fill(Path(rect(x, y + 9, w, 5)), with: .color(color.opacity(0.03 * strength)))
+        }
+        if !chrome.wallSpillColors.isEmpty {
+            for col in 0..<n {
+                let colColor = chrome.wallSpillColors[(col + floor.rooms[col]) % chrome.wallSpillColors.count]
+                let winBoost = floor.windows.contains(cell: col) ? 1.35 : 0.85
+                drawSpill(x: X(col) + cell * 0.22, y: back, w: cell * 0.56, color: colColor, strength: winBoost)
+            }
+        }
+
         // A wall face: shared cap, the room's paper, shared skirting, each
         // band repeated every half cell and clipped to the run.
         func band(_ cg: CGImage?, _ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat) {
@@ -436,6 +511,9 @@ struct AlibiPixelBoardView: View {
             band(art.cap, x, y, w, 7)
             band(art.papers.indices.contains(wall.rawValue) ? art.papers[wall.rawValue] : nil, x, y + 7, w, h - 10)
             band(art.skirting, x, y + h - 3, w, 3)
+            if let rim = chrome.wallRimColor {
+                g.fill(Path(rect(x, y, w, 1)), with: .color(rim.opacity(0.65)))
+            }
         }
         /// Consecutive cells of one room, left to right.
         func runs(_ cells: [Int]) -> [[Int]] {
@@ -450,10 +528,16 @@ struct AlibiPixelBoardView: View {
             return out
         }
 
-        // Back wall: one run per room, a post where rooms meet, windows on top.
+        // Back wall: one run per room, a joined post where rooms meet, windows on top.
         for run in runs(Array(0..<n)) {
             wallRun(X(run[0]), 0, CGFloat(run.count) * cell, back, roomArt(run[0]).wall)
-            if run[0] > 0 { g.fill(Path(rect(X(run[0]) - side / 2, 0, side, back)), with: .color(trimColour)) }
+            if run[0] > 0 {
+                let px = X(run[0]) - side / 2
+                g.fill(Path(rect(px, 0, side, back + 1.5)), with: .color(trimColour))
+                g.fill(Path(rect(px, 0, 0.6, back + 1.5)), with: .color(AlibiInk.color.opacity(0.45)))
+                g.fill(Path(rect(px + side - 0.6, 0, 0.6, back + 1.5)), with: .color(AlibiInk.color.opacity(0.45)))
+                g.fill(Path(rect(px + 0.6, 0, 0.7, back + 1.5)), with: .color(.white.opacity(0.10)))
+            }
         }
         if let window = art.window {
             let w = cell * 0.38
@@ -462,125 +546,136 @@ struct AlibiPixelBoardView: View {
             }
         }
 
-        // Interior walls where a room meets another room to its north.
-        for r in 1..<n {
-            let cells = (0..<n).map { r * n + $0 }.filter { floor.rooms[$0] != floor.rooms[$0 - n] }
-            for run in runs(cells) {
-                wallRun(X(run[0]), Y(run[0]), CGFloat(run.count) * cell, inner, roomArt(run[0]).wall)
-            }
-        }
-
-        // One door between every two rooms that touch: a wooden door in a
-        // north wall face, or a gap in a wall between rooms side by side.
         let doors = Self.doors(in: floor)
-        for c in doors.faces {
-            let dx = X(c) + cell / 2 - 6
-            g.fill(Path(rect(dx - 1, Y(c) + 2, 14, inner - 2)), with: .color(AlibiInk.color))
-            g.fill(Path(rect(dx + 1, Y(c) + 4, 10, inner - 4)), with: .color(chrome.door))
-            g.fill(Path(rect(dx + 2.5, Y(c) + 5.5, 7, 3)), with: .color(chrome.doorPanel))
-            g.fill(Path(rect(dx + 8, Y(c) + 9, 1.5, 1.5)), with: .color(GameAccent.third.color))
-        }
-
-        // Walls between rooms side by side, and the outer walls.
-        for c in 0..<(n * n) where c % n > 0 && floor.rooms[c] != floor.rooms[c - 1] {
-            if doors.gaps.contains(c) {
-                g.fill(Path(rect(X(c) - side / 2, Y(c), side, 9)), with: .color(trimColour))
-                g.fill(Path(rect(X(c) - side / 2, Y(c) + 23, side, cell - 21)), with: .color(trimColour))
-                g.fill(Path(rect(X(c) - side / 2 - 0.5, Y(c) + 8, side + 1, 1.5)), with: .color(AlibiInk.color))
-                g.fill(Path(rect(X(c) - side / 2 - 0.5, Y(c) + 22.5, side + 1, 1.5)), with: .color(AlibiInk.color))
-            } else {
-                g.fill(Path(rect(X(c) - side / 2, Y(c), side, cell + 2)), with: .color(trimColour))
-            }
-        }
-        let width = CGFloat(n) * cell + 2 * side, height = back + CGFloat(n) * cell + side
-        g.fill(Path(rect(0, back - 6, side, CGFloat(n) * cell + 6 + side)), with: .color(trimColour))
-        g.fill(Path(rect(width - side, back - 6, side, CGFloat(n) * cell + 6 + side)), with: .color(trimColour))
-        g.fill(Path(rect(0, height - side, width, side)), with: .color(trimColour))
-        let glass = chrome.glass
-        for c in 0..<(n * n) where floor.windows.contains(cell: c) {
-            let r = c / n, col = c % n
-            if col == 0 { g.fill(Path(rect(1, Y(c) + 8, side - 2, cell - 16)), with: .color(glass)) }
-            if col == n - 1 { g.fill(Path(rect(width - side + 1, Y(c) + 8, side - 2, cell - 16)), with: .color(glass)) }
-            if r == n - 1 { g.fill(Path(rect(X(c) + 8, height - side + 1, cell - 16, side - 2)), with: .color(glass)) }
-        }
-
         let brass = GameAccent.third.color
         let wrongColour = GameAccent.danger.color
 
-        // A shared row or column: a brass wash and a dashed brass edge on
-        // every cell of it, so the clash reads as a line, not a person.
-        for c in 0..<(n * n) where scene.sharedLines.contains(cell: c) {
-            g.fill(Path(rect(X(c), Y(c), cell, cell)), with: .color(brass.opacity(0.16)))
-            g.stroke(Path(rect(X(c) + 2, Y(c) + 2, cell - 4, cell - 4)), with: .color(brass.opacity(0.8)),
-                     style: StrokeStyle(lineWidth: 1.2 * u, dash: [3 * u, 2 * u]))
+        // Row-by-row painter's order: each interior north wall spans Y(c) - half
+        // across the seam above row r, tucked cleanly in front of row r - 1's
+        // sprites while row r's sprites draw in front of the wall.
+        for r in 0..<n {
+            if r > 0 {
+                let cells = (0..<n).map { r * n + $0 }.filter { floor.rooms[$0] != floor.rooms[$0 - n] }
+                for run in runs(cells) {
+                    wallRun(X(run[0]), Y(run[0]) - half, CGFloat(run.count) * cell, inner, roomArt(run[0]).wall)
+                }
+                for c in cells {
+                    if doors.contains(c) {
+                        let dx = X(c) + cell / 2 - 6
+                        let dy = Y(c) - half
+                        g.fill(Path(rect(dx - 0.5, dy + inner, 13, 1.5)), with: .color(.black.opacity(0.22)))
+                        g.fill(Path(rect(dx - 1, dy + 1.5, 14, inner - 1.5)), with: .color(AlibiInk.color))
+                        g.fill(Path(rect(dx, dy + 2, 12, inner - 2)), with: .color(trimColour))
+                        g.fill(Path(rect(dx, dy + 2, 12, 0.7)), with: .color(.white.opacity(0.16)))
+                        g.fill(Path(rect(dx + 1.25, dy + 3.25, 9.5, inner - 3.25)), with: .color(chrome.door))
+                        g.fill(Path(rect(dx + 1.25, dy + 3.25, 0.7, inner - 3.25)), with: .color(.white.opacity(0.12)))
+                        g.fill(Path(rect(dx + 10.05, dy + 3.25, 0.7, inner - 3.25)), with: .color(.black.opacity(0.18)))
+                        for (py, ph) in [(4.4, 3.1), (8.4, 3.6)] as [(CGFloat, CGFloat)] {
+                            g.fill(Path(rect(dx + 2.5, dy + py, 7, ph)), with: .color(chrome.doorPanel))
+                            g.fill(Path(rect(dx + 2.5, dy + py, 7, 0.5)), with: .color(.black.opacity(0.24)))
+                            g.fill(Path(rect(dx + 2.5, dy + py + ph - 0.5, 7, 0.5)), with: .color(.white.opacity(0.12)))
+                        }
+                        g.fill(Path(rect(dx + 8.5, dy + 7.9, 1.3, 1.3)), with: .color(GameAccent.third.color))
+                        g.fill(Path(rect(dx + 8.5, dy + 9.2, 1.3, 0.45)), with: .color(.black.opacity(0.35)))
+                    }
+                    drawHorizontalShadow(x: X(c), y: Y(c) + inner - half, w: cell)
+                    if !chrome.wallSpillColors.isEmpty {
+                        let spillColor = chrome.wallSpillColors[(c + floor.rooms[c]) % chrome.wallSpillColors.count]
+                        drawSpill(x: X(c) + cell * 0.24, y: Y(c) + inner - half, w: cell * 0.52, color: spillColor, strength: 0.72)
+                    }
+                }
+            }
+
+            for col in 0..<n {
+                let c = r * n + col
+                if scene.sharedLines.contains(cell: c) {
+                    g.fill(Path(rect(X(c), Y(c), cell, cell)), with: .color(brass.opacity(0.16)))
+                    g.stroke(Path(rect(X(c) + 2, Y(c) + 2, cell - 4, cell - 4)), with: .color(brass.opacity(0.8)),
+                             style: StrokeStyle(lineWidth: 1.2 * u, dash: [3 * u, 2 * u]))
+                }
+                if let kind = floor.furniture[c] {
+                    if kind.blocks {
+                        if scene.grid {
+                            var hatch = Path()
+                            let x0 = X(c) + 1, y0 = Y(c) + 1, side = cell - 2
+                            for k in stride(from: CGFloat(-side), through: side, by: 5) {
+                                let a = CGPoint(x: x0 + max(0, k), y: y0 + max(0, -k))
+                                let b = CGPoint(x: x0 + min(side, side + k), y: y0 + min(side, side - k))
+                                hatch.move(to: CGPoint(x: a.x * u, y: a.y * u))
+                                hatch.addLine(to: CGPoint(x: b.x * u, y: b.y * u))
+                            }
+                            g.fill(Path(rect(x0, y0, side, side)), with: .color(AlibiInk.color.opacity(0.12)))
+                            g.stroke(hatch, with: .color(AlibiInk.color.opacity(0.35)), lineWidth: 1.2 * u)
+                        }
+                        g.fill(Path(ellipseIn: rect(X(c) + 3.5, Y(c) + cell - 8.3, cell - 7, 4.5)), with: .color(.black.opacity(0.07)))
+                        g.fill(Path(ellipseIn: rect(X(c) + 5, Y(c) + cell - 7.8, cell - 10, 3.2)), with: .color(.black.opacity(0.15)))
+                        g.draw(image(art.furniture[AlibiPixelArt.index(of: kind)]), in: rect(X(c), Y(c) - 3.5, cell, cell))
+                    } else {
+                        if kind != .rug {
+                            g.fill(Path(ellipseIn: rect(X(c) + 5.5, Y(c) + cell - 7.0, cell - 11, 3.2)), with: .color(.black.opacity(0.10)))
+                        }
+                        g.draw(image(art.furniture[AlibiPixelArt.index(of: kind)]), in: rect(X(c), Y(c) - 1.5, cell, cell))
+                    }
+                }
+                if scene.crosses.contains(cell: c) {
+                    var x = Path()
+                    x.move(to: CGPoint(x: (X(c) + 11) * u, y: (Y(c) + 11) * u))
+                    x.addLine(to: CGPoint(x: (X(c) + 21) * u, y: (Y(c) + 21) * u))
+                    x.move(to: CGPoint(x: (X(c) + 21) * u, y: (Y(c) + 11) * u))
+                    x.addLine(to: CGPoint(x: (X(c) + 11) * u, y: (Y(c) + 21) * u))
+                    g.stroke(x, with: .color(.white.opacity(0.85)), style: StrokeStyle(lineWidth: 3.2 * u, lineCap: .square))
+                    g.stroke(x, with: .color(AlibiInk.color.opacity(0.75)), style: StrokeStyle(lineWidth: 1.6 * u, lineCap: .square))
+                }
+                if let figure = scene.figure(at: c) {
+                    if figure.isSelected {
+                        var marks = Path()
+                        let a: CGFloat = 2, b: CGFloat = 8, x0 = X(c) + a, y0 = Y(c) + a, x1 = X(c) + cell - a, y1 = Y(c) + cell - a
+                        for (x, y, dx, dy) in [(x0, y0, 1.0, 1.0), (x1, y0, -1.0, 1.0), (x0, y1, 1.0, -1.0), (x1, y1, -1.0, -1.0)] {
+                            marks.move(to: CGPoint(x: x * u, y: (y + dy * b) * u))
+                            marks.addLine(to: CGPoint(x: x * u, y: y * u))
+                            marks.addLine(to: CGPoint(x: (x + dx * b) * u, y: y * u))
+                        }
+                        g.stroke(marks, with: .color(AlibiInk.color), style: StrokeStyle(lineWidth: 3.5 * u, lineCap: .square))
+                        g.stroke(marks, with: .color(brass), style: StrokeStyle(lineWidth: 1.8 * u, lineCap: .square))
+                    }
+                    let ground = rect(X(c) + cell / 2 - 10, Y(c) + cell - 8.5, 20, 7)
+                    if figure.isWrong {
+                        g.fill(Path(ellipseIn: ground), with: .color(wrongColour.opacity(0.45)))
+                        g.stroke(Path(ellipseIn: ground), with: .color(wrongColour), lineWidth: 1.2 * u)
+                    } else if figure.sharesLine {
+                        g.fill(Path(ellipseIn: ground), with: .color(brass.opacity(0.4)))
+                        g.stroke(Path(ellipseIn: ground), with: .color(brass), lineWidth: 1.2 * u)
+                    } else if figure.lying {
+                        g.fill(Path(ellipseIn: rect(X(c) + 6, Y(c) + cell - 8.5, cell - 12, 5)), with: .color(.black.opacity(0.10)))
+                    } else {
+                        let sy = Y(c) + cell - (figure.isSelected ? 12.2 : 9.2)
+                        g.fill(Path(ellipseIn: rect(X(c) + cell / 2 - 8, sy - 0.5, 16, 4.0)), with: .color(.black.opacity(0.07)))
+                        g.fill(Path(ellipseIn: rect(X(c) + cell / 2 - 6.25, sy, 12.5, 2.8)), with: .color(.black.opacity(0.16)))
+                    }
+                    let lift: CGFloat = figure.lying ? 1 : (figure.isSelected ? 11 : 8)
+                    g.draw(image(art.people[figure.sprite]), in: rect(X(c), Y(c) - lift, cell, cell))
+                }
+            }
         }
 
-        // Sprites, row by row, so a lower sprite overlaps the one above.
-        for c in 0..<(n * n) {
-            if let kind = floor.furniture[c] {
-                // The bake fits furniture inside its cell. A piece nobody can
-                // stand on fills its cell with ink hatching (the usual mark
-                // for "out of bounds") under the sprite, and stands a little
-                // taller; a seat or a rug lies flat on bare floor, so a free
-                // cell reads at a glance.
-                if kind.blocks {
-                    if scene.grid {
-                        var hatch = Path()
-                        let x0 = X(c) + 1, y0 = Y(c) + 1, side = cell - 2
-                        for k in stride(from: CGFloat(-side), through: side, by: 5) {
-                            // 45-degree lines, clipped to the cell by hand.
-                            let a = CGPoint(x: x0 + max(0, k), y: y0 + max(0, -k))
-                            let b = CGPoint(x: x0 + min(side, side + k), y: y0 + min(side, side - k))
-                            hatch.move(to: CGPoint(x: a.x * u, y: a.y * u))
-                            hatch.addLine(to: CGPoint(x: b.x * u, y: b.y * u))
-                        }
-                        g.fill(Path(rect(x0, y0, side, side)), with: .color(AlibiInk.color.opacity(0.12)))
-                        g.stroke(hatch, with: .color(AlibiInk.color.opacity(0.35)), lineWidth: 1.2 * u)
-                    }
-                    g.fill(Path(ellipseIn: rect(X(c) + 5, Y(c) + cell - 7, cell - 10, 5)), with: .color(.black.opacity(0.3)))
-                    g.draw(image(art.furniture[AlibiPixelArt.index(of: kind)]), in: rect(X(c), Y(c) - 2, cell, cell))
-                } else {
-                    g.draw(image(art.furniture[AlibiPixelArt.index(of: kind)]), in: rect(X(c), Y(c), cell, cell))
-                }
-            }
-            if scene.crosses.contains(cell: c) {
-                var x = Path()
-                x.move(to: CGPoint(x: (X(c) + 11) * u, y: (Y(c) + 11) * u))
-                x.addLine(to: CGPoint(x: (X(c) + 21) * u, y: (Y(c) + 21) * u))
-                x.move(to: CGPoint(x: (X(c) + 21) * u, y: (Y(c) + 11) * u))
-                x.addLine(to: CGPoint(x: (X(c) + 11) * u, y: (Y(c) + 21) * u))
-                g.stroke(x, with: .color(.white.opacity(0.85)), style: StrokeStyle(lineWidth: 3.2 * u, lineCap: .square))
-                g.stroke(x, with: .color(AlibiInk.color.opacity(0.75)), style: StrokeStyle(lineWidth: 1.6 * u, lineCap: .square))
-            }
-            if let figure = scene.figure(at: c) {
-                // The selected person stands on brass corner marks and is lifted a little.
-                if figure.isSelected {
-                    var marks = Path()
-                    let a: CGFloat = 2, b: CGFloat = 8, x0 = X(c) + a, y0 = Y(c) + a, x1 = X(c) + cell - a, y1 = Y(c) + cell - a
-                    for (x, y, dx, dy) in [(x0, y0, 1.0, 1.0), (x1, y0, -1.0, 1.0), (x0, y1, 1.0, -1.0), (x1, y1, -1.0, -1.0)] {
-                        marks.move(to: CGPoint(x: x * u, y: (y + dy * b) * u))
-                        marks.addLine(to: CGPoint(x: x * u, y: y * u))
-                        marks.addLine(to: CGPoint(x: (x + dx * b) * u, y: y * u))
-                    }
-                    g.stroke(marks, with: .color(AlibiInk.color), style: StrokeStyle(lineWidth: 3.5 * u, lineCap: .square))
-                    g.stroke(marks, with: .color(brass), style: StrokeStyle(lineWidth: 1.8 * u, lineCap: .square))
-                }
-                // A person who breaks a rule where they stand gets a red
-                // ground ring instead of a shadow. Quiet, but it reads.
-                let ground = rect(X(c) + cell / 2 - 10, Y(c) + cell - 8.5, 20, 7)
-                if figure.isWrong {
-                    g.fill(Path(ellipseIn: ground), with: .color(wrongColour.opacity(0.45)))
-                    g.stroke(Path(ellipseIn: ground), with: .color(wrongColour), lineWidth: 1.2 * u)
-                } else if figure.sharesLine {
-                    g.fill(Path(ellipseIn: ground), with: .color(brass.opacity(0.4)))
-                    g.stroke(Path(ellipseIn: ground), with: .color(brass), lineWidth: 1.2 * u)
-                } else if !figure.lying {
-                    g.fill(Path(ellipseIn: rect(X(c) + cell / 2 - 9, Y(c) + cell - 8, 18, 6)), with: .color(.black.opacity(0.28)))
-                }
-                let lift: CGFloat = figure.lying ? 0 : (figure.isSelected ? 11 : 8)
-                g.draw(image(art.people[figure.sprite]), in: rect(X(c), Y(c) - lift, cell, cell))
-            }
+        // Walls between rooms side by side, and seamless outer frame.
+        let width = CGFloat(n) * cell + 2 * side, height = back + CGFloat(n) * cell + side
+        for c in 0..<(n * n) where c % n > 0 && floor.rooms[c] != floor.rooms[c - 1] {
+            let px = X(c) - side / 2
+            let py = max(back, Y(c) - half)
+            let ph = min(Y(c) + cell, height - side) - py
+            g.fill(Path(rect(px, py, side, ph)), with: .color(trimColour))
+            g.fill(Path(rect(px, py, 0.6, ph)), with: .color(AlibiInk.color.opacity(0.45)))
+            g.fill(Path(rect(px + side - 0.6, py, 0.6, ph)), with: .color(AlibiInk.color.opacity(0.45)))
+            g.fill(Path(rect(px + 0.6, py, 0.7, ph)), with: .color(.white.opacity(0.10)))
         }
+        g.fill(Path(rect(0, 0, side, height)), with: .color(trimColour))
+        g.fill(Path(rect(width - side, 0, side, height)), with: .color(trimColour))
+        g.fill(Path(rect(0, height - side, width, side)), with: .color(trimColour))
+        g.fill(Path(rect(0, 0, width, 2)), with: .color(trimColour))
+        g.fill(Path(rect(0.8, 0.8, width - 1.6, 0.7)), with: .color(.white.opacity(0.12)))
+        g.fill(Path(rect(0.8, 0.8, 0.7, height - 1.6)), with: .color(.white.opacity(0.12)))
+        g.stroke(Path(rect(0.4, 0.4, width - 0.8, height - 0.8)), with: .color(AlibiInk.color.opacity(0.55)), lineWidth: 0.8 * u)
 
         if scene.spotlight {
             for c in 0..<(n * n) where !scene.highlight.contains(cell: c) {
@@ -597,7 +692,7 @@ struct AlibiPixelBoardView: View {
         // plan only, so a label never moves with the solution; a label over
         // a person fades.
         if scene.labels {
-            for (index, spot) in labelSpots(u: u, in: g).enumerated() {
+            for spot in labelSpots(u: u, in: g) {
                 var covered = false
                 if spot.row >= 0 {
                     for col in 0..<n {
@@ -608,9 +703,16 @@ struct AlibiPixelBoardView: View {
                 }
                 var plaque = g
                 plaque.opacity = covered ? 0.35 : 1
-                plaque.fill(Path(rect(spot.x - 1, spot.y - 1, spot.w + 2, 10)), with: .color(chrome.plaqueEdges[index % chrome.plaqueEdges.count]))
-                plaque.fill(Path(rect(spot.x, spot.y, spot.w, 8)), with: .color(chrome.plaque))
-                plaque.draw(spot.text, at: CGPoint(x: (spot.x + 3) * u, y: (spot.y + 4) * u), anchor: .leading)
+                let edgeColor = spot.accent
+                let radius = chrome.plaqueRadius * u
+                let box = Path(roundedRect: rect(spot.x, spot.y, spot.w, 6.8), cornerRadius: radius)
+                if chrome.plaqueGlow {
+                    let glowBox = Path(roundedRect: rect(spot.x - 0.4, spot.y - 0.4, spot.w + 0.8, 7.6), cornerRadius: radius + 0.6 * u)
+                    plaque.stroke(glowBox, with: .color(edgeColor.opacity(0.30)), lineWidth: 2.0 * u)
+                }
+                plaque.fill(box, with: .color(chrome.plaque.opacity(0.92)))
+                plaque.stroke(box, with: .color(edgeColor), lineWidth: 1.0 * u)
+                plaque.draw(spot.text, at: CGPoint(x: (spot.x + 2.25) * u, y: (spot.y + 3.4) * u), anchor: .leading)
             }
         }
 
@@ -619,33 +721,24 @@ struct AlibiPixelBoardView: View {
         }
     }
 
-    /// Where the doors go: one per pair of rooms that touch, chosen from
-    /// the plan alone. A door in a north wall face (`faces`, the cell below
-    /// the wall) is preferred to a gap in a side wall (`gaps`, the cell east
-    /// of the wall); a door with free floor on both sides is preferred to
-    /// one beside blocking furniture; of those, the middle one. Doors are
-    /// decoration: no rule or clue reads them. The studio's `doorsOf`
-    /// keeps the same rule.
-    static func doors(in floor: Floor) -> (faces: Set<Int>, gaps: Set<Int>) {
+    /// Where the doors go: one per pair of rooms touching north-south, chosen
+    /// from the plan alone. A door with free floor on both sides is preferred
+    /// to one beside blocking furniture; of those, the middle one. Doors are
+    /// decoration: no rule or clue reads them. The studio's `doorsOf` keeps
+    /// the same rule.
+    static func doors(in floor: Floor) -> Set<Int> {
         let n = floor.size
         func free(_ c: Int) -> Bool { floor.furniture[c]?.blocks != true }
-        var faces: [Int: [Int]] = [:], gaps: [Int: [Int]] = [:]
-        for c in 0..<(n * n) {
-            if c >= n, floor.rooms[c] != floor.rooms[c - n] {
-                faces[pairKey(floor.rooms[c], floor.rooms[c - n]), default: []].append(c)
-            }
-            if c % n > 0, floor.rooms[c] != floor.rooms[c - 1] {
-                gaps[pairKey(floor.rooms[c], floor.rooms[c - 1]), default: []].append(c)
-            }
+        var faces: [Int: [Int]] = [:]
+        for c in n..<(n * n) where floor.rooms[c] != floor.rooms[c - n] {
+            faces[pairKey(floor.rooms[c], floor.rooms[c - n]), default: []].append(c)
         }
-        var out: (faces: Set<Int>, gaps: Set<Int>) = ([], [])
-        for key in Set(faces.keys).union(gaps.keys).sorted() {
-            let f = faces[key] ?? [], s = gaps[key] ?? []
-            let clearF = f.filter { free($0) && free($0 - n) }, clearS = s.filter { free($0) && free($0 - 1) }
-            if !clearF.isEmpty { out.faces.insert(clearF[clearF.count / 2]) }
-            else if !clearS.isEmpty { out.gaps.insert(clearS[clearS.count / 2]) }
-            else if !f.isEmpty { out.faces.insert(f[f.count / 2]) }
-            else if !s.isEmpty { out.gaps.insert(s[s.count / 2]) }
+        var out: Set<Int> = []
+        for key in faces.keys.sorted() {
+            let f = faces[key] ?? []
+            let clearF = f.filter { free($0) && free($0 - n) }
+            if !clearF.isEmpty { out.insert(clearF[clearF.count / 2]) }
+            else if !f.isEmpty { out.insert(f[f.count / 2]) }
         }
         return out
     }
@@ -654,6 +747,7 @@ struct AlibiPixelBoardView: View {
 
     private struct LabelSpot {
         let text: GraphicsContext.ResolvedText
+        let accent: Color
         let x: CGFloat, y: CGFloat, w: CGFloat
         /// The board row whose people the plaque can cover, or -1 for none.
         let row: Int
@@ -675,18 +769,19 @@ struct AlibiPixelBoardView: View {
         return Array(Set(floor.rooms)).sorted().enumerated().compactMap { index, room in
             let cells = (0..<(n * n)).filter { floor.rooms[$0] == room }
             guard let first = cells.first, let last = cells.last else { return nil }
+            let accent = chrome.plaqueAccent(for: floor.artRoomNames[room], fallbackIndex: index)
             let text = g.resolve(
                 Text(floor.roomNames[room].uppercased())
-                    .font(.system(size: 6 * u, weight: .heavy, design: .monospaced))
-                    .foregroundStyle(chrome.plaqueText ?? chrome.plaqueEdges[index % chrome.plaqueEdges.count])
+                    .font(.system(size: 4.8 * u, weight: .heavy, design: .monospaced))
+                    .foregroundStyle(chrome.plaqueText ?? accent)
             )
-            let w = ceil(text.measure(in: CGSize(width: 1000, height: 1000)).width / u) + 6
+            let w = ceil(text.measure(in: CGSize(width: 1000, height: 1000)).width / u) + 4.5
             let top = first / n, bottom = last / n
             let topRow = cells.filter { $0 / n == top }, bottomRow = cells.filter { $0 / n == bottom }
             func left(_ c: Int) -> CGFloat { side + CGFloat(c % n) * cell - 1 }
             func rightEdge(_ c: Int) -> CGFloat { side + CGFloat(c % n + 1) * cell + 1 - w }
-            let topY = top == 0 ? 1 : back + CGFloat(top) * cell - 3
-            let bottomY = back + CGFloat(bottom + 1) * cell - 7
+            let topY = top == 0 ? 1.5 : back + CGFloat(top) * cell - 8.5
+            let bottomY = back + CGFloat(bottom + 1) * cell - 5.8
             // The row whose people a plaque can cover: the row it sits on, or
             // the row below for a plaque on the bottom edge.
             let topCover = top == 0 ? -1 : top
@@ -698,11 +793,11 @@ struct AlibiPixelBoardView: View {
                 (rightEdge(bottomRow[bottomRow.count - 1]), bottomY, bottomCover),
             ].map { (min(max(1, $0.0), right - w - 1), $0.1, $0.2) }
             func frame(_ spot: (x: CGFloat, y: CGFloat, row: Int)) -> CGRect {
-                CGRect(x: spot.x - 2, y: spot.y - 2, width: w + 4, height: 12)
+                CGRect(x: spot.x - 1.5, y: spot.y - 1.5, width: w + 3, height: 9.5)
             }
             let spot = corners.first { corner in !placed.contains { $0.intersects(frame(corner)) } } ?? corners[0]
             placed.append(frame(spot))
-            return LabelSpot(text: text, x: spot.x, y: spot.y, w: w, row: spot.row)
+            return LabelSpot(text: text, accent: accent, x: spot.x, y: spot.y, w: w, row: spot.row)
         }
     }
 }

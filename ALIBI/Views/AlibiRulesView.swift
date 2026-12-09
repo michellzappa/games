@@ -32,7 +32,7 @@ struct AlibiRulesView: View {
                         line("North is the top of the plan. West is the left.")
                         line("Next to means the cell directly above, below, left or right. Diagonals do not count.")
                         line("Diagonally next to means the two cells touch at a corner.")
-                        line("By a window means a cell on the outer wall with a blue window mark.")
+                        line("By a window means a cell on the north wall with a window.")
                         line("A corner of the house is one of the four corner cells.")
                         line("Alone in the room means nobody else is in that room.")
                         line("Each room has its name on its north wall, at its top-left corner.")

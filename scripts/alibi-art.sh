@@ -1,10 +1,15 @@
 #!/bin/zsh
-# Regenerates one ALIBI art sheet with Codex image generation.
+# Regenerates one ALIBI art sheet with Nano Banana 3.
 #   scripts/alibi-art.sh floors|walls|furniture|people
-# The prompt is studio/alibi/sheets/<sheet>.txt; Codex writes <sheet>.png next
-# to it. A new sheet changes the look of every board: check the studio after.
+#   scripts/alibi-art.sh <theme> floors|walls|furniture|people
+# Prompts live in studio/alibi/sheets[/<theme>]/<sheet>-hd.txt.
 set -eu
-sheet=$1
-dir=$(git rev-parse --show-toplevel)/studio/alibi/sheets
-[[ -f $dir/$sheet.txt ]] || { print -u2 "no prompt: $dir/$sheet.txt"; exit 2; }
-codex exec --skip-git-repo-check -s workspace-write -C $dir - < $dir/$sheet.txt
+root=$(git rev-parse --show-toplevel)
+if [[ $# -eq 1 ]]; then
+  exec python3 "$root/scripts/alibi-art-nb3.py" --theme classic --sheets "$1"
+elif [[ $# -eq 2 ]]; then
+  exec python3 "$root/scripts/alibi-art-nb3.py" --theme "$1" --sheets "$2"
+else
+  print -u2 "usage: scripts/alibi-art.sh [theme] floors|walls|furniture|people"
+  exit 2
+fi

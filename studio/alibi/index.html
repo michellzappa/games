@@ -27,6 +27,7 @@
 <script src="../nav.js"></script>
 <h1>ALIBI · pixel studio</h1>
 <div class="bar">
+  <label>Theme <select id="theme"></select></label>
   <label>Case <select id="case"></select></label>
   <label><input type="checkbox" id="solved" checked> People placed</label>
   <label><input type="checkbox" id="labels" checked> Room names</label>
@@ -43,15 +44,16 @@
 <p class="note">
   The board is built from the case grid alone: floor per room, a back wall above the top row, a short wall
   wherever a room meets another room to its north, thin walls on the sides, then furniture and people drawn
-  row by row so lower sprites overlap higher ones. The art comes from four sheets that Codex generated
-  (sheets/*-hd.png), baked by scripts/alibi-bake-pixel.swift into the tiles the app ships: one shared palette,
+  row by row so lower sprites overlap higher ones. The art comes from four sheets that Nano Banana 3 generated
+  (<code>sheets/[theme/*]-hd.png</code>), baked by <code>scripts/alibi-bake-pixel.swift</code> into the tiles the app ships: one shared palette,
   furniture fitted inside its cell, a 1 pixel outline on every sprite. Same case, same picture, every time.
 </p>
 <div class="sheets" id="sheets"></div>
 
 <script>
 const ART = 32;          // layout unit: one tile is 32 units wide on the board
-const RES = 64;          // art pixels per baked tile
+let RES = 64;            // art pixels per baked tile (64 for classic, 128 for skins)
+const THEMES = ['classic', 'chalet', 'haunt', 'liner', 'masque', 'neon', 'space', 'tomb', 'west'];
 
 // Sheet cell indices (row-major, 4 by 4). Keep in step with the prompts in sheets/*.txt.
 const FLOOR = { checker: 0, terracotta: 1, oak: 2, walnut: 3, redCarpet: 4, blueCarpet: 5, greenCarpet: 6,
@@ -77,6 +79,48 @@ const ROOMS = {
 
 const PERSON_COLOURS = n => Array.from({ length: n }, (_, i) => `hsl(${Math.round(360 * i / n)} 55% 62%)`);
 
+const WARM_ROOM_ACCENTS = {
+  'Kitchen': '#d67a3d', 'Parlour': '#c74d6b', 'Bedroom': '#5c8fcc', 'Study': '#479ea3',
+  'Pantry': '#946ba8', 'Porch': '#c27542', 'Library': '#c79e42', 'Dining room': '#a89442',
+  'Drawing room': '#b8525c', 'Conservatory': '#479e66', 'Gallery': '#7585b8', 'Lobby': '#ad855c',
+  'Bar': '#b84257', 'Ballroom': '#c76b85', 'Suite': '#cca347', 'Spa': '#429e8f',
+  'Reading room': '#7a94bd', 'Lounge': '#c27047', 'Terrace': '#a37552',
+};
+const NEON_ROOM_ACCENTS = {
+  'Kitchen': '#ffc238', 'Parlour': '#ff4db3', 'Bedroom': '#4db8ff', 'Study': '#2ee6ff',
+  'Pantry': '#b86bff', 'Porch': '#ff7a3d', 'Library': '#5c9eff', 'Dining room': '#ffdb42',
+  'Drawing room': '#ff5c99', 'Conservatory': '#3de085', 'Gallery': '#9e85ff', 'Lobby': '#9ee6ff',
+  'Bar': '#ff5c6b', 'Ballroom': '#eb52ff', 'Suite': '#ffe066', 'Spa': '#42f2c7',
+  'Reading room': '#75d1ff', 'Lounge': '#ff944d', 'Terrace': '#ff7547',
+};
+
+const SKIN_CHROME = {
+  classic: { trim: '#5c331c', door: '#734524', doorPanel: '#8c572e', glass: '#a9d8f0', plaque: '#2e1f17', plaqueEdges: ['#2a1a14'], plaqueText: '#f3ead8', quietSat: 42, ao: 0.26, spill: ['rgba(242,209,148,1)'], rim: null, radius: 1.2, glow: false, accents: WARM_ROOM_ACCENTS },
+  neon: { trim: '#1c142b', door: '#332947', doorPanel: '#4d3d6b', glass: '#4dd9ff', plaque: '#0f0d1c', plaqueEdges: ['#ff4db3', '#40e6ff', '#ffe640'], plaqueText: null, quietSat: 55, ao: 0.40, spill: ['rgba(255,64,184,1)', 'rgba(51,224,255,1)', 'rgba(255,219,71,1)'], rim: 'rgba(255,77,179,0.65)', radius: 2, glow: true, accents: NEON_ROOM_ACCENTS },
+  space: { trim: '#4d5461', door: '#808794', doorPanel: '#b8bfc7', glass: '#1a214d', plaque: '#141f2e', plaqueEdges: ['#40d1ff'], plaqueText: '#ebf5ff', quietSat: 50, ao: 0.32, spill: ['rgba(64,209,255,1)', 'rgba(166,230,255,1)'], rim: 'rgba(140,191,217,0.65)', radius: 1.8, glow: true, accents: NEON_ROOM_ACCENTS },
+  liner: { trim: '#4d1f14', door: '#6b2e1a', doorPanel: '#8c4224', glass: '#5999bf', plaque: '#12303b', plaqueEdges: ['#e6bd5c'], plaqueText: '#f7edd6', quietSat: 45, ao: 0.32, spill: ['rgba(242,199,112,1)'], rim: 'rgba(230,189,92,0.65)', radius: 1.2, glow: false, accents: WARM_ROOM_ACCENTS },
+  masque: { trim: '#381c14', door: '#592b1a', doorPanel: '#75401f', glass: '#242e61', plaque: '#2e141f', plaqueEdges: ['#e6bd5c'], plaqueText: '#faedd6', quietSat: 50, ao: 0.36, spill: ['rgba(255,189,87,1)'], rim: 'rgba(230,189,92,0.65)', radius: 1.6, glow: false, accents: WARM_ROOM_ACCENTS },
+  tomb: { trim: '#946e45', door: '#6b4729', doorPanel: '#8c6138', glass: '#9eccf2', plaque: '#242e52', plaqueEdges: ['#e6bd5c'], plaqueText: '#faf0d9', quietSat: 45, ao: 0.26, spill: ['rgba(242,204,133,1)'], rim: null, radius: 1.2, glow: false, accents: WARM_ROOM_ACCENTS },
+  haunt: { trim: '#2b2636', door: '#472b1f', doorPanel: '#5e3b29', glass: '#404773', plaque: '#241a33', plaqueEdges: ['#99ebb8'], plaqueText: '#ebf5eb', quietSat: 50, ao: 0.40, spill: ['rgba(115,224,173,1)', 'rgba(115,133,242,1)'], rim: 'rgba(107,115,153,0.65)', radius: 1.6, glow: true, accents: NEON_ROOM_ACCENTS },
+  chalet: { trim: '#7a4a24', door: '#734524', doorPanel: '#8c572e', glass: '#d1e6fa', plaque: '#291c1a', plaqueEdges: ['#2a1a14'], plaqueText: '#faf2e0', quietSat: 45, ao: 0.26, spill: ['rgba(242,199,117,1)'], rim: null, radius: 1.4, glow: false, accents: WARM_ROOM_ACCENTS },
+  west: { trim: '#5c331c', door: '#734524', doorPanel: '#8c572e', glass: '#a9d8f0', plaque: '#2e1f17', plaqueEdges: ['#2a1a14'], plaqueText: '#f3ead8', quietSat: 42, ao: 0.26, spill: ['rgba(242,209,148,1)'], rim: null, radius: 1.2, glow: false, accents: WARM_ROOM_ACCENTS },
+};
+
+const SKIN_ROOMS = {
+  neon: { 'Kitchen': 'Noodle bar', 'Parlour': 'Lounge pod', 'Bedroom': 'Capsule', 'Study': 'Server room', 'Pantry': 'Vat room', 'Porch': 'Rooftop', 'Library': 'Data vault', 'Dining room': 'Street kitchen', 'Drawing room': 'Arcade', 'Conservatory': 'Hydro garden', 'Gallery': 'Holo gallery', 'Lobby': 'Lift lobby', 'Bar': 'Synth bar', 'Ballroom': 'Club floor', 'Suite': 'Penthouse', 'Spa': 'Clinic', 'Reading room': 'Archive', 'Lounge': 'Chill deck', 'Terrace': 'Skybridge' },
+  space: { 'Kitchen': 'Galley', 'Parlour': 'Rec room', 'Bedroom': 'Bunks', 'Study': 'Nav room', 'Pantry': 'Stores', 'Porch': 'Airlock', 'Library': 'Archive', 'Dining room': 'Mess hall', 'Drawing room': 'Observation deck', 'Conservatory': 'Hydroponics', 'Gallery': 'Spine', 'Lobby': 'Docking ring', 'Bar': 'Canteen', 'Ballroom': 'Zero-g dome', 'Suite': "Captain's cabin", 'Spa': 'Med bay', 'Reading room': 'Comms room', 'Lounge': 'Lounge', 'Terrace': 'Sun deck' },
+  liner: { 'Kitchen': 'Galley', 'Parlour': 'Smoking room', 'Bedroom': 'Stateroom', 'Study': "Purser's office", 'Pantry': 'Cold store', 'Porch': 'Promenade', 'Library': 'Writing room', 'Dining room': 'Grand saloon', 'Drawing room': 'Palm court', 'Conservatory': 'Winter garden', 'Gallery': 'Grand stair', 'Lobby': 'Embarkation hall', 'Bar': 'Cocktail bar', 'Ballroom': 'Ballroom', 'Suite': 'Parlour suite', 'Spa': 'Turkish bath', 'Reading room': 'Chart room', 'Lounge': 'Lounge', 'Terrace': 'Sun deck' },
+  masque: { 'Kitchen': 'Cucina', 'Parlour': 'Salotto', 'Bedroom': 'Bedchamber', 'Study': 'Cabinet', 'Pantry': 'Cellar', 'Porch': 'Jetty', 'Library': 'Map room', 'Dining room': 'Banquet hall', 'Drawing room': 'Mirror room', 'Conservatory': 'Loggia', 'Gallery': 'Portego', 'Lobby': 'Androne', 'Bar': 'Wine room', 'Ballroom': 'Ballroom', 'Suite': 'Silk suite', 'Spa': 'Bath house', 'Reading room': 'Studiolo', 'Lounge': 'Card room', 'Terrace': 'Altana' },
+  west: { 'Kitchen': 'Cookhouse', 'Parlour': 'Front room', 'Bedroom': 'Bunkhouse', 'Study': 'Telegraph office', 'Pantry': 'Store room', 'Porch': 'Boardwalk', 'Library': 'Land office', 'Dining room': 'Chuck hall', 'Drawing room': 'Saloon', 'Conservatory': 'Corral', 'Gallery': 'Hall', 'Lobby': 'Hotel lobby', 'Bar': 'Bar', 'Ballroom': 'Dance hall', 'Suite': 'Best room', 'Spa': 'Bathhouse', 'Reading room': 'Bank', 'Lounge': 'Card room', 'Terrace': 'Balcony' },
+  tomb: { 'Kitchen': 'Cook tent', 'Parlour': 'Mess tent', 'Bedroom': 'Sleeping tent', 'Study': 'Map tent', 'Pantry': 'Supply tent', 'Porch': 'Dig site', 'Library': 'Scroll room', 'Dining room': 'Offering hall', 'Drawing room': 'Antechamber', 'Conservatory': 'Oasis', 'Gallery': 'Passage', 'Lobby': 'Entrance shaft', 'Bar': 'Canteen', 'Ballroom': 'Pillared hall', 'Suite': 'Burial chamber', 'Spa': 'Well room', 'Reading room': 'Treasury', 'Lounge': 'Shrine', 'Terrace': 'Ridge' },
+  haunt: { 'Kitchen': 'Scullery', 'Parlour': 'Seance room', 'Bedroom': 'Tower room', 'Study': 'Laboratory', 'Pantry': 'Larder', 'Porch': 'Battlements', 'Library': 'Forbidden library', 'Dining room': 'Great hall', 'Drawing room': 'Organ loft', 'Conservatory': 'Dead garden', 'Gallery': 'Portrait gallery', 'Lobby': 'Gatehouse', 'Bar': 'Wine cellar', 'Ballroom': 'Ghost ballroom', 'Suite': 'Master chamber', 'Spa': 'Crypt', 'Reading room': 'Chapel', 'Lounge': 'Armoury', 'Terrace': 'Ramparts' },
+  chalet: { 'Kitchen': 'Kitchen', 'Parlour': 'Snug', 'Bedroom': 'Bunk room', 'Study': 'Study', 'Pantry': 'Boot room', 'Porch': 'Veranda', 'Library': 'Library', 'Dining room': 'Dining room', 'Drawing room': 'Great room', 'Conservatory': 'Sun room', 'Gallery': 'Landing', 'Lobby': 'Ski room', 'Bar': 'Apres bar', 'Ballroom': 'Fondue hall', 'Suite': 'Loft', 'Spa': 'Sauna', 'Reading room': 'Games room', 'Lounge': 'Fireside room', 'Terrace': 'Hot tub deck' },
+};
+
+function skinRoomName(theme, classicName) {
+  return SKIN_ROOMS[theme]?.[classicName] ?? classicName;
+}
+
 // ---- Loading and cutting the sheets -------------------------------------------------------
 
 function loadImage(src, tries = 3) {
@@ -85,12 +129,14 @@ function loadImage(src, tries = 3) {
     .catch(e => tries > 1 ? new Promise(r => setTimeout(r, 150)).then(() => loadImage(src + (src.includes('?') ? '' : '?retry'), tries - 1)) : Promise.reject(e));
 }
 
-/** The 16 tiles of a baked 4x4 atlas, RES x RES each. */
+/** The 16 tiles of a baked 4x4 atlas, auto-detecting 64 or 128 px per tile. */
 function sliceAtlas(img) {
+  const res = Math.max(64, Math.floor(img.naturalWidth / 4));
+  RES = res;
   return Array.from({ length: 16 }, (_, t) => {
     const tile = document.createElement('canvas');
-    tile.width = tile.height = RES;
-    tile.getContext('2d').drawImage(img, (t % 4) * RES, Math.floor(t / 4) * RES, RES, RES, 0, 0, RES, RES);
+    tile.width = tile.height = res;
+    tile.getContext('2d').drawImage(img, (t % 4) * res, Math.floor(t / 4) * res, res, res, 0, 0, res, res);
     return tile;
   });
 }
@@ -120,13 +166,14 @@ function drawCase(kase, art, opts) {
   const Y = c => BACK + Math.floor(c / n) * ART;
   const room = c => kase.rooms[c];
   const windows = new Set(kase.windows);
-  const capColour = sampleCap(art.walls[WALL.panelling], RES);
+  const chrome = SKIN_CHROME[opts.theme || 'classic'] || SKIN_CHROME.classic;
+  const capColour = chrome.trim;
 
   // Floors: each floor repeats its own period, anchored to the board, so a room reads as one
   // surface instead of a stamp per cell.
   for (let c = 0; c < n * n; c++) {
     g.fillStyle = floorPattern(g, art.floors[FLOOR[roomArt(kase.roomNames[room(c)])[0]]], k);
-    g.filter = opts.quiet ? 'saturate(55%) contrast(80%) brightness(1.04)' : 'none';
+    g.filter = opts.quiet ? `saturate(${chrome.quietSat}%) contrast(76%) brightness(1.04)` : 'none';
     g.fillRect(X(c), Y(c), ART, ART);
   }
   g.filter = 'none';
@@ -141,6 +188,36 @@ function drawCase(kase, art, opts) {
       g.fillStyle = 'rgba(242,235,217,0.35)';
       g.fillRect(SIDE + i * ART, BACK, 0.75, n * ART);
       g.fillRect(SIDE, BACK + i * ART, n * ART, 0.75);
+    }
+  }
+
+  const half = INNER / 2;
+  // Wall-to-floor ambient occlusion and subtle vertical floor reflections (back & outer walls).
+  const ao = chrome.ao;
+  const hShadow = (x, y, w) => {
+    g.fillStyle = `rgba(0,0,0,${ao * 0.68})`; g.fillRect(x, y, w, 3);
+    g.fillStyle = `rgba(0,0,0,${ao * 0.36})`; g.fillRect(x, y + 3, w, 3);
+    g.fillStyle = `rgba(0,0,0,${ao * 0.14})`; g.fillRect(x, y + 6, w, 3);
+  };
+  hShadow(SIDE, BACK, n * ART);
+  const boardH = n * ART;
+  g.fillStyle = `rgba(0,0,0,${ao * 0.42})`; g.fillRect(SIDE, BACK, 2.5, boardH); g.fillRect(SIDE + n * ART - 2.5, BACK, 2.5, boardH);
+  g.fillStyle = `rgba(0,0,0,${ao * 0.16})`; g.fillRect(SIDE + 2.5, BACK, 2.5, boardH); g.fillRect(SIDE + n * ART - 5, BACK, 2.5, boardH);
+  g.fillStyle = `rgba(0,0,0,${ao * 0.34})`; g.fillRect(SIDE, BACK + boardH - 4, n * ART, 4);
+  for (let c = 0; c < n * n; c++) if (c % n > 0 && room(c) !== room(c - 1)) {
+    g.fillStyle = `rgba(0,0,0,${ao * 0.24})`; g.fillRect(X(c) - 3.5, Y(c), 2, ART);
+    g.fillStyle = `rgba(0,0,0,${ao * 0.34})`; g.fillRect(X(c) + 1.5, Y(c), 2.5, ART);
+  }
+  const drawSpill = (x, y, w, col, strength) => {
+    const a = v => col.replace(',1)', `,${(v * strength).toFixed(3)})`);
+    g.fillStyle = a(0.16); g.fillRect(x, y, w, 4);
+    g.fillStyle = a(0.09); g.fillRect(x, y + 4, w, 5);
+    g.fillStyle = a(0.03); g.fillRect(x, y + 9, w, 5);
+  };
+  if (chrome.spill.length) {
+    for (let col = 0; col < n; col++) {
+      const c0 = chrome.spill[(col + room(col)) % chrome.spill.length];
+      drawSpill(X(col) + ART * 0.22, BACK, ART * 0.56, c0, windows.has(col) ? 1.35 : 0.85);
     }
   }
 
@@ -160,6 +237,7 @@ function drawCase(kase, art, opts) {
     band(trim, 0.03, 0.22, x, y, w, 7);
     band(paper, 0.3, 0.86, x, y + 7, w, h - 10);
     band(trim, 0.9, 0.99, x, y + h - 3, w, 3);
+    if (chrome.rim) { g.fillStyle = chrome.rim; g.fillRect(x, y, w, 1); }
   };
   const runs = (cells) => {           // consecutive cells of one room, left to right
     const out = [];
@@ -169,10 +247,14 @@ function drawCase(kase, art, opts) {
     }
     return out;
   };
-  const post = (x, y, h) => { g.fillStyle = capColour; g.fillRect(x - SIDE / 2, y, SIDE, h); };
+  const post = (x, y, h) => {
+    const px = x - SIDE / 2;
+    g.fillStyle = capColour; g.fillRect(px, y, SIDE, h + 1.5);
+    g.fillStyle = 'rgba(30,24,34,0.45)'; g.fillRect(px, y, 0.6, h + 1.5); g.fillRect(px + SIDE - 0.6, y, 0.6, h + 1.5);
+    g.fillStyle = 'rgba(255,255,255,0.10)'; g.fillRect(px + 0.6, y, 0.7, h + 1.5);
+  };
   const windowArt = art.walls[WALL.creamWindow];
   const drawWindow = (x, y, h) => {
-    // The frame and glass from the window tile, without the paper around it.
     const sx = 0.31 * RES, sy = 0.36 * RES, sw = 0.38 * RES, sh = 0.4 * RES;
     const w = ART * 0.38, wh = Math.min(h - 14, w * sh / sw);
     g.drawImage(windowArt, sx, sy, sw, sh, x + (ART - w) / 2, y + 11, w, wh);
@@ -185,113 +267,136 @@ function drawCase(kase, art, opts) {
   }
   for (let col = 0; col < n; col++) if (windows.has(col)) drawWindow(X(col), 0, BACK);
 
-  // Interior walls where a room meets another room to its north: the wall face of the lower room.
-  if (opts.depth) {
-    for (let r = 1; r < n; r++) {
-      const cells = [];
-      for (let col = 0; col < n; col++) { const c = r * n + col; if (room(c) !== room(c - n)) cells.push(c); }
-      for (const run of runs(cells)) wallRun(X(run[0]), Y(run[0]), run.length * ART, INNER, roomArt(kase.roomNames[room(run[0])])[1]);
-    }
-  } else {
-    g.fillStyle = capColour;
-    for (let c = n; c < n * n; c++) if (room(c) !== room(c - n)) g.fillRect(X(c), Y(c) - 2, ART, SIDE);
-  }
-
-  // One door between every two rooms that touch: a wooden door in a north wall face, or a gap
-  // in a wall between rooms side by side.
+  // Row-by-row painter's order: half-offset interior north walls + doors + AO + sprites.
   const doors = doorsOf(kase);
-  if (opts.depth) for (const c of doors.faces) {
-    const dx = X(c) + ART / 2 - 6;
-    g.fillStyle = '#2a1a14'; g.fillRect(dx - 1, Y(c) + 2, 14, INNER - 2);
-    g.fillStyle = '#734524'; g.fillRect(dx + 1, Y(c) + 4, 10, INNER - 4);
-    g.fillStyle = '#8c572e'; g.fillRect(dx + 2.5, Y(c) + 5.5, 7, 3);
-    g.fillStyle = '#d6942e'; g.fillRect(dx + 8, Y(c) + 9, 1.5, 1.5);
-  }
-
-  // Walls between rooms side by side, seen from above as a cap strip.
-  for (let c = 0; c < n * n; c++) {
-    if (!(c % n > 0 && room(c) !== room(c - 1))) continue;
-    const top = Y(c) - (opts.depth ? 0 : 2);
-    g.fillStyle = capColour;
-    if (doors.gaps.has(c)) {
-      g.fillRect(X(c) - SIDE / 2, top, SIDE, Y(c) + 9 - top);
-      g.fillRect(X(c) - SIDE / 2, Y(c) + 23, SIDE, ART - 21);
-      g.fillStyle = '#2a1a14';
-      g.fillRect(X(c) - SIDE / 2 - 0.5, Y(c) + 8, SIDE + 1, 1.5);
-      g.fillRect(X(c) - SIDE / 2 - 0.5, Y(c) + 22.5, SIDE + 1, 1.5);
-    } else {
-      g.fillRect(X(c) - SIDE / 2, top, SIDE, ART + 2 + (Y(c) - top));
-    }
-  }
-  g.fillStyle = capColour;
-  // Outer walls: left, right, bottom, with windows as pale glass.
-  g.fillRect(0, BACK - 6, SIDE, n * ART + 6 + SIDE);
-  g.fillRect(W - SIDE, BACK - 6, SIDE, n * ART + 6 + SIDE);
-  g.fillRect(0, H - SIDE, W, SIDE);
-  g.fillStyle = '#a9d8f0';
-  for (const c of windows) {
-    const r = Math.floor(c / n), col = c % n;
-    if (col === 0) g.fillRect(1, Y(c) + 8, SIDE - 2, ART - 16);
-    if (col === n - 1) g.fillRect(W - SIDE + 1, Y(c) + 8, SIDE - 2, ART - 16);
-    if (r === n - 1) g.fillRect(X(c) + 8, H - SIDE + 1, ART - 16, SIDE - 2);
-  }
-
-  // Sprites, row by row, so a lower sprite overlaps the one above it.
   const people = opts.solved ? kase.people : [];
   const at = new Map(people.map((p, i) => [p.cell, i]));
   const colours = PERSON_COLOURS(kase.people.length);
-  for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) {
-    const c = r * n + col;
-    const kind = kase.furniture[c];
-    if (kind != null && FURNITURE[kind] != null) {
-      // A piece nobody can stand on fills its cell with ink hatching and stands a little
-      // taller; a seat or a rug lies flat on bare floor. Same rule as AlibiPixelBoardView.
-      if (BLOCKS.has(kind)) {
-        const x0 = X(c) + 1, y0 = Y(c) + 1, side = ART - 2;
-        g.fillStyle = 'rgba(42,26,20,0.12)';
-        g.fillRect(x0, y0, side, side);
-        g.save(); g.beginPath(); g.rect(x0, y0, side, side); g.clip();
-        g.strokeStyle = 'rgba(42,26,20,0.35)'; g.lineWidth = 1.2; g.beginPath();
-        for (let k = -side; k <= side; k += 5) { g.moveTo(x0 + k, y0); g.lineTo(x0 + k + side, y0 + side); }
-        g.stroke(); g.restore();
-        g.fillStyle = 'rgba(0,0,0,0.3)';
-        g.beginPath(); g.ellipse(X(c) + ART / 2, Y(c) + ART - 4.5, ART / 2 - 5, 2.5, 0, 0, Math.PI * 2); g.fill();
-        tile(art.furniture[FURNITURE[kind]], X(c), Y(c) - 2);
+  for (let r = 0; r < n; r++) {
+    if (r > 0) {
+      const cells = [];
+      for (let col = 0; col < n; col++) { const c = r * n + col; if (room(c) !== room(c - n)) cells.push(c); }
+      if (opts.depth) {
+        for (const run of runs(cells)) wallRun(X(run[0]), Y(run[0]) - half, run.length * ART, INNER, roomArt(kase.roomNames[room(run[0])])[1]);
+        for (const c of cells) {
+          if (doors.has(c)) {
+            const dx = X(c) + ART / 2 - 6, dy = Y(c) - half;
+            g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(dx - 0.5, dy + INNER, 13, 1.5);
+            g.fillStyle = '#1e1822'; g.fillRect(dx - 1, dy + 1.5, 14, INNER - 1.5);
+            g.fillStyle = capColour; g.fillRect(dx, dy + 2, 12, INNER - 2);
+            g.fillStyle = 'rgba(255,255,255,0.16)'; g.fillRect(dx, dy + 2, 12, 0.7);
+            g.fillStyle = chrome.door; g.fillRect(dx + 1.25, dy + 3.25, 9.5, INNER - 3.25);
+            g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(dx + 1.25, dy + 3.25, 0.7, INNER - 3.25);
+            g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(dx + 10.05, dy + 3.25, 0.7, INNER - 3.25);
+            for (const [py, ph] of [[4.4, 3.1], [8.4, 3.6]]) {
+              g.fillStyle = chrome.doorPanel; g.fillRect(dx + 2.5, dy + py, 7, ph);
+              g.fillStyle = 'rgba(0,0,0,0.24)'; g.fillRect(dx + 2.5, dy + py, 7, 0.5);
+              g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(dx + 2.5, dy + py + ph - 0.5, 7, 0.5);
+            }
+            g.fillStyle = '#d6942e'; g.fillRect(dx + 8.5, dy + 7.9, 1.3, 1.3);
+            g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(dx + 8.5, dy + 9.2, 1.3, 0.45);
+          }
+          hShadow(X(c), Y(c) + INNER - half, ART);
+          if (chrome.spill.length) {
+            const sc = chrome.spill[(c + room(c)) % chrome.spill.length];
+            drawSpill(X(c) + ART * 0.24, Y(c) + INNER - half, ART * 0.52, sc, 0.72);
+          }
+        }
       } else {
-        tile(art.furniture[FURNITURE[kind]], X(c), Y(c));
+        g.fillStyle = capColour;
+        for (const c of cells) g.fillRect(X(c), Y(c) - 2, ART, SIDE);
       }
     }
-    if (at.has(c)) {
-      const p = at.get(c);
-      const isVictim = p === kase.victim;
-      const sprite = isVictim ? art.people[LYING] : art.people[spriteFor(kase, p)];
-      if (!isVictim) {
-        g.fillStyle = 'rgba(0,0,0,0.28)';
-        g.beginPath(); g.ellipse(X(c) + ART / 2, Y(c) + ART - 5, 9, 3, 0, 0, Math.PI * 2); g.fill();
+
+    for (let col = 0; col < n; col++) {
+      const c = r * n + col;
+      const kind = kase.furniture[c];
+      if (kind != null && FURNITURE[kind] != null) {
+        if (BLOCKS.has(kind)) {
+          const x0 = X(c) + 1, y0 = Y(c) + 1, side = ART - 2;
+          g.fillStyle = 'rgba(42,26,20,0.12)';
+          g.fillRect(x0, y0, side, side);
+          g.save(); g.beginPath(); g.rect(x0, y0, side, side); g.clip();
+          g.strokeStyle = 'rgba(42,26,20,0.35)'; g.lineWidth = 1.2; g.beginPath();
+          for (let k = -side; k <= side; k += 5) { g.moveTo(x0 + k, y0); g.lineTo(x0 + k + side, y0 + side); }
+          g.stroke(); g.restore();
+          g.fillStyle = 'rgba(0,0,0,0.07)';
+          g.beginPath(); g.ellipse(X(c) + ART / 2, Y(c) + ART - 6.05, (ART - 7) / 2, 2.25, 0, 0, Math.PI * 2); g.fill();
+          g.fillStyle = 'rgba(0,0,0,0.15)';
+          g.beginPath(); g.ellipse(X(c) + ART / 2, Y(c) + ART - 6.2, (ART - 10) / 2, 1.6, 0, 0, Math.PI * 2); g.fill();
+          tile(art.furniture[FURNITURE[kind]], X(c), Y(c) - 3.5);
+        } else {
+          if (kind !== 'rug') {
+            g.fillStyle = 'rgba(0,0,0,0.10)';
+            g.beginPath(); g.ellipse(X(c) + ART / 2, Y(c) + ART - 5.4, (ART - 11) / 2, 1.6, 0, 0, Math.PI * 2); g.fill();
+          }
+          tile(art.furniture[FURNITURE[kind]], X(c), Y(c) - 1.5);
+        }
       }
-      tile(sprite, X(c), Y(c) - (isVictim ? 0 : 8));
+      if (at.has(c)) {
+        const p = at.get(c);
+        const isVictim = p === kase.victim;
+        const sprite = isVictim ? art.people[LYING] : art.people[spriteFor(kase, p)];
+        if (isVictim) {
+          g.fillStyle = 'rgba(0,0,0,0.10)';
+          g.beginPath(); g.ellipse(X(c) + ART / 2, Y(c) + ART - 6.0, (ART - 12) / 2, 2.5, 0, 0, Math.PI * 2); g.fill();
+        } else {
+          const sy = Y(c) + ART - 7.7;
+          g.fillStyle = 'rgba(0,0,0,0.07)';
+          g.beginPath(); g.ellipse(X(c) + ART / 2, sy, 8, 2.0, 0, 0, Math.PI * 2); g.fill();
+          g.fillStyle = 'rgba(0,0,0,0.16)';
+          g.beginPath(); g.ellipse(X(c) + ART / 2, sy, 6.25, 1.4, 0, 0, Math.PI * 2); g.fill();
+        }
+        tile(sprite, X(c), Y(c) - (isVictim ? 1 : 8));
+      }
     }
   }
+
+  // Walls between rooms side by side, seen from above as a cap strip, and seamless outer frame.
+  for (let c = 0; c < n * n; c++) {
+    if (!(c % n > 0 && room(c) !== room(c - 1))) continue;
+    const px = X(c) - SIDE / 2;
+    const py = Math.max(BACK, Y(c) - (opts.depth ? half : 2));
+    const ph = Math.min(Y(c) + ART, H - SIDE) - py;
+    g.fillStyle = capColour; g.fillRect(px, py, SIDE, ph);
+    g.fillStyle = 'rgba(30,24,34,0.45)'; g.fillRect(px, py, 0.6, ph); g.fillRect(px + SIDE - 0.6, py, 0.6, ph);
+    g.fillStyle = 'rgba(255,255,255,0.10)'; g.fillRect(px + 0.6, py, 0.7, ph);
+  }
+  g.fillStyle = capColour;
+  g.fillRect(0, 0, SIDE, H);
+  g.fillRect(W - SIDE, 0, SIDE, H);
+  g.fillRect(0, H - SIDE, W, SIDE);
+  g.fillRect(0, 0, W, 2);
+  g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(0.8, 0.8, W - 1.6, 0.7); g.fillRect(0.8, 0.8, 0.7, H - 1.6);
+  g.strokeStyle = 'rgba(30,24,34,0.55)'; g.lineWidth = 0.8; g.strokeRect(0.4, 0.4, W - 0.8, H - 0.8);
 
   // Room names, after the sprites. A spot is chosen from furniture only (the solution must not
   // move a label); a label over a person fades, so the person still reads.
   if (opts.labels) {
-    g.font = 'bold 6px ui-monospace, monospace';
+    g.font = 'bold 4.8px ui-monospace, monospace';
     const busy = c => kase.furniture[c] != null;
-    for (const spot of labelSpots(kase, windows, busy, opts.depth, g)) {
-      const { text, x, y, w, row } = spot;
+    for (const spot of labelSpots(kase, windows, busy, opts.depth, g, opts.theme, chrome)) {
+      const { text, accent, x, y, w, row } = spot;
       let covered = false;
       if (row >= 0) for (let col = 0; col < n; col++) {
         const cx = SIDE + col * ART;
         if (cx + ART > x && cx < x + w && at.has(row * n + col)) covered = true;
       }
       g.globalAlpha = covered ? 0.35 : 1;
-      g.fillStyle = '#3b2416';
-      g.fillRect(x - 1, y - 1, w + 2, 10);
-      g.fillStyle = '#7a4a2a';
-      g.fillRect(x, y, w, 8);
-      g.fillStyle = '#f3ead8';
-      g.fillText(text, x + 3, y + 6.2);
+      if (chrome.glow) {
+        g.strokeStyle = accent;
+        g.globalAlpha = (covered ? 0.35 : 1) * 0.30;
+        g.lineWidth = 2.0;
+        g.beginPath(); g.roundRect(x - 0.4, y - 0.4, w + 0.8, 7.6, chrome.radius + 0.6); g.stroke();
+        g.globalAlpha = covered ? 0.35 : 1;
+      }
+      g.fillStyle = chrome.plaque;
+      g.beginPath(); g.roundRect(x, y, w, 6.8, chrome.radius); g.fill();
+      g.strokeStyle = accent;
+      g.lineWidth = 1.0;
+      g.beginPath(); g.roundRect(x, y, w, 6.8, chrome.radius); g.stroke();
+      g.fillStyle = chrome.plaqueText || accent;
+      g.fillText(text, x + 2.25, y + 5.1);
       g.globalAlpha = 1;
     }
   }
@@ -315,19 +420,21 @@ function sampleCap(wallTile, res) {
  *  bottom it straddles the wall or the outer wall below the room. The corners depend on the plan
  *  only, so a label never moves with the solution. Same rule as labelSpots in
  *  AlibiPixelBoardView.swift. */
-function labelSpots(kase, windows, busy, depth, g) {
+function labelSpots(kase, windows, busy, depth, g, theme, chrome) {
   const n = kase.size, out = [], placed = [];
   const right = n * ART + 2 * SIDE;
-  for (const room of [...new Set(kase.rooms)].sort((a, b) => a - b)) {
-    const text = kase.roomNames[room].toUpperCase();
-    const w = Math.ceil(g.measureText(text).width) + 6;
+  for (const [index, room] of [...new Set(kase.rooms)].sort((a, b) => a - b).entries()) {
+    const base = kase.roomNames[room];
+    const text = skinRoomName(theme, base).toUpperCase();
+    const accent = chrome.accents?.[base] || chrome.plaqueEdges[index % chrome.plaqueEdges.length];
+    const w = Math.ceil(g.measureText(text).width) + 4.5;
     const cells = [...kase.rooms.keys()].filter(c => kase.rooms[c] === room);
     const top = Math.floor(cells[0] / n), bottom = Math.floor(cells[cells.length - 1] / n);
     const topRow = cells.filter(c => Math.floor(c / n) === top), bottomRow = cells.filter(c => Math.floor(c / n) === bottom);
     const left = c => SIDE + (c % n) * ART - 1;
     const rightEdge = c => SIDE + (c % n + 1) * ART + 1 - w;
-    const topY = top === 0 ? 1 : BACK + top * ART - 3;
-    const bottomY = BACK + (bottom + 1) * ART - 7;
+    const topY = top === 0 ? 1.5 : BACK + top * ART - 8.5;
+    const bottomY = BACK + (bottom + 1) * ART - 5.8;
     const topCover = top === 0 ? -1 : top, bottomCover = bottom + 1 < n ? bottom + 1 : -1;
     const corners = [
       [left(topRow[0]), topY, topCover],
@@ -335,40 +442,35 @@ function labelSpots(kase, windows, busy, depth, g) {
       [left(bottomRow[0]), bottomY, bottomCover],
       [rightEdge(bottomRow[bottomRow.length - 1]), bottomY, bottomCover],
     ].map(([x, y, row]) => ({ x: Math.min(Math.max(1, x), right - w - 1), y, row }));
-    const frame = s => ({ x: s.x - 2, y: s.y - 2, w: w + 4, h: 12 });
+    const frame = s => ({ x: s.x - 1.5, y: s.y - 1.5, w: w + 3, h: 9.5 });
     const hits = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
     const spot = corners.find(c => !placed.some(p => hits(p, frame(c)))) ?? corners[0];
     placed.push(frame(spot));
-    out.push({ text, x: spot.x, y: spot.y, w, row: spot.row });
+    out.push({ text, accent, x: spot.x, y: spot.y, w, row: spot.row });
   }
   return out;
 }
 
-/** Where the doors go: one per pair of rooms that touch, chosen from the plan alone. A door in
- *  a north wall face (faces: the cell below the wall) beats a gap in a side wall (gaps: the cell
- *  east of the wall); a door with free floor on both sides beats one beside blocking furniture;
- *  of those, the middle one. Decoration only: no rule reads doors. Same rule as
- *  AlibiPixelBoardView.doors(in:). */
+/** Where the doors go: one per pair of rooms touching north-south, chosen from the plan alone.
+ *  A door with free floor on both sides beats one beside blocking furniture; of those, the middle
+ *  one. Decoration only: no rule reads doors. Same rule as AlibiPixelBoardView.doors(in:). */
 const BLOCKS = new Set(['table', 'bookcase', 'plant', 'piano', 'stove', 'bath', 'desk']);
 function doorsOf(kase) {
   const n = kase.size, rooms = kase.rooms;
   const free = c => !BLOCKS.has(kase.furniture[c]);
   const key = (a, b) => Math.min(a, b) * 64 + Math.max(a, b);
-  const faces = new Map(), gaps = new Map();
+  const faces = new Map();
   const add = (m, k, c) => { if (!m.has(k)) m.set(k, []); m.get(k).push(c); };
-  for (let c = 0; c < n * n; c++) {
-    if (c >= n && rooms[c] !== rooms[c - n]) add(faces, key(rooms[c], rooms[c - n]), c);
-    if (c % n > 0 && rooms[c] !== rooms[c - 1]) add(gaps, key(rooms[c], rooms[c - 1]), c);
+  for (let c = n; c < n * n; c++) {
+    if (rooms[c] !== rooms[c - n]) add(faces, key(rooms[c], rooms[c - n]), c);
   }
-  const out = { faces: new Set(), gaps: new Set() };
+  const out = new Set();
   const mid = a => a[Math.floor(a.length / 2)];
-  for (const k of [...new Set([...faces.keys(), ...gaps.keys()])].sort((a, b) => a - b)) {
-    const f = faces.get(k) ?? [], s = gaps.get(k) ?? [];
-    const cf = f.filter(c => free(c) && free(c - n)), cs = s.filter(c => free(c) && free(c - 1));
-    if (cf.length) out.faces.add(mid(cf));
-    else if (cs.length) out.gaps.add(mid(cs));
-    else if (f.length) out.faces.add(mid(f));
-    else if (s.length) out.gaps.add(mid(s));
+  for (const k of [...faces.keys()].sort((a, b) => a - b)) {
+    const f = faces.get(k) ?? [];
+    const cf = f.filter(c => free(c) && free(c - n));
+    if (cf.length) out.add(mid(cf));
+    else if (f.length) out.add(mid(f));
   }
   return out;
 }
@@ -402,32 +504,38 @@ function renderClues(kase, art) {
 
 // The art the app ships: baked by scripts/alibi-bake-pixel.swift. Serve the repo root.
 const PIXEL = '../../ALIBI/Resources/Pixel/';
-async function loadBaked() {
-  const atlas = n => loadImage(`${PIXEL}alibi-${n}.png`).then(sliceAtlas);
+async function loadBaked(theme) {
+  const prefix = theme === 'classic' ? 'alibi' : `alibi-${theme}`;
+  const sheetDir = theme === 'classic' ? 'sheets' : `sheets/${theme}`;
+  RES = 64;
+  const atlas = n => loadImage(`${PIXEL}${prefix}-${n}.png`).then(sliceAtlas);
   const [walls, furniture, people, floors] = await Promise.all([
     atlas('walls'), atlas('furniture'), atlas('people'),
-    Promise.all(Array.from({ length: 16 }, (_, i) => loadImage(`${PIXEL}alibi-floor-${String(i).padStart(2, '0')}.png`))),
+    Promise.all(Array.from({ length: 16 }, (_, i) => loadImage(`${PIXEL}${prefix}-floor-${String(i).padStart(2, '0')}.png`))),
   ]);
   const names = ['floors', 'walls', 'furniture', 'people'];
-  const imgs = Object.fromEntries(await Promise.all(names.map(async n => [n, await loadImage(`sheets/${n}-hd.png`)])));
+  const imgs = Object.fromEntries(await Promise.all(names.map(async n => [n, await loadImage(`${sheetDir}/${n}-hd.png`)])));
   return { floors, walls, furniture, people, imgs };
 }
 
 async function main() {
   const cases = await fetch('cases.json').then(r => r.json());
-  const art = await loadBaked();
+  const themePick = document.getElementById('theme');
+  THEMES.forEach(t => themePick.append(new Option(t, t)));
   const sheetBox = document.getElementById('sheets');
   const pick = document.getElementById('case');
   cases.forEach((k, i) => pick.append(new Option(k.title, i)));
   const query = new URLSearchParams(location.search);
+  if (query.has('theme') && THEMES.includes(query.get('theme'))) themePick.value = query.get('theme');
   if (query.has('case')) pick.value = query.get('case');
   if (query.has('raw')) document.getElementById('raw').checked = true;
   if (query.has('loud')) document.getElementById('quiet').checked = false;
+  let art = await loadBaked(themePick.value);
   const ids = ['case', 'solved', 'labels', 'grid', 'depth', 'zoom', 'raw', 'quiet'];
   const redraw = () => {
     const kase = cases[+pick.value];
     drawCase(kase, art, {
-      solved: solved.checked, labels: labels.checked, grid: grid.checked, depth: depth.checked, zoom: +zoom.value, quiet: quiet.checked,
+      theme: themePick.value, solved: solved.checked, labels: labels.checked, grid: grid.checked, depth: depth.checked, zoom: +zoom.value, quiet: quiet.checked,
     });
     renderClues(kase, art);
     sheetBox.innerHTML = '';
@@ -439,6 +547,10 @@ async function main() {
     }
     sheetBox.classList.toggle('on', raw.checked);
   };
+  themePick.addEventListener('change', async () => {
+    art = await loadBaked(themePick.value);
+    redraw();
+  });
   ids.forEach(id => document.getElementById(id).addEventListener('input', redraw));
   redraw();
 }

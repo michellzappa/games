@@ -63,7 +63,7 @@ extension AlibiSkin {
         case "neon":
             return AlibiChrome(trim: c(0.11, 0.08, 0.17), door: c(0.2, 0.16, 0.28), doorPanel: c(0.3, 0.24, 0.42),
                                glass: c(0.3, 0.85, 1), plaque: c(0.06, 0.05, 0.11),
-                               plaqueEdges: [c(1, 0.3, 0.7), c(0.25, 0.9, 1), c(1, 0.9, 0.25)], plaqueText: nil, quietSaturation: 0.55,
+                               plaqueEdges: [c(1, 0.3, 0.7), c(0.25, 0.9, 1), c(1, 0.9, 0.25)], plaqueText: nil, quietSaturation: 0.78,
                                wallShadowOpacity: 0.40,
                                wallSpillColors: [c(1, 0.25, 0.72), c(0.2, 0.88, 1), c(1, 0.86, 0.28)],
                                wallRimColor: c(1, 0.3, 0.7), plaqueRadius: 2.0, plaqueGlow: true, roomAccents: neonRooms)
@@ -212,9 +212,9 @@ final class AlibiPixelArt {
     static let rooms: [String: (floor: Floor, wall: Wall)] = [
         "Kitchen": (.checker, .kitchenTile), "Parlour": (.redCarpet, .redDamask), "Bedroom": (.blueCarpet, .floral),
         "Study": (.walnut, .panelling), "Pantry": (.stone, .stone), "Porch": (.deck, .brick),
-        "Library": (.oak, .panelling), "Dining room": (.oak, .greenDamask), "Drawing room": (.redCarpet, .cream),
-        "Conservatory": (.flagstone, .teal), "Gallery": (.ballroom, .bluePlaster),
-        "Lobby": (.marble, .cream), "Bar": (.walnut, .redDamask), "Ballroom": (.ballroom, .pink),
+        "Library": (.oak, .panelling), "Dining room": (.terracotta, .greenDamask), "Drawing room": (.greenCarpet, .cream),
+        "Conservatory": (.grass, .teal), "Gallery": (.flagstone, .bluePlaster),
+        "Lobby": (.marble, .cream), "Bar": (.lino, .redDamask), "Ballroom": (.ballroom, .pink),
         "Suite": (.blueCarpet, .floral), "Spa": (.bathTiles, .teal), "Reading room": (.oak, .panelling),
         "Lounge": (.redCarpet, .greenDamask), "Terrace": (.brick, .brick),
     ]

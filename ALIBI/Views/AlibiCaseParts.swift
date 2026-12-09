@@ -58,16 +58,17 @@ struct AlibiRoster: View {
         let selected = waiting && game.selected == person
         let hinted = game.hint?.person == person
         let reading = game.reading == person
+        let slotShape = RoundedRectangle(cornerRadius: 10, style: .continuous)
         return Button {
             game.select(person)
         } label: {
             ZStack {
-                Rectangle()
+                slotShape
                     .fill(selected ? GameAccent.third.color.opacity(0.45) : Color.primary.opacity(waiting ? 0.06 : 0.02))
-                Rectangle()
+                slotShape
                     .strokeBorder(
-                        hinted || reading ? GameAccent.third.color : AlibiInk.color.opacity(waiting ? 0.9 : 0.2),
-                        style: StrokeStyle(lineWidth: hinted || selected || reading ? 2.5 : 1.5, dash: waiting ? [] : [3, 3])
+                        hinted || reading ? GameAccent.third.color : AlibiInk.color.opacity(waiting ? 0.35 : 0.14),
+                        style: StrokeStyle(lineWidth: hinted || selected || reading ? 2 : 1.25, dash: waiting ? [] : [3, 3])
                     )
                 // A placed person leaves a faint shadow, so the roster keeps its order.
                 PersonGlyph(alibi: alibi, person: person, size: side * 0.84, pixel: pixel)
@@ -145,7 +146,7 @@ struct AlibiCaseFile: View {
             HStack(spacing: 8) {
                 PersonGlyph(alibi: alibi, person: person, size: 32, pixel: pixel)
                 Text(alibi.names[person])
-                    .font(.system(.headline, design: .monospaced, weight: .bold))
+                    .font(.system(.headline, design: .rounded, weight: .bold))
                     .lineLimit(1)
                 if person == alibi.victim {
                     Text("VICTIM")
@@ -173,21 +174,21 @@ struct AlibiCaseFile: View {
         }
         .padding(10)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Rectangle().fill(Color.primary.opacity(0.06)))
-        .overlay(Rectangle().strokeBorder(GameAccent.third.color, lineWidth: 2))
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.primary.opacity(0.06)))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(GameAccent.third.color.opacity(0.65), lineWidth: 1.5))
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Case file, \(alibi.names[person])")
     }
 }
 
 extension View {
-    /// A pixel panel: the screen background, a hard ink outline and a hard
-    /// drop, for cards that float over the game.
+    /// A card surface for panels that float over the game.
     func alibiPanel() -> some View {
-        self
-            .background(Rectangle().fill(Appearance.shared.gameBackground))
-            .overlay(Rectangle().strokeBorder(AlibiInk.color, lineWidth: 3))
-            .background(Rectangle().fill(AlibiInk.color).offset(x: 5, y: 5))
+        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+        return self
+            .background(shape.fill(Appearance.shared.gameBackground))
+            .overlay(shape.strokeBorder(AlibiInk.color.opacity(0.18), lineWidth: 1.25))
+            .shadow(color: AlibiInk.color.opacity(0.14), radius: 10, y: 4)
     }
 }
 
@@ -200,24 +201,25 @@ struct AlibiCaseClosedStamp: View {
     @State private var landed = false
 
     var body: some View {
-        GeometryReader { proxy in
-            let pixel = max(2, (proxy.size.width * 0.62 / 66).rounded(.down))
-            PixelText(text: "Case closed", pixel: pixel, color: Color(red: 0.97, green: 0.93, blue: 0.84))
-                .padding(.horizontal, pixel * 3)
-                .padding(.vertical, pixel * 2.5)
-                .background(GameAccent.first.color)
-                .overlay(Rectangle().strokeBorder(AlibiInk.color, lineWidth: pixel))
-                .background(AlibiInk.color.offset(x: pixel * 1.5, y: pixel * 1.5))
-                .rotationEffect(.degrees(-7))
-                .scaleEffect(landed || reduceMotion ? 1 : 2.4)
-                .opacity(landed || reduceMotion ? 1 : 0)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
-        .allowsHitTesting(false)
-        .onAppear {
-            withAnimation(.spring(response: 0.28, dampingFraction: 0.55).delay(0.15)) { landed = true }
-        }
-        .accessibilityElement()
-        .accessibilityLabel("Case closed")
+        let stampShape = RoundedRectangle(cornerRadius: 10, style: .continuous)
+        Text("CASE CLOSED")
+            .font(.system(size: 28, weight: .black, design: .rounded))
+            .tracking(3)
+            .foregroundStyle(Color(red: 0.97, green: 0.93, blue: 0.84))
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .background(stampShape.fill(GameAccent.first.color))
+            .overlay(stampShape.strokeBorder(AlibiInk.color.opacity(0.85), lineWidth: 2.5))
+            .shadow(color: AlibiInk.color.opacity(0.35), radius: 6, y: 3)
+            .rotationEffect(.degrees(-7))
+            .scaleEffect(landed || reduceMotion ? 1 : 2.4)
+            .opacity(landed || reduceMotion ? 1 : 0)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .allowsHitTesting(false)
+            .onAppear {
+                withAnimation(.spring(response: 0.28, dampingFraction: 0.55).delay(0.15)) { landed = true }
+            }
+            .accessibilityElement()
+            .accessibilityLabel("Case closed")
     }
 }

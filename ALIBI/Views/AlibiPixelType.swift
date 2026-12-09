@@ -3,8 +3,8 @@ import SwiftUI
 import UIKit
 
 /// ALIBI's look inside the shared shell: the board's brick, ivy and brass
-/// as the three accents, parchment by day and a dark wood night, square
-/// pixel buttons with the outline colour of the sprites.
+/// as the three accents, parchment by day and a dark wood night, softened
+/// modern-indie cards and controls tuned to the 128 px sprite ink.
 extension GameLook {
     static let alibi = GameLook(
         accents: [
@@ -18,14 +18,14 @@ extension GameLook {
         ),
         ink: AlibiInk.ui,
         buttons: .pixel,
-        fontDesign: .monospaced,
+        fontDesign: .rounded,
         hasThemes: false
     )
 }
 
-/// The outline colour of every sprite (#2A1A14), used for UI outlines too.
+/// The outline colour of every 128-px sprite (#1E1822), used for UI outlines too.
 enum AlibiInk {
-    static let ui = UIColor(red: 0.165, green: 0.102, blue: 0.078, alpha: 1)
+    static let ui = UIColor(red: 0.118, green: 0.094, blue: 0.133, alpha: 1)
     static let color = Color(ui)
 }
 

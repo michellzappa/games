@@ -92,12 +92,13 @@ struct AlibiRulesView: View {
     private func furnitureGlyph(_ kind: Furniture) -> some View {
         let art = AlibiPixelArt.shared
         if art.isAvailable {
+            let previewShape = RoundedRectangle(cornerRadius: 8, style: .continuous)
             Image(decorative: art.furniture[AlibiPixelArt.index(of: kind)], scale: 1)
                 .interpolation(.none)
                 .resizable()
                 .frame(width: 40, height: 40)
-                .background(Color.primary.opacity(0.05))
-                .overlay(Rectangle().strokeBorder(AlibiInk.color.opacity(0.3), lineWidth: 1))
+                .background(previewShape.fill(Color.primary.opacity(0.05)))
+                .overlay(previewShape.strokeBorder(AlibiInk.color.opacity(0.25), lineWidth: 1))
         } else {
             Image(systemName: kind.symbol)
                 .font(.system(size: 20, weight: .semibold))

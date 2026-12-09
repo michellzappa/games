@@ -70,9 +70,9 @@ const LYING = 14;
 const ROOMS = {
   'Kitchen': ['checker', 'kitchenTile'], 'Parlour': ['redCarpet', 'redDamask'], 'Bedroom': ['blueCarpet', 'floral'],
   'Study': ['walnut', 'panelling'], 'Pantry': ['stone', 'stone'], 'Porch': ['deck', 'brick'],
-  'Library': ['oak', 'panelling'], 'Dining room': ['oak', 'greenDamask'], 'Drawing room': ['redCarpet', 'cream'],
-  'Conservatory': ['flagstone', 'teal'], 'Gallery': ['ballroom', 'bluePlaster'],
-  'Lobby': ['marble', 'cream'], 'Bar': ['walnut', 'redDamask'], 'Ballroom': ['ballroom', 'pink'],
+  'Library': ['oak', 'panelling'], 'Dining room': ['terracotta', 'greenDamask'], 'Drawing room': ['greenCarpet', 'cream'],
+  'Conservatory': ['grass', 'teal'], 'Gallery': ['flagstone', 'bluePlaster'],
+  'Lobby': ['marble', 'cream'], 'Bar': ['lino', 'redDamask'], 'Ballroom': ['ballroom', 'pink'],
   'Suite': ['blueCarpet', 'floral'], 'Spa': ['bathTiles', 'teal'], 'Reading room': ['oak', 'panelling'],
   'Lounge': ['redCarpet', 'greenDamask'], 'Terrace': ['brick', 'brick'],
 };
@@ -96,7 +96,7 @@ const NEON_ROOM_ACCENTS = {
 
 const SKIN_CHROME = {
   classic: { trim: '#5c331c', door: '#734524', doorPanel: '#8c572e', glass: '#a9d8f0', plaque: '#2e1f17', plaqueEdges: ['#2a1a14'], plaqueText: '#f3ead8', quietSat: 42, ao: 0.26, spill: ['rgba(242,209,148,1)'], rim: null, radius: 1.2, glow: false, accents: WARM_ROOM_ACCENTS },
-  neon: { trim: '#1c142b', door: '#332947', doorPanel: '#4d3d6b', glass: '#4dd9ff', plaque: '#0f0d1c', plaqueEdges: ['#ff4db3', '#40e6ff', '#ffe640'], plaqueText: null, quietSat: 55, ao: 0.40, spill: ['rgba(255,64,184,1)', 'rgba(51,224,255,1)', 'rgba(255,219,71,1)'], rim: 'rgba(255,77,179,0.65)', radius: 2, glow: true, accents: NEON_ROOM_ACCENTS },
+  neon: { trim: '#1c142b', door: '#332947', doorPanel: '#4d3d6b', glass: '#4dd9ff', plaque: '#0f0d1c', plaqueEdges: ['#ff4db3', '#40e6ff', '#ffe640'], plaqueText: null, quietSat: 78, ao: 0.40, spill: ['rgba(255,64,184,1)', 'rgba(51,224,255,1)', 'rgba(255,219,71,1)'], rim: 'rgba(255,77,179,0.65)', radius: 2, glow: true, accents: NEON_ROOM_ACCENTS },
   space: { trim: '#4d5461', door: '#808794', doorPanel: '#b8bfc7', glass: '#1a214d', plaque: '#141f2e', plaqueEdges: ['#40d1ff'], plaqueText: '#ebf5ff', quietSat: 50, ao: 0.32, spill: ['rgba(64,209,255,1)', 'rgba(166,230,255,1)'], rim: 'rgba(140,191,217,0.65)', radius: 1.8, glow: true, accents: NEON_ROOM_ACCENTS },
   liner: { trim: '#4d1f14', door: '#6b2e1a', doorPanel: '#8c4224', glass: '#5999bf', plaque: '#12303b', plaqueEdges: ['#e6bd5c'], plaqueText: '#f7edd6', quietSat: 45, ao: 0.32, spill: ['rgba(242,199,112,1)'], rim: 'rgba(230,189,92,0.65)', radius: 1.2, glow: false, accents: WARM_ROOM_ACCENTS },
   masque: { trim: '#381c14', door: '#592b1a', doorPanel: '#75401f', glass: '#242e61', plaque: '#2e141f', plaqueEdges: ['#e6bd5c'], plaqueText: '#faedd6', quietSat: 50, ao: 0.36, spill: ['rgba(255,189,87,1)'], rim: 'rgba(230,189,92,0.65)', radius: 1.6, glow: false, accents: WARM_ROOM_ACCENTS },

@@ -68,9 +68,8 @@ public struct GameButtonStyle: ButtonStyle {
         }
     }
 
-    /// The pixel look: square corners, a hard outline in the look's ink, and
-    /// a hard drop below that the button sinks into when pressed. No blur,
-    /// no glass, no gradient.
+    /// Modern-indie button look used by ALIBI: soft continuous corners, subtle
+    /// top bevel highlight and gentle elevation without heavy drop-block shadows.
     private struct PixelSurface: View {
         let configuration: Configuration
         let role: Role
@@ -82,12 +81,13 @@ public struct GameButtonStyle: ButtonStyle {
         @ScaledMetric(relativeTo: .body) private var horizontalPadding: CGFloat = 14
         @ScaledMetric(relativeTo: .body) private var verticalPadding: CGFloat = 8
 
-        private var drop: CGFloat { role == .quiet ? 0 : (size == .icon || size == .inline ? 3 : 4) }
+        private var cornerRadius: CGFloat { size == .inline ? 8 : (size == .icon ? 10 : 12) }
+        private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: cornerRadius, style: .continuous) }
         private var ink: Color { Color(GameLook.current.ink) }
+        private var elevation: CGFloat { role == .quiet ? 0 : 2 }
 
         var body: some View {
             let pressed = configuration.isPressed && isEnabled
-            let sink = pressed ? drop : 0
             configuration.label
                 .font(size.font)
                 .foregroundStyle(labelColor)
@@ -98,28 +98,37 @@ public struct GameButtonStyle: ButtonStyle {
                 .modifier(SizeModifier(size: size))
                 .background(fill)
                 .overlay {
+                    if role == .primary {
+                        shape.strokeBorder(.white.opacity(0.22), lineWidth: 1)
+                    }
                     if role != .quiet {
-                        Rectangle().strokeBorder(ink, lineWidth: 2)
+                        shape.strokeBorder(ink.opacity(colorScheme == .dark ? 0.45 : 0.22), lineWidth: 1.25)
                     }
                 }
-                .offset(y: sink)
-                .background(alignment: .top) {
-                    if drop > 0 {
-                        Rectangle().fill(ink).offset(y: drop)
+                .offset(y: pressed && elevation > 0 ? 1.5 : 0)
+                .background {
+                    if elevation > 0 {
+                        shape.fill(ink.opacity(colorScheme == .dark ? 0.45 : 0.22)).offset(y: elevation)
                     }
                 }
-                .padding(.bottom, drop)
-                .contentShape(Rectangle())
+                .shadow(color: elevation > 0 ? ink.opacity(0.10) : .clear, radius: 3, y: 2)
+                .padding(.bottom, elevation)
+                .contentShape(shape)
+                .scaleEffect(pressed ? 0.985 : 1)
                 .opacity(isEnabled ? 1 : 0.35)
-                .animation(.linear(duration: 0.05), value: pressed)
+                .animation(.easeOut(duration: 0.1), value: pressed)
         }
 
         @ViewBuilder
         private var fill: some View {
             switch role {
-            case .primary: Rectangle().fill(tint.color)
-            case .secondary: Rectangle().fill(Appearance.shared.gameBackground).overlay(Rectangle().fill(tint.color.opacity(colorScheme == .dark ? 0.28 : 0.16)))
-            case .quiet: Rectangle().fill(tint.color.opacity(0.1))
+            case .primary:
+                shape.fill(LinearGradient(colors: [tint.highlight, tint.color], startPoint: .top, endPoint: .bottom))
+            case .secondary:
+                shape.fill(Appearance.shared.gameBackground)
+                    .overlay(shape.fill(tint.color.opacity(colorScheme == .dark ? 0.22 : 0.12)))
+            case .quiet:
+                shape.fill(tint.color.opacity(0.10))
             }
         }
 

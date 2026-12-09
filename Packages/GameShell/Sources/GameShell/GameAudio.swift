@@ -17,6 +17,9 @@ public final class GameAudio {
         case buzz
         case penalty
         case completion
+        /// One warm note of an eight-step major scale, so a run of steps
+        /// plays a small tune (TIDE's anemones). Steps outside 1...8 clamp.
+        case chime(step: Int)
     }
 
     private enum EffectKey: Hashable {
@@ -29,6 +32,7 @@ public final class GameAudio {
         case buzz
         case penalty
         case completion
+        case chime(Int)
     }
 
     private enum Waveform {
@@ -137,6 +141,7 @@ public final class GameAudio {
         case .buzz: return .buzz
         case .penalty: return .penalty
         case .completion: return .completion
+        case .chime(let step): return .chime(min(max(step, 1), 8))
         }
     }
 
@@ -229,6 +234,14 @@ public final class GameAudio {
                 Voice(frequency: 587.33, start: 0.17, duration: 0.28, amplitude: 0.13),
                 Voice(frequency: 783.99, start: 0.29, duration: 0.52, amplitude: 0.14),
                 Voice(frequency: 987.77, start: 0.37, duration: 0.38, amplitude: 0.035)
+            ])
+        case .chime(let step):
+            let scale = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 987.77, 1046.50]
+            let frequency = scale[step - 1]
+            buffer = makeBuffer(duration: 0.9, voices: [
+                Voice(frequency: frequency, start: 0, duration: 0.85, amplitude: 0.12, attack: 0.02, release: 0.5),
+                Voice(frequency: frequency * 2, start: 0.01, duration: 0.4, amplitude: 0.025, attack: 0.02, release: 0.3),
+                Voice(frequency: frequency / 2, start: 0, duration: 0.6, amplitude: 0.04, waveform: .triangle, attack: 0.03, release: 0.4)
             ])
         }
         if let buffer { buffers[key] = buffer }

@@ -14,6 +14,7 @@
 		071004AD1A86A69D435CC149 /* SEEPTelemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5781C78C6B9D572A5318E30 /* SEEPTelemetry.swift */; };
 		071CF233773AAD8A24C0B7EC /* alibi-neon-floor-03.png in Resources */ = {isa = PBXBuildFile; fileRef = 3E45B0E6F220EC6EDB25EC2F /* alibi-neon-floor-03.png */; };
 		09295588A7E5DBD48B9D19D7 /* alibi-liner-floor-00.png in Resources */ = {isa = PBXBuildFile; fileRef = E0488EDE105DC4F285B0C363 /* alibi-liner-floor-00.png */; };
+		098F8B2F86A02F16AC776957 /* TideGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 818EEE0D6195B45369F83238 /* TideGame.swift */; };
 		09FC237E44516B08D623CEA2 /* alibi-chalet-floor-12.png in Resources */ = {isa = PBXBuildFile; fileRef = 14A42DF11F1691BCFC3B14F1 /* alibi-chalet-floor-12.png */; };
 		0A23857E0A2E11E7C425B39B /* alibi-haunt-floor-02.png in Resources */ = {isa = PBXBuildFile; fileRef = 051ABC15E2D471352EF24C17 /* alibi-haunt-floor-02.png */; };
 		0A7250E95CB8D3DE25CDB55D /* MineBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22AEC23D13B994762D8FB9EA /* MineBoardView.swift */; };
@@ -34,6 +35,7 @@
 		17BBD2BE33CF5D8F32DEF8A7 /* alibi-floor-12.png in Resources */ = {isa = PBXBuildFile; fileRef = AB4F5132414B18528DD920F1 /* alibi-floor-12.png */; };
 		17F0F6A248CCA159BB9C073D /* FloodGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3347B508AE62480F0DDCBE7 /* FloodGame.swift */; };
 		18BFD6D44A715516674879BF /* SEEPIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFA11ADAD05F997FB497308 /* SEEPIdentity.swift */; };
+		1BD0778109A142CD46CE0099 /* TIDESettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 550A820AEE177DCF5DD5F0AF /* TIDESettingsView.swift */; };
 		1C5AE7DFCEEDCC7CBEF2FE36 /* FloodBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A413F9675BAF0D04D492D91 /* FloodBoard.swift */; };
 		1C787CFE15CEEAA67911332A /* alibi-liner-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = 7687F73DBE94A5C1B2A281FA /* alibi-liner-floor-15.png */; };
 		1F28064C89227E1A6655C4D5 /* alibi-neon-floor-05.png in Resources */ = {isa = PBXBuildFile; fileRef = A66E89F77241529E6FF3F52F /* alibi-neon-floor-05.png */; };
@@ -59,7 +61,9 @@
 		2C74147F4568340B7D22B01B /* DIGTitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F45E14C7D29A41838F6EC573 /* DIGTitleView.swift */; };
 		2CF2418E8EA428F5270DDD4A /* AlibiExplainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00BF40A407FA84C4CFF7631F /* AlibiExplainerView.swift */; };
 		2D4DB4A34C3213A613C99F0B /* GameScreenPadding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BFA4C3B66688401CA08C35C /* GameScreenPadding.swift */; };
+		2DCA6482A0F9F24AD49F2A0C /* TIDETitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD60815C61EB93B0EBC1826D /* TIDETitleView.swift */; };
 		2E533A8FA5D00DAECF2B8E39 /* alibi-west-floor-05.png in Resources */ = {isa = PBXBuildFile; fileRef = 3C903F421E7130BA2736A571 /* alibi-west-floor-05.png */; };
+		3030E1D14184B91FFEB54117 /* TidePool.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1BCB7E6D2409BE481BCB080 /* TidePool.swift */; };
 		30ADAEAE97DD8C7E46EBB183 /* AlibiTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5603BD033BEB9451D415DE41 /* AlibiTheme.swift */; };
 		310A2B70F8853849C1C412AF /* DailyStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B35390654BA3AF0588032083 /* DailyStoreTests.swift */; };
 		317338094445014D0018F885 /* GameEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD3C4317BEA66F376ED22DB9 /* GameEngineTests.swift */; };
@@ -72,7 +76,9 @@
 		3B75F691C5B92E511CCD7F83 /* alibi-masque-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = F0AFB972CCF487900724E94D /* alibi-masque-floor-08.png */; };
 		3C006E419920F31305F99867 /* alibi-space-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = 2168BB18370B894C4210B3EE /* alibi-space-floor-08.png */; };
 		3C0D65816ECAFB1A443842AF /* alibi-tomb-floor-14.png in Resources */ = {isa = PBXBuildFile; fileRef = 24486BEBCFCDAAFC723ECFD1 /* alibi-tomb-floor-14.png */; };
+		3CE9E95F89F816A06B268CB4 /* GridKit in Frameworks */ = {isa = PBXBuildFile; productRef = 2CEBF306817615025DFDB30A /* GridKit */; };
 		3D36D856054156C0674619D9 /* alibi-haunt-floor-05.png in Resources */ = {isa = PBXBuildFile; fileRef = 1F03ECCC52BD2FAFF8701F97 /* alibi-haunt-floor-05.png */; };
+		3D49C67F2978CAE2ED2CDBAD /* TideTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09391287CCC1E06351C94511 /* TideTests.swift */; };
 		3F1FAED747B3DB2D9F9F20F4 /* alibi-liner-floor-02.png in Resources */ = {isa = PBXBuildFile; fileRef = B81F3BDA3FE0BD53691CFB26 /* alibi-liner-floor-02.png */; };
 		40B9637BA69A372350A2770E /* alibi-tomb-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = DB55EEACC72DC571B048497E /* alibi-tomb-floor-11.png */; };
 		42782752C46A97EBFE3E1AC3 /* alibi-haunt-floor-00.png in Resources */ = {isa = PBXBuildFile; fileRef = 2C16B7BF9972579F53EA1282 /* alibi-haunt-floor-00.png */; };
@@ -101,8 +107,12 @@
 		557AF9134BAE985870096E8F /* ClaimRace.swift in Sources */ = {isa = PBXBuildFile; fileRef = A05FD8C31FB384CB9A02C591 /* ClaimRace.swift */; };
 		56635820F84F780A15F5D60F /* alibi-neon-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = 817B29FE4EE661618D75FC2E /* alibi-neon-floor-11.png */; };
 		577AAB9F2D793C42076BD6B0 /* FloodExplainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD49460DC9BFE51056FD8AF5 /* FloodExplainerView.swift */; };
+		57B00A5461699C4D85BD91DB /* TideLook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1474D5889C72EEEFF31F8679 /* TideLook.swift */; };
 		5BBB0E9AFDAAA8E91459081B /* alibi-floor-01.png in Resources */ = {isa = PBXBuildFile; fileRef = 4AD336E7FB809A8F11914B3C /* alibi-floor-01.png */; };
+		5C8ECD486DFE4D7B3E1AB6EA /* TideTutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3464557E92A54EF157465A61 /* TideTutorialView.swift */; };
+		5DAADF97E3FECA286129D572 /* TIDEIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C72AC21B982C76F7849723F2 /* TIDEIdentity.swift */; };
 		5ECD3365B2D09F4AFC428759 /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66EBEEB06BF708F78BF96466 /* Card.swift */; };
+		5ED11968339816F1ADE50CBD /* TIDELeaderboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7F96F49E8977766C8180EB1 /* TIDELeaderboard.swift */; };
 		616E33435FDE92EE366B80A7 /* alibi-neon-floor-00.png in Resources */ = {isa = PBXBuildFile; fileRef = BB4B04F1F3D43257DD75F5B8 /* alibi-neon-floor-00.png */; };
 		61E1803B23460A5B94C4215D /* alibi-masque-floor-00.png in Resources */ = {isa = PBXBuildFile; fileRef = CD3B70C5D959BBAFBDD0CED5 /* alibi-masque-floor-00.png */; };
 		6312CADE3E1EDA6ED6E750C1 /* alibi-chalet-floor-04.png in Resources */ = {isa = PBXBuildFile; fileRef = 5AF3C41F06E71FFEF1B25C15 /* alibi-chalet-floor-04.png */; };
@@ -113,6 +123,7 @@
 		63C613384A4A3439B2E79051 /* alibi-masque-people.png in Resources */ = {isa = PBXBuildFile; fileRef = D0EE20187A8DCF01EBECFD7F /* alibi-masque-people.png */; };
 		649CF07B59D25BDFA17A64F0 /* GridKit in Frameworks */ = {isa = PBXBuildFile; productRef = 8AD75962A56EB6AC5517A440 /* GridKit */; };
 		64C9C8127644B6F9AA91CA12 /* SoloRunStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9B3BD29BD181969572CF2ED /* SoloRunStore.swift */; };
+		64EEA9864015812388B57C6E /* TideShore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37301AEEB9CFE6C6EB4BDC18 /* TideShore.swift */; };
 		65BEE9643473223B5DAE5863 /* ClaimRaceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF873213F2ACB61C1E665CF7 /* ClaimRaceTests.swift */; };
 		65C403C001A51B16E9AE77FC /* PartySession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90BE598B03AA0E6BB445B6A9 /* PartySession.swift */; };
 		66347E420E6FFE90BBBCEE7D /* SEEPLeaderboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8738BF91871F8C6DD7E3E625 /* SEEPLeaderboard.swift */; };
@@ -127,20 +138,25 @@
 		705FFDC3D7B98CB38A7D62E7 /* alibi-liner-floor-05.png in Resources */ = {isa = PBXBuildFile; fileRef = CE4B46F0CDC4D94BFC75D4FD /* alibi-liner-floor-05.png */; };
 		720972D4C54B5FA44AE2A332 /* GameShell in Frameworks */ = {isa = PBXBuildFile; productRef = 3D879C8C385BE1FE7336BDDC /* GameShell */; };
 		7371A5374BE5C606370BEAE9 /* alibi-haunt-floor-13.png in Resources */ = {isa = PBXBuildFile; fileRef = 039C994F651752B189602B99 /* alibi-haunt-floor-13.png */; };
+		737CABFAD78C62879A5E3468 /* TIDEApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5CBAEF052A3491740BB1645 /* TIDEApp.swift */; };
+		73A5DC61F68F4DCF454AB60B /* TidePoolView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62030BEE20E394361107D6C2 /* TidePoolView.swift */; };
 		73C322FD11336C7DEF2292D4 /* SEEPTitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53369896F7CC147FCABF261B /* SEEPTitleView.swift */; };
 		740F35AA9D4C267AB4619934 /* alibi-neon-floor-06.png in Resources */ = {isa = PBXBuildFile; fileRef = EFFF0297BED3F0B857383FDC /* alibi-neon-floor-06.png */; };
 		7473FD892F0BBFE431C3CD72 /* SEEPStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D529FCEA4358D6E81655BE8 /* SEEPStats.swift */; };
 		753437DDBFA94F13F0E51F7F /* alibi-tomb-floor-06.png in Resources */ = {isa = PBXBuildFile; fileRef = EC8F1A67C0261ABE39A4CCF1 /* alibi-tomb-floor-06.png */; };
 		7572C9FF33C4245181D5FE3B /* ESTIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8E3ED26E018BAA9AC59D2EB /* ESTIdentity.swift */; };
 		779A8D1939DD90D1CB4E2A62 /* alibi-masque-floor-09.png in Resources */ = {isa = PBXBuildFile; fileRef = 1EC9863D6CD14C7C7946589D /* alibi-masque-floor-09.png */; };
+		79A56BBA39B7FEFAF56DE38C /* TideGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B2F6308E725E32EFF0B4027 /* TideGameView.swift */; };
 		7CE0ABEACCF3E1FFC14091DF /* alibi-space-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = 99E80F64E781741C55769561 /* alibi-space-floor-15.png */; };
 		7D05F2E9D68EB5F5FA852D0C /* alibi-haunt-people.png in Resources */ = {isa = PBXBuildFile; fileRef = 4F2330470EF38A4AE06E5AE2 /* alibi-haunt-people.png */; };
+		7DA0A8B0AFC657DBE58380E9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8D3DE84D5B705BF4A0FAF788 /* Assets.xcassets */; };
 		7E6F3D338C929250BD4F060E /* DIGStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D152AF5C1E4A673D32DC8F3 /* DIGStats.swift */; };
 		7E8B4A146D00CA82B759B59A /* alibi-west-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = 3AD92BF8D74F7FAEB5B15995 /* alibi-west-floor-08.png */; };
 		7EA5475EDD74D94B9278BC75 /* DIGIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = E106AC72FB3B5EF957DB00F1 /* DIGIdentity.swift */; };
 		80504BACA717E9C095704DD3 /* alibi-haunt-walls.png in Resources */ = {isa = PBXBuildFile; fileRef = 5913FC09A817294A64A36418 /* alibi-haunt-walls.png */; };
 		816C2B61146EA6152452747E /* alibi-west-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = 19C33A610EBEFF9163795980 /* alibi-west-floor-11.png */; };
 		81A9FDA3B7F66C6E8A4B463C /* AlibiPixelType.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1A69F962125355BE5AB08A8 /* AlibiPixelType.swift */; };
+		8311036EA737899331BF7CD9 /* TIDELeaderboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAAC513CB48FEA598FC4A583 /* TIDELeaderboardView.swift */; };
 		835DE7A94C91A353593786A2 /* alibi-neon-floor-07.png in Resources */ = {isa = PBXBuildFile; fileRef = 36747A13BBF1C2B1425A2AFA /* alibi-neon-floor-07.png */; };
 		843507D0837528FE0A16BFC3 /* alibi-chalet-furniture.png in Resources */ = {isa = PBXBuildFile; fileRef = B597565F747AA8898F412840 /* alibi-chalet-furniture.png */; };
 		8435D08A8DC2A4BE2CD5D8F3 /* alibi-tomb-floor-13.png in Resources */ = {isa = PBXBuildFile; fileRef = C518991B009D9CCEDC374E42 /* alibi-tomb-floor-13.png */; };
@@ -179,20 +195,24 @@
 		A128221C3C515FAFFC5677EC /* GridKit in Frameworks */ = {isa = PBXBuildFile; productRef = 25915A0D103447180FD0AA3D /* GridKit */; };
 		A175C58510211AFF496BCD4D /* alibi-space-floor-10.png in Resources */ = {isa = PBXBuildFile; fileRef = 5FF9E88BD6EAD842E86D583D /* alibi-space-floor-10.png */; };
 		A236671F0BB4C9015A66C7B8 /* PartySessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5816BABD18A4F7F6E2296F2D /* PartySessionTests.swift */; };
+		A2CB7F211BC9C8C3018852B9 /* TIDEPlayStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AAAABE2DD41DBAE5154AA88 /* TIDEPlayStyleView.swift */; };
 		A3748DD0447213E8B08A02FD /* GameShell in Frameworks */ = {isa = PBXBuildFile; productRef = BE41C7F99FF40461482B5DB2 /* GameShell */; };
 		A553A529E34F1D98BF53D099 /* alibi-chalet-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = 26307A713940396ED03D9A68 /* alibi-chalet-floor-15.png */; };
 		A5EE62E30B7D5C95F057E1B2 /* alibi-neon-people.png in Resources */ = {isa = PBXBuildFile; fileRef = A268DE6197F0C71C79900334 /* alibi-neon-people.png */; };
 		A7430579CA5981FECF598754 /* FourDimensionalProjectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1DAB9099E4CA8F529837603 /* FourDimensionalProjectionView.swift */; };
+		A8B6968C97DD64AA6B0339DB /* TIDEStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC4992E6774D2D68FEAA2619 /* TIDEStats.swift */; };
 		A8C911B4A72560AE9071F4A9 /* alibi-west-floor-07.png in Resources */ = {isa = PBXBuildFile; fileRef = CF5352B0FD3D0D83D559950D /* alibi-west-floor-07.png */; };
 		A8D040A4698E0B208BF5D8E7 /* MatchmakerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA14A00FCA84303D9FE935EE /* MatchmakerView.swift */; };
 		A98FFDF13EE8EB696ABC38CB /* alibi-west-floor-02.png in Resources */ = {isa = PBXBuildFile; fileRef = F37C148CF3EF99C0B35F212F /* alibi-west-floor-02.png */; };
 		AA39BDFB223F7E2E6063A07B /* alibi-space-floor-07.png in Resources */ = {isa = PBXBuildFile; fileRef = 59F572123EFD88E197598CB2 /* alibi-space-floor-07.png */; };
+		AA76F751489B4C6EBEB9B474 /* GameShell in Frameworks */ = {isa = PBXBuildFile; productRef = EE5323C11C9A2E77D8B8E827 /* GameShell */; };
 		AA95FD66EB1EC9E8445A4E02 /* AlibiCaseParts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09FB234CBD766D6F4D9E0D78 /* AlibiCaseParts.swift */; };
 		AB6D4986F02FA8AFC989A1EE /* alibi-chalet-floor-05.png in Resources */ = {isa = PBXBuildFile; fileRef = C5BF2D268A4E0C8B3E01E844 /* alibi-chalet-floor-05.png */; };
 		AD129FA20F2BCA9907AFFA06 /* alibi-neon-floor-02.png in Resources */ = {isa = PBXBuildFile; fileRef = 65B913A63A1361ACB23D7E41 /* alibi-neon-floor-02.png */; };
 		AE0D57A6D9705B4A3DCA1E5A /* DIGPlayStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67A6AD58E05513BBCF42B53E /* DIGPlayStyleView.swift */; };
 		AE32D8211932689B7DCD6502 /* MineTutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8C281846E2D7D1F74D19951 /* MineTutorialView.swift */; };
 		AF248DE7E2A04C0AD64D1BBD /* alibi-masque-floor-13.png in Resources */ = {isa = PBXBuildFile; fileRef = EA7A57030B2F0FA6AE6A43C6 /* alibi-masque-floor-13.png */; };
+		AF8EDA503A9CCA5FCA48E721 /* TIDETelemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB7D092351FF8A4F31000D83 /* TIDETelemetry.swift */; };
 		B05057B7F00E573E83C3769D /* MathVisualizerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F02BA8AC44B573528AA6140 /* MathVisualizerView.swift */; };
 		B07B6169EEC578EAFB1EC9F4 /* FloodTutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F6245A28B44CBA278406DCC /* FloodTutorialView.swift */; };
 		B1EBC4C4815B77588471034A /* AlibiPlayStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9A4469A69B68E2E5A228E9C /* AlibiPlayStyleView.swift */; };
@@ -332,6 +352,13 @@
 			remoteGlobalIDString = 9A63710614A44C2E28D3861D;
 			remoteInfo = ALIBI;
 		};
+		A51D7D6384E541D691EE08DA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A008AEFD6655C9CF1835AB14 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6CA1ED85F34D732156F0B454;
+			remoteInfo = TIDE;
+		};
 		E3687F65401AFF851281D5A8 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = A008AEFD6655C9CF1835AB14 /* Project object */;
@@ -350,6 +377,7 @@
 		051ABC15E2D471352EF24C17 /* alibi-haunt-floor-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-02.png"; sourceTree = "<group>"; };
 		06A9A65DCF45DA2DA7937546 /* alibi-tomb-floor-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-07.png"; sourceTree = "<group>"; };
 		07DD72DADC1556D11353514B /* AlibiLeaderboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiLeaderboardView.swift; sourceTree = "<group>"; };
+		09391287CCC1E06351C94511 /* TideTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideTests.swift; sourceTree = "<group>"; };
 		09FB234CBD766D6F4D9E0D78 /* AlibiCaseParts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiCaseParts.swift; sourceTree = "<group>"; };
 		0BFA77D13B44D23704FFEBC5 /* alibi-space-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-walls.png"; sourceTree = "<group>"; };
 		0D7A01961B33CE03B20D49F4 /* GridKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GridKit; path = Packages/GridKit; sourceTree = SOURCE_ROOT; };
@@ -358,6 +386,7 @@
 		10D331736E49F3B111C90652 /* alibi-floor-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-07.png"; sourceTree = "<group>"; };
 		11E30571D683EBA2DDF79B31 /* alibi-neon-floor-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-15.png"; sourceTree = "<group>"; };
 		1253CBA9688F58935A2C8025 /* AlibiBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiBoardView.swift; sourceTree = "<group>"; };
+		1474D5889C72EEEFF31F8679 /* TideLook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideLook.swift; sourceTree = "<group>"; };
 		14A42DF11F1691BCFC3B14F1 /* alibi-chalet-floor-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-12.png"; sourceTree = "<group>"; };
 		168C5B4DE33C371CBD723FB9 /* alibi-liner-floor-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-01.png"; sourceTree = "<group>"; };
 		16EFDB671FA1F6A886409C17 /* ESTUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ESTUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -367,6 +396,7 @@
 		19004B88FC2846BCCB4111ED /* DIGTelemetry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DIGTelemetry.swift; sourceTree = "<group>"; };
 		191328CD61FDF49CCE7BCFFE /* MineSizes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineSizes.swift; sourceTree = "<group>"; };
 		19C33A610EBEFF9163795980 /* alibi-west-floor-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-11.png"; sourceTree = "<group>"; };
+		1AAAABE2DD41DBAE5154AA88 /* TIDEPlayStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TIDEPlayStyleView.swift; sourceTree = "<group>"; };
 		1BDF21CDFB2EE84BEFB88CC4 /* ESTSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ESTSettingsView.swift; sourceTree = "<group>"; };
 		1CCD2723BEF4D5D29A476D03 /* alibi-liner-people.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-people.png"; sourceTree = "<group>"; };
 		1E51CCD405D5046AE6B26716 /* alibi-liner-floor-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-11.png"; sourceTree = "<group>"; };
@@ -382,9 +412,11 @@
 		2658E01C418D06C214800160 /* alibi-liner-floor-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-09.png"; sourceTree = "<group>"; };
 		265C0294140B4B23265DACE5 /* alibi-tomb-furniture.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-furniture.png"; sourceTree = "<group>"; };
 		294A25BEE0CFDA0866758B26 /* alibi-tomb-floor-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-02.png"; sourceTree = "<group>"; };
+		297F21E45B9C377F9DB24374 /* TIDE.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TIDE.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		299F58ECE893660C9BEABFEB /* PilesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PilesView.swift; sourceTree = "<group>"; };
 		2A413F9675BAF0D04D492D91 /* FloodBoard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloodBoard.swift; sourceTree = "<group>"; };
 		2B10BBBD73B61C9E649C8A41 /* EST.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = EST.entitlements; sourceTree = "<group>"; };
+		2B2F6308E725E32EFF0B4027 /* TideGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideGameView.swift; sourceTree = "<group>"; };
 		2BB2DDBB04BD21DE5D835F1C /* alibi-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-03.png"; sourceTree = "<group>"; };
 		2BF83AD31A521B9E812A367E /* alibi-haunt-floor-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-07.png"; sourceTree = "<group>"; };
 		2C16B7BF9972579F53EA1282 /* alibi-haunt-floor-00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-00.png"; sourceTree = "<group>"; };
@@ -394,6 +426,7 @@
 		315EDDEAAD8AC89CBE742294 /* EST.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = EST.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3316F55E34BFC354AAC733CC /* alibi-space-floor-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-09.png"; sourceTree = "<group>"; };
 		335B7B9DE23E8D0D4EF2A107 /* ALIBIUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ALIBIUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3464557E92A54EF157465A61 /* TideTutorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideTutorialView.swift; sourceTree = "<group>"; };
 		349C9476D1BC4C722BC68964 /* MineBoard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineBoard.swift; sourceTree = "<group>"; };
 		352108CCFEEBBEB6D0201A7F /* alibi-space-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-03.png"; sourceTree = "<group>"; };
 		35B5E02F1C198179DB70F9E9 /* alibi-tomb-people.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-people.png"; sourceTree = "<group>"; };
@@ -402,6 +435,7 @@
 		35FC6C80B3FEFAA02FE5FC6D /* alibi-liner-floor-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-12.png"; sourceTree = "<group>"; };
 		36747A13BBF1C2B1425A2AFA /* alibi-neon-floor-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-07.png"; sourceTree = "<group>"; };
 		36D808276423B8314C1E4ADF /* AlibiTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiTests.swift; sourceTree = "<group>"; };
+		37301AEEB9CFE6C6EB4BDC18 /* TideShore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideShore.swift; sourceTree = "<group>"; };
 		37C7ADDBE35F1CE8D088AA66 /* SEEP.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SEEP.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		399E21657C8F2EF0FE7193BF /* alibi-haunt-floor-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-12.png"; sourceTree = "<group>"; };
 		3A08C4918C1D65075A34BAF8 /* AlibiSolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiSolver.swift; sourceTree = "<group>"; };
@@ -439,6 +473,7 @@
 		548B61918EB8BE60A81AC311 /* alibi-floor-08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-08.png"; sourceTree = "<group>"; };
 		54C1ECCAB7E2046D33879719 /* alibi-space-floor-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-13.png"; sourceTree = "<group>"; };
 		5500C9ECBCC11C232F5EB98B /* alibi-chalet-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-03.png"; sourceTree = "<group>"; };
+		550A820AEE177DCF5DD5F0AF /* TIDESettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TIDESettingsView.swift; sourceTree = "<group>"; };
 		5603BD033BEB9451D415DE41 /* AlibiTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiTheme.swift; sourceTree = "<group>"; };
 		5645E4992D0E0035E1C6681F /* alibi-neon-floor-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-14.png"; sourceTree = "<group>"; };
 		56C41E6DEA91D65669221E40 /* alibi-space-floor-04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-04.png"; sourceTree = "<group>"; };
@@ -454,6 +489,7 @@
 		5FF9E88BD6EAD842E86D583D /* alibi-space-floor-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-10.png"; sourceTree = "<group>"; };
 		6174D0B6DD19B057163D76B7 /* alibi-tomb-floor-04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-04.png"; sourceTree = "<group>"; };
 		61D14B83C108D90A145D6AD1 /* alibi-chalet-floor-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-11.png"; sourceTree = "<group>"; };
+		62030BEE20E394361107D6C2 /* TidePoolView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TidePoolView.swift; sourceTree = "<group>"; };
 		651411A5A3DD5D87ECB8A63E /* AlibiCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiCase.swift; sourceTree = "<group>"; };
 		65B913A63A1361ACB23D7E41 /* alibi-neon-floor-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-02.png"; sourceTree = "<group>"; };
 		66EBEEB06BF708F78BF96466 /* Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Card.swift; sourceTree = "<group>"; };
@@ -463,6 +499,7 @@
 		6B6B332E699B04FDF33FEC32 /* FloodPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloodPalette.swift; sourceTree = "<group>"; };
 		6BD9A625ED2436CF2D93E110 /* alibi-furniture.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-furniture.png"; sourceTree = "<group>"; };
 		6EDDEB9274C6253253427DE4 /* alibi-liner-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-03.png"; sourceTree = "<group>"; };
+		6F8C24C2FC9801DDAD04CE18 /* TIDE.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TIDE.entitlements; sourceTree = "<group>"; };
 		714BD383AAA25084F88F984F /* ALIBIApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ALIBIApp.swift; sourceTree = "<group>"; };
 		715B744AAA01DC649A191241 /* FloodLevels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloodLevels.swift; sourceTree = "<group>"; };
 		732540BD0543D8C07EBE30DC /* alibi-west-floor-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-15.png"; sourceTree = "<group>"; };
@@ -479,6 +516,7 @@
 		801992911A81E1DBE1EED74E /* SEEPApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPApp.swift; sourceTree = "<group>"; };
 		80B867331E11E88464EB3640 /* alibi-tomb-floor-08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-08.png"; sourceTree = "<group>"; };
 		817B29FE4EE661618D75FC2E /* alibi-neon-floor-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-11.png"; sourceTree = "<group>"; };
+		818EEE0D6195B45369F83238 /* TideGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideGame.swift; sourceTree = "<group>"; };
 		82FE46811571ABE53B0F85DB /* alibi-west-floor-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-10.png"; sourceTree = "<group>"; };
 		8306CA17E253220CADA35B6E /* alibi-haunt-floor-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-15.png"; sourceTree = "<group>"; };
 		83B3B34516F451E4556D7525 /* alibi-neon-floor-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-01.png"; sourceTree = "<group>"; };
@@ -490,6 +528,7 @@
 		8B9102812A478F148FB3995A /* alibi-haunt-floor-04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-04.png"; sourceTree = "<group>"; };
 		8B942C4C319A448382EA7EFD /* AlibiGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiGenerator.swift; sourceTree = "<group>"; };
 		8D12E838F064AACCA8715D44 /* AlibiTelemetry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiTelemetry.swift; sourceTree = "<group>"; };
+		8D3DE84D5B705BF4A0FAF788 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8D575C26980442DB28FE86BF /* alibi-people.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-people.png"; sourceTree = "<group>"; };
 		8D5C77E7BFAEC596E8915FF2 /* alibi-liner-floor-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-14.png"; sourceTree = "<group>"; };
 		8EC442004897AF60D7A32441 /* alibi-masque-floor-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-07.png"; sourceTree = "<group>"; };
@@ -517,6 +556,7 @@
 		A490617BB1AB3E51555FD137 /* alibi-tomb-floor-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-09.png"; sourceTree = "<group>"; };
 		A5356E6186FD8ABC175125A8 /* FloodGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloodGameView.swift; sourceTree = "<group>"; };
 		A5400937214F675381D17D03 /* CardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardTests.swift; sourceTree = "<group>"; };
+		A5CBAEF052A3491740BB1645 /* TIDEApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TIDEApp.swift; sourceTree = "<group>"; };
 		A66E89F77241529E6FF3F52F /* alibi-neon-floor-05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-05.png"; sourceTree = "<group>"; };
 		A6FF0549F08DB5E747EEF066 /* alibi-west-floor-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-12.png"; sourceTree = "<group>"; };
 		A7BD2319787D7BA196F629F4 /* alibi-space-furniture.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-furniture.png"; sourceTree = "<group>"; };
@@ -561,6 +601,7 @@
 		C518991B009D9CCEDC374E42 /* alibi-tomb-floor-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-13.png"; sourceTree = "<group>"; };
 		C5781C78C6B9D572A5318E30 /* SEEPTelemetry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPTelemetry.swift; sourceTree = "<group>"; };
 		C5BF2D268A4E0C8B3E01E844 /* alibi-chalet-floor-05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-05.png"; sourceTree = "<group>"; };
+		C72AC21B982C76F7849723F2 /* TIDEIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TIDEIdentity.swift; sourceTree = "<group>"; };
 		C74159455E2442353EB025DC /* alibi-tomb-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-walls.png"; sourceTree = "<group>"; };
 		C75216AADC004632035750FA /* AlibiGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiGame.swift; sourceTree = "<group>"; };
 		C774173E74092DBCEE130433 /* alibi-tomb-floor-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-10.png"; sourceTree = "<group>"; };
@@ -571,9 +612,11 @@
 		CE27AC8E14BECF64564136DB /* alibi-floor-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-13.png"; sourceTree = "<group>"; };
 		CE4B46F0CDC4D94BFC75D4FD /* alibi-liner-floor-05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-05.png"; sourceTree = "<group>"; };
 		CF5352B0FD3D0D83D559950D /* alibi-west-floor-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-07.png"; sourceTree = "<group>"; };
+		CFF10F79EB9F8EB5D1B4A77F /* TIDETests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TIDETests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CFFECB55E89D60D1B4C57ED9 /* ESTApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ESTApp.swift; sourceTree = "<group>"; };
 		D0EE20187A8DCF01EBECFD7F /* alibi-masque-people.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-people.png"; sourceTree = "<group>"; };
 		D0F927BC976514B197D1FFB8 /* alibi-space-floor-00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-00.png"; sourceTree = "<group>"; };
+		D1BCB7E6D2409BE481BCB080 /* TidePool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TidePool.swift; sourceTree = "<group>"; };
 		D22DD5A2036942107455FCC3 /* alibi-chalet-floor-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-14.png"; sourceTree = "<group>"; };
 		D2C337D2E6785969FBCB5FC8 /* alibi-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-walls.png"; sourceTree = "<group>"; };
 		D2F4EA5D54ED04662EB126AE /* NetworkPartySession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkPartySession.swift; sourceTree = "<group>"; };
@@ -588,8 +631,10 @@
 		DA83B1FBD80E88178C010AC9 /* alibi-liner-floor-08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-08.png"; sourceTree = "<group>"; };
 		DA8D0FBDA1AAB613B2110E86 /* alibi-west-floor-04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-04.png"; sourceTree = "<group>"; };
 		DB55EEACC72DC571B048497E /* alibi-tomb-floor-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-11.png"; sourceTree = "<group>"; };
+		DB7D092351FF8A4F31000D83 /* TIDETelemetry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TIDETelemetry.swift; sourceTree = "<group>"; };
 		DBD9B8C15E0FAE232F72B6B9 /* ESTLeaderboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ESTLeaderboard.swift; sourceTree = "<group>"; };
 		DC2DFF6427A7BD0195F1E3EE /* alibi-floor-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-02.png"; sourceTree = "<group>"; };
+		DD60815C61EB93B0EBC1826D /* TIDETitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TIDETitleView.swift; sourceTree = "<group>"; };
 		DD96F681ECB7CD39C9E5DE47 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DDA5395FBC02CCAA2D6D1A92 /* GameEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameEngine.swift; sourceTree = "<group>"; };
 		DF0A9D80BAD67D0A832AF71E /* alibi-neon-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-walls.png"; sourceTree = "<group>"; };
@@ -609,6 +654,7 @@
 		E6ACBE43FB6B60ABD0E74DFD /* SEEP.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SEEP.entitlements; sourceTree = "<group>"; };
 		E776873C1C90FA69900C3EBC /* alibi-haunt-floor-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-09.png"; sourceTree = "<group>"; };
 		E7E38E735B22004E747BF481 /* DIGSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DIGSettingsView.swift; sourceTree = "<group>"; };
+		E7F96F49E8977766C8180EB1 /* TIDELeaderboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TIDELeaderboard.swift; sourceTree = "<group>"; };
 		E85E26E8DEFAC27E30C06388 /* alibi-floor-04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-04.png"; sourceTree = "<group>"; };
 		E8CC90D9F109C5026ED8B8FB /* alibi-west-floor-00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-00.png"; sourceTree = "<group>"; };
 		E9A4469A69B68E2E5A228E9C /* AlibiPlayStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiPlayStyleView.swift; sourceTree = "<group>"; };
@@ -617,6 +663,7 @@
 		EA7A57030B2F0FA6AE6A43C6 /* alibi-masque-floor-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-13.png"; sourceTree = "<group>"; };
 		EBDE8B9F652569F31375BE13 /* alibi-west-furniture.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-furniture.png"; sourceTree = "<group>"; };
 		EC3D8013FB956BB400CCAD4E /* MineExplainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineExplainerView.swift; sourceTree = "<group>"; };
+		EC4992E6774D2D68FEAA2619 /* TIDEStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TIDEStats.swift; sourceTree = "<group>"; };
 		EC8F1A67C0261ABE39A4CCF1 /* alibi-tomb-floor-06.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-06.png"; sourceTree = "<group>"; };
 		EC949EB8D94D22A367B802C1 /* alibi-chalet-floor-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-01.png"; sourceTree = "<group>"; };
 		ECFA11ADAD05F997FB497308 /* SEEPIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPIdentity.swift; sourceTree = "<group>"; };
@@ -634,6 +681,7 @@
 		F8E3ED26E018BAA9AC59D2EB /* ESTIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ESTIdentity.swift; sourceTree = "<group>"; };
 		FA43D94CBC2CF23D9886BC53 /* alibi-liner-floor-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-07.png"; sourceTree = "<group>"; };
 		FAA995D31A2630A3B6953886 /* NetworkPartyGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkPartyGameView.swift; sourceTree = "<group>"; };
+		FAAC513CB48FEA598FC4A583 /* TIDELeaderboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TIDELeaderboardView.swift; sourceTree = "<group>"; };
 		FAF0D82D7C93A3C2E94C4782 /* alibi-tomb-floor-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-15.png"; sourceTree = "<group>"; };
 		FB14EFED87641D864340CC73 /* alibi-floor-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-10.png"; sourceTree = "<group>"; };
 		FD3C4317BEA66F376ED22DB9 /* GameEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameEngineTests.swift; sourceTree = "<group>"; };
@@ -665,6 +713,15 @@
 			files = (
 				017F123B3CF28498CA5C1CE9 /* GameShell in Frameworks */,
 				A128221C3C515FAFFC5677EC /* GridKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F4E710D8B660FA7A984A64F2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA76F751489B4C6EBEB9B474 /* GameShell in Frameworks */,
+				3CE9E95F89F816A06B268CB4 /* GridKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -772,6 +829,14 @@
 			path = ESTUITests;
 			sourceTree = "<group>";
 		};
+		3843297C79133905306FF630 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				8D3DE84D5B705BF4A0FAF788 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		41EC4B1A6861A0FA8EEBD4C0 /* DIGUITests */ = {
 			isa = PBXGroup;
 			children = (
@@ -862,6 +927,8 @@
 				16EFDB671FA1F6A886409C17 /* ESTUITests.xctest */,
 				37C7ADDBE35F1CE8D088AA66 /* SEEP.app */,
 				03DBC741EE4C76E8AF7DF1F1 /* SEEPUITests.xctest */,
+				297F21E45B9C377F9DB24374 /* TIDE.app */,
+				CFF10F79EB9F8EB5D1B4A77F /* TIDETests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -1056,6 +1123,15 @@
 			path = Pixel;
 			sourceTree = "<group>";
 		};
+		92E76F3FFF1A7C080C8B6A3E /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A5CBAEF052A3491740BB1645 /* TIDEApp.swift */,
+				C72AC21B982C76F7849723F2 /* TIDEIdentity.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
 		935D41E1DD5936CA0827A7E6 /* Math */ = {
 			isa = PBXGroup;
 			children = (
@@ -1083,6 +1159,19 @@
 				4F22A5D90228A916C695D8DD /* MineGame.swift */,
 				191328CD61FDF49CCE7BCFFE /* MineSizes.swift */,
 				8931126F501C8D4C7B8D4B63 /* MineSolver.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		B34C750D077E2099CD46D7D3 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				818EEE0D6195B45369F83238 /* TideGame.swift */,
+				E7F96F49E8977766C8180EB1 /* TIDELeaderboard.swift */,
+				D1BCB7E6D2409BE481BCB080 /* TidePool.swift */,
+				37301AEEB9CFE6C6EB4BDC18 /* TideShore.swift */,
+				EC4992E6774D2D68FEAA2619 /* TIDEStats.swift */,
+				DB7D092351FF8A4F31000D83 /* TIDETelemetry.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -1143,6 +1232,14 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
+		DAD976FCB769A7F7E5F9B481 /* TIDETests */ = {
+			isa = PBXGroup;
+			children = (
+				09391287CCC1E06351C94511 /* TideTests.swift */,
+			);
+			path = TIDETests;
+			sourceTree = "<group>";
+		};
 		DF6E878130D07E7030AEAE67 /* App */ = {
 			isa = PBXGroup;
 			children = (
@@ -1197,8 +1294,22 @@
 				D14A5D93F4DE9E7DA8E11BD3 /* Packages */,
 				71A823DCA7C35DE382D1ECEB /* SEEP */,
 				9A4EFB50ACB7934CD050A548 /* SEEPUITests */,
+				F58CE7AD4039D61F0C6DA987 /* TIDE */,
+				DAD976FCB769A7F7E5F9B481 /* TIDETests */,
 				7B20878442E81F7C3DE5BF1D /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		F58CE7AD4039D61F0C6DA987 /* TIDE */ = {
+			isa = PBXGroup;
+			children = (
+				6F8C24C2FC9801DDAD04CE18 /* TIDE.entitlements */,
+				92E76F3FFF1A7C080C8B6A3E /* App */,
+				B34C750D077E2099CD46D7D3 /* Models */,
+				3843297C79133905306FF630 /* Resources */,
+				FCCFBB724F59B21279C0AA43 /* Views */,
+			);
+			path = TIDE;
 			sourceTree = "<group>";
 		};
 		F80B56DB7421563D745C2F40 /* Resources */ = {
@@ -1220,6 +1331,21 @@
 				5816BABD18A4F7F6E2296F2D /* PartySessionTests.swift */,
 			);
 			path = ESTTests;
+			sourceTree = "<group>";
+		};
+		FCCFBB724F59B21279C0AA43 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				2B2F6308E725E32EFF0B4027 /* TideGameView.swift */,
+				FAAC513CB48FEA598FC4A583 /* TIDELeaderboardView.swift */,
+				1474D5889C72EEEFF31F8679 /* TideLook.swift */,
+				1AAAABE2DD41DBAE5154AA88 /* TIDEPlayStyleView.swift */,
+				62030BEE20E394361107D6C2 /* TidePoolView.swift */,
+				550A820AEE177DCF5DD5F0AF /* TIDESettingsView.swift */,
+				DD60815C61EB93B0EBC1826D /* TIDETitleView.swift */,
+				3464557E92A54EF157465A61 /* TideTutorialView.swift */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 		FE5D17A9FC4951BD47208A16 /* GameCenter */ = {
@@ -1292,6 +1418,45 @@
 			productName = EST;
 			productReference = 315EDDEAAD8AC89CBE742294 /* EST.app */;
 			productType = "com.apple.product-type.application";
+		};
+		6CA1ED85F34D732156F0B454 /* TIDE */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4C361CC69ADB894891681C98 /* Build configuration list for PBXNativeTarget "TIDE" */;
+			buildPhases = (
+				794AA4F3A21DC94565C71FEE /* Sources */,
+				A8EBF3C6C6C9C33990964F23 /* Resources */,
+				F4E710D8B660FA7A984A64F2 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TIDE;
+			packageProductDependencies = (
+				EE5323C11C9A2E77D8B8E827 /* GameShell */,
+				2CEBF306817615025DFDB30A /* GridKit */,
+			);
+			productName = TIDE;
+			productReference = 297F21E45B9C377F9DB24374 /* TIDE.app */;
+			productType = "com.apple.product-type.application";
+		};
+		73768B6ACCF65067B963A9A2 /* TIDETests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 646686AC3B01AB58292A5E6C /* Build configuration list for PBXNativeTarget "TIDETests" */;
+			buildPhases = (
+				B714CF5D65D2A2FFE64CF034 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0A788ABC46548153F22945AB /* PBXTargetDependency */,
+			);
+			name = TIDETests;
+			packageProductDependencies = (
+			);
+			productName = TIDETests;
+			productReference = CFF10F79EB9F8EB5D1B4A77F /* TIDETests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 		9973433E7DFC97F779B207BC /* DIGUITests */ = {
 			isa = PBXNativeTarget;
@@ -1444,6 +1609,13 @@
 					5588DC9F0D158AC0C978EB6E = {
 						ProvisioningStyle = Automatic;
 					};
+					6CA1ED85F34D732156F0B454 = {
+						ProvisioningStyle = Automatic;
+					};
+					73768B6ACCF65067B963A9A2 = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 6CA1ED85F34D732156F0B454;
+					};
 					9973433E7DFC97F779B207BC = {
 						ProvisioningStyle = Automatic;
 						TestTargetID = 4E1468B1ECF7F05C69127B71;
@@ -1495,6 +1667,8 @@
 				B28694EB21EB968C12B1FF78 /* ESTUITests */,
 				4E1468B1ECF7F05C69127B71 /* DIG */,
 				9A63710614A44C2E28D3861D /* ALIBI */,
+				6CA1ED85F34D732156F0B454 /* TIDE */,
+				73768B6ACCF65067B963A9A2 /* TIDETests */,
 				E6184340D9ABBDB7B0680924 /* ALIBITests */,
 				36044B3F268C266FABBD7370 /* SEEPUITests */,
 				9973433E7DFC97F779B207BC /* DIGUITests */,
@@ -1700,6 +1874,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A8EBF3C6C6C9C33990964F23 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7DA0A8B0AFC657DBE58380E9 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F1B77275963D16A3EA39226E /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1762,6 +1944,29 @@
 				125DC9139719C4CB8E45CE0A /* FeedbackTests.swift in Sources */,
 				317338094445014D0018F885 /* GameEngineTests.swift in Sources */,
 				A236671F0BB4C9015A66C7B8 /* PartySessionTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		794AA4F3A21DC94565C71FEE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				737CABFAD78C62879A5E3468 /* TIDEApp.swift in Sources */,
+				5DAADF97E3FECA286129D572 /* TIDEIdentity.swift in Sources */,
+				5ED11968339816F1ADE50CBD /* TIDELeaderboard.swift in Sources */,
+				8311036EA737899331BF7CD9 /* TIDELeaderboardView.swift in Sources */,
+				A2CB7F211BC9C8C3018852B9 /* TIDEPlayStyleView.swift in Sources */,
+				1BD0778109A142CD46CE0099 /* TIDESettingsView.swift in Sources */,
+				A8B6968C97DD64AA6B0339DB /* TIDEStats.swift in Sources */,
+				AF8EDA503A9CCA5FCA48E721 /* TIDETelemetry.swift in Sources */,
+				2DCA6482A0F9F24AD49F2A0C /* TIDETitleView.swift in Sources */,
+				098F8B2F86A02F16AC776957 /* TideGame.swift in Sources */,
+				79A56BBA39B7FEFAF56DE38C /* TideGameView.swift in Sources */,
+				57B00A5461699C4D85BD91DB /* TideLook.swift in Sources */,
+				3030E1D14184B91FFEB54117 /* TidePool.swift in Sources */,
+				73A5DC61F68F4DCF454AB60B /* TidePoolView.swift in Sources */,
+				64EEA9864015812388B57C6E /* TideShore.swift in Sources */,
+				5C8ECD486DFE4D7B3E1AB6EA /* TideTutorialView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1844,6 +2049,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B714CF5D65D2A2FFE64CF034 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3D49C67F2978CAE2ED2CDBAD /* TideTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		B8A820D9C1BCC0522E42FE96 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1888,6 +2101,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		0A788ABC46548153F22945AB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6CA1ED85F34D732156F0B454 /* TIDE */;
+			targetProxy = A51D7D6384E541D691EE08DA /* PBXContainerItemProxy */;
+		};
 		48951C8C9398420C8CB45EB1 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 5588DC9F0D158AC0C978EB6E /* EST */;
@@ -1921,6 +2139,24 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		23B5B214CAA7E5E04CBD061F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.centaur-labs.tide.tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TIDE.app/TIDE";
+				TEST_TARGET_NAME = TIDE;
+			};
+			name = Debug;
+		};
 		244E7AC9D5E67E24F3183672 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -2014,6 +2250,24 @@
 			};
 			name = Debug;
 		};
+		4897CF77E2128734A20BA085 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.centaur-labs.tide.tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TIDE.app/TIDE";
+				TEST_TARGET_NAME = TIDE;
+			};
+			name = Release;
+		};
 		4F811E7EA73885A08DD0013F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -2065,7 +2319,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = ALIBI/ALIBI.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 34;
+				CURRENT_PROJECT_VERSION = 37;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_ALIBIFeedbackEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/feedback";
 				INFOPLIST_KEY_ALIBITelemetryEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/batches";
@@ -2236,6 +2490,32 @@
 			};
 			name = Debug;
 		};
+		AA767B094130E91A9200F87C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = TIDE/TIDE.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = TIDE;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_TIDEFeedbackEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/feedback";
+				INFOPLIST_KEY_TIDETelemetryEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/batches";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.centaur-labs.tide";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		B1F9710A9741C629351F4142 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -2324,6 +2604,32 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
+		};
+		CA8EC526079ED64D341D590C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = TIDE/TIDE.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = TIDE;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_TIDEFeedbackEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/feedback";
+				INFOPLIST_KEY_TIDETelemetryEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/batches";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.centaur-labs.tide";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
 		};
 		D3B4C7BEE0A3F58D57C0F54D /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -2448,7 +2754,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = ALIBI/ALIBI.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 34;
+				CURRENT_PROJECT_VERSION = 37;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_ALIBIFeedbackEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/feedback";
 				INFOPLIST_KEY_ALIBITelemetryEndpoint = "https://est-telemetry.envisioning.workers.dev/v1/batches";
@@ -2480,6 +2786,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		4C361CC69ADB894891681C98 /* Build configuration list for PBXNativeTarget "TIDE" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA8EC526079ED64D341D590C /* Debug */,
+				AA767B094130E91A9200F87C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		5CCAA5E44CBCDAA399634939 /* Build configuration list for PBXNativeTarget "DIG" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -2494,6 +2809,15 @@
 			buildConfigurations = (
 				B1F9710A9741C629351F4142 /* Debug */,
 				93E756EB37A61494CFE376EE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		646686AC3B01AB58292A5E6C /* Build configuration list for PBXNativeTarget "TIDETests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				23B5B214CAA7E5E04CBD061F /* Debug */,
+				4897CF77E2128734A20BA085 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -2592,6 +2916,10 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = GridKit;
 		};
+		2CEBF306817615025DFDB30A /* GridKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GridKit;
+		};
 		35FCFA880A6981551D94891E /* GridKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = GridKit;
@@ -2615,6 +2943,10 @@
 		D0086D76F460C8F977F203BC /* GridKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = GridKit;
+		};
+		EE5323C11C9A2E77D8B8E827 /* GameShell */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GameShell;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

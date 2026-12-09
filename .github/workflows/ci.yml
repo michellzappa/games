@@ -67,3 +67,10 @@ jobs:
             -destination "platform=iOS Simulator,id=$udid" \
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
             CODE_SIGNING_ALLOWED=NO
+          xcodebuild test \
+            -project EST.xcodeproj \
+            -scheme TIDE \
+            -only-testing:TIDETests \
+            -destination "platform=iOS Simulator,id=$udid" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO

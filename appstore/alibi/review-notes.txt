@@ -1,7 +1,26 @@
 ALIBI is a single-player logic puzzle. No account is needed.
 
-Game Center: the app authenticates on launch to submit pack times to three leaderboards (alibi.cottage.time, alibi.manor.time, alibi.hotel.time). Play works without signing in.
+Purpose and audience
+ALIBI is a deduction puzzle for adults and teens who like logic puzzles such as sudoku. Each case is a house plan, a set of suspects and a few clues about where each person was. The player places every person so that each row and each column holds one person and every clue holds. When everyone is placed, the person left alone with the victim is the murderer. Every case has exactly one solution, so it is solved by reasoning, never by guessing.
 
-In-app purchase: alibi.support is an optional one-time non-consumable. It unlocks no gameplay; it adds a supporter mark. The purchase screen is reachable from Settings > Support ALIBI.
+How to use it
+1. Launch the app. The home screen offers Today's case and Houses. How to play (the question mark at the top right) opens an illustrated tour.
+2. Tap Today's case, or tap Houses and then a house.
+3. Drag a person from the tray onto the plan, or select a person and tap a square. Tap an empty square to cross it out. Undo, Clear and Hint are below the board.
+4. When every person is placed and every clue holds, the case is solved and the result names the murderer.
+Settings is the gear at the top right. No login, sample file or setup is needed.
 
-Diagnostics: an optional weekly aggregate (app version, iOS major version, coarse activity counts) is sent to a first-party Cloudflare Worker. No identifiers, no gameplay events. The toggle is in Settings > Privacy and the code is public at https://github.com/michellzappa/games.
+External services
+- Game Center (optional): three leaderboards of pack times (alibi.cottage.time, alibi.manor.time, alibi.hotel.time). Play works without signing in.
+- StoreKit: the optional support purchase below.
+- Diagnostics (optional): one aggregate record per week (app version, iOS major version, coarse activity counts) sent to our own Cloudflare Worker. No identifiers and no gameplay events. The switch is in Settings > Privacy. The source code is public at https://github.com/michellzappa/games.
+The app uses no other service: no ads, no analytics SDK, no AI service and no account system.
+
+Regions
+The app works the same in every region. It is available in every territory except China mainland.
+
+Regulated or third-party material
+ALIBI is not in a regulated industry. All art, puzzles and text are our own.
+
+In-App Purchase
+alibi.support (Support ALIBI) is an optional one-time non-consumable. It unlocks no puzzles and no gameplay. It adds a supporter mark and the optional Dusk colour finish. It is in Settings > Support ALIBI.

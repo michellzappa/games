@@ -10,7 +10,7 @@ enum TIDELeaderboard {
     }
 
     static func score(for game: TideGame) -> GameCenterScore? {
-        guard game.status == .won, case .random = game.level.kind else { return nil }
+        guard game.status == .won, !game.hintUsed, case .random = game.level.kind else { return nil }
         return GameCenterScore(leaderboardID: id(for: game.shore), value: game.score)
     }
 }

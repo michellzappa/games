@@ -54,10 +54,15 @@ final class TideGame {
     var selected: Int { turn.selected }
     var shore: TideShore { level.shore }
     var anemones: Int { turn.pool.anemoneCount }
+    /// Anemones this pool needs.
+    var goal: Int { level.colours }
+    private(set) var hintUsed = false
+    /// The coach's last advice, shown until the next move.
+    private(set) var advice: TideAdvice?
     var tilesLeft: Int { turn.stack.count + turn.hand.count }
 
     var status: Status {
-        if turn.pool.anemoneCount >= shore.colours { return .won }
+        if turn.pool.anemoneCount >= goal { return .won }
         if !turn.pending.isEmpty { return .choosing }
         if turn.hand.isEmpty { return .ebbed }
         return .playing
@@ -84,6 +89,18 @@ final class TideGame {
         return turn.pool.spots(for: tile)
     }
 
+    /// Legal spots for the selected tile that would close a square.
+    var closingSpots: Set<Spot> {
+        Set(legalSpots.filter { !turn.pool.wouldClose(at: $0).isEmpty })
+    }
+
+    /// Whether the tile not selected could close a square somewhere.
+    var otherTileCloses: Bool {
+        guard turn.hand.count == 2 else { return false }
+        let other = turn.hand[1 - turn.selected]
+        return turn.pool.spots(for: other).contains { !turn.pool.wouldClose(at: $0).isEmpty }
+    }
+
     /// No tile in the hand fits anywhere: the player picks one to wash away.
     var mustWash: Bool {
         status == .playing && turn.hand.allSatisfy { turn.pool.spots(for: $0).isEmpty }
@@ -92,6 +109,18 @@ final class TideGame {
     var canUndo: Bool { undoTurn != nil && !isOver }
 
     // MARK: Moves
+
+    /// Asks the coach for a move and shows it. A hinted pool keeps its
+    /// local best but never reaches a leaderboard.
+    func hint() {
+        guard !isOver, let advice = TideCoach.advice(for: self) else { return }
+        hintUsed = true
+        self.advice = advice
+        if case .place(let index, _) = advice.move, index != turn.selected {
+            turn.selected = index
+        }
+        pulse.play(.tap)
+    }
 
     func select(_ index: Int) {
         guard status == .playing, turn.hand.indices.contains(index), index != turn.selected else { return }
@@ -106,6 +135,7 @@ final class TideGame {
     func place(at spot: Spot) -> Bool {
         guard status == .playing, let tile = selectedTile, turn.pool.fits(tile, at: spot) else { return false }
         undoTurn = turn
+        advice = nil
         turn.hand.remove(at: turn.selected)
         turn.stack.append(contentsOf: turn.hand)
         turn.hand = []
@@ -121,6 +151,7 @@ final class TideGame {
         guard status == .choosing, let square = turn.pending.first,
               turn.pool.freeColours(of: square).contains(creature) else { return }
         turn.pending.removeFirst()
+        advice = nil
         bloom(square, creature)
         resolve()
     }
@@ -130,6 +161,7 @@ final class TideGame {
     func wash(_ index: Int) {
         guard mustWash, turn.hand.indices.contains(index) else { return }
         undoTurn = turn
+        advice = nil
         turn.hand.remove(at: index)
         turn.stack.append(contentsOf: turn.hand)
         turn.hand = []
@@ -143,6 +175,7 @@ final class TideGame {
         guard let undoTurn, !isOver else { return }
         turn = undoTurn
         self.undoTurn = nil
+        advice = nil
         undoUsed = true
         pulse.play(.off)
     }

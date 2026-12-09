@@ -119,6 +119,43 @@ final class TideTests: XCTestCase {
         XCTAssertGreaterThan(dawn, 0.75, "Dawn Pools too hard: \(dawn)")
     }
 
+    func testAdviceIsALegalMove() {
+        for seed in 1...20 {
+            let game = TideGame(level: TideLevel(kind: .random, shore: .coral, seed: UInt64(seed)))
+            for _ in 0..<12 where !game.isOver {
+                let advice = try! XCTUnwrap(TideCoach.advice(for: game))
+                switch advice.move {
+                case .place(let tile, let spot):
+                    XCTAssertTrue(game.pool.fits(game.hand[tile], at: spot))
+                    game.select(tile)
+                    XCTAssertTrue(game.place(at: spot))
+                case .wash(let tile):
+                    XCTAssertTrue(game.mustWash)
+                    game.wash(tile)
+                case .choose(let creature):
+                    XCTAssertTrue(game.choice!.colours.contains(creature))
+                    game.choose(creature)
+                }
+                XCTAssertFalse(advice.reason.isEmpty)
+            }
+        }
+    }
+
+    func testAHintKeepsThePoolOffTheLeaderboard() {
+        let game = TideGame(level: TideLevel(kind: .random, shore: .dawn, seed: 5))
+        game.hint()
+        XCTAssertTrue(game.hintUsed)
+        XCTAssertNotNil(game.advice)
+        TideCoach.play(game)
+        XCTAssertNil(TIDELeaderboard.score(for: game))
+    }
+
+    func testPracticeIsASmallPool() {
+        let level = TideLevel.practice(seed: 1)
+        XCTAssertEqual(level.colours, 4)
+        XCTAssertEqual(level.stack().count, level.tiles)
+    }
+
     func testRandomPlayAlmostNeverWins() {
         var wins = 0
         for seed in 1...60 {
@@ -145,79 +182,16 @@ final class TideTests: XCTestCase {
     }
 }
 
-/// The smart bot from `studio/tide/sim.mjs`: one move ahead, it scores
-/// each placement by anemones plus the holes it leaves that close a square
-/// with a free colour, weighted by the share of the stack that fits them.
+/// The tuning bot is the app's own coach, so the hint, the tutorial and
+/// the shore ladder share one strategy.
 enum TideBot {
     static func winRate(_ shore: TideShore, pools: Int) -> Double {
         var wins = 0
         for seed in 1...pools {
             let game = TideGame(level: TideLevel(kind: .random, shore: shore, seed: UInt64(seed)))
-            play(game)
+            TideCoach.play(game)
             if game.status == .won { wins += 1 }
         }
         return Double(wins) / Double(pools)
-    }
-
-    static func play(_ game: TideGame) {
-        while !game.isOver {
-            switch game.status {
-            case .choosing:
-                game.choose(rarest(game.choice!.colours, in: game.turn.stack))
-            case .playing where game.mustWash:
-                game.wash(0)
-            case .playing:
-                var best: (value: Double, index: Int, spot: Spot)?
-                for (i, tile) in game.hand.enumerated() {
-                    let rest = game.turn.stack + game.hand.enumerated().filter { $0.offset != i }.map(\.element)
-                    for spot in game.pool.spots(for: tile) {
-                        var pool = game.pool
-                        for square in pool.place(tile, at: spot) {
-                            let free = pool.freeColours(of: square)
-                            if free.isEmpty { pool.shut(square) } else { pool.open(square, as: rarest(free, in: rest)) }
-                        }
-                        let value = evaluate(pool, rest)
-                        if best == nil || value > best!.value { best = (value, i, spot) }
-                    }
-                }
-                guard let best else { return }
-                game.select(best.index)
-                game.place(at: best.spot)
-            default:
-                return
-            }
-        }
-    }
-
-    private static func rarest(_ colours: [Creature], in stack: [TideTile]) -> Creature {
-        var supply = [Creature: Int]()
-        for t in stack { for c in t.edges { supply[c, default: 0] += 1 } }
-        return colours.min { (supply[$0] ?? 0) < (supply[$1] ?? 0) }!
-    }
-
-    private static func evaluate(_ pool: TidePool, _ stack: [TideTile]) -> Double {
-        var value = Double(pool.anemoneCount) * 10
-        let used = pool.opened
-        for spot in pool.frontier {
-            var squares = 0, fresh = 0
-            for corner in [Spot(x: spot.x, y: spot.y), Spot(x: spot.x - 1, y: spot.y), Spot(x: spot.x, y: spot.y - 1), Spot(x: spot.x - 1, y: spot.y - 1)] {
-                let cells = [corner, Spot(x: corner.x + 1, y: corner.y), Spot(x: corner.x, y: corner.y + 1), Spot(x: corner.x + 1, y: corner.y + 1)]
-                let filled = cells.filter { pool.tile(at: $0) != nil }
-                guard filled.count == 3 else { continue }
-                squares += 1
-                let a = pool.tile(at: cells[0]), b = pool.tile(at: cells[1]), c = pool.tile(at: cells[2]), d = pool.tile(at: cells[3])
-                var seams: [Creature] = []
-                if let a, b != nil { seams.append(a.edge(.east)) }
-                if let a, c != nil { seams.append(a.edge(.south)) }
-                if let b, d != nil { seams.append(b.edge(.south)) }
-                if let c, d != nil { seams.append(c.edge(.east)) }
-                if seams.contains(where: { !used.contains($0) }) { fresh += 1 }
-            }
-            guard squares > 0 else { continue }
-            let fit = stack.filter { pool.fits($0, at: spot) }.count
-            let share = stack.isEmpty ? 0 : min(1, Double(fit * 3) / Double(stack.count))
-            value += Double(fresh) * share * 6 - (fit == 0 ? 1.5 * Double(squares) : 0)
-        }
-        return value
     }
 }

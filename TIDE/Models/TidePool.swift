@@ -143,6 +143,25 @@ struct TidePool: Codable, Equatable {
             .filter { seams(of: $0) != nil }
     }
 
+    /// Squares a tile at the empty `spot` would complete: the other three
+    /// cells of the square are already filled.
+    func wouldClose(at spot: Spot) -> [Spot] {
+        [Spot(x: spot.x, y: spot.y), Spot(x: spot.x - 1, y: spot.y),
+         Spot(x: spot.x, y: spot.y - 1), Spot(x: spot.x - 1, y: spot.y - 1)]
+            .filter { corner in
+                [corner, Spot(x: corner.x + 1, y: corner.y), Spot(x: corner.x, y: corner.y + 1), Spot(x: corner.x + 1, y: corner.y + 1)]
+                    .allSatisfy { $0 == spot || cells[$0] != nil }
+            }
+    }
+
+    /// The edges a tile at `spot` must show: side and creature, for each
+    /// touching neighbour.
+    func demands(at spot: Spot) -> [(side: Side, creature: Creature)] {
+        Side.allCases.compactMap { side in
+            cells[spot.neighbour(side)].map { (side, $0.edge(side.opposite)) }
+        }
+    }
+
     /// Places a tile and returns the squares it closed, top-left first.
     /// The caller opens each with `open(_:as:)` or `shut(_:)`.
     @discardableResult

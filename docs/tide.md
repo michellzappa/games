@@ -171,6 +171,16 @@ a month, €19.99 a year) are a proposal there, not a decision.
    shore (palette and texture), the bloom.
 5. Store: `appstore/tide/`, screenshots, review notes.
 
+Onboarding (MZ, 2026-12-09: "I don't get the game"). The tutorial now
+starts from the goal (fill every bud), shows a finished pool, takes a
+tile apart, has the learner place a matching tile and close a square,
+explains colour choice and shut buds, names the three choices of a turn,
+teaches corners with live numbers (what a corner needs, how many tiles in
+a stack fit it), and ends with a four-colour practice pool with Hint. In
+play, legal spots that close a square show a bud, a status line says what
+the turn offers, and the bulb asks `TideCoach` for a move and its reason.
+The idea page explains the trade between placing for now and for later.
+
 Known in the grey box: undo shows the next two tiles and then takes the
 move back, so a player can peek one hand ahead. Decide before release:
 keep it (gentle), or deal the same hand again after undo but count the

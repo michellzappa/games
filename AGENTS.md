@@ -686,6 +686,11 @@ The internal TestFlight group "Team" gets every build.
 
 ## Not built yet
 
-- Nothing for ALIBI 1.0.0: it went to App Review on 2026-12-08 with manual
-  release. App Privacy lives in `appstore/<app>/privacy.json`
+- ALIBI 1.0.0 went to App Review on 2026-12-08 with manual release.
+  Apple held it under guideline 2.1, Information Needed (2026-12-09): a
+  screen recording on a physical device from launch through a solved case
+  and the purchase screen, plus written answers. The answers are
+  `appstore/alibi/review-notes.txt`. Read Resolution Center text with
+  `asc web review show --app APP_ID` (web session); reply with
+  `asc web review reply`. The version now uses build 34. App Privacy lives in `appstore/<app>/privacy.json`
   (pulled from EST's published answers; every game sends the same telemetry).

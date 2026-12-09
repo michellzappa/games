@@ -565,6 +565,7 @@ and progress log is `docs/alibi.md`.
   A grid (a dark and a light line, 1.5 art pixels each, between cells) sits on the floor,
   under walls and sprites, in cases, the tutorial, the explainer and the
   title house (MZ, 2026-12-08: the title reads as the same square board). Settings turns it off (`alibiGrid`).
+  Settings also switches `alibiHelpLevel` (`guided`, `standard`, `strict`): Guided shades blocking furniture and occupied rows/columns while holding a person, Standard checks rows/columns and clues live, and Strict holds broken-clue warnings until everyone stands (no star penalty).
   When the last person stands and no rule breaks, the case is solved:
   there is no accusation step. The map dims everything but the victim's
   room, the killer gets the red ring, and the result replaces the roster

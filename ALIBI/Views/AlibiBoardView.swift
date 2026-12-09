@@ -107,6 +107,9 @@ struct AlibiCellView: View {
         let hintCell = game.hint?.showsCell == true ? game.hint?.cell : nil
         ZStack {
             AlibiPalette.room(room)
+            if game.unavailableCells.contains(cell: index) {
+                Color.black.opacity(0.22)
+            }
             if let kind = floor.furniture[index] {
                 Image(systemName: kind.symbol)
                     .font(.system(size: side * 0.38, weight: .semibold))

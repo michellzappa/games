@@ -65,6 +65,7 @@ struct AlibiRulesView: View {
                         line("A red ring: that person breaks one of their clues. The clue turns red in their case file.")
                         line("Tables, plants and other solid furniture refuse a person. Pick another cell.")
                         line("The bulb gives a hint in two steps: first the reason, then the cell.")
+                        line("Help level in Settings switches between Guided, Standard and Strict.")
                     }
                 }
                 .padding(20)

@@ -2,6 +2,40 @@ import Foundation
 import GameShell
 import Observation
 
+/// How much live help the board shows while a case is in play.
+enum AlibiHelpLevel: String, CaseIterable, Identifiable {
+    case guided
+    case standard
+    case strict
+
+    static let storageKey = "alibiHelpLevel"
+
+    static var current: AlibiHelpLevel {
+        AlibiHelpLevel(rawValue: UserDefaults.standard.string(forKey: storageKey) ?? "") ?? .standard
+    }
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .guided: "Guided"
+        case .standard: "Standard"
+        case .strict: "Strict"
+        }
+    }
+
+    var summary: String {
+        switch self {
+        case .guided: "Shades cells the selected person cannot stand on, along with live rule and clue checks."
+        case .standard: "Checks rows, columns and clues as you place each person."
+        case .strict: "Checks rows and columns as you play. Holds broken-clue warnings until everyone stands."
+        }
+    }
+
+    var shadesBlockedCells: Bool { self == .guided }
+    var checksCluesLive: Bool { self != .strict }
+}
+
 /// One case in play: where the player put each person, the crossed-out
 /// cells, undo, the clock and hints. Rules live in
 /// `AlibiRules` and `AlibiSolver`; this type only keeps the run.
@@ -25,6 +59,7 @@ final class AlibiGame {
 
     let level: AlibiLevel
     let alibi: AlibiCase
+    var helpLevel: AlibiHelpLevel
 
     private(set) var placement: [Int?]
     private(set) var crosses: CellMask = 0
@@ -46,9 +81,10 @@ final class AlibiGame {
     private var startInstant: ContinuousClock.Instant?
     private var endInstant: ContinuousClock.Instant?
 
-    init(level: AlibiLevel, alibi: AlibiCase) {
+    init(level: AlibiLevel, alibi: AlibiCase, helpLevel: AlibiHelpLevel = .standard) {
         self.level = level
         self.alibi = alibi
+        self.helpLevel = helpLevel
         placement = Array(repeating: nil, count: alibi.people)
     }
 
@@ -58,13 +94,37 @@ final class AlibiGame {
         AlibiRules.conflicts(in: alibi, placement: placement)
     }
 
-    var conflictPeople: Set<Int> { Set(conflicts.map(\.person)) }
+    var allPlaced: Bool { !placement.contains(nil) }
+
+    var showsClueConflicts: Bool { helpLevel.checksCluesLive || allPlaced }
+
+    var conflictPeople: Set<Int> { houseRulePeople.union(cluePeople) }
 
     /// People who share a row or a column with someone.
     var houseRulePeople: Set<Int> { Set(conflicts.filter(\.kind.isHouseRule).map(\.person)) }
     /// People who break one of their clues, or the victim when the murder
-    /// rule breaks.
-    var cluePeople: Set<Int> { Set(conflicts.filter { !$0.kind.isHouseRule }.map(\.person)) }
+    /// rule breaks. Hidden in Strict mode until everyone stands.
+    var cluePeople: Set<Int> {
+        guard showsClueConflicts else { return [] }
+        return Set(conflicts.filter { !$0.kind.isHouseRule }.map(\.person))
+    }
+
+    /// Cells the selected person cannot stand on in Guided mode:
+    /// blocking furniture plus the rows and columns of other placed people.
+    var unavailableCells: CellMask {
+        guard helpLevel.shadesBlockedCells, phase == .placing, let person = selected else { return 0 }
+        let floor = alibi.floor
+        var mask: CellMask = 0
+        for cell in 0..<floor.cellCount where floor.furniture[cell]?.blocks == true {
+            mask |= .cell(cell)
+        }
+        for other in 0..<alibi.people where other != person {
+            if let cell = placement[other] {
+                mask |= floor.lines(through: cell)
+            }
+        }
+        return mask
+    }
 
     /// The rows and columns two people share, for the board to mark.
     var sharedLines: CellMask {
@@ -85,7 +145,8 @@ final class AlibiGame {
 
     /// The first broken clue or murder rule, in one line.
     var clueText: String? {
-        guard let conflict = conflicts.first(where: { !$0.kind.isHouseRule }) else { return nil }
+        guard showsClueConflicts,
+              let conflict = conflicts.first(where: { !$0.kind.isHouseRule }) else { return nil }
         if case .clue(let clue) = conflict.kind { return alibi.text(clue, of: conflict.person) }
         return AlibiRules.text(conflict, in: alibi)
     }
@@ -95,7 +156,8 @@ final class AlibiGame {
 
     /// The clues of `person` that the board already proves wrong.
     func brokenClues(of person: Int) -> [Clue] {
-        conflicts.compactMap { conflict in
+        guard showsClueConflicts else { return [] }
+        return conflicts.compactMap { conflict in
             guard conflict.person == person, case .clue(let clue) = conflict.kind else { return nil }
             return clue
         }
@@ -195,7 +257,10 @@ final class AlibiGame {
         if phase == .solved {
             haptic.play(.success)
         } else {
-            haptic.play(conflicts.contains { $0.person == person } ? .warning : .on)
+            let warns = houseRulePeople.contains(person)
+                || cluePeople.contains(person)
+                || (allPlaced && !cluePeople.isEmpty)
+            haptic.play(warns ? .warning : .on)
         }
     }
 

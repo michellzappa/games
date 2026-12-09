@@ -457,6 +457,8 @@ private struct PartyGameOverView: View {
             Button("Menu", action: onExit)
                 .buttonStyle(.game(.primary, tint: .second, size: .large))
                 .padding(.horizontal, 24)
+
+            MoreGamesButton()
         }
         .padding(32)
         .glassCard(cornerRadius: 24)

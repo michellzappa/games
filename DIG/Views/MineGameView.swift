@@ -195,6 +195,7 @@ struct MineGameView: View {
                         .buttonStyle(.game(.primary, tint: .second, size: .large))
                     Button("Back", action: onExit)
                         .buttonStyle(.game(.quiet, size: .large))
+                    MoreGamesButton()
                 }
             }
             .padding(24)

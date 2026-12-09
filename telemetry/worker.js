@@ -3,7 +3,12 @@ const CORE_ACTIVITY = [
   "launches", "games_started", "games_completed",
   "hints_used", "tutorial_viewed", "leaderboard_viewed",
   "daily_started", "daily_completed",
+  "more_games_shown",
 ];
+// Keys every game may report by pattern. `more_games_<product>_opened`
+// counts taps on another game in More games: the payload's product is the
+// game that sent the player, the key names the game they looked at.
+const CORE_ACTIVITY_PATTERNS = [/^more_games_[a-z]{2,16}_opened$/];
 const CORE_FEATURES = [
   "tutorial_seen", "hints_used", "sound_effects_enabled", "haptics_enabled",
 ];
@@ -291,7 +296,8 @@ function sanitize(payload) {
       ios_major: iosMajor,
       device_family: deviceFamily,
     },
-    activity: safeActivity(payload.activity, config.activity, config.activityPatterns),
+    activity: safeActivity(payload.activity, config.activity,
+      [...CORE_ACTIVITY_PATTERNS, ...(config.activityPatterns ?? [])]),
     features: safeFeatures(payload.features, config.features),
   };
   return JSON.stringify(safe).length <= 16384 ? safe : null;

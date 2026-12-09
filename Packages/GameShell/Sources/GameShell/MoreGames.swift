@@ -27,6 +27,56 @@ public struct CatalogGame: Identifiable, Sendable {
 
     /// Every game but the one running.
     public static var others: [CatalogGame] { all.filter { $0.product != GameIdentity.current.product } }
+
+    /// The other game a result screen suggests: one per UTC day, in turn,
+    /// so a player who finishes several games in a day sees the same one.
+    public static var suggestion: CatalogGame? {
+        let games = others
+        guard !games.isEmpty else { return nil }
+        let day = Int(Date().timeIntervalSince1970 / 86_400)
+        return games[day % games.count]
+    }
+
+    /// Counts a tap that opened this game's App Store page. The running
+    /// game sends the count, so the Worker sees which game sent the player.
+    func recordOpened() {
+        ESTTelemetry.record(key: "more_games_\(product)_opened")
+    }
+}
+
+/// The other games advertise each other: a result screen shows one with
+/// this button, below its own buttons. A tap opens the App Store page over
+/// the app. Nothing shows while no other game is live.
+public struct MoreGamesButton: View {
+    @State private var showing: CatalogGame?
+
+    public init() {}
+
+    public var body: some View {
+        if let game = CatalogGame.suggestion {
+            Button {
+                game.recordOpened()
+                showing = game
+            } label: {
+                HStack(spacing: 8) {
+                    if let icon = game.icon {
+                        Image(uiImage: icon)
+                            .resizable()
+                            .frame(width: 22, height: 22)
+                            .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
+                    }
+                    Text("Try \(game.name)")
+                }
+            }
+            .buttonStyle(.game(.quiet))
+            .accessibilityLabel("Try \(game.name), \(game.tagline)")
+            .onAppear { ESTTelemetry.record(key: "more_games_shown") }
+            .sheet(item: $showing) { game in
+                StoreProductView(appStoreID: game.appStoreID) { showing = nil }
+                    .ignoresSafeArea()
+            }
+        }
+    }
 }
 
 /// The Settings section: one row per other game. A tap opens the game's
@@ -39,7 +89,10 @@ struct MoreGamesSection: View {
         if !games.isEmpty {
             Section("More games") {
                 ForEach(games) { game in
-                    Button { showing = game } label: {
+                    Button {
+                        game.recordOpened()
+                        showing = game
+                    } label: {
                         HStack(spacing: 12) {
                             if let icon = game.icon {
                                 Image(uiImage: icon)

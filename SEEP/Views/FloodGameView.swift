@@ -195,6 +195,7 @@ struct FloodGameView: View {
                     .buttonStyle(.game(.secondary, tint: .second, size: .large))
                     Button("Back", action: onExit)
                         .buttonStyle(.game(.quiet, size: .large))
+                    MoreGamesButton()
                 }
             }
             .padding(24)

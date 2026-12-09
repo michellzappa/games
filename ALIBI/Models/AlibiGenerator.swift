@@ -60,10 +60,8 @@ enum AlibiGenerator {
         }
 
         var windows: CellMask = 0
-        for cell in 0..<cells {
-            let r = cell / size, c = cell % size
-            let edge = r == 0 || c == 0 || r == size - 1 || c == size - 1
-            if edge, Double.random(in: 0..<1, using: &generator) < 0.3 { windows |= .cell(cell) }
+        for cell in 0..<size {
+            if Double.random(in: 0..<1, using: &generator) < 0.45 { windows |= .cell(cell) }
         }
 
         return Floor(size: size, rooms: rooms, furniture: furniture, windows: windows, roomNames: kinds.map(\.name), roomPrepositions: kinds.map(\.preposition))

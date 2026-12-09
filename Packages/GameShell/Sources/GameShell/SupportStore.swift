@@ -4,8 +4,10 @@ import StoreKit
 
 /// StoreKit 2 backing for a game's optional patronage purchase.
 ///
-/// The purchase unlocks no gameplay. The game stays fully playable, free, and
-/// ad-free; the entitlement exists only for supporter identity and cosmetics.
+/// By default the purchase unlocks no gameplay: the entitlement is supporter
+/// identity and cosmetics. A game can let it unlock extras
+/// (`GameIdentity.supportPerks`); it then says what stays free
+/// (`GameIdentity.supportNote`), and nothing free before becomes paid.
 @MainActor
 @Observable
 public final class SupportStore {

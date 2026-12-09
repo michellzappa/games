@@ -19,14 +19,30 @@ public struct GameIdentity: Sendable, Equatable {
     /// StoreKit product for the optional patronage purchase, or nil when
     /// the game ships without one.
     public let supportProductID: String?
+    /// Perks the support purchase unlocks in this game, listed above the
+    /// shell's own on the support screen. Empty for a game where support
+    /// is thanks and cosmetics only.
+    public let supportPerks: [SupportPerk]
+    /// What stays free when the purchase unlocks something to play. Nil
+    /// keeps the shell's "unlocks no gameplay" promise.
+    public let supportNote: String?
 
-    public init(name: String, product: String, bundleID: String, supportProductID: String?) {
+    public init(
+        name: String,
+        product: String,
+        bundleID: String,
+        supportProductID: String?,
+        supportPerks: [SupportPerk] = [],
+        supportNote: String? = nil
+    ) {
         precondition(!product.isEmpty && product == product.lowercased(),
                      "product must be a lowercase slug")
         self.name = name
         self.product = product
         self.bundleID = bundleID
         self.supportProductID = supportProductID
+        self.supportPerks = supportPerks
+        self.supportNote = supportNote
     }
 
     // MARK: Derived keys
@@ -81,4 +97,15 @@ public struct GameIdentity: Sendable, Equatable {
     }
 
     nonisolated(unsafe) private static var installed: GameIdentity?
+}
+
+/// One line on the support screen: an SF Symbol and what it unlocks.
+public struct SupportPerk: Sendable, Equatable {
+    public let systemImage: String
+    public let text: String
+
+    public init(systemImage: String, text: String) {
+        self.systemImage = systemImage
+        self.text = text
+    }
 }

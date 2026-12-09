@@ -9,15 +9,22 @@ struct AlibiTitleView: View {
     let onHowToPlay: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(SupportStore.self) private var supportStore
     @State private var showExplainer = false
     @State private var scene = AlibiTitleView.scene(for: .now)
     @State private var showThemes = false
-    /// The chosen theme: its three houses show here, and the daily is
-    /// drawn in it.
+    /// The chosen theme: its three houses show here. The daily has its
+    /// own theme of the day.
     @AppStorage("alibiTheme") private var themeID = AlibiSkin.classic.id
     private let progress = AlibiProgress.shared
-    private var theme: AlibiSkin { AlibiSkin.all.first { $0.id == themeID } ?? .classic }
-    private var today: AlibiLevel { .daily(skin: theme) }
+    /// A theme the player cannot open (the purchase was refunded, or the
+    /// store has not loaded yet) shows the country house. The stored choice
+    /// stays, so it comes back when the purchase is there.
+    private var theme: AlibiSkin {
+        let chosen = AlibiSkin.all.first { $0.id == themeID } ?? .classic
+        return chosen.isOpen(supporter: supportStore.isSupporter) ? chosen : .classic
+    }
+    private var today: AlibiLevel { .daily() }
 
     private var dailyDone: Bool {
         if case .daily(let day) = today.kind { return progress.dailySolved(day) }
@@ -54,13 +61,14 @@ struct AlibiTitleView: View {
         }
         .sheet(isPresented: $showExplainer) { AlibiExplainerView() }
         .sheet(isPresented: $showThemes) {
-            AlibiThemePickerView(selected: themeID) { skin in
+            AlibiThemePickerView(selected: theme.id) { skin in
                 themeID = skin.id
                 showThemes = false
             }
         }
         .onAppear { showTheme() }
         .onChange(of: themeID) { showTheme() }
+        .onChange(of: supportStore.isSupporter) { showTheme() }
     }
 
     /// Two parts, as on EST's home: the hero (name, tagline, today's
@@ -80,9 +88,14 @@ struct AlibiTitleView: View {
             if let scene, AlibiPixelArt.shared.isAvailable {
                 // Sized like a board in a case: the width sets the scale
                 // and the height follows the board's own proportion.
+                // Up to 266 points wide; on a short screen it gives way
+                // first, so the menu always fits.
+                let aspect = AlibiPixelBoardView.aspect(size: scene.floor.size)
                 AlibiPixelBoardView(scene: scene)
-                    .frame(width: 190, height: 190 * AlibiPixelBoardView.aspect(size: scene.floor.size))
+                    .aspectRatio(1 / aspect, contentMode: .fit)
+                    .frame(maxWidth: 266, maxHeight: 266 * aspect)
                     .frame(maxWidth: .infinity)
+                    .layoutPriority(-1)
                     .accessibilityHidden(true)
             }
             Spacer(minLength: 0)
@@ -133,8 +146,18 @@ struct AlibiTitleView: View {
     private var rootButtons: some View {
         VStack(spacing: 10) {
             Button { onPlay(today) } label: {
-                HStack {
-                    Text(dailyDone ? "Daily solved, play again" : "Today's case")
+                HStack(spacing: 10) {
+                    // The victim, drawn in the theme of the day, as the
+                    // houses below show a suspect.
+                    if let victim = AlibiPixelArt.art(for: today.skin).person(AlibiPixelArt.lying) {
+                        victim.resizable().frame(width: 28, height: 28)
+                    }
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(dailyDone ? "Daily solved, play again" : "Today's case")
+                        Text(today.skin.title)
+                            .font(.system(.caption, weight: .semibold))
+                            .opacity(0.8)
+                    }
                     Spacer()
                     if progress.dailyStreak > 0 {
                         Text("Streak \(progress.dailyStreak)")
@@ -209,7 +232,7 @@ struct AlibiTitleView: View {
     /// The title house: a small floor generated from the UTC day, with three
     /// people standing about and one lying on the floor. A new house every
     /// day, and never a case anyone plays, so it gives nothing away.
-    static func scene(for date: Date) -> AlibiScene? {
+    static func scene(for date: Date, skin: AlibiSkin? = nil) -> AlibiScene? {
         var generator = SeededGenerator(seed: Seed.daily(date, salt: "alibi.title"))
         let theme = AlibiTheme.all[Int.random(in: 0..<AlibiTheme.all.count, using: &generator)]
         let spec = AlibiGenerator.Spec(size: 5, rooms: 4, theme: theme, minTier: 1, maxTier: 1, attempts: 1)
@@ -227,7 +250,9 @@ struct AlibiTitleView: View {
             }
             // The grid on, as in a case, so the title house reads as the same
             // square board of cells (MZ, 2026-12-08).
-            return AlibiScene(floor: floor.skinned(.current), figures: figures)
+            var scene = AlibiScene(floor: floor.skinned(skin ?? .current), figures: figures)
+            scene.skin = skin
+            return scene
         }
         return nil
     }

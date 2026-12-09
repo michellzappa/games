@@ -48,17 +48,17 @@ The hint is the solver's next step, in words. It tells you the reason first, the
 
 THREE HOUSES AND A DAILY CASE
 
-A Cottage, a Manor and a Grand Hotel, thirty cases each, from 5 by 5 up to 8 by 8. Everyone gets the same new case each day, and your streak counts the days in a row. Pack times go to Game Center.
+A Cottage, a Manor and a Grand Hotel, thirty cases each, from 5 by 5 up to 8 by 8. Everyone gets the same new case each day, in a different themed house every day, and your streak counts the days in a row. Pack times go to Game Center.
 
 PIXEL HOUSES
 
-Every house is drawn in pixel art from its own floor plan, down to the wallpaper, the rugs and the suspects. Tired of country houses? Themed houses take the same kind of case to a neon tower block, a space station, a 1920s ocean liner and more, each with its own cases, rooms and people.
+Every house is drawn in pixel art from its own floor plan, down to the wallpaper, the rugs and the suspects. Tired of country houses? Themed houses take the same kind of case to a neon tower block, a space station, a 1920s ocean liner and more, each with its own cases, rooms and people. The ski chalet is free too; the other themes come with Support ALIBI.
 
 NEW TO MURDER SUDOKU?
 
-A seven-step tour shows the rules on the board and ends with a small case you solve yourself. The idea screen walks through a case one deduction at a time, so you can see how the solver thinks.
+An illustrated tour shows every rule on the board, lets you pick how much the board helps, and ends with a small case you solve yourself. The idea screen walks through a case one deduction at a time, so you can see how the solver thinks.
 
-ALIBI has no ads and no subscription, and nothing in the game is locked. There is one optional support purchase. It pays for maintenance and gives you a supporter mark and early TestFlight builds when they are available.
+ALIBI has no ads and no subscription. The country house, the ski chalet, the leaderboards and the daily case are free for everyone. Support ALIBI is one optional purchase, paid once. It opens every other theme and its app icon, adds a supporter mark and helps pay for maintenance.
 
 ALIBI is open source. Every case, character, clue and picture in it is its own.
 
@@ -70,7 +70,7 @@ murdoku,mystery,detective,deduction,crime,killer,suspect,clue,whodunnit,sleuth,b
 
 ### release_notes
 
-First release. Three houses of thirty cases, a daily case, hints from the solver, a five-step tour and an explainer.
+First release. Three houses of thirty cases, a daily case, hints from the solver, an illustrated tour and an explainer.
 
 ### support_url
 

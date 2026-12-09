@@ -391,4 +391,6 @@ practice case, the explainer, Play style, Settings (pixel house, immersive
 mode, keep awake, reset), three Game Center leaderboards of pack totals,
 the `alibi` telemetry product, the support purchase, the pixel icon and the
 listing draft in `appstore/alibi/`. ALIBI is free like EST (MZ,
-2026-12-07). Left: the screenshot UI tests and the App Store record.
+2026-12-07). Before 1.0 shipped (MZ, 2026-12-09), the support purchase
+also opens the other themes and their app icons; the country house,
+the ski chalet, the leaderboards and the daily stay free. Left: the screenshot UI tests and the App Store record.

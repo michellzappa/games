@@ -8,7 +8,7 @@ How to use it
 2. Tap Today's case, or tap Houses and then a house.
 3. Drag a person from the tray onto the plan, or select a person and tap a square. Tap an empty square to cross it out. Undo, Clear and Hint are below the board.
 4. When every person is placed and every clue holds, the case is solved and the result names the murderer.
-Settings is the gear at the top right. No login, sample file or setup is needed.
+Settings is the gear at the top right. No login, sample file or setup is needed. Themes other than the country house and the ski chalet show a lock; tapping one opens a preview of that theme with the purchase.
 
 External services
 - Game Center (optional): three leaderboards of pack times (alibi.cottage.time, alibi.manor.time, alibi.hotel.time). Play works without signing in.
@@ -23,4 +23,4 @@ Regulated or third-party material
 ALIBI is not in a regulated industry. All art, puzzles and text are our own.
 
 In-App Purchase
-alibi.support (Support ALIBI) is an optional one-time non-consumable. It unlocks no puzzles and no gameplay. It adds a supporter mark and the optional Dusk colour finish. It is in Settings > Support ALIBI.
+alibi.support (Support ALIBI) is an optional one-time non-consumable. It opens the other themes (each with its own houses and cases) and their app icons, and adds a supporter mark. The country house, the ski chalet, the leaderboards and the daily case stay free. The purchase is in Settings > Support ALIBI and in the preview a locked theme opens. Restore purchase is on the same screen.

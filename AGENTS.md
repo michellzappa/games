@@ -590,10 +590,15 @@ and progress log is `docs/alibi.md`.
   map lights the victim's room. The result waits 1.6 s so the
   stamp is seen first; the tutorial adds confetti and a line pointing to
   Play.
-- ALIBI's shell mirrors DIG: `AlibiTutorialView` (seven steps, the last a
-  4 by 4 practice case the learner closes; the steps before it animate
-  the rules on the plan) opens on the first launch and
-  from How to play; `AlibiExplainerView` steps through the solver's own
+- ALIBI's shell mirrors DIG: `AlibiTutorialView` opens on the first
+  launch and from How to play. Every concept is a numbered rule with its
+  own picture on the plan (MZ, 2026-12-09): the case and its suspects,
+  one per row and column, furniture, clues about places and clues about
+  people (each cycling through every clue kind, built from the demo
+  case), the rules together, the murder with the stamp, the marks
+  (brass ring, red ring, crosses), then the help level the player picks
+  (onboarding sets `alibiHelpLevel`), then a 4 by 4 practice case the
+  learner closes. `AlibiExplainerView` steps through the solver's own
   deductions; `AlibiPlayStyleView`, `AlibiSettingsView`,
   `AlibiLeaderboardView`. The game screen and the tutorial share
   `AlibiCaseParts.swift` (map, roster, case file, status line).
@@ -616,8 +621,21 @@ and progress log is `docs/alibi.md`.
   dig, haunted castle, ski chalet, each house named in `AlibiSkin.houses`.
   A themed pack has its own 30 cases with its own `AlibiTheme` (room
   choice and furniture mix), drawn and told in its `AlibiSkin`; the daily
-  is drawn in the chosen theme and is the same case for everyone. Themed
-  packs are free for now, one purchase per theme later. Theme
+  walks through every theme, one a day (`AlibiLevel.dailySkin`), free in
+  all of them, so a player meets the themes they have not bought. The
+  country house and the ski chalet are free (`AlibiSkin.isFree`, listed
+  first); every other theme and its app icon opens with the support
+  purchase (`AlibiSkin.isOpen(supporter:)`, MZ, 2026-12-09, before 1.0
+  shipped, so nothing free became paid). The picker draws each theme's
+  house (`AlibiScene.skin` draws a scene in a theme other than the
+  current one). A locked theme opens a preview with the purchase, and
+  buying switches to it; a locked icon opens `SupportView`. The title
+  falls back to the country house without overwriting the stored choice.
+  Home: the house is up to 266 points wide and shrinks first on a short
+  screen; Today's case shows the victim sprite.
+  Screenshot runs open every theme. The shell's support screen lists a
+  game's own perks and what stays free (`GameIdentity.supportPerks`,
+  `supportNote`). Theme
   rooms carry country-house names so each keeps its art slots
   (`Floor.artRoomNames`); the skin renames rooms, people (by initial, so
   the sprite and token letter stay) and furniture nouns, and blocking is

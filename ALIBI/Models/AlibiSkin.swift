@@ -6,8 +6,9 @@ import Foundation
 /// keeps its floor and wall slots, and each furniture piece keeps whether it
 /// blocks. The art is baked per skin from `studio/alibi/sheets/<id>`.
 ///
-/// Every themed house is free for now. A later release can sell each one
-/// as a purchase.
+/// The country house and the ski chalet are free (`isFree`). Every other
+/// theme opens with the support purchase (`alibi.support`), as do their
+/// app icons.
 struct AlibiSkin: Equatable, Identifiable {
     let id: String
     let title: String
@@ -216,7 +217,8 @@ struct AlibiSkin: Equatable, Identifiable {
         "chalet": "MFFFFMFMFM",
     ]
 
-    static let all: [AlibiSkin] = [.classic, .neon, .space, .liner, .masque, .west, .tomb, .haunt, .chalet]
+    /// The free themes first, the country house then the ski chalet.
+    static let all: [AlibiSkin] = [.classic, .chalet, .neon, .space, .liner, .masque, .west, .tomb, .haunt]
 }
 
 extension Floor {
@@ -240,4 +242,19 @@ extension AlibiCase {
         guard skin != .classic else { return self }
         return AlibiCase(floor: floor.skinned(skin), names: names.map(skin.name(for:)), victim: victim, clues: clues, solution: solution)
     }
+}
+
+extension AlibiSkin {
+    /// Free for everyone: the country house and the ski chalet (MZ,
+    /// 2026-12-09).
+    var isFree: Bool { self == .classic || self == .chalet }
+
+    /// True when this theme can be played: a free one always, the others
+    /// with the support purchase. App Store screenshot runs open every
+    /// theme so the staged themed case can be captured.
+    func isOpen(supporter: Bool) -> Bool {
+        isFree || supporter || AlibiSkin.isScreenshotRun
+    }
+
+    static let isScreenshotRun = ProcessInfo.processInfo.arguments.contains("-ALIBIScreenshotMode")
 }

@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// The optional patronage screen. It deliberately explains that the purchase
-/// changes nothing about gameplay, so it cannot be mistaken for a paywall.
+/// The optional patronage screen. It says what the purchase unlocks and
+/// what stays free for everyone: by default it changes nothing about
+/// gameplay, so it cannot be mistaken for a paywall.
 public struct SupportView: View {
     /// Confetti for the thank-you screen, in the game's own shapes. Default
     /// is the shell's plain circles in the identity colors.
@@ -53,7 +54,7 @@ public struct SupportView: View {
 
                     perksPanel
 
-                    Text("This purchase unlocks no gameplay. Every player gets the same game.")
+                    Text(GameIdentity.current.supportNote ?? "This purchase unlocks no gameplay. Every player gets the same game.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -93,7 +94,7 @@ public struct SupportView: View {
                                     ProgressView()
                                         .tint(.white)
                                 }
-                                Text("Support EST")
+                                Text("Support \(name)")
                                 if let product = store.product {
                                     Text("·")
                                     Text(product.displayPrice)
@@ -123,7 +124,7 @@ public struct SupportView: View {
                 }
                 .padding(24)
             }
-            .navigationTitle("Support EST")
+            .navigationTitle("Support \(name)")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Appearance.shared.gameBackground, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
@@ -149,6 +150,9 @@ public struct SupportView: View {
             Text("Supporter perks")
                 .font(.headline)
 
+            ForEach(GameIdentity.current.supportPerks, id: \.text) { perk in
+                perkRow(perk.systemImage, perk.text)
+            }
             perkRow("checkmark.seal.fill", "A permanent supporter mark in \(name)")
             if GameLook.current.hasThemes {
                 perkRow("paintpalette.fill", "The optional Dusk card colors")

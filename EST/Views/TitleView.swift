@@ -100,8 +100,9 @@ struct TitleView: View {
                 // the screen whatever the layout, so EST opens its
                 // leaderboards from here instead.
                 ToolbarItemGroup(placement: .topBarTrailing) {
-                    Button("Leaderboards", systemImage: "trophy", action: onLeaderboards)
+                    // The house order: help, leaderboards, settings.
                     Button("Rules", systemImage: "questionmark.circle") { showRules = true }
+                    Button("Leaderboards", systemImage: "trophy", action: onLeaderboards)
                     Button("Settings", systemImage: "gearshape") { showSettings = true }
                 }
             }

@@ -47,3 +47,30 @@ public struct PlayStyleSettingsRow<Destination: View>: View {
         .sheet(isPresented: $isPresented, content: destination)
     }
 }
+
+public extension View {
+    /// Help, Leaderboards and Settings as icons in the top bar, in that
+    /// order, in every game. A NavigationStack only for its toolbar: the
+    /// system places the icons under the status bar, clear of the camera,
+    /// and in the side rail on iPhone Duo. Apply it to the whole home
+    /// screen, after its background.
+    func homeToolbar(
+        onHowToPlay: @escaping () -> Void,
+        onIdea: @escaping () -> Void,
+        onLeaderboards: @escaping () -> Void,
+        onSettings: @escaping () -> Void
+    ) -> some View {
+        NavigationStack {
+            self
+                .toolbarBackground(.hidden, for: .navigationBar)
+                .tint(GameAccent.third.color)
+                .toolbar {
+                    ToolbarItemGroup(placement: .topBarTrailing) {
+                        HelpMenu(onHowToPlay: onHowToPlay, onIdea: onIdea)
+                        Button("Leaderboards", systemImage: "trophy", action: onLeaderboards)
+                        Button("Settings", systemImage: "gearshape", action: onSettings)
+                    }
+                }
+        }
+    }
+}

@@ -22,6 +22,7 @@ struct DIGSettingsView: View {
                 Toggle("Keep screen awake", isOn: $keepScreenAwake)
             }
             Section("Data") {
+                PlayStyleSettingsRow { DIGPlayStyleView() }
                 Button("Reset local stats", role: .destructive) { showReset = true }
                 Text("Clears best times, streaks and play-style stats on this device. Game Center scores are not affected.")
                     .font(.footnote)

@@ -36,6 +36,7 @@ final class ScreenshotTests: XCTestCase {
 
         app.terminate()
         launch(app)
+        tapFirst(app, labels: ["Help"])
         tapFirst(app, labels: ["How to play"])
         XCTAssertTrue(app.staticTexts["Who was where?"].waitForExistence(timeout: 5))
         for _ in 0..<3 { tapFirst(app, labels: ["Next"]) }
@@ -44,6 +45,7 @@ final class ScreenshotTests: XCTestCase {
 
         app.terminate()
         launch(app)
+        tapFirst(app, labels: ["Help"])
         tapFirst(app, labels: ["The idea"])
         XCTAssertTrue(app.staticTexts["Every clue rules out cells"].waitForExistence(timeout: 5))
         // On iPad the step button can sit below the fold of the sheet; the

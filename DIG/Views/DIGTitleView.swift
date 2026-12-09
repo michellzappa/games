@@ -8,7 +8,6 @@ struct DIGTitleView: View {
     let onHowToPlay: () -> Void
 
     @State private var showExplainer = false
-    @State private var showPlayStyle = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private let stats = DIGStats.shared
@@ -30,7 +29,6 @@ struct DIGTitleView: View {
         }
         .background(Appearance.shared.gameBackground)
         .sheet(isPresented: $showExplainer) { MineExplainerView() }
-        .sheet(isPresented: $showPlayStyle) { DIGPlayStyleView() }
     }
 
     private var content: some View {
@@ -95,14 +93,11 @@ struct DIGTitleView: View {
                 }
             }
 
+            // Help, Leaderboards, Settings: the same three in every game.
+            // Play style lives in Settings.
             HStack(spacing: 10) {
-                Button(action: onHowToPlay) { Label("How to play", systemImage: "questionmark.circle") }
-                Button { showExplainer = true } label: { Label("The idea", systemImage: "function") }
-                Button { showPlayStyle = true } label: { Label("Play style", systemImage: "chart.bar.xaxis") }
-            }
-            .buttonStyle(.game(.quiet, size: .compact))
-
-            HStack(spacing: 10) {
+                HelpMenu(onHowToPlay: onHowToPlay) { showExplainer = true }
+                    .menuStyle(.button)
                 Button(action: onLeaderboards) { Label("Leaderboards", systemImage: "trophy") }
                 Button(action: onSettings) { Label("Settings", systemImage: "gearshape") }
             }

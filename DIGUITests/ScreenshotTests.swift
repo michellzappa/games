@@ -28,6 +28,7 @@ final class ScreenshotTests: XCTestCase {
 
         app.terminate()
         launch(app)
+        tapFirst(app, labels: ["Help"])
         tapFirst(app, labels: ["How to play"])
         XCTAssertTrue(app.staticTexts["Open every safe cell"].waitForExistence(timeout: 5))
         for _ in 0..<3 { tapFirst(app, labels: ["Next"]) }
@@ -36,6 +37,7 @@ final class ScreenshotTests: XCTestCase {
 
         app.terminate()
         launch(app)
+        tapFirst(app, labels: ["Help"])
         tapFirst(app, labels: ["The idea"])
         XCTAssertTrue(app.staticTexts["Every number is an equation"].waitForExistence(timeout: 5))
         capture(app, "idea")

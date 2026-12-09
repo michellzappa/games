@@ -175,13 +175,15 @@ async function post(path, body, env) {
       dedupe_key: "a".repeat(64), period: "2026-W50", cohort: "new",
       app: { version: "1.0.0", build: "21", ios_major: 27, device_family: "iphone" },
       activity: { games_started: 3, daily_started: 1, theme_neon_started: 2,
-        house_small_started: 1, theme_NEON_started: 1, made_up: 9 },
+        house_small_started: 1, theme_NEON_started: 1, made_up: 9,
+        more_games_shown: 4, more_games_est_opened: 1, more_games_EST_opened: 1 },
       features: {},
     }),
   }), { DB });
   assert.equal(response.status, 200);
   assert.deepEqual(JSON.parse(bound.at(-1)).activity,
-    { games_started: 3, daily_started: 1, theme_neon_started: 2, house_small_started: 1 });
+    { games_started: 3, daily_started: 1, theme_neon_started: 2, house_small_started: 1,
+      more_games_shown: 4, more_games_est_opened: 1 });
 }
 
 console.log("feedback and multi-product worker tests passed");

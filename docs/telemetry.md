@@ -15,6 +15,8 @@ player leaves the app (and after a completed game where a game asks for it):
 - counts for launches, games started and completed, sets found, mode starts
   and completions, hints, tutorial views, and leaderboard views during that
   week;
+- how often a result screen suggested another Centaur Labs game, and how
+  often the player opened each game's App Store page from the app;
 - coarse feature flags for modes used and current feedback/display settings;
 - a random batch id, a week-scoped HMAC dedupe key, and a cohort word
   (`new`, `returning`, or `reactivated`).

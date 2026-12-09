@@ -522,6 +522,8 @@ struct SoloGameOverView: View {
 
                 Button("Menu", action: onExit)
                     .buttonStyle(.game(.quiet))
+
+                MoreGamesButton()
             }
             .padding(.horizontal, 24)
         }

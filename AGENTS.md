@@ -29,8 +29,13 @@ becoming a monorepo for a small library of games; EST is the first.
   `CatalogGame` (MoreGames.swift) lists the games live in the App Store for
   Settings > More games, with a 120 px icon each in `Resources/`. Add a game
   there when it goes live, and to the Games group on centaur-labs.io
-  (michellzappa/blog, `lib/apps.ts`). The local type check below cannot
-  see `Bundle.module`; CI can.
+  (michellzappa/blog, `lib/apps.ts`). `MoreGamesButton` puts one other
+  game (`CatalogGame.suggestion`, one per UTC day) under the buttons of
+  every result screen except ALIBI's, whose result must fit without
+  scrolling. Telemetry counts `more_games_shown` and
+  `more_games_<product>_opened`; the Worker allows both for every game.
+  The plan behind it is `docs/centaur-club.md`. The local type check
+  below cannot see `Bundle.module`; CI can.
 - `Packages/GridKit`: grid primitives for square-cell puzzle games.
   `GridLayout` is the one copy of the cell-fit math; every board view in
   EST reads its side, frames and centers from it. `GridBoardView` reports

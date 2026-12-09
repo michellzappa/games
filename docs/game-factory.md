@@ -39,6 +39,15 @@ game; a game that fails one line is not ready, whatever its art.
    spec names the genre and says what is ours, as `docs/alibi.md` does.
 9. **Kind.** No ads, no energy, no dark patterns. A timer exists only when
    speed is the game (EST); otherwise there is none.
+10. **The house look.** New game art is the ALIBI house style: crisp
+    top-down pixel art, 128 art pixels per cell, plan-oblique camera, a
+    1-pixel `#1E1822` outline on foreground pieces, quiet floors, a shared
+    saturation-weighted palette. It is made with Nano Banana 3
+    (`scripts/alibi-art-nb3.py`, the `alibi-pixel-art` skill) and baked to
+    crisp tiles. A game changes its world and palette, never the camera,
+    the pixel scale or the outline. The shell chrome comes from `GameLook`.
+    MZ, 2026-12-09: the games must share one style. EST, SEEP and DIG
+    predate the rule and still draw flat shapes.
 
 ## The pipeline
 

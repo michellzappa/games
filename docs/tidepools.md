@@ -83,8 +83,12 @@ A new shore each month is the "monthly something" between game releases.
 
 ## 4. Look, sound, store
 
-- Hand-painted storybook shore, top-down. Wet sand, shallow water with
-  ripples, soft shadows. Tiles are rounded stone slabs, not cards.
+- The house look (`docs/game-factory.md`, bar line 10): top-down pixel
+  art in ALIBI's style and camera, made with Nano Banana 3 and baked like
+  ALIBI's tiles. Wet sand, shallow water with ripples, soft shadows. Tiles
+  are rounded stone slabs, not cards. v1 asked for a hand-painted
+  storybook look; MZ moved it to the house style on 2026-12-09 so the
+  games match.
 - **The hero moment is the bloom:** slow bloom, a gentle pulse, a ring of
   light on the water. Everything else stays quiet.
 - UI is almost none: 8 buds along the top fill with colour; tiles left is a
@@ -155,6 +159,7 @@ a month, €19.99 a year) are a proposal there, not a decision.
    letters, no art. TestFlight to MZ.
 3. Daily share card in `GameShell` (see `docs/game-factory.md`), shared by
    every game.
-4. Look and sound: studio page `studio/tidepools/`, shores as palette and
-   texture packs, the bloom.
+4. Look and sound: studio page `studio/tidepools/`, sheets generated with
+   the ALIBI art script under a Tide Pools house prompt, one sheet set per
+   shore (palette and texture), the bloom.
 5. Store: `appstore/tidepools/`, screenshots, review notes.

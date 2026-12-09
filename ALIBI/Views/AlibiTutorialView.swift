@@ -234,12 +234,13 @@ struct AlibiTutorialView: View {
         HStack(spacing: 8) {
             ForEach(kinds, id: \.self) { kind in
                 if AlibiPixelArt.shared.isAvailable {
+                    let previewShape = RoundedRectangle(cornerRadius: 8, style: .continuous)
                     Image(decorative: AlibiPixelArt.shared.furniture[AlibiPixelArt.index(of: kind)], scale: 1)
                         .interpolation(.none)
                         .resizable()
                         .frame(width: 44, height: 44)
-                        .background(Color.primary.opacity(0.05))
-                        .overlay(Rectangle().strokeBorder(AlibiInk.color.opacity(0.3), lineWidth: 1))
+                        .background(previewShape.fill(Color.primary.opacity(0.05)))
+                        .overlay(previewShape.strokeBorder(AlibiInk.color.opacity(0.25), lineWidth: 1))
                         .accessibilityLabel(kind.name)
                 }
             }

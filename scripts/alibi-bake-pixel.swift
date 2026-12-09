@@ -16,7 +16,7 @@ let skin = CommandLine.arguments.dropFirst().first
 let sheets = URL(fileURLWithPath: env["ALIBI_SHEETS_DIR"] ?? ("studio/alibi/sheets" + (skin.map { "/\($0)" } ?? "")))
 let prefix = "alibi" + (skin.map { "-\($0)" } ?? "")
 let res = env["ALIBI_RES"].flatMap(Int.init) ?? 128
-let colours = env["ALIBI_COLOURS"].flatMap(Int.init) ?? 128
+let colours = env["ALIBI_COLOURS"].flatMap(Int.init) ?? 192
 let mode = env["ALIBI_MODE"] ?? "pixel"
 let out = URL(fileURLWithPath: env["ALIBI_OUT_DIR"] ?? "ALIBI/Resources/Pixel")
 
@@ -167,8 +167,11 @@ func buildPalette(_ tiles: [Pixels], size: Int) -> [(Double, Double, Double)] {
     for t in tiles { for i in stride(from: 0, to: t.data.count, by: 4) where t.data[i + 3] > 0 {
         let r = t.data[i], g = t.data[i + 1], b = t.data[i + 2]
         let k = Int(r >> 3) << 10 | Int(g >> 3) << 5 | Int(b >> 3)
+        let hi = max(r, max(g, b)), lo = min(r, min(g, b))
+        let sat = hi > 0 ? Double(hi - lo) / Double(hi) : 0
+        let w = 1.0 + 3.0 * sat
         let e = counts[k] ?? (0, 0, 0, 0)
-        counts[k] = (e.n + 1, e.r + Double(r), e.g + Double(g), e.b + Double(b))
+        counts[k] = (e.n + w, e.r + Double(r) * w, e.g + Double(g) * w, e.b + Double(b) * w)
     } }
     let colours = counts.keys.sorted().map { k -> (n: Double, c: (Double, Double, Double)) in
         let e = counts[k]!
@@ -307,10 +310,11 @@ func repeatCrop(_ tile: Pixels, from source: Pixels) -> Pixels {
         return sum / count
     }
     func best(_ vertical: Bool) -> Int? {
-        let range = (res / 8)...(res * 3 / 4)
+        let range = (res / 2)...(res - 4)
         let scores = range.map { p in (p, vertical ? err(0, p) : err(p, 0)) }
         let minimum = scores.map(\.1).min()!
-        guard minimum < repeatTolerance else { return nil }
+        let mean = scores.map(\.1).reduce(0, +) / Double(scores.count)
+        guard minimum < repeatTolerance, minimum < mean * 0.72 else { return nil }
         return scores.first { $0.1 <= minimum * 1.2 + 2 }!.0
     }
     guard let pw = best(false), let ph = best(true) else { return source }

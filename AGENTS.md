@@ -536,7 +536,7 @@ and progress log is `docs/alibi.md`.
   furniture only: a label that avoided the solution would leak it. The
   plain plan is only a fallback for missing art; there is no toggle (MZ,
   2026-12-07).
-  The bake (`128 px` across all themes) applies the art rules: one shared 128-colour palette, crisp 1-px `#1E1822` outline on light/mid foreground edges, furniture inside its cell, big-headed chibi people (`~80%` cell height, horizontal 45-degree victim), and a locked Plan-Oblique Top-Down Orthographic camera (square grid, parallel lines, head-on front faces, zero converging lines or 3/4 rotation). Floors stay muted (`0.42`–`0.55` saturation, `0.76` contrast) while a case is in play. Windows spawn and draw only on the north back wall (`r == 0`).
+  The bake (`128 px` across all themes) applies the art rules: one shared saturation-weighted 192-colour palette, crisp 1-px `#1E1822` outline on light/mid foreground edges, furniture inside its cell, big-headed chibi people (`~80%` cell height, horizontal 45-degree victim), and a locked Plan-Oblique Top-Down Orthographic camera (square grid, parallel lines, head-on front faces, zero converging lines or 3/4 rotation). Floors stay muted (`0.42`–`0.50` saturation on warm skins, `0.78` on Neon, `0.76` contrast) while a case is in play. Windows spawn and draw only on the north back wall (`r == 0`).
   `AlibiScene` is what the board draws (floor, figures, crosses, marks); a
   case builds it from `AlibiGame`, the title screen from a floor generated
   from the UTC day (never a playable case, so it spoils nothing).
@@ -550,8 +550,7 @@ and progress log is `docs/alibi.md`.
   broken clue or murder rule gives a red ring and turns the clue red in
   the case file. Blocking furniture refuses a person
   (`AlibiGame.refusal`): nobody lands and they stay in hand. ALIBI installs `GameLook.alibi`
-  (brick, ivy, brass, parchment, pixel buttons); titles use `PixelText`, a
-  5 by 7 bitmap font in code.
+  (brick, ivy, brass, parchment, softened modern-indie cards and `.rounded` type, tuned to `#1E1822` ink).
   Doors are decoration chosen from the plan alone (`AlibiPixelBoardView.doors(in:)`,
   studio `doorsOf`): one per pair of north-south touching rooms, in a north wall face
   (vertical walls remain unbroken; no vertical door gaps). No rule
@@ -614,9 +613,9 @@ and progress log is `docs/alibi.md`.
   game view sets it before the case draws, the title sets it back.
   Each skin has sheets in `studio/alibi/sheets/<id>`, baked with
   `swift scripts/alibi-bake-pixel.swift <id>` to `alibi-<id>-*` at 128 art
-  pixels and 128 colours (the country house stays 64 and 48): at 64 and 48
-  the themed art lost its faces, glows and trims, and looked nothing like
-  the mockups. Floors and walls are drawn with the skin's mockup
+  pixels and 192 saturation-weighted colours (with `repeatCrop` bounded to
+  64..124 px so quiet floors keep variation): at lower palette budgets,
+  minority hues (like Neon's green Hydro garden) collapse to gray. Floors and walls are drawn with the skin's mockup
   (`studio/alibi/mockups`) attached as the style reference, and furniture
   and people chain the mockup plus `floors-hd.png` and `walls-hd.png`.
   `AlibiSkin.chrome` holds the colours drawn in code (trim, doors, glass,

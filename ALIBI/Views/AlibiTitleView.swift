@@ -72,8 +72,15 @@ struct AlibiTitleView: View {
     private var content: some View {
         VStack(spacing: 12) {
             Spacer(minLength: 0)
-            PixelText(text: "ALIBI", pixel: 8, color: GameAccent.first.color)
-            PixelText(text: "Who was where?", pixel: 2, color: .secondary, shadow: nil)
+            Text("ALIBI")
+                .font(.system(size: 46, weight: .black, design: .rounded))
+                .tracking(5)
+                .foregroundStyle(GameAccent.first.color)
+                .shadow(color: AlibiInk.color.opacity(0.22), radius: 1, y: 2)
+            Text("Who was where?")
+                .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                .tracking(0.6)
+                .foregroundStyle(.secondary)
             if let scene, AlibiPixelArt.shared.isAvailable {
                 // Sized like a board in a case: the width sets the scale
                 // and the height follows the board's own proportion.
@@ -101,7 +108,7 @@ struct AlibiTitleView: View {
                         .accessibilityLabel("Back")
                 }
                 Text(menu == .root ? "Play" : theme.title)
-                    .font(.system(.headline, design: .monospaced))
+                    .font(.system(.headline, design: .rounded, weight: .bold))
                 Spacer()
                 if menu == .houses {
                     Button("Change theme") { showThemes = true }
@@ -193,12 +200,13 @@ struct AlibiTitleView: View {
         let floor: AlibiPixelArt.Floor = [.redCarpet, .ballroom, .marble][pack.size.rawValue]
         let art = AlibiPixelArt.art(for: pack.skin)
         if art.floors.indices.contains(floor.rawValue) {
+            let swatchShape = RoundedRectangle(cornerRadius: 6, style: .continuous)
             Image(decorative: art.floors[floor.rawValue], scale: 1)
                 .interpolation(.none)
                 .resizable()
                 .frame(width: 26, height: 26)
-                .clipped()
-                .overlay(Rectangle().strokeBorder(AlibiInk.color, lineWidth: 2))
+                .clipShape(swatchShape)
+                .overlay(swatchShape.strokeBorder(AlibiInk.color.opacity(0.35), lineWidth: 1))
         }
     }
 

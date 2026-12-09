@@ -70,6 +70,10 @@ struct TideLevel: Equatable, Hashable {
         }
     }
 
+    /// Anemones the pool needs. Practice is a small pool: four colours.
+    var colours: Int { kind == .practice ? 4 : shore.colours }
+    var tiles: Int { kind == .practice ? 18 : shore.tiles }
+
     static func random(_ shore: TideShore) -> TideLevel {
         TideLevel(kind: .random, shore: shore, seed: UInt64.random(in: 0...UInt64.max))
     }
@@ -85,7 +89,7 @@ struct TideLevel: Equatable, Hashable {
 
     func stack() -> [TideTile] {
         var generator = SeededGenerator(seed: seed)
-        return TideTile.stack(count: shore.tiles, colours: shore.colours, using: &generator)
+        return TideTile.stack(count: tiles, colours: colours, using: &generator)
     }
 
     static func dayKey(_ date: Date) -> String {

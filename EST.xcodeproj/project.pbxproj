@@ -213,6 +213,7 @@
 		AE32D8211932689B7DCD6502 /* MineTutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8C281846E2D7D1F74D19951 /* MineTutorialView.swift */; };
 		AF248DE7E2A04C0AD64D1BBD /* alibi-masque-floor-13.png in Resources */ = {isa = PBXBuildFile; fileRef = EA7A57030B2F0FA6AE6A43C6 /* alibi-masque-floor-13.png */; };
 		AF8EDA503A9CCA5FCA48E721 /* TIDETelemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB7D092351FF8A4F31000D83 /* TIDETelemetry.swift */; };
+		AFEE68F46D667AAC977312A7 /* TidePlayParts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2154917630F5F1FFFC13CA3E /* TidePlayParts.swift */; };
 		B05057B7F00E573E83C3769D /* MathVisualizerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F02BA8AC44B573528AA6140 /* MathVisualizerView.swift */; };
 		B07B6169EEC578EAFB1EC9F4 /* FloodTutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F6245A28B44CBA278406DCC /* FloodTutorialView.swift */; };
 		B1EBC4C4815B77588471034A /* AlibiPlayStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9A4469A69B68E2E5A228E9C /* AlibiPlayStyleView.swift */; };
@@ -310,6 +311,7 @@
 		F810AB8DF323E193C883082A /* alibi-masque-floor-04.png in Resources */ = {isa = PBXBuildFile; fileRef = 496E75FF924BBD6D016871A6 /* alibi-masque-floor-04.png */; };
 		F836FE52727B691059860707 /* NetworkPartySession.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2F4EA5D54ED04662EB126AE /* NetworkPartySession.swift */; };
 		FA8DB5242911B5579EDE1E0C /* alibi-chalet-floor-06.png in Resources */ = {isa = PBXBuildFile; fileRef = 03BAF9B9C258114223519FBD /* alibi-chalet-floor-06.png */; };
+		FB2EC14D068BC084BA5D074B /* TideCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = B325A115E6AA88502281BB16 /* TideCoach.swift */; };
 		FB7FEFF55B4BE791F4FDE614 /* ESTApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFFECB55E89D60D1B4C57ED9 /* ESTApp.swift */; };
 		FC50C1BFF519F76BB2521111 /* NearbyLobbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAE8F2196DBE8C0450FFC3A /* NearbyLobbyView.swift */; };
 		FCD70564F92D59107E55E7B4 /* BoardGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E48C5C1346BE0394E6087B18 /* BoardGridView.swift */; };
@@ -403,6 +405,7 @@
 		1EC9863D6CD14C7C7946589D /* alibi-masque-floor-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-09.png"; sourceTree = "<group>"; };
 		1F03ECCC52BD2FAFF8701F97 /* alibi-haunt-floor-05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-05.png"; sourceTree = "<group>"; };
 		1FBBF2BA2707B282B42DFAFD /* alibi-tomb-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-03.png"; sourceTree = "<group>"; };
+		2154917630F5F1FFFC13CA3E /* TidePlayParts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TidePlayParts.swift; sourceTree = "<group>"; };
 		2168BB18370B894C4210B3EE /* alibi-space-floor-08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-08.png"; sourceTree = "<group>"; };
 		22AEC23D13B994762D8FB9EA /* MineBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineBoardView.swift; sourceTree = "<group>"; };
 		2370746421170C76132ACBF8 /* AlibiPacks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiPacks.swift; sourceTree = "<group>"; };
@@ -574,6 +577,7 @@
 		B1114F3DFE7FD60B05518B27 /* alibi-masque-floor-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-01.png"; sourceTree = "<group>"; };
 		B13F6A0ED7D87CF0CB62F7D0 /* SEEPPlayStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPPlayStyleView.swift; sourceTree = "<group>"; };
 		B1A69F962125355BE5AB08A8 /* AlibiPixelType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiPixelType.swift; sourceTree = "<group>"; };
+		B325A115E6AA88502281BB16 /* TideCoach.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideCoach.swift; sourceTree = "<group>"; };
 		B3476586C0851F24E8E653AB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B35390654BA3AF0588032083 /* DailyStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyStoreTests.swift; sourceTree = "<group>"; };
 		B43E689246A5FBB491344618 /* alibi-neon-floor-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-12.png"; sourceTree = "<group>"; };
@@ -1166,6 +1170,7 @@
 		B34C750D077E2099CD46D7D3 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				B325A115E6AA88502281BB16 /* TideCoach.swift */,
 				818EEE0D6195B45369F83238 /* TideGame.swift */,
 				E7F96F49E8977766C8180EB1 /* TIDELeaderboard.swift */,
 				D1BCB7E6D2409BE481BCB080 /* TidePool.swift */,
@@ -1339,6 +1344,7 @@
 				2B2F6308E725E32EFF0B4027 /* TideGameView.swift */,
 				FAAC513CB48FEA598FC4A583 /* TIDELeaderboardView.swift */,
 				1474D5889C72EEEFF31F8679 /* TideLook.swift */,
+				2154917630F5F1FFFC13CA3E /* TidePlayParts.swift */,
 				1AAAABE2DD41DBAE5154AA88 /* TIDEPlayStyleView.swift */,
 				62030BEE20E394361107D6C2 /* TidePoolView.swift */,
 				550A820AEE177DCF5DD5F0AF /* TIDESettingsView.swift */,
@@ -1960,9 +1966,11 @@
 				A8B6968C97DD64AA6B0339DB /* TIDEStats.swift in Sources */,
 				AF8EDA503A9CCA5FCA48E721 /* TIDETelemetry.swift in Sources */,
 				2DCA6482A0F9F24AD49F2A0C /* TIDETitleView.swift in Sources */,
+				FB2EC14D068BC084BA5D074B /* TideCoach.swift in Sources */,
 				098F8B2F86A02F16AC776957 /* TideGame.swift in Sources */,
 				79A56BBA39B7FEFAF56DE38C /* TideGameView.swift in Sources */,
 				57B00A5461699C4D85BD91DB /* TideLook.swift in Sources */,
+				AFEE68F46D667AAC977312A7 /* TidePlayParts.swift in Sources */,
 				3030E1D14184B91FFEB54117 /* TidePool.swift in Sources */,
 				73A5DC61F68F4DCF454AB60B /* TidePoolView.swift in Sources */,
 				64EEA9864015812388B57C6E /* TideShore.swift in Sources */,
@@ -2496,7 +2504,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = TIDE/TIDE.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = TIDE;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
@@ -2611,7 +2619,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = TIDE/TIDE.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = TIDE;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;

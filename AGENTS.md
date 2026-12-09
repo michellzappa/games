@@ -351,6 +351,12 @@ progress: `docs/tide.md`.
 - A pool is a seed: `TideLevel.stack()`. A shore's colour and tile counts
   freeze at release; changing them, the stack generator or the shore
   order changes every pool players have seen.
+- `TideCoach` is the one strategy: the in-game hint (with its reason
+  line), the tutorial's sample and practice pools, and `TideBot` in
+  `TIDETests` all use it. A hinted pool never reaches a leaderboard.
+- The tutorial (`TideTutorialView`) teaches on scripted pools
+  (`TideLesson`, real `TidePool` rules, fixed tiles) and ends with a
+  practice pool: `TideLevel.practice`, four colours and 18 tiles.
 - `TideBot` (in `TIDETests`) is the rule probe on the real model.
   `testShoreWinRatesMatchTheProbe` fails when a rule or count change moves
   Coral Cove out of its band. Retune tile counts, never the rule.

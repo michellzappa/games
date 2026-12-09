@@ -24,22 +24,11 @@ struct TideGameView: View {
     var body: some View {
         VStack(spacing: 12) {
             chrome
-            buds
-            TidePoolView(
-                pool: game.pool,
-                legal: game.legalSpots,
-                choosing: game.choice?.square,
-                bloom: game.lastBloom,
-                bloomToken: game.bloomToken,
-                onPlace: { game.place(at: $0) }
-            )
-            .padding(.horizontal, 8)
-            .frame(maxHeight: .infinity)
-            if game.status == .choosing, let choice = game.choice {
-                chooser(choice.colours)
-            } else {
-                handRow
-            }
+            TideBuds(game: game)
+            TideBoard(game: game)
+                .padding(.horizontal, 8)
+                .frame(maxHeight: .infinity)
+            TideTurnPanel(game: game)
             tideLine
         }
         .padding(.vertical, 12)
@@ -96,6 +85,12 @@ struct TideGameView: View {
             Spacer()
             Text(level.title).font(.headline)
             Spacer()
+            Button { game.hint() } label: {
+                Image(systemName: "lightbulb")
+            }
+            .buttonStyle(.game(.quiet, tint: .third, size: .icon))
+            .disabled(game.isOver)
+            .accessibilityLabel("Show a good move")
             Button { game.undo() } label: {
                 Image(systemName: "arrow.uturn.backward")
             }
@@ -106,80 +101,10 @@ struct TideGameView: View {
         .padding(.horizontal, 20)
     }
 
-    /// One bud per anemone the shore needs; it fills when that colour opens.
-    private var buds: some View {
-        HStack(spacing: 8) {
-            ForEach(Creature.allCases.prefix(level.shore.colours)) { creature in
-                let open = game.pool.opened.contains(creature)
-                Circle()
-                    .fill(open ? creature.color : Color.clear)
-                    .overlay(Circle().strokeBorder(open ? TideInk.color : creature.color.opacity(0.7), lineWidth: 2))
-                    .overlay {
-                        Image(systemName: creature.symbol)
-                            .font(.system(size: 10, weight: .bold))
-                            .foregroundStyle(open ? TideInk.color : creature.color.opacity(0.7))
-                    }
-                    .frame(width: 26, height: 26)
-                    .accessibilityLabel("\(creature.name) anemone, \(open ? "open" : "closed")")
-            }
-        }
-    }
-
-    private var handRow: some View {
-        VStack(spacing: 6) {
-            HStack(spacing: 24) {
-                ForEach(Array(game.hand.enumerated()), id: \.element.id) { index, tile in
-                    let chosen = index == game.selected
-                    Button {
-                        if game.mustWash { game.wash(index) } else { game.select(index) }
-                    } label: {
-                        TideTileView(tile: tile, side: 78, lifted: chosen && !game.mustWash)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 78 * 0.14, style: .continuous)
-                                    .strokeBorder(GameAccent.third.color, lineWidth: chosen && !game.mustWash ? 4 : 0)
-                            )
-                            .opacity(game.pool.spots(for: tile).isEmpty ? 0.5 : 1)
-                            .scaleEffect(chosen && !game.mustWash ? 1.06 : 1)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityHint(game.mustWash ? "Washes this tile away" : "Selects this tile")
-                }
-            }
-            .animation(.easeOut(duration: 0.15), value: game.selected)
-            Text(game.mustWash ? "Nothing fits. Tap a tile to wash it away." : "Pick a tile, then a glowing spot.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-        }
-        .frame(height: 112)
-    }
-
-    private func chooser(_ colours: [Creature]) -> some View {
-        VStack(spacing: 8) {
-            Text("Which anemone opens?")
-                .font(.subheadline.weight(.semibold))
-            HStack(spacing: 10) {
-                ForEach(colours) { creature in
-                    Button { game.choose(creature) } label: {
-                        VStack(spacing: 4) {
-                            Circle()
-                                .fill(creature.color)
-                                .overlay(Circle().strokeBorder(TideInk.color, lineWidth: 2))
-                                .overlay(Image(systemName: creature.symbol).font(.system(size: 16, weight: .bold)).foregroundStyle(TideInk.color))
-                                .frame(width: 48, height: 48)
-                            Text(creature.name).font(.caption2)
-                        }
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-        }
-        .frame(height: 112)
-    }
-
     /// Tiles left, as water that ebbs.
     private var tideLine: some View {
         GeometryReader { geo in
-            let share = CGFloat(game.tilesLeft) / CGFloat(max(1, level.shore.tiles))
+            let share = CGFloat(game.tilesLeft) / CGFloat(max(1, level.tiles))
             ZStack(alignment: .leading) {
                 Capsule().fill(TidePalette.water.opacity(0.15))
                 Capsule().fill(TidePalette.water.opacity(0.75))
@@ -197,7 +122,7 @@ struct TideGameView: View {
         ZStack {
             Color.black.opacity(0.35).ignoresSafeArea()
             if game.status == .won {
-                ConfettiView(colors: Creature.allCases.prefix(level.shore.colours).map(\.color)).ignoresSafeArea()
+                ConfettiView(colors: Creature.allCases.prefix(level.colours).map(\.color)).ignoresSafeArea()
             }
             VStack(spacing: 16) {
                 if game.status == .won {
@@ -212,7 +137,7 @@ struct TideGameView: View {
                 } else {
                     Text("The tide went out")
                         .font(.system(size: 28, weight: .black, design: .rounded))
-                    Text("\(game.anemones) of \(level.shore.colours) anemones open.")
+                    Text("\(game.anemones) of \(level.colours) anemones open.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }

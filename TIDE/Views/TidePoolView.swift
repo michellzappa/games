@@ -56,6 +56,12 @@ struct TideTileView: View {
 struct TidePoolView: View {
     let pool: TidePool
     var legal: [Spot] = []
+    /// Legal spots that would close a square: they show a bud.
+    var closing: Set<Spot> = []
+    /// The coach's spot, ringed.
+    var suggested: Spot?
+    /// Cells to point at in a lesson.
+    var marked: Set<Spot> = []
     var choosing: Spot?
     var bloom: TidePool.Gap?
     var bloomToken = 0
@@ -82,13 +88,34 @@ struct TidePoolView: View {
                             )
                     }
                     .buttonStyle(.plain)
+                    .overlay {
+                        if closing.contains(spot) {
+                            Image(systemName: "camera.macro")
+                                .font(.system(size: rect.width * 0.3, weight: .bold))
+                                .foregroundStyle(TidePalette.water)
+                                .allowsHitTesting(false)
+                        }
+                    }
+                    .overlay {
+                        if suggested == spot {
+                            RoundedRectangle(cornerRadius: rect.width * 0.14, style: .continuous)
+                                .strokeBorder(GameAccent.third.color, lineWidth: 4)
+                                .allowsHitTesting(false)
+                        }
+                    }
                     .frame(width: rect.width, height: rect.height)
                     .position(x: rect.midX, y: rect.midY)
-                    .accessibilityLabel("Place here, row \(spot.y), column \(spot.x)")
+                    .accessibilityLabel(closing.contains(spot) ? "Place here, closes a square" : "Place here")
                 }
                 ForEach(pool.cells.keys.sorted(), id: \.self) { spot in
                     let rect = rect(spot, frame, layout, origin)
                     TideTileView(tile: pool.cells[spot]!, side: rect.width)
+                        .overlay {
+                            if marked.contains(spot) {
+                                RoundedRectangle(cornerRadius: rect.width * 0.14, style: .continuous)
+                                    .strokeBorder(GameAccent.third.color, lineWidth: 4)
+                            }
+                        }
                         .position(x: rect.midX, y: rect.midY)
                 }
                 ForEach(pool.gaps, id: \.self) { gap in

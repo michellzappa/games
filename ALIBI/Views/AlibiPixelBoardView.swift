@@ -302,6 +302,8 @@ struct AlibiScene {
     var highlight: CellMask = 0
     /// Rows and columns two people share: a brass dashed edge on each cell.
     var sharedLines: CellMask = 0
+    /// Cells ruled out for the selected person in Guided mode.
+    var unavailable: CellMask = 0
     /// After the solve: everything outside `highlight` goes dark, so the
     /// victim's room is the stage.
     var spotlight = false
@@ -329,6 +331,7 @@ struct AlibiScene {
         let sharing = game.houseRulePeople
         floor = alibi.floor
         sharedLines = game.phase == .placing ? game.sharedLines : 0
+        unavailable = game.unavailableCells
         figures = (0..<alibi.people).compactMap { person in
             guard let cell = game.placement[person] else { return nil }
             let isVictim = person == alibi.victim
@@ -619,6 +622,9 @@ struct AlibiPixelBoardView: View {
 
             for col in 0..<n {
                 let c = r * n + col
+                if scene.unavailable.contains(cell: c) && !scene.sharedLines.contains(cell: c) {
+                    g.fill(Path(rect(X(c), Y(c), cell, cell)), with: .color(AlibiInk.color.opacity(0.42)))
+                }
                 if scene.sharedLines.contains(cell: c) {
                     g.fill(Path(rect(X(c), Y(c), cell, cell)), with: .color(brass.opacity(0.16)))
                     g.stroke(Path(rect(X(c) + 2, Y(c) + 2, cell - 4, cell - 4)), with: .color(brass.opacity(0.8)),

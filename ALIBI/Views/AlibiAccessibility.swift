@@ -10,6 +10,9 @@ extension AlibiGame {
         if let kind = floor.furniture[cell] {
             parts.append(kind.blocks ? "\(kind.name), nobody stands here" : kind.name)
         }
+        if floor.furniture[cell]?.blocks != true, unavailableCells.contains(cell: cell) {
+            parts.append("blocked by another person's row or column")
+        }
         if floor.windows.contains(cell: cell) { parts.append("by a window") }
         if let person = occupant(of: cell) {
             var who = person == alibi.victim ? "\(alibi.names[person]), the victim, lies here" : "\(alibi.names[person]) stands here"

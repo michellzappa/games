@@ -5,8 +5,20 @@ struct AlibiSettingsView: View {
     @AppStorage("immersiveGameMode") private var immersiveGameMode = true
     @AppStorage("keepScreenAwake") private var keepScreenAwake = false
     @AppStorage("alibiGrid") private var grid = true
+    @AppStorage(AlibiHelpLevel.storageKey) private var helpLevelRaw = AlibiHelpLevel.standard.rawValue
     @State private var showReset = false
     @State private var appIcon = AlibiAppIcon.all[0]
+
+    private var helpLevel: AlibiHelpLevel {
+        AlibiHelpLevel(rawValue: helpLevelRaw) ?? .standard
+    }
+
+    private var helpLevelBinding: Binding<AlibiHelpLevel> {
+        Binding(
+            get: { helpLevel },
+            set: { helpLevelRaw = $0.rawValue }
+        )
+    }
 
     private static let about = SettingsAbout(
         description: "A free, open-source murder-mystery logic puzzle by Michell Zappa at Centaur Labs.",
@@ -25,6 +37,19 @@ struct AlibiSettingsView: View {
             }
         } game: {
             Section("Game") {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Help level")
+                    Picker("Help level", selection: helpLevelBinding) {
+                        ForEach(AlibiHelpLevel.allCases) { level in
+                            Text(level.title).tag(level)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                    Text(helpLevel.summary)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
                 Toggle("Grid", isOn: $grid)
                 Text("Faint lines between cells on the pixel house.")
                     .font(.footnote)

@@ -221,4 +221,66 @@ final class AlibiTests: XCTestCase {
         XCTAssertEqual(AlibiRules.accused(in: game.alibi, placement: game.placement), game.alibi.murderer)
         XCTAssertEqual(game.stars, 2)
     }
+
+    func testGuidedShadesBlockingFurnitureAndOccupiedLines() {
+        let alibi = smallCase(clues: [[], [], [], []])
+        let game = AlibiGame(level: .pack(.cottage, index: 0), alibi: alibi, helpLevel: .guided)
+        let floor = alibi.floor
+
+        // Starts with person 0 selected: only blocking furniture (cell 0) is shaded.
+        XCTAssertEqual(game.unavailableCells, .cell(0))
+
+        // Clearing selection hides the shade.
+        game.selected = nil
+        XCTAssertEqual(game.unavailableCells, 0)
+
+        // Place person 0 at cell 1, then select person 1: blocks + lines through cell 1.
+        game.place(0, at: 1)
+        game.select(1)
+        XCTAssertEqual(game.unavailableCells, .cell(0) | floor.lines(through: 1))
+
+        // Re-selecting person 0 excludes their own row and column.
+        game.select(0)
+        XCTAssertEqual(game.unavailableCells, .cell(0))
+
+        // Switching to Standard clears the shade; stars stay unaffected.
+        game.helpLevel = .standard
+        XCTAssertEqual(game.unavailableCells, 0)
+        XCTAssertEqual(game.stars, 3)
+    }
+
+    func testStrictHidesBrokenCluesUntilEveryoneStands() {
+        let alibi = smallCase(clues: [[], [.byWindow], [], []])
+        let game = AlibiGame(level: .pack(.cottage, index: 0), alibi: alibi, helpLevel: .strict)
+        let floor = alibi.floor
+
+        game.place(0, at: 1)
+        XCTAssertEqual(game.haptic.haptic, .on)
+
+        // Bram at cell 4 breaks `.byWindow`, kept silent while others remain unplaced.
+        game.place(1, at: 4)
+        XCTAssertFalse(game.allPlaced)
+        XCTAssertTrue(game.cluePeople.isEmpty)
+        XCTAssertNil(game.clueText)
+        XCTAssertTrue(game.brokenClues(of: 1).isEmpty)
+        XCTAssertEqual(game.haptic.haptic, .on)
+
+        // Row and column clashes still warn immediately in Strict.
+        game.place(2, at: 6)
+        XCTAssertEqual(game.houseRulePeople, [1, 2])
+        XCTAssertEqual(game.sharedLines, floor.rowMasks[1])
+        XCTAssertNotNil(game.houseRuleText)
+        XCTAssertEqual(game.haptic.haptic, .warning)
+
+        // Moving Cleo off the shared row and placing Dev completes the board and reveals the broken clue.
+        game.place(2, at: 11)
+        game.place(3, at: 14)
+        XCTAssertEqual(game.phase, .placing)
+        XCTAssertTrue(game.allPlaced)
+        XCTAssertTrue(game.showsClueConflicts)
+        XCTAssertEqual(game.cluePeople, [1])
+        XCTAssertEqual(game.brokenClues(of: 1), [.byWindow])
+        XCTAssertNotNil(game.clueText)
+        XCTAssertEqual(game.haptic.haptic, .warning)
+    }
 }

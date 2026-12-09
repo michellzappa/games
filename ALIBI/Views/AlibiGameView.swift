@@ -28,7 +28,7 @@ struct AlibiGameView: View {
             let level = level
             AlibiSkin.current = level.skin
             let alibi = await Task.detached(priority: .userInitiated) { level.makeCase() }.value
-            let started = AlibiGame(level: level, alibi: alibi)
+            let started = AlibiGame(level: level, alibi: alibi, helpLevel: AlibiHelpLevel.current)
             AlibiGame.stageForScreenshot(started)
             game = started
         }
@@ -42,6 +42,7 @@ private struct AlibiPlayView: View {
     let onExit: () -> Void
     let onNext: (AlibiLevel) -> Void
 
+    @AppStorage(AlibiHelpLevel.storageKey) private var helpLevelRaw = AlibiHelpLevel.standard.rawValue
     @State private var showExitConfirm = false
     @State private var recorded = false
     /// The end card waits a beat after the solve, so the stamp lands first.
@@ -114,7 +115,13 @@ private struct AlibiPlayView: View {
         .sheet(isPresented: $showRules) {
             AlibiRulesView(alibi: alibi) { showRules = false }
         }
-        .onAppear { AlibiEvent.started(game.level) }
+        .onAppear {
+            game.helpLevel = AlibiHelpLevel(rawValue: helpLevelRaw) ?? .standard
+            AlibiEvent.started(game.level)
+        }
+        .onChange(of: helpLevelRaw) { _, raw in
+            game.helpLevel = AlibiHelpLevel(rawValue: raw) ?? .standard
+        }
         .confirmationDialog("Leave this case?", isPresented: $showExitConfirm, titleVisibility: .visible) {
             Button("Leave", role: .destructive, action: onExit)
             Button("Keep playing", role: .cancel) {}

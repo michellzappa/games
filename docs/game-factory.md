@@ -1,83 +1,114 @@
-# A small game factory, not a generic engine
+# The game factory
 
-EST is the first game in a prospective family of compact, tactile tabletop
-games. The aim is to reuse proven interaction mechanics without forcing every
-future game through EST's card rules or visual language.
+Centaur Labs makes a roster of small mobile games in this monorepo. Each
+game is good on its own, short, playable with one thumb, and ad-free. The
+games share one shell and a few libraries, so a new game spends its effort
+on the rule and the look, not on settings, telemetry or the store.
 
-## The boundary
+The commercial plan (one purchase per game, one Club subscription, games
+that advertise each other) is `docs/centaur-club.md`. This file is how a
+game gets made and what it must be before it ships.
 
-| Reusable foundation | EST product code |
-| --- | --- |
-| Claim timing, lockouts, and exclusive answering | Choosing exactly three cards and judging an EST |
-| Game Center authentication, presentation, and score delivery | EST leaderboard IDs, centiseconds, and eligibility checks |
-| Matchmaker player limits | EST's two-to-four player policy |
-| Button roles and palette positions | Card traits, card artwork, and named card tints |
-| Host-authoritative snapshot pattern | EST wire events and snapshot fields |
+## The bar
 
-The rule is simple: a foundation type may know about players, scores, time, or
-a palette position, but it must not import `Card`, `GameEngine`, an EST variant,
-or an EST leaderboard identifier.
+A game ships only when it passes every line. The bar is the same for every
+game; a game that fails one line is not ready, whatever its art.
 
-## Changes made now
+1. **One rule.** A new player learns the rule from one screen and one
+   worked move. Difficulty comes from parameters (board size, colour
+   count, tile count, seed), never from new rules.
+2. **Skill wins.** A competent player beats a random player by a wide
+   margin. The rule probe (below) measures it before any Swift exists. A
+   rule where the random bot and the smart bot score close is luck, and
+   luck is not a game.
+3. **Fair difficulty.** The main difficulty (the one the daily uses) gives
+   a competent bot a win rate between 40 and 60 percent. The first level
+   wins almost always. The hardest level is hard, never impossible.
+4. **Short.** A round takes two to five minutes. A round survives a
+   relaunch (`RunStore`).
+5. **Mobile first.** iPhone portrait, one thumb, tap to act. Legal moves
+   glow; an illegal move is impossible, not punished. iPad is the same
+   game with more room.
+6. **One hero moment.** Each game has one moment the whole look and sound
+   serve (EST's trio, ALIBI's reveal, Tide Pools' bloom). Everything else
+   stays quiet.
+7. **A daily.** One seeded round per UTC day, the same for everyone
+   (`Seed.daily(salt:)`), with a local streak.
+8. **Our own.** A game may use a known mechanic. It never uses another
+   game's name, art, levels, wording or look (App Store 4.1 and 4.3). The
+   spec names the genre and says what is ours, as `docs/alibi.md` does.
+9. **Kind.** No ads, no energy, no dark patterns. A timer exists only when
+   speed is the game (EST); otherwise there is none.
 
-### `ClaimRace`
+## The pipeline
+
+Each stage has a gate. A game that fails a gate stops there; the cost of a
+stopped game is a spec and a script.
+
+| Stage | Output | Gate |
+| --- | --- | --- |
+| 0. Pitch | `docs/<game>.md`: rule, twist, shores or packs, look | The rule fits in three lines. |
+| 1. Rule probe | `studio/<game>/sim.mjs`: smart bot, random bot, win rate per level | Bar lines 2 and 3 hold. Parameters are tuned here, not in the app. |
+| 2. Grey box | App target on `GameShell` and `GridKit`, no art | MZ plays it on the phone and wants another round. |
+| 3. Look and sound | Studio page (`studio/<game>/`), art, audio, haptics | The hero moment lands. |
+| 4. Store | `appstore/<game>/`, screenshots, review notes | `appstore/validate.mjs` passes. |
+| 5. Live | Telemetry, `CatalogGame` entry, centaur-labs.io | Win rate per level matches the probe within reason. |
+
+The rule probe is a design tool. It is plain Node with no dependencies and
+duplicates the rule on purpose, so the rule can change in minutes. When the
+game's Swift model exists, the model's generator test owns the tuning (as
+`MineSolver` verifies DIG boards) and the probe is deleted. Never keep two
+copies of a rule alive in shipped code.
+
+## What the games share
+
+| Library | Holds | Rule |
+| --- | --- | --- |
+| `GameShell` | Chrome, settings, `GameLook`, buttons, glass, audio, haptics, confetti, telemetry, feedback, support purchase, Game Center, More games | No game logic. A game styles it through `GameLook`, never with its own buttons or colours. |
+| `GridKit` | `GridLayout`, `GridBoardView`, `LevelStore`, `SeededGenerator`, `Seed` | Square cells. A generator takes a `RandomNumberGenerator`. |
+| `vendor/factory` | Haptics and changelog checks from the house factory repo | Synced, never edited here. |
+
+A type moves into a package when a second game needs it unchanged. Not
+before: a library with one consumer is a guess about the second one.
+
+Candidates that the next games make real:
+
+- **Daily share card.** Every game has a daily and none can share it. One
+  shell view renders a daily result to an image with `ImageRenderer` and
+  hands it to `ShareLink`; each game supplies the picture. Tide Pools is
+  the first consumer, then EST, SEEP, DIG and ALIBI.
+- **Growing board.** Tide Pools' pool grows in every direction.
+  `GridLayout` fits a rectangle, so the pool view fits the pool's bounding
+  box plus one ring of spots. Extract a type only if a second open-board
+  game appears.
+- **Per-game sound bank.** `GameAudio` synthesizes notes. A game that
+  needs its own scale (Tide Pools' one note per colour) passes notes, not
+  a new player.
+
+## The roster
+
+| Game | Rule | State |
+| --- | --- | --- |
+| EST | Find trios where every trait is all-same or all-different | Live |
+| ALIBI | Place every person so each row and column holds one, and every clue is true | In App Review |
+| SEEP | Flood the board to one colour from the corner | Built, no store record |
+| DIG | Clear the field without a mine, no guessing | Built, no store record |
+| Tide Pools | Match tile edges; close 2 by 2 squares to open one anemone per colour | Spec and rule probe (`docs/tidepools.md`) |
+
+Ideas not yet pitched: THIRD (find the card that completes two shown
+cards, on EST's trit algebra) and SIGNAL (a multiplayer reflex game on
+`ClaimRace`, matchmaking and host authority).
+
+## Reusable table code inside EST
 
 `ClaimRace<PlayerID>` owns first-claim-wins behaviour, claim deadlines,
-escalating lockouts, and penalty history. It is a value type with injected time
-on every decision, which makes it deterministic and straightforward to test.
-It deliberately does not schedule timers or decide what constitutes a correct
-answer.
+escalating lockouts and penalty history. It is a value type with injected
+time, so every decision is deterministic. `PartySession` and the host side
+of `NetworkPartySession` use it. `GameCenterManager` authenticates,
+presents a supplied leaderboard and submits a prevalidated
+`GameCenterScore`; `MatchmakerView` takes a `MatchmakerConfiguration`.
+These stay in `EST/` until a second multiplayer game (SIGNAL) needs them;
+then they move to a package unchanged.
 
-`PartySession` and the host side of `NetworkPartySession` now use that one
-state reducer. Their adapters retain EST-specific responsibilities:
-
-- Party mode gives a successful player three collected cards and one point.
-- EST decides that an expired or invalid trio costs a point.
-- The network host schedules expiry and broadcasts EST's full state snapshot.
-- Clients adopt host-provided remaining-time values onto their local clocks.
-
-This is the first extraction because the same behaviour was already duplicated
-between local and network party play. It is ready for future buzzer, quiz, and
-reflex games without requiring any card logic.
-
-### Game Center and matchmaking
-
-`GameCenterManager` now only authenticates, displays a supplied leaderboard,
-and submits a prevalidated `GameCenterScore`. `ESTLeaderboard` holds the EST
-leaderboard IDs and rejects paused or implausibly fast completion times before
-creating that score.
-
-`MatchmakerView` accepts `MatchmakerConfiguration` instead of reading
-`PartySession` directly. A future game can choose its own player range while
-using the same Game Center sheet.
-
-### Palette tokens
-
-`GameAccent` gives reusable game chrome four palette positions: `first`,
-`second`, `third`, and `danger`. EST maps the first three to its red, blue,
-and yellow card palette through `Appearance`; card rendering continues to use
-`Card.Tint`. `GameButtonStyle` depends on `GameAccent`, so a different game
-can reuse the control vocabulary without inventing EST cards just to colour a
-button.
-
-## Deliberate non-extractions
-
-`GameEngine` remains EST code. Its starting table size, replace-in-place
-behaviour, and deal-until-a-valid-set loop are the game, not a generic deck
-engine. Likewise, `Card`, `CardView`, `BoardGridView`, `PlayerStats`, tutorial
-content, and the current `NetMessage` schema are intentionally product-owned.
-
-The synthesized audio implementation is also left in EST for now. Extract a
-sound-bank player only when a second title needs distinct sounds; extracting it
-earlier would create a generic API without a genuine consumer.
-
-## What earns the next extraction
-
-Build a second title before creating a Swift package. `THIRD` (find the unique
-third card from two visible cards) would reuse EST's ternary puzzle algebra;
-`SIGNAL` (a multiplayer reflex game) would reuse `ClaimRace`, matchmaking, and
-host authority while proving the factory works without the SET table rules.
-
-When one of those games exists, move only its shared, unchanged code into a
-local `TabletopKit` package. Until then, keeping these files in EST makes their
-dependencies obvious and keeps refactoring cheap.
+`GameEngine`, `Card`, `CardView`, `BoardGridView`, `PlayerStats`, the
+tutorial and the `NetMessage` schema are EST's product code and stay there.

@@ -21,7 +21,10 @@ without a regenerate.
 ## Packages
 
 `docs/shell-extraction.md` is the plan and the progress log. The repo is
-becoming a monorepo for a small library of games; EST is the first.
+the monorepo for the Centaur Labs games. `docs/game-factory.md` is the bar
+every game must pass and the pipeline a new game follows (pitch, rule
+probe in `studio/<game>/sim.mjs`, grey box, look, store). The next game is
+Tide Pools, spec only: `docs/tidepools.md`.
 
 - `Packages/GameShell`: chrome, `Appearance`, `GameAccent`, buttons, glass,
   audio, confetti, telemetry, feedback, support purchase, Game Center,

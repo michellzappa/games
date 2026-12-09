@@ -19,7 +19,11 @@ rest. Revenue comes from two purchases:
 - Multiplayer stays free (2026-12-09). It runs peer to peer, so it costs
   nothing, and a friend who installs the app to join a match is how new
   players arrive.
-- ALIBI stays free: no paywall, no energy, no subscription (2026-12-07).
+- ALIBI (2026-12-09, PR 62): the support purchase `alibi.support` opens
+  every themed house and the alternate app icons. The country house, its
+  leaderboards and the daily stay free. This replaces the "ALIBI stays
+  free" decision of 2026-12-07. ALIBI is the first game to try option 2
+  below.
 - New games use an existing game model with their own name, look and twist,
   the way EST adds the letter shuffle to a known card game. A game never
   copies another game's name, art, look or levels. App Store guidelines 4.1
@@ -31,8 +35,8 @@ Settings and the README promise that support "unlocks no gameplay". Today
 that holds: every game's supporter purchase (`est.support`,
 `alibi.support`, `seep.support`, `dig.support`, all through
 `SupportStore` in GameShell) unlocks the supporter mark, the Dusk theme
-and the warm background. ALIBI turns the colour themes off
-(`GameLook.alibi.hasThemes`), so there it unlocks only the mark.
+and the warm background in EST, SEEP and DIG. ALIBI breaks the
+promise on purpose (see Decisions): its purchase opens the themed houses.
 
 A subscription for cosmetics alone sells badly: people subscribe for
 something that keeps coming. Two ways to go:
@@ -42,12 +46,13 @@ something that keeps coming. Two ways to go:
    drop of new cosmetics across every game to be worth a subscription.
 2. **Change the promise** to "everything you can play today stays free".
    New content can then sit behind a purchase: ALIBI's themed houses (each
-   with its own 30 cases, marked "free for now, one purchase per theme
-   later" in AGENTS.md), an archive of past dailies, early access to new
-   games. Nothing that is free now becomes paid.
+   with its own 30 cases, now behind `alibi.support`), an archive of past
+   dailies, early access to new games. Nothing that is free now becomes
+   paid.
 
-Not decided. The answer sets what the single-game purchase and Club
-contain, and the copy in Settings and the README.
+ALIBI takes option 2. Not decided for the other games. The answer sets
+what each single-game purchase and Club contain, and the copy in
+Settings and the README.
 
 ## How Club works across apps
 

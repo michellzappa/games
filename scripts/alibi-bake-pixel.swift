@@ -64,8 +64,71 @@ func isMagenta(_ r: UInt8, _ g: UInt8, _ b: UInt8) -> Bool {
 
 func blank(_ w: Int, _ h: Int) -> Pixels { Pixels(width: w, height: h, data: [UInt8](repeating: 0, count: w * h * 4)) }
 
+/// Rectify a 1-point trapezoidal floor sprite (like a tapered rug or
+/// deck grate) into an axis-aligned rectangle while skipping organic shapes.
+func rectifyTrapezoid(_ tile: Pixels) -> Pixels {
+    var minY = res, maxY = -1
+    for y in 0..<res { for x in 0..<res where tile[x, y, 3] > 20 {
+        minY = min(minY, y); maxY = max(maxY, y)
+    } }
+    let h = maxY - minY + 1
+    guard maxY > minY, h >= res / 6 else { return tile }
+
+    let yStart = minY + h / 8, yEnd = maxY - h / 8
+    var pts: [(y: Double, l: Double, r: Double)] = []
+    for y in yStart...yEnd {
+        var rowMin = res, rowMax = -1
+        for x in 0..<res where tile[x, y, 3] > 20 {
+            rowMin = min(rowMin, x); rowMax = max(rowMax, x)
+        }
+        if rowMax > rowMin { pts.append((Double(y), Double(rowMin), Double(rowMax))) }
+    }
+    guard pts.count >= 8 else { return tile }
+
+    func fitLine(_ vals: [(Double, Double)]) -> (a: Double, b: Double, err: Double) {
+        let n = Double(vals.count)
+        let my = vals.reduce(0.0) { $0 + $1.0 } / n
+        let mx = vals.reduce(0.0) { $0 + $1.1 } / n
+        let denom = vals.reduce(0.0) { $0 + ($1.0 - my) * ($1.0 - my) }
+        guard denom > 1e-6 else { return (0, mx, 999) }
+        let a = vals.reduce(0.0) { $0 + ($1.0 - my) * ($1.1 - mx) } / denom
+        let b = mx - a * my
+        let err = vals.reduce(0.0) { $0 + abs($1.1 - (a * $1.0 + b)) } / n
+        return (a, b, err)
+    }
+
+    let leftFit = fitLine(pts.map { ($0.y, $0.l) })
+    let rightFit = fitLine(pts.map { ($0.y, $0.r) })
+    let topW = (rightFit.a * Double(minY) + rightFit.b) - (leftFit.a * Double(minY) + leftFit.b)
+    let botW = (rightFit.a * Double(maxY) + rightFit.b) - (leftFit.a * Double(maxY) + leftFit.b)
+    guard leftFit.a < -0.04, rightFit.a > 0.04,
+          leftFit.err < 4.0, rightFit.err < 4.0,
+          botW > 0, topW > 0, topW < botW * 0.95 else {
+        return tile
+    }
+
+    let dstL = leftFit.a * Double(maxY) + leftFit.b
+    let dstR = rightFit.a * Double(maxY) + rightFit.b
+    let dstW = max(1.0, dstR - dstL)
+    var out = blank(res, res)
+    for y in minY...maxY {
+        let srcL = leftFit.a * Double(y) + leftFit.b
+        let srcR = rightFit.a * Double(y) + rightFit.b
+        let srcW = max(1.0, srcR - srcL)
+        let x0 = max(0, Int(floor(dstL)) - 2), x1 = min(res - 1, Int(ceil(dstR)) + 2)
+        for dx in x0...x1 {
+            let u = (Double(dx) - dstL) / dstW
+            let sx = Int((srcL + u * srcW).rounded())
+            guard sx >= 0, sx < res, tile[sx, y, 3] > 20 else { continue }
+            for ch in 0..<4 { out[dx, y, ch] = tile[sx, y, ch] }
+        }
+    }
+    print("  rectified slot 10 rug: slope (\(String(format: "%.2f", leftFit.a)), \(String(format: "%.2f", rightFit.a)))")
+    return out
+}
+
 /// Furniture stays in its cell: the sprite's bounding box moves to the
-/// bottom centre with a margin, scaled if needed.
+/// dead centre (vertically and horizontally) with a margin, scaled if needed.
 func fitInCell(_ tile: Pixels, margin: Int = max(1, res * 3 / 64)) -> Pixels {
     var minX = res, minY = res, maxX = -1, maxY = -1
     for y in 0..<res { for x in 0..<res where tile[x, y, 3] > 20 {
@@ -76,7 +139,7 @@ func fitInCell(_ tile: Pixels, margin: Int = max(1, res * 3 / 64)) -> Pixels {
     let room = res - 2 * margin
     let scale = min(1.0, Double(room) / Double(max(w, h)))
     let sw = max(1, Int((Double(w) * scale).rounded())), sh = max(1, Int((Double(h) * scale).rounded()))
-    let ox = (res - sw) / 2, oy = res - margin - sh
+    let ox = (res - sw) / 2, oy = (res - sh) / 2
     let cropped = toCGImage(tile).cropping(to: CGRect(x: minX, y: minY, width: w, height: h))!
     var out = blank(res, res)
     out.data.withUnsafeMutableBytes { buf in
@@ -84,7 +147,7 @@ func fitInCell(_ tile: Pixels, margin: Int = max(1, res * 3 / 64)) -> Pixels {
                             bytesPerRow: res * 4, space: CGColorSpaceCreateDeviceRGB(),
                             bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
         ctx.interpolationQuality = mode == "smooth" ? .high : .none
-        // CoreGraphics origin is bottom-left, so flip y to place sprite at bottom centre (`oy` from top).
+        // CoreGraphics origin is bottom-left, so flip y to centre sprite (`oy` from top).
         ctx.draw(cropped, in: CGRect(x: ox, y: res - oy - sh, width: sw, height: sh))
     }
     if mode != "smooth" {
@@ -279,7 +342,9 @@ try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: t
 let (floors, _) = cut(load("floors"), key: false)
 let (walls, _) = cut(load("walls"), key: false)
 let (rawFurniture, _) = cut(load("furniture"), key: true)
-let furniture = rawFurniture.map { fitInCell($0) }
+let furniture = rawFurniture.enumerated().map { idx, tile in
+    fitInCell(idx == 10 ? rectifyTrapezoid(tile) : tile)
+}
 let (people, _) = cut(load("people"), key: true)
 
 if mode == "smooth" {

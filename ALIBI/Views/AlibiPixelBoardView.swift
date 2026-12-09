@@ -128,6 +128,7 @@ final class AlibiPixelArt {
     let furniture: [CGImage]
     let people: [CGImage]
     let floors: [CGImage]
+    let floorAccents: [Color]
 
     /// Wall bands, cut once: the shared wooden cap and skirting, each
     /// room paper, and the window frame without the paper around it. Each
@@ -152,6 +153,7 @@ final class AlibiPixelArt {
         furniture = atlas("\(prefix)-furniture")
         people = atlas("\(prefix)-people")
         floors = (0..<16).compactMap { UIImage(named: String(format: "\(prefix)-floor-%02d", $0))?.cgImage }
+        floorAccents = floors.map(Self.accentColor(of:))
 
         res = walls.first?.width ?? 64
         let res = Double(res)
@@ -165,6 +167,35 @@ final class AlibiPixelArt {
         window = walls.count == 16
             ? walls[Wall.creamWindow.rawValue].cropping(to: CGRect(x: res * 0.31, y: res * 0.36, width: res * 0.38, height: res * 0.4).integral)
             : nil
+    }
+
+    private static func accentColor(of tile: CGImage) -> Color {
+        let side = 32
+        var bytes = [UInt8](repeating: 0, count: side * side * 4)
+        bytes.withUnsafeMutableBytes { buf in
+            let ctx = CGContext(data: buf.baseAddress, width: side, height: side, bitsPerComponent: 8,
+                                bytesPerRow: side * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            ctx.interpolationQuality = .medium
+            ctx.draw(tile, in: CGRect(x: 0, y: 0, width: side, height: side))
+        }
+        var sumW = 0.0, sumR = 0.0, sumG = 0.0, sumB = 0.0
+        for i in stride(from: 0, to: bytes.count, by: 4) {
+            let r = Double(bytes[i]) / 255.0
+            let g = Double(bytes[i + 1]) / 255.0
+            let b = Double(bytes[i + 2]) / 255.0
+            let hi = max(r, max(g, b)), lo = min(r, min(g, b))
+            let sat = hi > 0 ? (hi - lo) / hi : 0
+            let w = 0.25 + sat * 2.0
+            sumW += w; sumR += r * w; sumG += g * w; sumB += b * w
+        }
+        let r = sumR / max(1, sumW), g = sumG / max(1, sumW), b = sumB / max(1, sumW)
+        var h: CGFloat = 0, s: CGFloat = 0, br: CGFloat = 0, a: CGFloat = 0
+        UIColor(red: r, green: g, blue: b, alpha: 1).getHue(&h, saturation: &s, brightness: &br, alpha: &a)
+        if s < 0.08 {
+            return Color(hue: h, saturation: s * 0.8, brightness: min(0.90, max(0.72, br * 1.15)))
+        }
+        return Color(hue: h, saturation: min(0.85, max(0.34, s * 1.45)), brightness: min(0.96, max(0.68, br * 1.28)))
     }
 
     enum Floor: Int {
@@ -607,14 +638,14 @@ struct AlibiPixelBoardView: View {
                             g.fill(Path(rect(x0, y0, side, side)), with: .color(AlibiInk.color.opacity(0.12)))
                             g.stroke(hatch, with: .color(AlibiInk.color.opacity(0.35)), lineWidth: 1.2 * u)
                         }
-                        g.fill(Path(ellipseIn: rect(X(c) + 3.5, Y(c) + cell - 8.3, cell - 7, 4.5)), with: .color(.black.opacity(0.07)))
-                        g.fill(Path(ellipseIn: rect(X(c) + 5, Y(c) + cell - 7.8, cell - 10, 3.2)), with: .color(.black.opacity(0.15)))
-                        g.draw(image(art.furniture[AlibiPixelArt.index(of: kind)]), in: rect(X(c), Y(c) - 3.5, cell, cell))
+                        g.fill(Path(ellipseIn: rect(X(c) + 3.5, Y(c) + cell - 6.8, cell - 7, 4.5)), with: .color(.black.opacity(0.07)))
+                        g.fill(Path(ellipseIn: rect(X(c) + 5, Y(c) + cell - 6.3, cell - 10, 3.2)), with: .color(.black.opacity(0.15)))
+                        g.draw(image(art.furniture[AlibiPixelArt.index(of: kind)]), in: rect(X(c), Y(c) - 1.5, cell, cell))
                     } else {
                         if kind != .rug {
-                            g.fill(Path(ellipseIn: rect(X(c) + 5.5, Y(c) + cell - 7.0, cell - 11, 3.2)), with: .color(.black.opacity(0.10)))
+                            g.fill(Path(ellipseIn: rect(X(c) + 5.5, Y(c) + cell - 6.5, cell - 11, 3.2)), with: .color(.black.opacity(0.10)))
                         }
-                        g.draw(image(art.furniture[AlibiPixelArt.index(of: kind)]), in: rect(X(c), Y(c) - 1.5, cell, cell))
+                        g.draw(image(art.furniture[AlibiPixelArt.index(of: kind)]), in: rect(X(c), Y(c), cell, cell))
                     }
                 }
                 if scene.crosses.contains(cell: c) {
@@ -706,10 +737,8 @@ struct AlibiPixelBoardView: View {
                 let edgeColor = spot.accent
                 let radius = chrome.plaqueRadius * u
                 let box = Path(roundedRect: rect(spot.x, spot.y, spot.w, 6.8), cornerRadius: radius)
-                if chrome.plaqueGlow {
-                    let glowBox = Path(roundedRect: rect(spot.x - 0.4, spot.y - 0.4, spot.w + 0.8, 7.6), cornerRadius: radius + 0.6 * u)
-                    plaque.stroke(glowBox, with: .color(edgeColor.opacity(0.30)), lineWidth: 2.0 * u)
-                }
+                let glowBox = Path(roundedRect: rect(spot.x - 0.4, spot.y - 0.4, spot.w + 0.8, 7.6), cornerRadius: radius + 0.6 * u)
+                plaque.stroke(glowBox, with: .color(edgeColor.opacity(chrome.plaqueGlow ? 0.36 : 0.24)), lineWidth: 2.0 * u)
                 plaque.fill(box, with: .color(chrome.plaque.opacity(0.92)))
                 plaque.stroke(box, with: .color(edgeColor), lineWidth: 1.0 * u)
                 plaque.draw(spot.text, at: CGPoint(x: (spot.x + 2.25) * u, y: (spot.y + 3.4) * u), anchor: .leading)
@@ -769,7 +798,10 @@ struct AlibiPixelBoardView: View {
         return Array(Set(floor.rooms)).sorted().enumerated().compactMap { index, room in
             let cells = (0..<(n * n)).filter { floor.rooms[$0] == room }
             guard let first = cells.first, let last = cells.last else { return nil }
-            let accent = chrome.plaqueAccent(for: floor.artRoomNames[room], fallbackIndex: index)
+            let floorIdx = AlibiPixelArt.room(floor.artRoomNames[room]).floor.rawValue
+            let accent = art.floorAccents.indices.contains(floorIdx)
+                ? art.floorAccents[floorIdx]
+                : chrome.plaqueAccent(for: floor.artRoomNames[room], fallbackIndex: index)
             let text = g.resolve(
                 Text(floor.roomNames[room].uppercased())
                     .font(.system(size: 4.8 * u, weight: .heavy, design: .monospaced))

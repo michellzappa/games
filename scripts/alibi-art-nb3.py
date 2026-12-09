@@ -153,7 +153,9 @@ def adapt_prompt(
             "\nSTRICT CAMERA RULE: Every single chair, table, desk, bed, sofa, stove, tub, piano, bench, and clock "
             "MUST face strictly straight forward (head-on), parallel to the bottom edge of its 512x512 (128x128 pixel-art) cell. "
             "Its front face is a flat horizontal rectangle parallel to the bottom edge; its top surface is a flat horizontal band directly above it; "
-            "its left and right edges are strictly vertical. NEVER rotate any chair, bed, desk, table, or armchair diagonally or at a corner angle."
+            "its left and right edges are strictly vertical. NEVER rotate any chair, bed, desk, table, or armchair diagonally or at a corner angle. "
+            "Slot 10 (row 3 col 3, the floor rug/mat/grate/hatch) MUST be a strictly flat axis-aligned rectangle with parallel vertical left and right edges "
+            "(top edge and bottom edge equal width, ZERO trapezoid taper)."
         )
     elif sheet == "people":
         body += (

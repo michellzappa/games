@@ -9,10 +9,10 @@ extension GameIdentity {
         bundleID: "com.centaur-labs.alibi",
         supportProductID: "alibi.support",
         supportPerks: [
-            SupportPerk(systemImage: "house.fill", text: "Every themed house, each with its own cases"),
+            SupportPerk(systemImage: "house.fill", text: "Every other theme, each with its own houses and cases"),
             SupportPerk(systemImage: "app.badge.fill", text: "Every app icon"),
         ],
-        supportNote: "The country house, its leaderboards and the daily case stay free for everyone."
+        supportNote: "The country house, the ski chalet, the leaderboards and the daily case stay free for everyone."
     )
 }
 

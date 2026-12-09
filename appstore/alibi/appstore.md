@@ -52,13 +52,13 @@ A Cottage, a Manor and a Grand Hotel, thirty cases each, from 5 by 5 up to 8 by 
 
 PIXEL HOUSES
 
-Every house is drawn in pixel art from its own floor plan, down to the wallpaper, the rugs and the suspects. Tired of country houses? Themed houses take the same kind of case to a neon tower block, a space station, a 1920s ocean liner and more, each with its own cases, rooms and people. The themed houses come with Support ALIBI.
+Every house is drawn in pixel art from its own floor plan, down to the wallpaper, the rugs and the suspects. Tired of country houses? Themed houses take the same kind of case to a neon tower block, a space station, a 1920s ocean liner and more, each with its own cases, rooms and people. The ski chalet is free too; the other themes come with Support ALIBI.
 
 NEW TO MURDER SUDOKU?
 
 A seven-step tour shows the rules on the board and ends with a small case you solve yourself. The idea screen walks through a case one deduction at a time, so you can see how the solver thinks.
 
-ALIBI has no ads and no subscription. The country house, its leaderboards and the daily case are free for everyone. Support ALIBI is one optional purchase, paid once. It opens every themed house and app icon, adds a supporter mark and helps pay for maintenance.
+ALIBI has no ads and no subscription. The country house, the ski chalet, the leaderboards and the daily case are free for everyone. Support ALIBI is one optional purchase, paid once. It opens every other theme and its app icon, adds a supporter mark and helps pay for maintenance.
 
 ALIBI is open source. Every case, character, clue and picture in it is its own.
 

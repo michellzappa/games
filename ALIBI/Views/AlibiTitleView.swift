@@ -92,9 +92,14 @@ struct AlibiTitleView: View {
             if let scene, AlibiPixelArt.shared.isAvailable {
                 // Sized like a board in a case: the width sets the scale
                 // and the height follows the board's own proportion.
+                // Up to 266 points wide; on a short screen it gives way
+                // first, so the menu always fits.
+                let aspect = AlibiPixelBoardView.aspect(size: scene.floor.size)
                 AlibiPixelBoardView(scene: scene)
-                    .frame(width: 190, height: 190 * AlibiPixelBoardView.aspect(size: scene.floor.size))
+                    .aspectRatio(1 / aspect, contentMode: .fit)
+                    .frame(maxWidth: 266, maxHeight: 266 * aspect)
                     .frame(maxWidth: .infinity)
+                    .layoutPriority(-1)
                     .accessibilityHidden(true)
             }
             Spacer(minLength: 0)
@@ -145,7 +150,11 @@ struct AlibiTitleView: View {
     private var rootButtons: some View {
         VStack(spacing: 10) {
             Button { onPlay(today) } label: {
-                HStack {
+                HStack(spacing: 10) {
+                    // The victim, as the houses below show a suspect.
+                    if let victim = AlibiPixelArt.art(for: theme).person(AlibiPixelArt.lying) {
+                        victim.resizable().frame(width: 28, height: 28)
+                    }
                     Text(dailyDone ? "Daily solved, play again" : "Today's case")
                     Spacer()
                     if progress.dailyStreak > 0 {
@@ -221,7 +230,7 @@ struct AlibiTitleView: View {
     /// The title house: a small floor generated from the UTC day, with three
     /// people standing about and one lying on the floor. A new house every
     /// day, and never a case anyone plays, so it gives nothing away.
-    static func scene(for date: Date) -> AlibiScene? {
+    static func scene(for date: Date, skin: AlibiSkin? = nil) -> AlibiScene? {
         var generator = SeededGenerator(seed: Seed.daily(date, salt: "alibi.title"))
         let theme = AlibiTheme.all[Int.random(in: 0..<AlibiTheme.all.count, using: &generator)]
         let spec = AlibiGenerator.Spec(size: 5, rooms: 4, theme: theme, minTier: 1, maxTier: 1, attempts: 1)
@@ -239,7 +248,9 @@ struct AlibiTitleView: View {
             }
             // The grid on, as in a case, so the title house reads as the same
             // square board of cells (MZ, 2026-12-08).
-            return AlibiScene(floor: floor.skinned(.current), figures: figures)
+            var scene = AlibiScene(floor: floor.skinned(skin ?? .current), figures: figures)
+            scene.skin = skin
+            return scene
         }
         return nil
     }

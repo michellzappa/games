@@ -605,11 +605,16 @@ and progress log is `docs/alibi.md`.
   A themed pack has its own 30 cases with its own `AlibiTheme` (room
   choice and furniture mix), drawn and told in its `AlibiSkin`; the daily
   is drawn in the chosen theme and is the same case for everyone. The
-  country house is free; every other theme and every alternate app icon
-  opens with the support purchase (`AlibiSkin.isOpen(supporter:)`, MZ,
-  2026-12-09, before 1.0 shipped, so nothing free became paid). A locked
-  theme or icon shows a lock and opens `SupportView`; the title falls
-  back to the country house without overwriting the stored choice.
+  country house and the ski chalet are free (`AlibiSkin.isFree`, listed
+  first); every other theme and its app icon opens with the support
+  purchase (`AlibiSkin.isOpen(supporter:)`, MZ, 2026-12-09, before 1.0
+  shipped, so nothing free became paid). The picker draws each theme's
+  house (`AlibiScene.skin` draws a scene in a theme other than the
+  current one). A locked theme opens a preview with the purchase, and
+  buying switches to it; a locked icon opens `SupportView`. The title
+  falls back to the country house without overwriting the stored choice.
+  Home: the house is up to 266 points wide and shrinks first on a short
+  screen; Today's case shows the victim sprite.
   Screenshot runs open every theme. The shell's support screen lists a
   game's own perks and what stays free (`GameIdentity.supportPerks`,
   `supportNote`). Theme

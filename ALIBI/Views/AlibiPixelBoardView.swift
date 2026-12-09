@@ -295,6 +295,9 @@ struct AlibiScene {
     }
 
     let floor: Floor
+    /// The theme to draw in. Nil draws in `AlibiSkin.current`; the theme
+    /// picker sets it to show several themes at once.
+    var skin: AlibiSkin?
     var figures: [Figure] = []
     var crosses: CellMask = 0
     var hintCell: Int?
@@ -398,7 +401,8 @@ struct AlibiPixelBoardView: View {
     }
 
     private var floor: Floor { scene.floor }
-    private var art: AlibiPixelArt { .shared }
+    private var skin: AlibiSkin { scene.skin ?? .current }
+    private var art: AlibiPixelArt { AlibiPixelArt.art(for: skin) }
 
     // Layout, in units: one cell is 32 units.
     private static let cell: CGFloat = 32
@@ -459,7 +463,7 @@ struct AlibiPixelBoardView: View {
         func roomArt(_ c: Int) -> (floor: AlibiPixelArt.Floor, wall: AlibiPixelArt.Wall) {
             AlibiPixelArt.room(floor.artRoomNames[floor.rooms[c]])
         }
-        let chrome = AlibiSkin.current.chrome
+        let chrome = skin.chrome
         let trimColour = chrome.trim
 
         // Floors: each floor repeats its own period, anchored to the board,
@@ -800,7 +804,7 @@ struct AlibiPixelBoardView: View {
         let cell = Self.cell, side = Self.side, back = Self.back
         let right = CGFloat(n) * cell + 2 * side
         var placed: [CGRect] = []
-        let chrome = AlibiSkin.current.chrome
+        let chrome = skin.chrome
         return Array(Set(floor.rooms)).sorted().enumerated().compactMap { index, room in
             let cells = (0..<(n * n)).filter { floor.rooms[$0] == room }
             guard let first = cells.first, let last = cells.last else { return nil }

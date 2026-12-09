@@ -61,7 +61,8 @@ final class ScreenshotTests: XCTestCase {
         // next run.
         app.terminate()
         launch(app, place: "2")
-        tapPrefix(app, "Theme,")
+        tapPrefix(app, "Houses,")
+        tapPrefix(app, "Change theme")
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Space station")).firstMatch.waitForExistence(timeout: 5))
         capture(app, "themes")
         tapPrefix(app, "Space station")
@@ -71,7 +72,8 @@ final class ScreenshotTests: XCTestCase {
         capture(app, "themed")
         app.terminate()
         launch(app)
-        tapPrefix(app, "Theme,")
+        tapPrefix(app, "Houses,")
+        tapPrefix(app, "Change theme")
         tapPrefix(app, "Country house")
 
         // The in-app purchase review screenshot; not a marketing panel.

@@ -81,7 +81,7 @@ struct AlibiLevel: Hashable, Identifiable {
     let seed: UInt64
     let spec: AlibiGenerator.Spec
     /// The theme the case is drawn and told in: its pack's, or for the
-    /// daily the player's chosen theme (the case is the same for everyone).
+    /// daily the theme of the day (`dailySkin`), the same for everyone.
     var skin: AlibiSkin = .classic
 
     var id: String {
@@ -112,7 +112,17 @@ struct AlibiLevel: Hashable, Identifiable {
 
     /// Today's case, the same for everyone: 6 by 6, tier 2, the theme
     /// turns with the UTC day.
-    static func daily(_ date: Date = .now, skin: AlibiSkin = .classic) -> AlibiLevel {
+    /// The daily walks through every theme, one a day in list order, so
+    /// everyone gets the same house on the same day. The daily is free in
+    /// every theme: it is how a player meets the themes they have not
+    /// bought (MZ, 2026-12-09).
+    static func dailySkin(_ date: Date = .now) -> AlibiSkin {
+        let day = Int(floor(date.timeIntervalSince1970 / 86_400))
+        return AlibiSkin.all[((day % AlibiSkin.all.count) + AlibiSkin.all.count) % AlibiSkin.all.count]
+    }
+
+    static func daily(_ date: Date = .now, skin: AlibiSkin? = nil) -> AlibiLevel {
+        let skin = skin ?? dailySkin(date)
         let day = dayKey(date)
         let theme = AlibiTheme.all[Int(Seed.fnv(day) % UInt64(AlibiTheme.all.count))]
         let spec = AlibiGenerator.Spec(size: 6, rooms: 5, theme: theme, minTier: 2, maxTier: 2, attempts: 20)

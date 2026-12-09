@@ -14,8 +14,8 @@ struct AlibiTitleView: View {
     @State private var showPlayStyle = false
     @State private var scene = AlibiTitleView.scene(for: .now)
     @State private var showThemes = false
-    /// The chosen theme: its three houses show here, and the daily is
-    /// drawn in it.
+    /// The chosen theme: its three houses show here. The daily has its
+    /// own theme of the day.
     @AppStorage("alibiTheme") private var themeID = AlibiSkin.classic.id
     private let progress = AlibiProgress.shared
     /// A theme the player cannot open (the purchase was refunded, or the
@@ -25,7 +25,7 @@ struct AlibiTitleView: View {
         let chosen = AlibiSkin.all.first { $0.id == themeID } ?? .classic
         return chosen.isOpen(supporter: supportStore.isSupporter) ? chosen : .classic
     }
-    private var today: AlibiLevel { .daily(skin: theme) }
+    private var today: AlibiLevel { .daily() }
 
     private var dailyDone: Bool {
         if case .daily(let day) = today.kind { return progress.dailySolved(day) }
@@ -151,11 +151,17 @@ struct AlibiTitleView: View {
         VStack(spacing: 10) {
             Button { onPlay(today) } label: {
                 HStack(spacing: 10) {
-                    // The victim, as the houses below show a suspect.
-                    if let victim = AlibiPixelArt.art(for: theme).person(AlibiPixelArt.lying) {
+                    // The victim, drawn in the theme of the day, as the
+                    // houses below show a suspect.
+                    if let victim = AlibiPixelArt.art(for: today.skin).person(AlibiPixelArt.lying) {
                         victim.resizable().frame(width: 28, height: 28)
                     }
-                    Text(dailyDone ? "Daily solved, play again" : "Today's case")
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(dailyDone ? "Daily solved, play again" : "Today's case")
+                        Text(today.skin.title)
+                            .font(.system(.caption, weight: .semibold))
+                            .opacity(0.8)
+                    }
                     Spacer()
                     if progress.dailyStreak > 0 {
                         Text("Streak \(progress.dailyStreak)")

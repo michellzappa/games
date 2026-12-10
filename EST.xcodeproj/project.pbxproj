@@ -10,18 +10,24 @@
 		00A48A7139F2F14620194E1B /* NearbyParty.swift in Sources */ = {isa = PBXBuildFile; fileRef = C324A3DAAB03BC68BC941E22 /* NearbyParty.swift */; };
 		017F123B3CF28498CA5C1CE9 /* GameShell in Frameworks */ = {isa = PBXBuildFile; productRef = 15B8170EC224B98C96A9336F /* GameShell */; };
 		01CA4B48A71F5A5023CCF359 /* alibi-haunt-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = E9DEE0443500C637F9283824 /* alibi-haunt-floor-11.png */; };
+		01EE29D911D27435E02F6EE6 /* tide-anemone-urchin.png in Resources */ = {isa = PBXBuildFile; fileRef = C711B44D247766E4D02103EB /* tide-anemone-urchin.png */; };
 		029BB4BCF5AE20232C01F4CA /* alibi-floor-14.png in Resources */ = {isa = PBXBuildFile; fileRef = D97D32519186F982B27EEEFF /* alibi-floor-14.png */; };
 		071004AD1A86A69D435CC149 /* SEEPTelemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5781C78C6B9D572A5318E30 /* SEEPTelemetry.swift */; };
 		071CF233773AAD8A24C0B7EC /* alibi-neon-floor-03.png in Resources */ = {isa = PBXBuildFile; fileRef = 3E45B0E6F220EC6EDB25EC2F /* alibi-neon-floor-03.png */; };
+		073E8EDE46EE601B4AF4C84D /* tide-stone-08.png in Resources */ = {isa = PBXBuildFile; fileRef = C535AB724921486BD834B2D5 /* tide-stone-08.png */; };
+		080B865AD70CE184661A5D34 /* tide-sand-14.png in Resources */ = {isa = PBXBuildFile; fileRef = 3B9957B6AF622FFF1435063A /* tide-sand-14.png */; };
 		09295588A7E5DBD48B9D19D7 /* alibi-liner-floor-00.png in Resources */ = {isa = PBXBuildFile; fileRef = E0488EDE105DC4F285B0C363 /* alibi-liner-floor-00.png */; };
 		098F8B2F86A02F16AC776957 /* TideGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 818EEE0D6195B45369F83238 /* TideGame.swift */; };
+		09A59FD48BACB72633F94985 /* tide-anemone-pearl.png in Resources */ = {isa = PBXBuildFile; fileRef = DA14366AD00AFFC414589881 /* tide-anemone-pearl.png */; };
 		09FC237E44516B08D623CEA2 /* alibi-chalet-floor-12.png in Resources */ = {isa = PBXBuildFile; fileRef = 14A42DF11F1691BCFC3B14F1 /* alibi-chalet-floor-12.png */; };
+		0A10AE308972374FF7E630B1 /* tide-stone-05.png in Resources */ = {isa = PBXBuildFile; fileRef = 79678E0F3650BE5BD7434E50 /* tide-stone-05.png */; };
 		0A23857E0A2E11E7C425B39B /* alibi-haunt-floor-02.png in Resources */ = {isa = PBXBuildFile; fileRef = 051ABC15E2D471352EF24C17 /* alibi-haunt-floor-02.png */; };
 		0A7250E95CB8D3DE25CDB55D /* MineBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22AEC23D13B994762D8FB9EA /* MineBoardView.swift */; };
 		0C887DF8A9680E550FE48329 /* alibi-haunt-floor-14.png in Resources */ = {isa = PBXBuildFile; fileRef = BBD2902080B619BF26E772D3 /* alibi-haunt-floor-14.png */; };
 		0C9699705C0848F2C33DAC84 /* alibi-west-walls.png in Resources */ = {isa = PBXBuildFile; fileRef = BEBEB5BF00A987D3D0C52326 /* alibi-west-walls.png */; };
 		0E63B0EA252052E58E6BB497 /* alibi-liner-people.png in Resources */ = {isa = PBXBuildFile; fileRef = 1CCD2723BEF4D5D29A476D03 /* alibi-liner-people.png */; };
 		0FBB68A802199F2BFF739C78 /* alibi-chalet-floor-00.png in Resources */ = {isa = PBXBuildFile; fileRef = E613AD3322C81F8C71761A99 /* alibi-chalet-floor-00.png */; };
+		10965ED6AD8C47FB229D4DFD /* tide-sand-11.png in Resources */ = {isa = PBXBuildFile; fileRef = 859B5781557BADD1FDDF89E1 /* tide-sand-11.png */; };
 		116BF4316EDE0C21301FBFC2 /* alibi-haunt-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = 8306CA17E253220CADA35B6E /* alibi-haunt-floor-15.png */; };
 		11D3C98DD99F68211AB2CA72 /* alibi-west-floor-01.png in Resources */ = {isa = PBXBuildFile; fileRef = 9A7991841E66E9EEE5E5A77B /* alibi-west-floor-01.png */; };
 		120C35426A47F8DEBB0DC611 /* alibi-space-floor-00.png in Resources */ = {isa = PBXBuildFile; fileRef = D0F927BC976514B197D1FFB8 /* alibi-space-floor-00.png */; };
@@ -29,6 +35,7 @@
 		146AC7FE0CB8EC38EE2E3637 /* alibi-space-floor-14.png in Resources */ = {isa = PBXBuildFile; fileRef = 2EA2E5B9742C9121435986EB /* alibi-space-floor-14.png */; };
 		14C8B450573EA3F6E44EB2D2 /* alibi-haunt-furniture.png in Resources */ = {isa = PBXBuildFile; fileRef = E28B5582749D72CC29DE7941 /* alibi-haunt-furniture.png */; };
 		14E20FD95C4016E18C38195F /* MineExplainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3D8013FB956BB400CCAD4E /* MineExplainerView.swift */; };
+		154E2936D402DEE02A5413C7 /* tide-sand-00.png in Resources */ = {isa = PBXBuildFile; fileRef = 6533DB3A0E2D018597E98157 /* tide-sand-00.png */; };
 		154FE61B8364B18F4ADCE807 /* alibi-tomb-furniture.png in Resources */ = {isa = PBXBuildFile; fileRef = 265C0294140B4B23265DACE5 /* alibi-tomb-furniture.png */; };
 		169AA54F1E645617DB864EBD /* alibi-west-floor-04.png in Resources */ = {isa = PBXBuildFile; fileRef = DA8D0FBDA1AAB613B2110E86 /* alibi-west-floor-04.png */; };
 		173FAD4D384AB24A359FFEBE /* ESTSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BDF21CDFB2EE84BEFB88CC4 /* ESTSettingsView.swift */; };
@@ -38,6 +45,7 @@
 		1BD0778109A142CD46CE0099 /* TIDESettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 550A820AEE177DCF5DD5F0AF /* TIDESettingsView.swift */; };
 		1C5AE7DFCEEDCC7CBEF2FE36 /* FloodBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A413F9675BAF0D04D492D91 /* FloodBoard.swift */; };
 		1C787CFE15CEEAA67911332A /* alibi-liner-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = 7687F73DBE94A5C1B2A281FA /* alibi-liner-floor-15.png */; };
+		1F26738619AC72DAAFDE040E /* tide-sand-08.png in Resources */ = {isa = PBXBuildFile; fileRef = 6FC865A1DE1E47AB14277A04 /* tide-sand-08.png */; };
 		1F28064C89227E1A6655C4D5 /* alibi-neon-floor-05.png in Resources */ = {isa = PBXBuildFile; fileRef = A66E89F77241529E6FF3F52F /* alibi-neon-floor-05.png */; };
 		1F7E088B00BAC8ADE2D38B42 /* alibi-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = 0EC1DB13E192A0A3A6D3DCA1 /* alibi-floor-15.png */; };
 		203190DA4AE9BA84277ABDF3 /* alibi-neon-floor-01.png in Resources */ = {isa = PBXBuildFile; fileRef = 83B3B34516F451E4556D7525 /* alibi-neon-floor-01.png */; };
@@ -46,11 +54,13 @@
 		2269F93B98B3F3D2DD54ADCE /* alibi-neon-floor-10.png in Resources */ = {isa = PBXBuildFile; fileRef = E0274A2807FFF872AA7EBF2A /* alibi-neon-floor-10.png */; };
 		2296D7E5DDA31C68840FD45B /* alibi-space-furniture.png in Resources */ = {isa = PBXBuildFile; fileRef = A7BD2319787D7BA196F629F4 /* alibi-space-furniture.png */; };
 		229C408F8D2713823DAEE515 /* alibi-west-floor-00.png in Resources */ = {isa = PBXBuildFile; fileRef = E8CC90D9F109C5026ED8B8FB /* alibi-west-floor-00.png */; };
+		231B3734C10F6F72410C7E8F /* tide-stone-06.png in Resources */ = {isa = PBXBuildFile; fileRef = 2AFE09FAF69A31228BA69D5E /* tide-stone-06.png */; };
 		23AFD9B67144734D7425F193 /* alibi-tomb-floor-07.png in Resources */ = {isa = PBXBuildFile; fileRef = 06A9A65DCF45DA2DA7937546 /* alibi-tomb-floor-07.png */; };
 		254074C5AAE3717043066E91 /* alibi-floor-04.png in Resources */ = {isa = PBXBuildFile; fileRef = E85E26E8DEFAC27E30C06388 /* alibi-floor-04.png */; };
 		26FF394A6BD3A8E6A6D32765 /* GridKit in Frameworks */ = {isa = PBXBuildFile; productRef = 35FCFA880A6981551D94891E /* GridKit */; };
 		272C76944CA31B9085571EED /* PilesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 299F58ECE893660C9BEABFEB /* PilesView.swift */; };
 		27781CA7471AD7728A846401 /* alibi-space-floor-13.png in Resources */ = {isa = PBXBuildFile; fileRef = 54C1ECCAB7E2046D33879719 /* alibi-space-floor-13.png */; };
+		27EF865BB428C3335446BF16 /* tide-creature-seaweed.png in Resources */ = {isa = PBXBuildFile; fileRef = BE9DF188429DBA3DAFEDCCD8 /* tide-creature-seaweed.png */; };
 		280223F012F3E3FB6EA4082F /* AlibiThemePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC21033D4DC14B6D82462B67 /* AlibiThemePickerView.swift */; };
 		282465EB9F7A38C1F935846E /* alibi-haunt-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = E4D58D0A3242A3E66EBBA275 /* alibi-haunt-floor-08.png */; };
 		28558ED4125F2898E547E3B6 /* DIGLeaderboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A991875A1F0A73F305C90B8 /* DIGLeaderboardView.swift */; };
@@ -67,15 +77,18 @@
 		30ADAEAE97DD8C7E46EBB183 /* AlibiTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5603BD033BEB9451D415DE41 /* AlibiTheme.swift */; };
 		310A2B70F8853849C1C412AF /* DailyStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B35390654BA3AF0588032083 /* DailyStoreTests.swift */; };
 		317338094445014D0018F885 /* GameEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD3C4317BEA66F376ED22DB9 /* GameEngineTests.swift */; };
+		347593884784238F4D11A1E6 /* tide-creature-pearl.png in Resources */ = {isa = PBXBuildFile; fileRef = 24DB569C2E06400B6F26BF0A /* tide-creature-pearl.png */; };
 		34D5EEDF027658B338D7B528 /* TitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2477202E22AC8D7CB6C56AC /* TitleView.swift */; };
 		355BB09B6E19A90CBF40CBEF /* alibi-masque-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = D9430B285E16C5CD9EF041E8 /* alibi-masque-floor-15.png */; };
 		37FC4162E15236F96F90E408 /* alibi-chalet-people.png in Resources */ = {isa = PBXBuildFile; fileRef = BEBEDB171BDD25E35E877D9C /* alibi-chalet-people.png */; };
+		3914800AB1EC5BFFB9717899 /* tide-creature-shrimp.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AFF2D645F3C78FB12F3EEA8 /* tide-creature-shrimp.png */; };
 		396A787E979D4A51A2C4EF31 /* PartyGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41A1D2288F1C5BD10CE53315 /* PartyGameView.swift */; };
 		3AABDEB0CEC2DD196C930785 /* NetMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4E3799FD9463E030E3027C6 /* NetMessages.swift */; };
 		3AC32205D7B63D09FFE44831 /* AlibiTelemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D12E838F064AACCA8715D44 /* AlibiTelemetry.swift */; };
 		3B75F691C5B92E511CCD7F83 /* alibi-masque-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = F0AFB972CCF487900724E94D /* alibi-masque-floor-08.png */; };
 		3C006E419920F31305F99867 /* alibi-space-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = 2168BB18370B894C4210B3EE /* alibi-space-floor-08.png */; };
 		3C0D65816ECAFB1A443842AF /* alibi-tomb-floor-14.png in Resources */ = {isa = PBXBuildFile; fileRef = 24486BEBCFCDAAFC723ECFD1 /* alibi-tomb-floor-14.png */; };
+		3C2D885B0B3F869EE031F1D1 /* tide-sand-13.png in Resources */ = {isa = PBXBuildFile; fileRef = 7E21C7975812B318877C0BD8 /* tide-sand-13.png */; };
 		3CE9E95F89F816A06B268CB4 /* GridKit in Frameworks */ = {isa = PBXBuildFile; productRef = 2CEBF306817615025DFDB30A /* GridKit */; };
 		3D36D856054156C0674619D9 /* alibi-haunt-floor-05.png in Resources */ = {isa = PBXBuildFile; fileRef = 1F03ECCC52BD2FAFF8701F97 /* alibi-haunt-floor-05.png */; };
 		3D49C67F2978CAE2ED2CDBAD /* TideTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09391287CCC1E06351C94511 /* TideTests.swift */; };
@@ -103,13 +116,17 @@
 		50D9FF0E125B4F56ED77F5FB /* alibi-neon-floor-14.png in Resources */ = {isa = PBXBuildFile; fileRef = 5645E4992D0E0035E1C6681F /* alibi-neon-floor-14.png */; };
 		51D6A12FF7D7694C97189900 /* alibi-space-floor-12.png in Resources */ = {isa = PBXBuildFile; fileRef = 479F4914A8F66280C4DFB180 /* alibi-space-floor-12.png */; };
 		54C7296F7C4C0CDFB650F5D8 /* MineSolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8931126F501C8D4C7B8D4B63 /* MineSolver.swift */; };
+		554274EC21E7E68B476DC034 /* tide-sand-10.png in Resources */ = {isa = PBXBuildFile; fileRef = 93363B9BE5A521CC0CCB800E /* tide-sand-10.png */; };
 		555C43E99AB8B90BAEFB7219 /* alibi-west-people.png in Resources */ = {isa = PBXBuildFile; fileRef = F867BE1DA473D1DFF381A661 /* alibi-west-people.png */; };
 		557AF9134BAE985870096E8F /* ClaimRace.swift in Sources */ = {isa = PBXBuildFile; fileRef = A05FD8C31FB384CB9A02C591 /* ClaimRace.swift */; };
 		56635820F84F780A15F5D60F /* alibi-neon-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = 817B29FE4EE661618D75FC2E /* alibi-neon-floor-11.png */; };
 		577AAB9F2D793C42076BD6B0 /* FloodExplainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD49460DC9BFE51056FD8AF5 /* FloodExplainerView.swift */; };
 		57B00A5461699C4D85BD91DB /* TideLook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1474D5889C72EEEFF31F8679 /* TideLook.swift */; };
+		58667C00E8B037ACDABEC81F /* tide-stone-00.png in Resources */ = {isa = PBXBuildFile; fileRef = E9D16F5606246C724A8D3FB1 /* tide-stone-00.png */; };
 		5BBB0E9AFDAAA8E91459081B /* alibi-floor-01.png in Resources */ = {isa = PBXBuildFile; fileRef = 4AD336E7FB809A8F11914B3C /* alibi-floor-01.png */; };
 		5C8ECD486DFE4D7B3E1AB6EA /* TideTutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3464557E92A54EF157465A61 /* TideTutorialView.swift */; };
+		5CAF6B2EF2C235BF5A075937 /* tide-sand-12.png in Resources */ = {isa = PBXBuildFile; fileRef = D84EB7C3763FD6EB3876AB6C /* tide-sand-12.png */; };
+		5DA05BC6E3534C7A059D07B7 /* tide-creature-urchin.png in Resources */ = {isa = PBXBuildFile; fileRef = BB4CDC61F451CFDFC9681C2A /* tide-creature-urchin.png */; };
 		5DAADF97E3FECA286129D572 /* TIDEIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C72AC21B982C76F7849723F2 /* TIDEIdentity.swift */; };
 		5ECD3365B2D09F4AFC428759 /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66EBEEB06BF708F78BF96466 /* Card.swift */; };
 		5ED11968339816F1ADE50CBD /* TIDELeaderboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7F96F49E8977766C8180EB1 /* TIDELeaderboard.swift */; };
@@ -132,11 +149,13 @@
 		6A6026440FC5A5762B060A4E /* alibi-tomb-floor-01.png in Resources */ = {isa = PBXBuildFile; fileRef = CE224245EE97BE8572BBB049 /* alibi-tomb-floor-01.png */; };
 		6A8B98A1B3775E75AAAD0E38 /* alibi-chalet-walls.png in Resources */ = {isa = PBXBuildFile; fileRef = 4F715BC339AB0ED7C12ADA43 /* alibi-chalet-walls.png */; };
 		6C08B3A2A145E72711DA358F /* alibi-neon-walls.png in Resources */ = {isa = PBXBuildFile; fileRef = DF0A9D80BAD67D0A832AF71E /* alibi-neon-walls.png */; };
+		6E030BB4553C583EE7C1219F /* tide-sand-02.png in Resources */ = {isa = PBXBuildFile; fileRef = 6A175C5FC88DCFDD3A3D767C /* tide-sand-02.png */; };
 		6EBC7FE425548D00A89DF164 /* AlibiSolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A08C4918C1D65075A34BAF8 /* AlibiSolver.swift */; };
 		6FB5E96F889A17724CC48BCB /* AlibiLeaderboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07DD72DADC1556D11353514B /* AlibiLeaderboardView.swift */; };
 		704703BDBA6ADE554C7B10F7 /* alibi-space-floor-03.png in Resources */ = {isa = PBXBuildFile; fileRef = 352108CCFEEBBEB6D0201A7F /* alibi-space-floor-03.png */; };
 		705FFDC3D7B98CB38A7D62E7 /* alibi-liner-floor-05.png in Resources */ = {isa = PBXBuildFile; fileRef = CE4B46F0CDC4D94BFC75D4FD /* alibi-liner-floor-05.png */; };
 		720972D4C54B5FA44AE2A332 /* GameShell in Frameworks */ = {isa = PBXBuildFile; productRef = 3D879C8C385BE1FE7336BDDC /* GameShell */; };
+		72B0B10C5179535DC3E42D4A /* tide-anemone-crab.png in Resources */ = {isa = PBXBuildFile; fileRef = C29ADA18A01EA03BBB7D71FA /* tide-anemone-crab.png */; };
 		7371A5374BE5C606370BEAE9 /* alibi-haunt-floor-13.png in Resources */ = {isa = PBXBuildFile; fileRef = 039C994F651752B189602B99 /* alibi-haunt-floor-13.png */; };
 		737CABFAD78C62879A5E3468 /* TIDEApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5CBAEF052A3491740BB1645 /* TIDEApp.swift */; };
 		73A5DC61F68F4DCF454AB60B /* TidePoolView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62030BEE20E394361107D6C2 /* TidePoolView.swift */; };
@@ -149,10 +168,13 @@
 		79A56BBA39B7FEFAF56DE38C /* TideGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B2F6308E725E32EFF0B4027 /* TideGameView.swift */; };
 		7CE0ABEACCF3E1FFC14091DF /* alibi-space-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = 99E80F64E781741C55769561 /* alibi-space-floor-15.png */; };
 		7D05F2E9D68EB5F5FA852D0C /* alibi-haunt-people.png in Resources */ = {isa = PBXBuildFile; fileRef = 4F2330470EF38A4AE06E5AE2 /* alibi-haunt-people.png */; };
+		7D9C71CD8DBB49AA66E10ACD /* tide-sand-09.png in Resources */ = {isa = PBXBuildFile; fileRef = 12A410B567376A0FF9FA7D29 /* tide-sand-09.png */; };
 		7DA0A8B0AFC657DBE58380E9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8D3DE84D5B705BF4A0FAF788 /* Assets.xcassets */; };
 		7E6F3D338C929250BD4F060E /* DIGStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D152AF5C1E4A673D32DC8F3 /* DIGStats.swift */; };
 		7E8B4A146D00CA82B759B59A /* alibi-west-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = 3AD92BF8D74F7FAEB5B15995 /* alibi-west-floor-08.png */; };
 		7EA5475EDD74D94B9278BC75 /* DIGIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = E106AC72FB3B5EF957DB00F1 /* DIGIdentity.swift */; };
+		7ECCF4623A505001D800AA49 /* tide-creature-crab.png in Resources */ = {isa = PBXBuildFile; fileRef = 969F3A5226107B9739336043 /* tide-creature-crab.png */; };
+		7F99BF71858B36482F23A127 /* tide-stone-11.png in Resources */ = {isa = PBXBuildFile; fileRef = 4DCFFF81F56BD6A80006B519 /* tide-stone-11.png */; };
 		80504BACA717E9C095704DD3 /* alibi-haunt-walls.png in Resources */ = {isa = PBXBuildFile; fileRef = 5913FC09A817294A64A36418 /* alibi-haunt-walls.png */; };
 		816C2B61146EA6152452747E /* alibi-west-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = 19C33A610EBEFF9163795980 /* alibi-west-floor-11.png */; };
 		81A9FDA3B7F66C6E8A4B463C /* AlibiPixelType.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1A69F962125355BE5AB08A8 /* AlibiPixelType.swift */; };
@@ -163,10 +185,14 @@
 		84DAC2C8448BC645CB8D89FC /* alibi-floor-13.png in Resources */ = {isa = PBXBuildFile; fileRef = CE27AC8E14BECF64564136DB /* alibi-floor-13.png */; };
 		8548D34517850306510158AC /* NetworkPartyGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAA995D31A2630A3B6953886 /* NetworkPartyGameView.swift */; };
 		8583257B09911904EA99BED8 /* SEEPSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5154078AC72BEF12A6EEBE22 /* SEEPSettingsView.swift */; };
+		8626D49D9B48EB6FB81EE5AF /* tide-sand-05.png in Resources */ = {isa = PBXBuildFile; fileRef = 37466F2C840A13F892A49704 /* tide-sand-05.png */; };
+		879D25BEB2181932A2444B72 /* tide-creature-shell.png in Resources */ = {isa = PBXBuildFile; fileRef = F6FC2B4427438594467BB3C2 /* tide-creature-shell.png */; };
 		889539C38A10C07169D2F119 /* alibi-space-floor-05.png in Resources */ = {isa = PBXBuildFile; fileRef = ED76C83BCC0CE685BD285F10 /* alibi-space-floor-05.png */; };
 		89C799E5E55F6C39682A9767 /* alibi-masque-floor-10.png in Resources */ = {isa = PBXBuildFile; fileRef = 42D9DC85C74EA54EDBD317A1 /* alibi-masque-floor-10.png */; };
 		89EDDFAAC22D8AA146F1D84C /* alibi-masque-floor-05.png in Resources */ = {isa = PBXBuildFile; fileRef = 43BCE4BE28F469494E13C204 /* alibi-masque-floor-05.png */; };
 		8A285E8969AD0B10B84B4F15 /* alibi-haunt-floor-04.png in Resources */ = {isa = PBXBuildFile; fileRef = 8B9102812A478F148FB3995A /* alibi-haunt-floor-04.png */; };
+		8A837C5E0CE66372C8A330CC /* tide-stone-07.png in Resources */ = {isa = PBXBuildFile; fileRef = 5943704F8181AFD1B166C6E2 /* tide-stone-07.png */; };
+		8ADFC48F2A6C0906C4822F72 /* tide-sand-03.png in Resources */ = {isa = PBXBuildFile; fileRef = D2667B14AA70B4978E4C0CB6 /* tide-sand-03.png */; };
 		8B11D29AA4CD5E95C2CA039A /* AlibiRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 941BD931F16307C564F07AD7 /* AlibiRules.swift */; };
 		8B1DB53B54B545E1FE64E7C0 /* TrainingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48BACB8F3B79D58E3FBCC59C /* TrainingView.swift */; };
 		8CFA989CD6D716A08553908F /* alibi-tomb-walls.png in Resources */ = {isa = PBXBuildFile; fileRef = C74159455E2442353EB025DC /* alibi-tomb-walls.png */; };
@@ -177,6 +203,7 @@
 		8F3BEED63EA1D2C9C6F370AB /* AlibiPixelBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A4A7C1542F117619829450D /* AlibiPixelBoardView.swift */; };
 		8FC36CED787EABEA414AD8A1 /* AlibiTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36D808276423B8314C1E4ADF /* AlibiTests.swift */; };
 		8FEC18EE91C022869303E227 /* AlibiGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1489530B83C16567BA4D3A2 /* AlibiGameView.swift */; };
+		90872277B06E16EC58402511 /* tide-stone-04.png in Resources */ = {isa = PBXBuildFile; fileRef = 243B8B29B93B122110442904 /* tide-stone-04.png */; };
 		9180838D24A8288C40B75FE7 /* alibi-tomb-floor-12.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C6CE64B506A0F4488DA6C48 /* alibi-tomb-floor-12.png */; };
 		92F1C8F4FAC93DAC525A39BA /* alibi-west-floor-14.png in Resources */ = {isa = PBXBuildFile; fileRef = 25709FF59FFE110DC3434015 /* alibi-west-floor-14.png */; };
 		9465BDE4E768839BC6F7C28F /* alibi-tomb-floor-09.png in Resources */ = {isa = PBXBuildFile; fileRef = A490617BB1AB3E51555FD137 /* alibi-tomb-floor-09.png */; };
@@ -190,16 +217,20 @@
 		9D622BA2F978A8B2A72BBF1D /* alibi-chalet-floor-09.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AED8845A9A5C1DC3BDDB836 /* alibi-chalet-floor-09.png */; };
 		9D78D7E23C96C6297D919030 /* alibi-chalet-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = 61D14B83C108D90A145D6AD1 /* alibi-chalet-floor-11.png */; };
 		9DAE238FB79F05523857EAF8 /* AlibiGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = C75216AADC004632035750FA /* AlibiGame.swift */; };
+		9ED931D7701C90A49ED5D1E2 /* tide-anemone-shrimp.png in Resources */ = {isa = PBXBuildFile; fileRef = 50F5558E384F7F50542A6173 /* tide-anemone-shrimp.png */; };
 		9F2CCBB39FE7DA9F6B3609F4 /* alibi-liner-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = DA83B1FBD80E88178C010AC9 /* alibi-liner-floor-08.png */; };
 		9F7B926FAAD9952E3088AEEB /* alibi-liner-floor-14.png in Resources */ = {isa = PBXBuildFile; fileRef = 8D5C77E7BFAEC596E8915FF2 /* alibi-liner-floor-14.png */; };
 		A128221C3C515FAFFC5677EC /* GridKit in Frameworks */ = {isa = PBXBuildFile; productRef = 25915A0D103447180FD0AA3D /* GridKit */; };
 		A175C58510211AFF496BCD4D /* alibi-space-floor-10.png in Resources */ = {isa = PBXBuildFile; fileRef = 5FF9E88BD6EAD842E86D583D /* alibi-space-floor-10.png */; };
 		A236671F0BB4C9015A66C7B8 /* PartySessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5816BABD18A4F7F6E2296F2D /* PartySessionTests.swift */; };
+		A2651273D3C576517CC80A51 /* tide-stone-12.png in Resources */ = {isa = PBXBuildFile; fileRef = 81EA61CA8BDBC2938443F4C4 /* tide-stone-12.png */; };
 		A2CB7F211BC9C8C3018852B9 /* TIDEPlayStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AAAABE2DD41DBAE5154AA88 /* TIDEPlayStyleView.swift */; };
 		A3748DD0447213E8B08A02FD /* GameShell in Frameworks */ = {isa = PBXBuildFile; productRef = BE41C7F99FF40461482B5DB2 /* GameShell */; };
+		A4E8B8A656176E74A7677A69 /* tide-sand-07.png in Resources */ = {isa = PBXBuildFile; fileRef = 3E5DB9D808F921B753ED141A /* tide-sand-07.png */; };
 		A553A529E34F1D98BF53D099 /* alibi-chalet-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = 26307A713940396ED03D9A68 /* alibi-chalet-floor-15.png */; };
 		A5EE62E30B7D5C95F057E1B2 /* alibi-neon-people.png in Resources */ = {isa = PBXBuildFile; fileRef = A268DE6197F0C71C79900334 /* alibi-neon-people.png */; };
 		A7430579CA5981FECF598754 /* FourDimensionalProjectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1DAB9099E4CA8F529837603 /* FourDimensionalProjectionView.swift */; };
+		A759DECBF87F1C33F3B9214A /* tide-stone-09.png in Resources */ = {isa = PBXBuildFile; fileRef = 2502E010CA6EACF12AE1E4A9 /* tide-stone-09.png */; };
 		A8B6968C97DD64AA6B0339DB /* TIDEStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC4992E6774D2D68FEAA2619 /* TIDEStats.swift */; };
 		A8C911B4A72560AE9071F4A9 /* alibi-west-floor-07.png in Resources */ = {isa = PBXBuildFile; fileRef = CF5352B0FD3D0D83D559950D /* alibi-west-floor-07.png */; };
 		A8D040A4698E0B208BF5D8E7 /* MatchmakerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA14A00FCA84303D9FE935EE /* MatchmakerView.swift */; };
@@ -217,6 +248,7 @@
 		B05057B7F00E573E83C3769D /* MathVisualizerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F02BA8AC44B573528AA6140 /* MathVisualizerView.swift */; };
 		B07B6169EEC578EAFB1EC9F4 /* FloodTutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F6245A28B44CBA278406DCC /* FloodTutorialView.swift */; };
 		B1EBC4C4815B77588471034A /* AlibiPlayStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9A4469A69B68E2E5A228E9C /* AlibiPlayStyleView.swift */; };
+		B213054976C74D3D1DD05660 /* tide-anemone-seaweed.png in Resources */ = {isa = PBXBuildFile; fileRef = 47132CC219F20515C3D8F8F0 /* tide-anemone-seaweed.png */; };
 		B3166F2AA098D47960015ED7 /* alibi-haunt-floor-09.png in Resources */ = {isa = PBXBuildFile; fileRef = E776873C1C90FA69900C3EBC /* alibi-haunt-floor-09.png */; };
 		B339B5AD2409E1CA46DB51CF /* ALIBIApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 714BD383AAA25084F88F984F /* ALIBIApp.swift */; };
 		B386EDD5C10630C2B534C36F /* alibi-chalet-floor-01.png in Resources */ = {isa = PBXBuildFile; fileRef = EC949EB8D94D22A367B802C1 /* alibi-chalet-floor-01.png */; };
@@ -258,26 +290,35 @@
 		CA3B77C954418FFA2471C4D7 /* alibi-liner-floor-13.png in Resources */ = {isa = PBXBuildFile; fileRef = C42555FD84A0AEA1C28A43EE /* alibi-liner-floor-13.png */; };
 		CA7533AB0C33C1E5348505A1 /* CardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5400937214F675381D17D03 /* CardTests.swift */; };
 		CB1A928284484FF7FFC83CC8 /* alibi-liner-floor-06.png in Resources */ = {isa = PBXBuildFile; fileRef = 3BEBF279F9F25B5C4A347CF2 /* alibi-liner-floor-06.png */; };
+		CB3E342C510C19C4D5FFAA1C /* tide-anemone-starfish.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C8C12235AB54C9F7A9DAB21 /* tide-anemone-starfish.png */; };
 		CB6BF56010E6C67529F3F06E /* FloodBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7F316A1A39AB2610A00CF89 /* FloodBoardView.swift */; };
 		CD34675CC61385270B94C5F4 /* GridKit in Frameworks */ = {isa = PBXBuildFile; productRef = D0086D76F460C8F977F203BC /* GridKit */; };
 		CD4687EB304273B6B1437C80 /* SEEPPlayStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B13F6A0ED7D87CF0CB62F7D0 /* SEEPPlayStyleView.swift */; };
 		CE33F0F2D4ED59FBAD545EA8 /* alibi-walls.png in Resources */ = {isa = PBXBuildFile; fileRef = D2C337D2E6785969FBCB5FC8 /* alibi-walls.png */; };
 		CEB9BA07DE53EA504E17E9AE /* alibi-chalet-floor-02.png in Resources */ = {isa = PBXBuildFile; fileRef = B476402EC281CCBC5F68E2F6 /* alibi-chalet-floor-02.png */; };
+		CEDC014E16DB9A2B49484F6F /* tide-stone-15.png in Resources */ = {isa = PBXBuildFile; fileRef = B5468CEA43B9A1C51B70E4EF /* tide-stone-15.png */; };
 		CFB7C539E179330036600DF5 /* alibi-tomb-floor-02.png in Resources */ = {isa = PBXBuildFile; fileRef = 294A25BEE0CFDA0866758B26 /* alibi-tomb-floor-02.png */; };
+		D0A4E6D4AFE39C9532F71AAC /* tide-sand-01.png in Resources */ = {isa = PBXBuildFile; fileRef = D23DE2B2B0F19549F48409E6 /* tide-sand-01.png */; };
 		D138BFB88E4C6FF9B06AEDB4 /* alibi-west-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = 732540BD0543D8C07EBE30DC /* alibi-west-floor-15.png */; };
 		D22BD69B2D33D64A325722F6 /* alibi-liner-furniture.png in Resources */ = {isa = PBXBuildFile; fileRef = 67924747A7DA0D200A37CA0D /* alibi-liner-furniture.png */; };
+		D26FAC817C4FEFFB0301E8DA /* tide-stone-10.png in Resources */ = {isa = PBXBuildFile; fileRef = B4392DE1F6078CD0FA43F668 /* tide-stone-10.png */; };
+		D2BCB661A18476609A271C04 /* tide-stone-14.png in Resources */ = {isa = PBXBuildFile; fileRef = 2FE6A7D34C6618D1125DDCC7 /* tide-stone-14.png */; };
 		D34FDECEED56D89B003A2503 /* DIGLeaderboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E15618FFDD63071FA90BB9E9 /* DIGLeaderboard.swift */; };
+		D3CD6A101766B33A7A882608 /* tide-stone-13.png in Resources */ = {isa = PBXBuildFile; fileRef = C44701243A2F243404F4F4B2 /* tide-stone-13.png */; };
 		D3F5DC71EAF5DC25D0D77C53 /* alibi-liner-floor-07.png in Resources */ = {isa = PBXBuildFile; fileRef = FA43D94CBC2CF23D9886BC53 /* alibi-liner-floor-07.png */; };
 		D455D64693145D8727C9C13E /* ESTLeaderboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF5BB501A834D29F5AC96B7B /* ESTLeaderboardView.swift */; };
+		D4C565A8A2A69827D95B16EA /* TideArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = C228D3690424973C84C41C9A /* TideArt.swift */; };
 		D59C6D092A9546C9F2CFB2B4 /* alibi-west-floor-06.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C041A82CA075BEC65630BB1 /* alibi-west-floor-06.png */; };
 		D6EA5A8C3E37F85F42C71DC1 /* alibi-liner-floor-10.png in Resources */ = {isa = PBXBuildFile; fileRef = B5837EF7EAA2520BCB1C761F /* alibi-liner-floor-10.png */; };
 		D7067BB2346A5EC18EB20E0F /* alibi-masque-floor-01.png in Resources */ = {isa = PBXBuildFile; fileRef = B1114F3DFE7FD60B05518B27 /* alibi-masque-floor-01.png */; };
 		D827B82AD00DBD98AAD0959E /* alibi-liner-floor-12.png in Resources */ = {isa = PBXBuildFile; fileRef = 35FC6C80B3FEFAA02FE5FC6D /* alibi-liner-floor-12.png */; };
 		D8C5BB7CE399858C4ADA5864 /* alibi-tomb-floor-00.png in Resources */ = {isa = PBXBuildFile; fileRef = 2D26E185D615494A44D8C296 /* alibi-tomb-floor-00.png */; };
 		D9941EB3C14498228C72DD53 /* AlibiRulesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A04DF5357D18241EBAFB75DB /* AlibiRulesView.swift */; };
+		DA6E123919DC74D9F1069890 /* tide-stone-03.png in Resources */ = {isa = PBXBuildFile; fileRef = D635403C55A78ED13A6D7F48 /* tide-stone-03.png */; };
 		DB7907DC1DA4C084601EB3F8 /* alibi-chalet-floor-10.png in Resources */ = {isa = PBXBuildFile; fileRef = 35B8B07B2E4ACDB6110FC67C /* alibi-chalet-floor-10.png */; };
 		DBABA05E9BB1BBAFB065E2C8 /* alibi-masque-floor-07.png in Resources */ = {isa = PBXBuildFile; fileRef = 8EC442004897AF60D7A32441 /* alibi-masque-floor-07.png */; };
 		DD644860FCADE1D136669587 /* alibi-haunt-floor-07.png in Resources */ = {isa = PBXBuildFile; fileRef = 2BF83AD31A521B9E812A367E /* alibi-haunt-floor-07.png */; };
+		DE46B5F4F571726331713C2D /* tide-sand-04.png in Resources */ = {isa = PBXBuildFile; fileRef = DFB12603B8A5E05164FD2ABA /* tide-sand-04.png */; };
 		DE85D2148F673BB5A509EF5E /* alibi-space-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = 4AABA0B886BC0683DEFD298B /* alibi-space-floor-11.png */; };
 		DEC82601A72C000F5E91C3BD /* AlibiSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 414E5194D539D3FA5490EB87 /* AlibiSettingsView.swift */; };
 		DFA79F7BF29E38627E869ED3 /* alibi-tomb-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = 80B867331E11E88464EB3640 /* alibi-tomb-floor-08.png */; };
@@ -285,7 +326,9 @@
 		E098F3D6429EF8218C641740 /* ESTLeaderboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD9B8C15E0FAE232F72B6B9 /* ESTLeaderboard.swift */; };
 		E43A250FC97185351532CCD2 /* alibi-chalet-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = 42B820FDE65E2E185D4B7A86 /* alibi-chalet-floor-08.png */; };
 		E44D6259D2E762C837EA09C9 /* alibi-neon-floor-13.png in Resources */ = {isa = PBXBuildFile; fileRef = 7A048D1D5EFF881BF8003C2C /* alibi-neon-floor-13.png */; };
+		E523FE8333AC748755EC513D /* tide-creature-bud.png in Resources */ = {isa = PBXBuildFile; fileRef = 568DDE0EF577AD78F7CAF938 /* tide-creature-bud.png */; };
 		E5E92D86DA280347F3F9F0C8 /* alibi-masque-furniture.png in Resources */ = {isa = PBXBuildFile; fileRef = F1773AC6627B38BD110091DA /* alibi-masque-furniture.png */; };
+		E66CC02E3ED429CA3BB2E5AE /* tide-anemone-shell.png in Resources */ = {isa = PBXBuildFile; fileRef = FC4E20D51EDC9EC1BF0A8CFA /* tide-anemone-shell.png */; };
 		E7532241B77CB7E515E875E8 /* alibi-floor-10.png in Resources */ = {isa = PBXBuildFile; fileRef = FB14EFED87641D864340CC73 /* alibi-floor-10.png */; };
 		E755D31CE0B809F5A275FD04 /* FloodPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B6B332E699B04FDF33FEC32 /* FloodPalette.swift */; };
 		E7BB963986CF67987F42C2F2 /* alibi-west-floor-09.png in Resources */ = {isa = PBXBuildFile; fileRef = E5645594B08EC9CE7B1D1F8A /* alibi-west-floor-09.png */; };
@@ -298,10 +341,13 @@
 		EDB0B08FC112EE7AE4F888E4 /* alibi-space-floor-02.png in Resources */ = {isa = PBXBuildFile; fileRef = 5C7FEF03EF8E8CD04C210AAE /* alibi-space-floor-02.png */; };
 		EE99D73A4CA1D4C8B40A76F6 /* AlibiTitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5386FDCDD5B098592D8BEDD5 /* AlibiTitleView.swift */; };
 		EF69D89910D9215F0E4A9E22 /* alibi-tomb-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = FAF0D82D7C93A3C2E94C4782 /* alibi-tomb-floor-15.png */; };
+		F085CE4A862C26962A390BAA /* tide-sand-15.png in Resources */ = {isa = PBXBuildFile; fileRef = 9699D16DEDF88151B5130C3A /* tide-sand-15.png */; };
 		F0898AB63CB22F4CA488BBA8 /* MineSizes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 191328CD61FDF49CCE7BCFFE /* MineSizes.swift */; };
+		F185B11F27B41E1108EE6EBE /* tide-stone-01.png in Resources */ = {isa = PBXBuildFile; fileRef = 57FEB73BB86135B88A612EF5 /* tide-stone-01.png */; };
 		F23AC6552FE1853F52811510 /* alibi-floor-09.png in Resources */ = {isa = PBXBuildFile; fileRef = CCE7230B532A87FD1E64BD7C /* alibi-floor-09.png */; };
 		F3AC32891C9293DC170C1FDE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9226F61FB3F6428612516EC6 /* Assets.xcassets */; };
 		F3BFBFF0F9DB59374D400D89 /* alibi-liner-floor-01.png in Resources */ = {isa = PBXBuildFile; fileRef = 168C5B4DE33C371CBD723FB9 /* alibi-liner-floor-01.png */; };
+		F4E3BC2521A3349C5BF41B90 /* tide-sand-06.png in Resources */ = {isa = PBXBuildFile; fileRef = 68BE31FDC18477592F2A8F1A /* tide-sand-06.png */; };
 		F4E47310C18E6EF77B70EAD8 /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 472C464CD1AE63569E3EA136 /* CardView.swift */; };
 		F545874B80EF6251A3E3B49F /* PartyTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDDC17076BD83C1E42CE7D6D /* PartyTransport.swift */; };
 		F5B23F26F5B53D156A916E05 /* AlibiCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 651411A5A3DD5D87ECB8A63E /* AlibiCase.swift */; };
@@ -309,10 +355,13 @@
 		F757501DD0BDD5FF7046A9F3 /* AlibiSkin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9DD0020E0107BD97DF1AB0B /* AlibiSkin.swift */; };
 		F7A736EB906A463153492D7E /* MineGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E549A436EE813028B9469E0 /* MineGameView.swift */; };
 		F810AB8DF323E193C883082A /* alibi-masque-floor-04.png in Resources */ = {isa = PBXBuildFile; fileRef = 496E75FF924BBD6D016871A6 /* alibi-masque-floor-04.png */; };
+		F8312CCD311D1C165E4B7120 /* tide-creature-starfish.png in Resources */ = {isa = PBXBuildFile; fileRef = 7F82533726E2420C53B9F1A4 /* tide-creature-starfish.png */; };
 		F836FE52727B691059860707 /* NetworkPartySession.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2F4EA5D54ED04662EB126AE /* NetworkPartySession.swift */; };
 		FA8DB5242911B5579EDE1E0C /* alibi-chalet-floor-06.png in Resources */ = {isa = PBXBuildFile; fileRef = 03BAF9B9C258114223519FBD /* alibi-chalet-floor-06.png */; };
 		FB2EC14D068BC084BA5D074B /* TideCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = B325A115E6AA88502281BB16 /* TideCoach.swift */; };
 		FB7FEFF55B4BE791F4FDE614 /* ESTApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFFECB55E89D60D1B4C57ED9 /* ESTApp.swift */; };
+		FBA470F5DC1ADDF59FB19C3B /* tide-stone-02.png in Resources */ = {isa = PBXBuildFile; fileRef = 1E617F760E1522BEE163FA64 /* tide-stone-02.png */; };
+		FBA4B8277B72F9E1AFB9D945 /* tide-anemone-bud.png in Resources */ = {isa = PBXBuildFile; fileRef = B32B1EE89BAC3DD7C06C6C73 /* tide-anemone-bud.png */; };
 		FC50C1BFF519F76BB2521111 /* NearbyLobbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAE8F2196DBE8C0450FFC3A /* NearbyLobbyView.swift */; };
 		FCD70564F92D59107E55E7B4 /* BoardGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E48C5C1346BE0394E6087B18 /* BoardGridView.swift */; };
 		FD6A67EE4CB3CCC727FCE2C7 /* alibi-masque-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = 52759717D050135524AE1564 /* alibi-masque-floor-11.png */; };
@@ -388,6 +437,7 @@
 		10D331736E49F3B111C90652 /* alibi-floor-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-07.png"; sourceTree = "<group>"; };
 		11E30571D683EBA2DDF79B31 /* alibi-neon-floor-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-15.png"; sourceTree = "<group>"; };
 		1253CBA9688F58935A2C8025 /* AlibiBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiBoardView.swift; sourceTree = "<group>"; };
+		12A410B567376A0FF9FA7D29 /* tide-sand-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-sand-09.png"; sourceTree = "<group>"; };
 		1474D5889C72EEEFF31F8679 /* TideLook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideLook.swift; sourceTree = "<group>"; };
 		14A42DF11F1691BCFC3B14F1 /* alibi-chalet-floor-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-12.png"; sourceTree = "<group>"; };
 		168C5B4DE33C371CBD723FB9 /* alibi-liner-floor-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-01.png"; sourceTree = "<group>"; };
@@ -402,6 +452,7 @@
 		1BDF21CDFB2EE84BEFB88CC4 /* ESTSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ESTSettingsView.swift; sourceTree = "<group>"; };
 		1CCD2723BEF4D5D29A476D03 /* alibi-liner-people.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-people.png"; sourceTree = "<group>"; };
 		1E51CCD405D5046AE6B26716 /* alibi-liner-floor-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-11.png"; sourceTree = "<group>"; };
+		1E617F760E1522BEE163FA64 /* tide-stone-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-stone-02.png"; sourceTree = "<group>"; };
 		1EC9863D6CD14C7C7946589D /* alibi-masque-floor-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-09.png"; sourceTree = "<group>"; };
 		1F03ECCC52BD2FAFF8701F97 /* alibi-haunt-floor-05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-05.png"; sourceTree = "<group>"; };
 		1FBBF2BA2707B282B42DFAFD /* alibi-tomb-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-03.png"; sourceTree = "<group>"; };
@@ -409,7 +460,10 @@
 		2168BB18370B894C4210B3EE /* alibi-space-floor-08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-08.png"; sourceTree = "<group>"; };
 		22AEC23D13B994762D8FB9EA /* MineBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineBoardView.swift; sourceTree = "<group>"; };
 		2370746421170C76132ACBF8 /* AlibiPacks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiPacks.swift; sourceTree = "<group>"; };
+		243B8B29B93B122110442904 /* tide-stone-04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-stone-04.png"; sourceTree = "<group>"; };
 		24486BEBCFCDAAFC723ECFD1 /* alibi-tomb-floor-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-14.png"; sourceTree = "<group>"; };
+		24DB569C2E06400B6F26BF0A /* tide-creature-pearl.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-creature-pearl.png"; sourceTree = "<group>"; };
+		2502E010CA6EACF12AE1E4A9 /* tide-stone-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-stone-09.png"; sourceTree = "<group>"; };
 		25709FF59FFE110DC3434015 /* alibi-west-floor-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-14.png"; sourceTree = "<group>"; };
 		26307A713940396ED03D9A68 /* alibi-chalet-floor-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-15.png"; sourceTree = "<group>"; };
 		2658E01C418D06C214800160 /* alibi-liner-floor-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-09.png"; sourceTree = "<group>"; };
@@ -418,6 +472,7 @@
 		297F21E45B9C377F9DB24374 /* TIDE.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TIDE.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		299F58ECE893660C9BEABFEB /* PilesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PilesView.swift; sourceTree = "<group>"; };
 		2A413F9675BAF0D04D492D91 /* FloodBoard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloodBoard.swift; sourceTree = "<group>"; };
+		2AFE09FAF69A31228BA69D5E /* tide-stone-06.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-stone-06.png"; sourceTree = "<group>"; };
 		2B10BBBD73B61C9E649C8A41 /* EST.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = EST.entitlements; sourceTree = "<group>"; };
 		2B2F6308E725E32EFF0B4027 /* TideGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideGameView.swift; sourceTree = "<group>"; };
 		2BB2DDBB04BD21DE5D835F1C /* alibi-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-03.png"; sourceTree = "<group>"; };
@@ -426,6 +481,7 @@
 		2D152AF5C1E4A673D32DC8F3 /* DIGStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DIGStats.swift; sourceTree = "<group>"; };
 		2D26E185D615494A44D8C296 /* alibi-tomb-floor-00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-00.png"; sourceTree = "<group>"; };
 		2EA2E5B9742C9121435986EB /* alibi-space-floor-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-14.png"; sourceTree = "<group>"; };
+		2FE6A7D34C6618D1125DDCC7 /* tide-stone-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-stone-14.png"; sourceTree = "<group>"; };
 		315EDDEAAD8AC89CBE742294 /* EST.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = EST.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3316F55E34BFC354AAC733CC /* alibi-space-floor-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-09.png"; sourceTree = "<group>"; };
 		335B7B9DE23E8D0D4EF2A107 /* ALIBIUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ALIBIUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -439,15 +495,18 @@
 		36747A13BBF1C2B1425A2AFA /* alibi-neon-floor-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-07.png"; sourceTree = "<group>"; };
 		36D808276423B8314C1E4ADF /* AlibiTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiTests.swift; sourceTree = "<group>"; };
 		37301AEEB9CFE6C6EB4BDC18 /* TideShore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideShore.swift; sourceTree = "<group>"; };
+		37466F2C840A13F892A49704 /* tide-sand-05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-sand-05.png"; sourceTree = "<group>"; };
 		37C7ADDBE35F1CE8D088AA66 /* SEEP.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SEEP.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		399E21657C8F2EF0FE7193BF /* alibi-haunt-floor-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-12.png"; sourceTree = "<group>"; };
 		3A08C4918C1D65075A34BAF8 /* AlibiSolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiSolver.swift; sourceTree = "<group>"; };
 		3A991875A1F0A73F305C90B8 /* DIGLeaderboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DIGLeaderboardView.swift; sourceTree = "<group>"; };
 		3AD92BF8D74F7FAEB5B15995 /* alibi-west-floor-08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-08.png"; sourceTree = "<group>"; };
+		3B9957B6AF622FFF1435063A /* tide-sand-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-sand-14.png"; sourceTree = "<group>"; };
 		3BEBF279F9F25B5C4A347CF2 /* alibi-liner-floor-06.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-06.png"; sourceTree = "<group>"; };
 		3BFA4C3B66688401CA08C35C /* GameScreenPadding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScreenPadding.swift; sourceTree = "<group>"; };
 		3C903F421E7130BA2736A571 /* alibi-west-floor-05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-05.png"; sourceTree = "<group>"; };
 		3E45B0E6F220EC6EDB25EC2F /* alibi-neon-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-03.png"; sourceTree = "<group>"; };
+		3E5DB9D808F921B753ED141A /* tide-sand-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-sand-07.png"; sourceTree = "<group>"; };
 		3F6245A28B44CBA278406DCC /* FloodTutorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloodTutorialView.swift; sourceTree = "<group>"; };
 		414E5194D539D3FA5490EB87 /* AlibiSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiSettingsView.swift; sourceTree = "<group>"; };
 		41A1D2288F1C5BD10CE53315 /* PartyGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartyGameView.swift; sourceTree = "<group>"; };
@@ -455,6 +514,7 @@
 		42D9DC85C74EA54EDBD317A1 /* alibi-masque-floor-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-10.png"; sourceTree = "<group>"; };
 		43BCE4BE28F469494E13C204 /* alibi-masque-floor-05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-05.png"; sourceTree = "<group>"; };
 		4668A9FEC3F66FFB59730F80 /* SoloGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloGameView.swift; sourceTree = "<group>"; };
+		47132CC219F20515C3D8F8F0 /* tide-anemone-seaweed.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-anemone-seaweed.png"; sourceTree = "<group>"; };
 		472C464CD1AE63569E3EA136 /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
 		479F4914A8F66280C4DFB180 /* alibi-space-floor-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-12.png"; sourceTree = "<group>"; };
 		48BACB8F3B79D58E3FBCC59C /* TrainingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingView.swift; sourceTree = "<group>"; };
@@ -465,10 +525,12 @@
 		4AD336E7FB809A8F11914B3C /* alibi-floor-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-01.png"; sourceTree = "<group>"; };
 		4BD502B04D8360619FD2C601 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4D529FCEA4358D6E81655BE8 /* SEEPStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPStats.swift; sourceTree = "<group>"; };
+		4DCFFF81F56BD6A80006B519 /* tide-stone-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-stone-11.png"; sourceTree = "<group>"; };
 		4E549A436EE813028B9469E0 /* MineGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineGameView.swift; sourceTree = "<group>"; };
 		4F22A5D90228A916C695D8DD /* MineGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineGame.swift; sourceTree = "<group>"; };
 		4F2330470EF38A4AE06E5AE2 /* alibi-haunt-people.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-people.png"; sourceTree = "<group>"; };
 		4F715BC339AB0ED7C12ADA43 /* alibi-chalet-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-walls.png"; sourceTree = "<group>"; };
+		50F5558E384F7F50542A6173 /* tide-anemone-shrimp.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-anemone-shrimp.png"; sourceTree = "<group>"; };
 		5154078AC72BEF12A6EEBE22 /* SEEPSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPSettingsView.swift; sourceTree = "<group>"; };
 		52759717D050135524AE1564 /* alibi-masque-floor-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-11.png"; sourceTree = "<group>"; };
 		53369896F7CC147FCABF261B /* SEEPTitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPTitleView.swift; sourceTree = "<group>"; };
@@ -479,11 +541,14 @@
 		550A820AEE177DCF5DD5F0AF /* TIDESettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TIDESettingsView.swift; sourceTree = "<group>"; };
 		5603BD033BEB9451D415DE41 /* AlibiTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiTheme.swift; sourceTree = "<group>"; };
 		5645E4992D0E0035E1C6681F /* alibi-neon-floor-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-14.png"; sourceTree = "<group>"; };
+		568DDE0EF577AD78F7CAF938 /* tide-creature-bud.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-creature-bud.png"; sourceTree = "<group>"; };
 		56C41E6DEA91D65669221E40 /* alibi-space-floor-04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-04.png"; sourceTree = "<group>"; };
 		571E0D81AC4CE267174AEBFC /* alibi-haunt-floor-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-10.png"; sourceTree = "<group>"; };
+		57FEB73BB86135B88A612EF5 /* tide-stone-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-stone-01.png"; sourceTree = "<group>"; };
 		580DCE4FE02A3E4BA076EA71 /* alibi-liner-floor-04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-04.png"; sourceTree = "<group>"; };
 		5816BABD18A4F7F6E2296F2D /* PartySessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartySessionTests.swift; sourceTree = "<group>"; };
 		5913FC09A817294A64A36418 /* alibi-haunt-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-walls.png"; sourceTree = "<group>"; };
+		5943704F8181AFD1B166C6E2 /* tide-stone-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-stone-07.png"; sourceTree = "<group>"; };
 		59F572123EFD88E197598CB2 /* alibi-space-floor-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-07.png"; sourceTree = "<group>"; };
 		5AF3C41F06E71FFEF1B25C15 /* alibi-chalet-floor-04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-04.png"; sourceTree = "<group>"; };
 		5C7FEF03EF8E8CD04C210AAE /* alibi-space-floor-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-02.png"; sourceTree = "<group>"; };
@@ -494,15 +559,19 @@
 		61D14B83C108D90A145D6AD1 /* alibi-chalet-floor-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-11.png"; sourceTree = "<group>"; };
 		62030BEE20E394361107D6C2 /* TidePoolView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TidePoolView.swift; sourceTree = "<group>"; };
 		651411A5A3DD5D87ECB8A63E /* AlibiCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiCase.swift; sourceTree = "<group>"; };
+		6533DB3A0E2D018597E98157 /* tide-sand-00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-sand-00.png"; sourceTree = "<group>"; };
 		65B913A63A1361ACB23D7E41 /* alibi-neon-floor-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-02.png"; sourceTree = "<group>"; };
 		66EBEEB06BF708F78BF96466 /* Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Card.swift; sourceTree = "<group>"; };
 		67924747A7DA0D200A37CA0D /* alibi-liner-furniture.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-furniture.png"; sourceTree = "<group>"; };
 		67A6AD58E05513BBCF42B53E /* DIGPlayStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DIGPlayStyleView.swift; sourceTree = "<group>"; };
 		67FBC0BB05BEB30933DC7A6F /* ESTTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ESTTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		68BE31FDC18477592F2A8F1A /* tide-sand-06.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-sand-06.png"; sourceTree = "<group>"; };
+		6A175C5FC88DCFDD3A3D767C /* tide-sand-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-sand-02.png"; sourceTree = "<group>"; };
 		6B6B332E699B04FDF33FEC32 /* FloodPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloodPalette.swift; sourceTree = "<group>"; };
 		6BD9A625ED2436CF2D93E110 /* alibi-furniture.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-furniture.png"; sourceTree = "<group>"; };
 		6EDDEB9274C6253253427DE4 /* alibi-liner-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-03.png"; sourceTree = "<group>"; };
 		6F8C24C2FC9801DDAD04CE18 /* TIDE.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TIDE.entitlements; sourceTree = "<group>"; };
+		6FC865A1DE1E47AB14277A04 /* tide-sand-08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-sand-08.png"; sourceTree = "<group>"; };
 		714BD383AAA25084F88F984F /* ALIBIApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ALIBIApp.swift; sourceTree = "<group>"; };
 		715B744AAA01DC649A191241 /* FloodLevels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloodLevels.swift; sourceTree = "<group>"; };
 		732540BD0543D8C07EBE30DC /* alibi-west-floor-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-15.png"; sourceTree = "<group>"; };
@@ -510,24 +579,30 @@
 		76F1379D58115CE598C68C6B /* PlayStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayStyleView.swift; sourceTree = "<group>"; };
 		785BFC5296CF3ED2324A6FA3 /* AlibiAccessibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiAccessibility.swift; sourceTree = "<group>"; };
 		79145FD79DCCD542378E93A0 /* alibi-masque-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-walls.png"; sourceTree = "<group>"; };
+		79678E0F3650BE5BD7434E50 /* tide-stone-05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-stone-05.png"; sourceTree = "<group>"; };
 		7A048D1D5EFF881BF8003C2C /* alibi-neon-floor-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-13.png"; sourceTree = "<group>"; };
 		7A7153C98F943F96B9B7A47B /* alibi-floor-06.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-06.png"; sourceTree = "<group>"; };
 		7AFD7FA129A2C5461E6695CA /* alibi-space-floor-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-01.png"; sourceTree = "<group>"; };
 		7BDF48B5B7CE9B7FF13E9CFB /* alibi-west-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-03.png"; sourceTree = "<group>"; };
+		7E21C7975812B318877C0BD8 /* tide-sand-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-sand-13.png"; sourceTree = "<group>"; };
 		7F02BA8AC44B573528AA6140 /* MathVisualizerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MathVisualizerView.swift; sourceTree = "<group>"; };
+		7F82533726E2420C53B9F1A4 /* tide-creature-starfish.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-creature-starfish.png"; sourceTree = "<group>"; };
 		7FC641940424830C4BA59E77 /* ScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotTests.swift; sourceTree = "<group>"; };
 		801992911A81E1DBE1EED74E /* SEEPApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPApp.swift; sourceTree = "<group>"; };
 		80B867331E11E88464EB3640 /* alibi-tomb-floor-08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-08.png"; sourceTree = "<group>"; };
 		817B29FE4EE661618D75FC2E /* alibi-neon-floor-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-11.png"; sourceTree = "<group>"; };
 		818EEE0D6195B45369F83238 /* TideGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideGame.swift; sourceTree = "<group>"; };
+		81EA61CA8BDBC2938443F4C4 /* tide-stone-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-stone-12.png"; sourceTree = "<group>"; };
 		82FE46811571ABE53B0F85DB /* alibi-west-floor-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-10.png"; sourceTree = "<group>"; };
 		8306CA17E253220CADA35B6E /* alibi-haunt-floor-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-15.png"; sourceTree = "<group>"; };
 		83B3B34516F451E4556D7525 /* alibi-neon-floor-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-01.png"; sourceTree = "<group>"; };
+		859B5781557BADD1FDDF89E1 /* tide-sand-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-sand-11.png"; sourceTree = "<group>"; };
 		8738BF91871F8C6DD7E3E625 /* SEEPLeaderboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPLeaderboard.swift; sourceTree = "<group>"; };
 		88004AA670C06F98A61606AF /* ALIBI.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ALIBI.entitlements; sourceTree = "<group>"; };
 		8931126F501C8D4C7B8D4B63 /* MineSolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineSolver.swift; sourceTree = "<group>"; };
 		8A4A7C1542F117619829450D /* AlibiPixelBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiPixelBoardView.swift; sourceTree = "<group>"; };
 		8AED8845A9A5C1DC3BDDB836 /* alibi-chalet-floor-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-09.png"; sourceTree = "<group>"; };
+		8AFF2D645F3C78FB12F3EEA8 /* tide-creature-shrimp.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-creature-shrimp.png"; sourceTree = "<group>"; };
 		8B9102812A478F148FB3995A /* alibi-haunt-floor-04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-04.png"; sourceTree = "<group>"; };
 		8B942C4C319A448382EA7EFD /* AlibiGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiGenerator.swift; sourceTree = "<group>"; };
 		8D12E838F064AACCA8715D44 /* AlibiTelemetry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiTelemetry.swift; sourceTree = "<group>"; };
@@ -538,8 +613,11 @@
 		90BE598B03AA0E6BB445B6A9 /* PartySession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartySession.swift; sourceTree = "<group>"; };
 		91D5068F34F0D4C4DF80EFD7 /* alibi-space-floor-06.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-06.png"; sourceTree = "<group>"; };
 		9226F61FB3F6428612516EC6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		93363B9BE5A521CC0CCB800E /* tide-sand-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-sand-10.png"; sourceTree = "<group>"; };
 		941BD931F16307C564F07AD7 /* AlibiRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiRules.swift; sourceTree = "<group>"; };
 		9512910976F522D084670220 /* SEEPLeaderboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPLeaderboardView.swift; sourceTree = "<group>"; };
+		9699D16DEDF88151B5130C3A /* tide-sand-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-sand-15.png"; sourceTree = "<group>"; };
+		969F3A5226107B9739336043 /* tide-creature-crab.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-creature-crab.png"; sourceTree = "<group>"; };
 		96EE6EA0F49017DF9CB968B5 /* alibi-floor-05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-05.png"; sourceTree = "<group>"; };
 		98906D59CC498742AAB5CA66 /* alibi-masque-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-03.png"; sourceTree = "<group>"; };
 		99611EC207E0DDC097FD2111 /* alibi-floor-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-11.png"; sourceTree = "<group>"; };
@@ -548,6 +626,7 @@
 		9BD4BD80BED4CEF44FCE3563 /* GameShell */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GameShell; path = Packages/GameShell; sourceTree = SOURCE_ROOT; };
 		9C041A82CA075BEC65630BB1 /* alibi-west-floor-06.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-06.png"; sourceTree = "<group>"; };
 		9C6CE64B506A0F4488DA6C48 /* alibi-tomb-floor-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-12.png"; sourceTree = "<group>"; };
+		9C8C12235AB54C9F7A9DAB21 /* tide-anemone-starfish.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-anemone-starfish.png"; sourceTree = "<group>"; };
 		9E0BC01E75D8440A6BF497C8 /* ALIBI.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ALIBI.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A04DF5357D18241EBAFB75DB /* AlibiRulesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiRulesView.swift; sourceTree = "<group>"; };
 		A05FD8C31FB384CB9A02C591 /* ClaimRace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaimRace.swift; sourceTree = "<group>"; };
@@ -578,11 +657,14 @@
 		B13F6A0ED7D87CF0CB62F7D0 /* SEEPPlayStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPPlayStyleView.swift; sourceTree = "<group>"; };
 		B1A69F962125355BE5AB08A8 /* AlibiPixelType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiPixelType.swift; sourceTree = "<group>"; };
 		B325A115E6AA88502281BB16 /* TideCoach.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideCoach.swift; sourceTree = "<group>"; };
+		B32B1EE89BAC3DD7C06C6C73 /* tide-anemone-bud.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-anemone-bud.png"; sourceTree = "<group>"; };
 		B3476586C0851F24E8E653AB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B35390654BA3AF0588032083 /* DailyStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyStoreTests.swift; sourceTree = "<group>"; };
+		B4392DE1F6078CD0FA43F668 /* tide-stone-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-stone-10.png"; sourceTree = "<group>"; };
 		B43E689246A5FBB491344618 /* alibi-neon-floor-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-12.png"; sourceTree = "<group>"; };
 		B476402EC281CCBC5F68E2F6 /* alibi-chalet-floor-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-02.png"; sourceTree = "<group>"; };
 		B5284FD5F686A62C3D6DEC86 /* alibi-floor-00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-00.png"; sourceTree = "<group>"; };
+		B5468CEA43B9A1C51B70E4EF /* tide-stone-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-stone-15.png"; sourceTree = "<group>"; };
 		B5837EF7EAA2520BCB1C761F /* alibi-liner-floor-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-10.png"; sourceTree = "<group>"; };
 		B597565F747AA8898F412840 /* alibi-chalet-furniture.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-furniture.png"; sourceTree = "<group>"; };
 		B63D952606DBB0FB0D216AE5 /* alibi-west-floor-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-13.png"; sourceTree = "<group>"; };
@@ -591,20 +673,27 @@
 		B8C281846E2D7D1F74D19951 /* MineTutorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineTutorialView.swift; sourceTree = "<group>"; };
 		B92B86465541F87E0300C28E /* alibi-space-people.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-people.png"; sourceTree = "<group>"; };
 		BB4B04F1F3D43257DD75F5B8 /* alibi-neon-floor-00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-00.png"; sourceTree = "<group>"; };
+		BB4CDC61F451CFDFC9681C2A /* tide-creature-urchin.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-creature-urchin.png"; sourceTree = "<group>"; };
 		BBD2902080B619BF26E772D3 /* alibi-haunt-floor-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-14.png"; sourceTree = "<group>"; };
+		BE9DF188429DBA3DAFEDCCD8 /* tide-creature-seaweed.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-creature-seaweed.png"; sourceTree = "<group>"; };
 		BEBEB5BF00A987D3D0C52326 /* alibi-west-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-walls.png"; sourceTree = "<group>"; };
 		BEBEDB171BDD25E35E877D9C /* alibi-chalet-people.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-people.png"; sourceTree = "<group>"; };
 		BF1B10D7796B02ABD92FF6CC /* alibi-neon-furniture.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-furniture.png"; sourceTree = "<group>"; };
 		C01E7099460EA5B069DB4BB1 /* DIGApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DIGApp.swift; sourceTree = "<group>"; };
 		C1DAB9099E4CA8F529837603 /* FourDimensionalProjectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FourDimensionalProjectionView.swift; sourceTree = "<group>"; };
+		C228D3690424973C84C41C9A /* TideArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideArt.swift; sourceTree = "<group>"; };
+		C29ADA18A01EA03BBB7D71FA /* tide-anemone-crab.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-anemone-crab.png"; sourceTree = "<group>"; };
 		C324A3DAAB03BC68BC941E22 /* NearbyParty.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyParty.swift; sourceTree = "<group>"; };
 		C42555FD84A0AEA1C28A43EE /* alibi-liner-floor-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-13.png"; sourceTree = "<group>"; };
+		C44701243A2F243404F4F4B2 /* tide-stone-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-stone-13.png"; sourceTree = "<group>"; };
 		C4DDC5DB80A352AF44E2AE46 /* alibi-liner-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-walls.png"; sourceTree = "<group>"; };
 		C4E3799FD9463E030E3027C6 /* NetMessages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetMessages.swift; sourceTree = "<group>"; };
 		C4F3C8ABB85E185D99F6C7E7 /* ALIBITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ALIBITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C518991B009D9CCEDC374E42 /* alibi-tomb-floor-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-13.png"; sourceTree = "<group>"; };
+		C535AB724921486BD834B2D5 /* tide-stone-08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-stone-08.png"; sourceTree = "<group>"; };
 		C5781C78C6B9D572A5318E30 /* SEEPTelemetry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SEEPTelemetry.swift; sourceTree = "<group>"; };
 		C5BF2D268A4E0C8B3E01E844 /* alibi-chalet-floor-05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-05.png"; sourceTree = "<group>"; };
+		C711B44D247766E4D02103EB /* tide-anemone-urchin.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-anemone-urchin.png"; sourceTree = "<group>"; };
 		C72AC21B982C76F7849723F2 /* TIDEIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TIDEIdentity.swift; sourceTree = "<group>"; };
 		C74159455E2442353EB025DC /* alibi-tomb-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-walls.png"; sourceTree = "<group>"; };
 		C75216AADC004632035750FA /* AlibiGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiGame.swift; sourceTree = "<group>"; };
@@ -622,15 +711,20 @@
 		D0F927BC976514B197D1FFB8 /* alibi-space-floor-00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-00.png"; sourceTree = "<group>"; };
 		D1BCB7E6D2409BE481BCB080 /* TidePool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TidePool.swift; sourceTree = "<group>"; };
 		D22DD5A2036942107455FCC3 /* alibi-chalet-floor-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-14.png"; sourceTree = "<group>"; };
+		D23DE2B2B0F19549F48409E6 /* tide-sand-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-sand-01.png"; sourceTree = "<group>"; };
+		D2667B14AA70B4978E4C0CB6 /* tide-sand-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-sand-03.png"; sourceTree = "<group>"; };
 		D2C337D2E6785969FBCB5FC8 /* alibi-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-walls.png"; sourceTree = "<group>"; };
 		D2F4EA5D54ED04662EB126AE /* NetworkPartySession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkPartySession.swift; sourceTree = "<group>"; };
 		D5B401799B903B44BA5B4370 /* alibi-neon-floor-08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-08.png"; sourceTree = "<group>"; };
 		D5F124673A85426DAE3666DC /* ScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotTests.swift; sourceTree = "<group>"; };
+		D635403C55A78ED13A6D7F48 /* tide-stone-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-stone-03.png"; sourceTree = "<group>"; };
 		D72225A8288A37F468D1AA35 /* DIGUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DIGUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D82F28B72F3167EDDF2EE1AD /* alibi-masque-floor-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-02.png"; sourceTree = "<group>"; };
+		D84EB7C3763FD6EB3876AB6C /* tide-sand-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-sand-12.png"; sourceTree = "<group>"; };
 		D87CE635A9747BED943DB1F1 /* ScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotTests.swift; sourceTree = "<group>"; };
 		D9430B285E16C5CD9EF041E8 /* alibi-masque-floor-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-15.png"; sourceTree = "<group>"; };
 		D97D32519186F982B27EEEFF /* alibi-floor-14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-14.png"; sourceTree = "<group>"; };
+		DA14366AD00AFFC414589881 /* tide-anemone-pearl.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-anemone-pearl.png"; sourceTree = "<group>"; };
 		DA14A00FCA84303D9FE935EE /* MatchmakerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchmakerView.swift; sourceTree = "<group>"; };
 		DA83B1FBD80E88178C010AC9 /* alibi-liner-floor-08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-08.png"; sourceTree = "<group>"; };
 		DA8D0FBDA1AAB613B2110E86 /* alibi-west-floor-04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-04.png"; sourceTree = "<group>"; };
@@ -643,6 +737,7 @@
 		DDA5395FBC02CCAA2D6D1A92 /* GameEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameEngine.swift; sourceTree = "<group>"; };
 		DF0A9D80BAD67D0A832AF71E /* alibi-neon-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-walls.png"; sourceTree = "<group>"; };
 		DF873213F2ACB61C1E665CF7 /* ClaimRaceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaimRaceTests.swift; sourceTree = "<group>"; };
+		DFB12603B8A5E05164FD2ABA /* tide-sand-04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-sand-04.png"; sourceTree = "<group>"; };
 		E0274A2807FFF872AA7EBF2A /* alibi-neon-floor-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-10.png"; sourceTree = "<group>"; };
 		E0488EDE105DC4F285B0C363 /* alibi-liner-floor-00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-00.png"; sourceTree = "<group>"; };
 		E0CD9C71696A9813E4879695 /* alibi-haunt-floor-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-01.png"; sourceTree = "<group>"; };
@@ -663,6 +758,7 @@
 		E8CC90D9F109C5026ED8B8FB /* alibi-west-floor-00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-00.png"; sourceTree = "<group>"; };
 		E9A4469A69B68E2E5A228E9C /* AlibiPlayStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiPlayStyleView.swift; sourceTree = "<group>"; };
 		E9B3BD29BD181969572CF2ED /* SoloRunStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloRunStore.swift; sourceTree = "<group>"; };
+		E9D16F5606246C724A8D3FB1 /* tide-stone-00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-stone-00.png"; sourceTree = "<group>"; };
 		E9DEE0443500C637F9283824 /* alibi-haunt-floor-11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-haunt-floor-11.png"; sourceTree = "<group>"; };
 		EA7A57030B2F0FA6AE6A43C6 /* alibi-masque-floor-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-masque-floor-13.png"; sourceTree = "<group>"; };
 		EBDE8B9F652569F31375BE13 /* alibi-west-furniture.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-furniture.png"; sourceTree = "<group>"; };
@@ -681,6 +777,7 @@
 		F37C148CF3EF99C0B35F212F /* alibi-west-floor-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-floor-02.png"; sourceTree = "<group>"; };
 		F45E14C7D29A41838F6EC573 /* DIGTitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DIGTitleView.swift; sourceTree = "<group>"; };
 		F6E296D398D5E6073AEB0890 /* alibi-neon-floor-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-neon-floor-09.png"; sourceTree = "<group>"; };
+		F6FC2B4427438594467BB3C2 /* tide-creature-shell.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-creature-shell.png"; sourceTree = "<group>"; };
 		F867BE1DA473D1DFF381A661 /* alibi-west-people.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-west-people.png"; sourceTree = "<group>"; };
 		F8E3ED26E018BAA9AC59D2EB /* ESTIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ESTIdentity.swift; sourceTree = "<group>"; };
 		FA43D94CBC2CF23D9886BC53 /* alibi-liner-floor-07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-07.png"; sourceTree = "<group>"; };
@@ -688,6 +785,7 @@
 		FAAC513CB48FEA598FC4A583 /* TIDELeaderboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TIDELeaderboardView.swift; sourceTree = "<group>"; };
 		FAF0D82D7C93A3C2E94C4782 /* alibi-tomb-floor-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-15.png"; sourceTree = "<group>"; };
 		FB14EFED87641D864340CC73 /* alibi-floor-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-10.png"; sourceTree = "<group>"; };
+		FC4E20D51EDC9EC1BF0A8CFA /* tide-anemone-shell.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-anemone-shell.png"; sourceTree = "<group>"; };
 		FD3C4317BEA66F376ED22DB9 /* GameEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameEngineTests.swift; sourceTree = "<group>"; };
 		FE851EA763660F7844E9F56B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -833,10 +931,66 @@
 			path = ESTUITests;
 			sourceTree = "<group>";
 		};
+		32E3471D6B764EEA86F42BAF /* Pixel */ = {
+			isa = PBXGroup;
+			children = (
+				B32B1EE89BAC3DD7C06C6C73 /* tide-anemone-bud.png */,
+				C29ADA18A01EA03BBB7D71FA /* tide-anemone-crab.png */,
+				DA14366AD00AFFC414589881 /* tide-anemone-pearl.png */,
+				47132CC219F20515C3D8F8F0 /* tide-anemone-seaweed.png */,
+				FC4E20D51EDC9EC1BF0A8CFA /* tide-anemone-shell.png */,
+				50F5558E384F7F50542A6173 /* tide-anemone-shrimp.png */,
+				9C8C12235AB54C9F7A9DAB21 /* tide-anemone-starfish.png */,
+				C711B44D247766E4D02103EB /* tide-anemone-urchin.png */,
+				568DDE0EF577AD78F7CAF938 /* tide-creature-bud.png */,
+				969F3A5226107B9739336043 /* tide-creature-crab.png */,
+				24DB569C2E06400B6F26BF0A /* tide-creature-pearl.png */,
+				BE9DF188429DBA3DAFEDCCD8 /* tide-creature-seaweed.png */,
+				F6FC2B4427438594467BB3C2 /* tide-creature-shell.png */,
+				8AFF2D645F3C78FB12F3EEA8 /* tide-creature-shrimp.png */,
+				7F82533726E2420C53B9F1A4 /* tide-creature-starfish.png */,
+				BB4CDC61F451CFDFC9681C2A /* tide-creature-urchin.png */,
+				6533DB3A0E2D018597E98157 /* tide-sand-00.png */,
+				D23DE2B2B0F19549F48409E6 /* tide-sand-01.png */,
+				6A175C5FC88DCFDD3A3D767C /* tide-sand-02.png */,
+				D2667B14AA70B4978E4C0CB6 /* tide-sand-03.png */,
+				DFB12603B8A5E05164FD2ABA /* tide-sand-04.png */,
+				37466F2C840A13F892A49704 /* tide-sand-05.png */,
+				68BE31FDC18477592F2A8F1A /* tide-sand-06.png */,
+				3E5DB9D808F921B753ED141A /* tide-sand-07.png */,
+				6FC865A1DE1E47AB14277A04 /* tide-sand-08.png */,
+				12A410B567376A0FF9FA7D29 /* tide-sand-09.png */,
+				93363B9BE5A521CC0CCB800E /* tide-sand-10.png */,
+				859B5781557BADD1FDDF89E1 /* tide-sand-11.png */,
+				D84EB7C3763FD6EB3876AB6C /* tide-sand-12.png */,
+				7E21C7975812B318877C0BD8 /* tide-sand-13.png */,
+				3B9957B6AF622FFF1435063A /* tide-sand-14.png */,
+				9699D16DEDF88151B5130C3A /* tide-sand-15.png */,
+				E9D16F5606246C724A8D3FB1 /* tide-stone-00.png */,
+				57FEB73BB86135B88A612EF5 /* tide-stone-01.png */,
+				1E617F760E1522BEE163FA64 /* tide-stone-02.png */,
+				D635403C55A78ED13A6D7F48 /* tide-stone-03.png */,
+				243B8B29B93B122110442904 /* tide-stone-04.png */,
+				79678E0F3650BE5BD7434E50 /* tide-stone-05.png */,
+				2AFE09FAF69A31228BA69D5E /* tide-stone-06.png */,
+				5943704F8181AFD1B166C6E2 /* tide-stone-07.png */,
+				C535AB724921486BD834B2D5 /* tide-stone-08.png */,
+				2502E010CA6EACF12AE1E4A9 /* tide-stone-09.png */,
+				B4392DE1F6078CD0FA43F668 /* tide-stone-10.png */,
+				4DCFFF81F56BD6A80006B519 /* tide-stone-11.png */,
+				81EA61CA8BDBC2938443F4C4 /* tide-stone-12.png */,
+				C44701243A2F243404F4F4B2 /* tide-stone-13.png */,
+				2FE6A7D34C6618D1125DDCC7 /* tide-stone-14.png */,
+				B5468CEA43B9A1C51B70E4EF /* tide-stone-15.png */,
+			);
+			path = Pixel;
+			sourceTree = "<group>";
+		};
 		3843297C79133905306FF630 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
 				8D3DE84D5B705BF4A0FAF788 /* Assets.xcassets */,
+				32E3471D6B764EEA86F42BAF /* Pixel */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -1341,6 +1495,7 @@
 		FCCFBB724F59B21279C0AA43 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				C228D3690424973C84C41C9A /* TideArt.swift */,
 				2B2F6308E725E32EFF0B4027 /* TideGameView.swift */,
 				FAAC513CB48FEA598FC4A583 /* TIDELeaderboardView.swift */,
 				1474D5889C72EEEFF31F8679 /* TideLook.swift */,
@@ -1885,6 +2040,54 @@
 			buildActionMask = 2147483647;
 			files = (
 				7DA0A8B0AFC657DBE58380E9 /* Assets.xcassets in Resources */,
+				FBA4B8277B72F9E1AFB9D945 /* tide-anemone-bud.png in Resources */,
+				72B0B10C5179535DC3E42D4A /* tide-anemone-crab.png in Resources */,
+				09A59FD48BACB72633F94985 /* tide-anemone-pearl.png in Resources */,
+				B213054976C74D3D1DD05660 /* tide-anemone-seaweed.png in Resources */,
+				E66CC02E3ED429CA3BB2E5AE /* tide-anemone-shell.png in Resources */,
+				9ED931D7701C90A49ED5D1E2 /* tide-anemone-shrimp.png in Resources */,
+				CB3E342C510C19C4D5FFAA1C /* tide-anemone-starfish.png in Resources */,
+				01EE29D911D27435E02F6EE6 /* tide-anemone-urchin.png in Resources */,
+				E523FE8333AC748755EC513D /* tide-creature-bud.png in Resources */,
+				7ECCF4623A505001D800AA49 /* tide-creature-crab.png in Resources */,
+				347593884784238F4D11A1E6 /* tide-creature-pearl.png in Resources */,
+				27EF865BB428C3335446BF16 /* tide-creature-seaweed.png in Resources */,
+				879D25BEB2181932A2444B72 /* tide-creature-shell.png in Resources */,
+				3914800AB1EC5BFFB9717899 /* tide-creature-shrimp.png in Resources */,
+				F8312CCD311D1C165E4B7120 /* tide-creature-starfish.png in Resources */,
+				5DA05BC6E3534C7A059D07B7 /* tide-creature-urchin.png in Resources */,
+				154E2936D402DEE02A5413C7 /* tide-sand-00.png in Resources */,
+				D0A4E6D4AFE39C9532F71AAC /* tide-sand-01.png in Resources */,
+				6E030BB4553C583EE7C1219F /* tide-sand-02.png in Resources */,
+				8ADFC48F2A6C0906C4822F72 /* tide-sand-03.png in Resources */,
+				DE46B5F4F571726331713C2D /* tide-sand-04.png in Resources */,
+				8626D49D9B48EB6FB81EE5AF /* tide-sand-05.png in Resources */,
+				F4E3BC2521A3349C5BF41B90 /* tide-sand-06.png in Resources */,
+				A4E8B8A656176E74A7677A69 /* tide-sand-07.png in Resources */,
+				1F26738619AC72DAAFDE040E /* tide-sand-08.png in Resources */,
+				7D9C71CD8DBB49AA66E10ACD /* tide-sand-09.png in Resources */,
+				554274EC21E7E68B476DC034 /* tide-sand-10.png in Resources */,
+				10965ED6AD8C47FB229D4DFD /* tide-sand-11.png in Resources */,
+				5CAF6B2EF2C235BF5A075937 /* tide-sand-12.png in Resources */,
+				3C2D885B0B3F869EE031F1D1 /* tide-sand-13.png in Resources */,
+				080B865AD70CE184661A5D34 /* tide-sand-14.png in Resources */,
+				F085CE4A862C26962A390BAA /* tide-sand-15.png in Resources */,
+				58667C00E8B037ACDABEC81F /* tide-stone-00.png in Resources */,
+				F185B11F27B41E1108EE6EBE /* tide-stone-01.png in Resources */,
+				FBA470F5DC1ADDF59FB19C3B /* tide-stone-02.png in Resources */,
+				DA6E123919DC74D9F1069890 /* tide-stone-03.png in Resources */,
+				90872277B06E16EC58402511 /* tide-stone-04.png in Resources */,
+				0A10AE308972374FF7E630B1 /* tide-stone-05.png in Resources */,
+				231B3734C10F6F72410C7E8F /* tide-stone-06.png in Resources */,
+				8A837C5E0CE66372C8A330CC /* tide-stone-07.png in Resources */,
+				073E8EDE46EE601B4AF4C84D /* tide-stone-08.png in Resources */,
+				A759DECBF87F1C33F3B9214A /* tide-stone-09.png in Resources */,
+				D26FAC817C4FEFFB0301E8DA /* tide-stone-10.png in Resources */,
+				7F99BF71858B36482F23A127 /* tide-stone-11.png in Resources */,
+				A2651273D3C576517CC80A51 /* tide-stone-12.png in Resources */,
+				D3CD6A101766B33A7A882608 /* tide-stone-13.png in Resources */,
+				D2BCB661A18476609A271C04 /* tide-stone-14.png in Resources */,
+				CEDC014E16DB9A2B49484F6F /* tide-stone-15.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1966,6 +2169,7 @@
 				A8B6968C97DD64AA6B0339DB /* TIDEStats.swift in Sources */,
 				AF8EDA503A9CCA5FCA48E721 /* TIDETelemetry.swift in Sources */,
 				2DCA6482A0F9F24AD49F2A0C /* TIDETitleView.swift in Sources */,
+				D4C565A8A2A69827D95B16EA /* TideArt.swift in Sources */,
 				FB2EC14D068BC084BA5D074B /* TideCoach.swift in Sources */,
 				098F8B2F86A02F16AC776957 /* TideGame.swift in Sources */,
 				79A56BBA39B7FEFAF56DE38C /* TideGameView.swift in Sources */,
@@ -2504,7 +2708,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = TIDE/TIDE.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = TIDE;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
@@ -2619,7 +2823,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = TIDE/TIDE.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = TIDE;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;

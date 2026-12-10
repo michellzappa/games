@@ -12,24 +12,19 @@ struct TideTileView: View {
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: side * 0.14, style: .continuous)
         ZStack {
-            shape.fill(TidePalette.stone)
+            TideArt.stone(tile.id)
+            // Each creature sits on the edge's midpoint and the slab cuts it
+            // in half, so two tiles side by side show the whole creature.
             ZStack {
                 ForEach(Side.allCases, id: \.self) { edge in
-                    let creature = tile.edge(edge)
-                    Circle()
-                        .fill(creature.color)
-                        .overlay(Circle().strokeBorder(TideInk.color.opacity(0.55), lineWidth: max(1, side * 0.02)))
-                        .frame(width: side * 0.56, height: side * 0.56)
+                    TideArt.creature(tile.edge(edge))
+                        .frame(width: side * 0.66, height: side * 0.66)
                         .position(midpoint(edge))
-                    Image(systemName: creature.symbol)
-                        .font(.system(size: side * 0.15, weight: .bold))
-                        .foregroundStyle(TideInk.color.opacity(0.75))
-                        .position(inset(edge))
                 }
             }
             .frame(width: side, height: side)
-            .clipShape(shape)
-            shape.strokeBorder(TideInk.color, lineWidth: max(1.5, side * 0.035))
+            .clipShape(shape.inset(by: side * 0.035))
+            shape.strokeBorder(TideInk.color, lineWidth: max(1, side * 0.02))
         }
         .frame(width: side, height: side)
         .shadow(color: .black.opacity(lifted ? 0.35 : 0.18), radius: lifted ? side * 0.08 : side * 0.03, y: lifted ? side * 0.06 : side * 0.02)
@@ -43,10 +38,6 @@ struct TideTileView: View {
 
     private func midpoint(_ edge: Side) -> CGPoint {
         CGPoint(x: side / 2 + CGFloat(edge.dx) * side / 2, y: side / 2 + CGFloat(edge.dy) * side / 2)
-    }
-
-    private func inset(_ edge: Side) -> CGPoint {
-        CGPoint(x: side / 2 + CGFloat(edge.dx) * side * 0.36, y: side / 2 + CGFloat(edge.dy) * side * 0.36)
     }
 }
 
@@ -90,9 +81,10 @@ struct TidePoolView: View {
                     .buttonStyle(.plain)
                     .overlay {
                         if closing.contains(spot) {
-                            Image(systemName: "camera.macro")
-                                .font(.system(size: rect.width * 0.3, weight: .bold))
-                                .foregroundStyle(TidePalette.water)
+                            TideArt.image("tide-anemone-bud")
+                                .saturation(0)
+                                .opacity(0.55)
+                                .frame(width: rect.width * 0.4, height: rect.width * 0.4)
                                 .allowsHitTesting(false)
                         }
                     }
@@ -173,14 +165,8 @@ struct AnemoneView: View {
                 Circle()
                     .stroke(creature.color.opacity(1 - ring), lineWidth: 3)
                     .frame(width: side * (0.5 + ring * 1.4), height: side * (0.5 + ring * 1.4))
-                Circle()
-                    .fill(creature.color)
-                    .overlay(Circle().strokeBorder(TideInk.color, lineWidth: max(1.5, side * 0.03)))
-                    .frame(width: side * 0.44, height: side * 0.44)
-                    .scaleEffect(scale)
-                Image(systemName: "camera.macro")
-                    .font(.system(size: side * 0.2, weight: .bold))
-                    .foregroundStyle(TideInk.color)
+                TideArt.anemone(creature)
+                    .frame(width: side * 0.62, height: side * 0.62)
                     .scaleEffect(scale)
             } else {
                 Circle()

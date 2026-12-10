@@ -41,15 +41,13 @@ struct TideBud: View {
     var size: CGFloat = 26
 
     var body: some View {
-        Circle()
-            .fill(open ? creature.color : Color.clear)
-            .overlay(Circle().strokeBorder(open ? TideInk.color : creature.color.opacity(0.7), lineWidth: 2))
-            .overlay {
-                Image(systemName: creature.symbol)
-                    .font(.system(size: size * 0.4, weight: .bold))
-                    .foregroundStyle(open ? TideInk.color : creature.color.opacity(0.7))
-            }
+        // A closed bud is the anemone in grey; it takes its colour on bloom.
+        TideArt.anemone(creature)
+            .saturation(open ? 1 : 0)
+            .opacity(open ? 1 : 0.4)
             .frame(width: size, height: size)
+            .scaleEffect(open ? 1 : 0.8)
+            .animation(.spring(duration: 0.4), value: open)
             .accessibilityLabel("\(creature.name) anemone, \(open ? "open" : "closed")")
     }
 }
@@ -68,6 +66,8 @@ struct TideBoard: View {
             bloomToken: game.bloomToken,
             onPlace: { game.place(at: $0) }
         )
+        .padding(6)
+        .background(TideGround().clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous)))
     }
 }
 
@@ -121,10 +121,7 @@ struct TideTurnPanel: View {
                 ForEach(colours) { creature in
                     Button { game.choose(creature) } label: {
                         VStack(spacing: 4) {
-                            Circle()
-                                .fill(creature.color)
-                                .overlay(Circle().strokeBorder(TideInk.color, lineWidth: 2))
-                                .overlay(Image(systemName: creature.symbol).font(.system(size: 16, weight: .bold)).foregroundStyle(TideInk.color))
+                            TideArt.anemone(creature)
                                 .frame(width: 46, height: 46)
                                 .overlay {
                                     if game.advice?.move == .choose(creature) {

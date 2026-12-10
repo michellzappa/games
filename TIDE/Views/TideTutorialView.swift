@@ -216,8 +216,8 @@ struct TideTutorialView: View {
             TideTileView(tile: Self.a, side: 150)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 8)
-            TutorialText.ruleRow(Creature.urchin.symbol, "Top: half an urchin", "It needs another half urchin above it.")
-            TutorialText.ruleRow(Creature.starfish.symbol, "Right: half a starfish", "Its partner sits on the left edge of the next tile.")
+            TutorialText.ruleRow("arrow.up", "Top: half an urchin", "It needs another half urchin above it.")
+            TutorialText.ruleRow("arrow.right", "Right: half a starfish", "Its partner sits on the left edge of the next tile.")
             TutorialText.ruleRow("lock.rotation", "Tiles never turn", "Where the creatures sit is the puzzle.")
         }
     }
@@ -357,6 +357,8 @@ struct TideTutorialView: View {
 
     private func picture(_ pool: TidePool, height: CGFloat) -> some View {
         TidePoolView(pool: pool)
+            .padding(6)
+            .background(TideGround().clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous)))
             .frame(height: height)
             .frame(maxWidth: .infinity)
             .allowsHitTesting(false)
@@ -372,6 +374,8 @@ struct TideTutorialView: View {
             bloomToken: lesson.bloomToken,
             onPlace: { lesson.place($0) }
         )
+        .padding(6)
+        .background(TideGround().clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous)))
         .frame(height: height)
         .frame(maxWidth: .infinity)
     }

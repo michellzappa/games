@@ -365,8 +365,17 @@ progress: `docs/tide.md`.
   anemone, so a finished pool plays a small tune.
 - Telemetry keys are `TIDEEvent`, plus `shore_<id>_won` and
   `shore_<id>_lost`; the Worker whitelists them under `tide`.
-- No support purchase and no app record yet. Grey-box art: SF Symbols and
-  flat colours; the look stage moves it to the house pixel style.
+- No support purchase and no app record yet.
+- Art: Nano Banana 3 sheets in `studio/tide/sheets` (sand, stones,
+  creatures, icon), made with `python3 scripts/tide-art-nb3.py <sheet>`
+  (each sheet attaches the earlier ones as its style reference; `--edit`
+  fixes one cell). Bake with `xcrun swiftc scripts/tide-bake-pixel.swift
+  -o <tmp>/bake && <tmp>/bake` (the `swift` interpreter crashes on it) to
+  `TIDE/Resources/Pixel` and the app icon. `TideArt` loads it. A tile is
+  a stone slab with a creature centred on each edge midpoint, clipped by
+  the slab, so two matching tiles show one whole creature.
+- `studio/art-ledger.jsonl` logs the token counts of every art call
+  (TIDE onward), so art spend can be counted.
 
 ## App Store Connect
 

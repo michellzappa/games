@@ -1,0 +1,8 @@
+TIDE sheet "sand": a 4x4 grid of 16 square ground tiles on a 2048x2048 image, each cell exactly 512x512 image pixels, no gaps, no borders, no grid lines, no labels. Camera: straight top-down orthographic, looking down at a calm rock pool on a beach.
+Every cell is a seamless, tileable, opaque, quiet ground texture that fills the whole cell edge to edge:
+Row 1: wet golden sand, four variants (tiny shell grit, faint ripple marks, a few dark speckles, plain).
+Row 2: damp darker sand at the water's edge, four variants.
+Row 3: very shallow clear tide-pool water over pale sand, four variants with soft pixel ripple highlights.
+Row 4: deeper teal pool water, four variants with gentle light caustics.
+Keep it low contrast and low saturation: this is the background behind the game pieces, it must never compete with them. No objects, no creatures, no rocks, no footprints, no text.
+Palette anchors: sand #EDE3CC and #D9C7A0, wet sand #B89F78, shallow water #8CC7C2, pool water #2A8594, deep #12424D.

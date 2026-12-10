@@ -14,7 +14,7 @@ enum Creature: Int, CaseIterable, Codable, Hashable, Identifiable {
         case .crab: "Crab"
         case .shrimp: "Shrimp"
         case .urchin: "Urchin"
-        case .bud: "Anemone bud"
+        case .bud: "Snail"
         case .seaweed: "Seaweed"
         case .pearl: "Pearl"
         }

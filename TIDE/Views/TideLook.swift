@@ -29,9 +29,9 @@ enum TideInk {
     static let color = Color(ui)
 }
 
-/// Grey-box colours and shapes for the creatures. Colour is the signal;
-/// the symbol is the colour-blind backup. Art replaces both in the look
-/// stage; the hues stay.
+/// Each creature's colour: the body colour of its sprite, used where the
+/// game draws in code (confetti, rings). The silhouette is the
+/// colour-blind backup.
 extension Creature {
     var color: Color {
         switch self {
@@ -45,22 +45,8 @@ extension Creature {
         case .pearl: Color(red: 0.93, green: 0.92, blue: 0.88)
         }
     }
-
-    var symbol: String {
-        switch self {
-        case .starfish: "star.fill"
-        case .shell: "fossil.shell.fill"
-        case .crab: "triangle.fill"
-        case .shrimp: "fish.fill"
-        case .urchin: "sun.max.fill"
-        case .bud: "camera.macro"
-        case .seaweed: "leaf.fill"
-        case .pearl: "circle.fill"
-        }
-    }
 }
 
 enum TidePalette {
-    static let stone = Color(red: 0.80, green: 0.77, blue: 0.71)
     static let water = Color(red: 0.13, green: 0.52, blue: 0.58)
 }

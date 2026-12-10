@@ -102,6 +102,10 @@ A new shore each month is the "monthly something" between game releases.
 - Haptics by name through `GameHaptics`: a light tap on place, a soft
   swell on bloom. Reduce Motion replaces the bloom with a fade.
 - Icon: one open pink anemone on dark wet rock.
+- Built 2026-12-10 (build 5): four NB3 sheets, four calls. The creature
+  "Anemone bud" became a teal sea snail ("Snail"), so the only anemones
+  in the game are the reward. Closed buds are grey anemones; a spot that
+  closes a square shows a faint one.
 - Screenshots: a finished Dawn Pool, the bloom, the six shores. Store copy
   goes through the humanizer before it ships.
 

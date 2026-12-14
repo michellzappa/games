@@ -93,7 +93,7 @@ struct RootView: View {
         .environment(\.estReduceMotion, appearance.reduceMotion.resolved(using: systemReduceMotion))
         .environment(\.estHighContrast, appearance.highContrast.resolved(using: systemColorSchemeContrast == .increased))
         .environment(\.estColorBlindAssist, appearance.colorBlindAssist.resolved(using: systemColorDifferentiation))
-        .statusBarHidden(inGame && immersiveGameMode)
+        .statusBarHidden(inGame && immersiveGameMode && !isScreenshotMode)
         .sheet(isPresented: $showSettings) { AlibiSettingsView() }
         .sheet(isPresented: $showLeaderboards) { AlibiLeaderboardView() }
         .fullScreenCover(isPresented: $showTutorial) {

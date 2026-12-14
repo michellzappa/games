@@ -24,49 +24,45 @@ ALIBI - Murder Sudoku Puzzle
 
 ### subtitle
 
-Daily whodunit logic grid
+Daily Whodunit Logic Grid
 
 ### promotional_text
 
-A murder sudoku, free on your phone. Read the alibis and put every suspect on the floor plan. Get it right and the killer has nowhere to hide.
+Place every suspect on the floor plan using pure logic. One daily case for everyone, 180 free cases, zero guessing, no ads.
 
 ### description
 
-Someone in the house was murdered, and everyone else says where they were. Put each person on the floor plan so that every clue is true: one person per row, one per column, and nobody standing on the furniture. When the last person is in place, the victim's room holds exactly one other person, and the case closes on your killer. ALIBI is free.
+Someone in the house was murdered, and every suspect has an alibi. Put each person on the floor plan so every clue holds: one person per row, one per column, and nobody standing on blocking furniture. When the last person is in place, the victim's room holds one other person: your killer.
 
-HOW IT PLAYS
+PURE LOGIC, ZERO GUESSING
 
-ALIBI is a murder sudoku, a grid deduction puzzle with a body in it. The clues read like a detective's notes: "Finn was next to a bookcase." "Cleo was not in the pantry." Each clue rules out cells. Cross them off and the house fills in.
+Every case is built on your device and verified by a solver before you see it. If logic alone cannot place everyone in exactly one way, the case is discarded and rebuilt. You never have to guess.
 
-EVERY CASE HAS ONE ANSWER
+HINTS THAT EXPLAIN WHY
 
-Your phone builds every case, and a solver checks it before you see it. If logic alone cannot place everyone in exactly one way, the case is thrown away and built again. You never have to guess.
+Stuck on a deduction? The hint gives you the solver's next step in plain words: the reason first, then the cell. Conflicts show clearly too: two people sharing a row or column get a brass ring, while a broken clue turns red.
 
-A HINT THAT EXPLAINS ITSELF
+ONE DAILY CASE FOR EVERYONE
 
-The hint is the solver's next step, in words. It tells you the reason first, then the cell. Two people in one row or column get a brass ring and a dashed line. A broken clue gets a red ring.
+Every day brings one shared 6 by 6 case in a rotating themed world, with a streak tracking your consecutive days. Play offline whenever you want.
 
-THREE HOUSES AND A DAILY CASE
+NINE ILLUSTRATED WORLDS
 
-A Cottage, a Manor and a Grand Hotel, thirty cases each, from 5 by 5 up to 8 by 8. Everyone gets the same new case each day, in a different themed house every day, and your streak counts the days in a row. Pack times go to Game Center.
+Start with 90 cases across the Country House (Cottage, Manor, Grand Hotel, from 5 by 5 up to 8 by 8) and 90 more in the Ski Chalet, all free. Support ALIBI unlocks seven more worlds, each with 90 cases, its own rooms, suspects and app icon: Neon Megablock, Space Station, 1920s Ocean Liner, Masquerade, Frontier Town, Desert Dig and Haunted Castle.
 
-PIXEL HOUSES
+LEARN IN TWO MINUTES
 
-Every house is drawn in pixel art from its own floor plan, down to the wallpaper, the rugs and the suspects. Tired of country houses? Themed houses take the same kind of case to a neon tower block, a space station, a 1920s ocean liner and more, each with its own cases, rooms and people. The ski chalet is free too; the other themes come with Support ALIBI.
+An illustrated tour walks through every rule on the board, lets you choose your help level (Guided, Standard or Strict), and ends with a small case you solve yourself. The Idea screen steps through a live case one deduction at a time so you can see how the solver thinks.
 
-NEW TO MURDER SUDOKU?
+NO ADS, NO SUBSCRIPTION
 
-An illustrated tour shows every rule on the board, lets you pick how much the board helps, and ends with a small case you solve yourself. The idea screen walks through a case one deduction at a time, so you can see how the solver thinks.
+The Country House, the Ski Chalet, the daily case and Game Center leaderboards are free for everyone. Support ALIBI is one optional purchase, paid once, that unlocks the remaining worlds and app icons.
 
-ALIBI has no ads and no subscription. The country house, the ski chalet, the leaderboards and the daily case are free for everyone. Support ALIBI is one optional purchase, paid once. It opens every other theme and its app icon, adds a supporter mark and helps pay for maintenance.
-
-ALIBI is open source. Every case, character, clue and picture in it is its own.
-
-Made for iPhone and iPad by Michell Zappa at Centaur Labs.
+ALIBI is open source. Every case, character, clue and illustration is original. Made for iPhone by Michell Zappa at Centaur Labs.
 
 ### keywords
 
-murdoku,mystery,detective,deduction,crime,killer,suspect,clue,whodunnit,sleuth,brain,riddle,pixel
+murdoku,murdle,deduction,elimination,cozy,mystery,whodunnit,sleuth,detective,suspect,riddle,offline
 
 ### release_notes
 

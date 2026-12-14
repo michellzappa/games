@@ -8,6 +8,8 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { DEVICE_KEYS } from "./devices.mjs";
+
 export const APPSTORE_ROOT = dirname(fileURLToPath(import.meta.url));
 
 export const APP_KEYS = readdirSync(APPSTORE_ROOT, { withFileTypes: true })
@@ -20,7 +22,7 @@ export function app(key) {
   }
   const dir = join(APPSTORE_ROOT, key);
   const config = JSON.parse(readFileSync(join(dir, "app.json"), "utf8"));
-  return { key, dir, ...config };
+  return { key, dir, devices: DEVICE_KEYS, ...config };
 }
 
 /// The app named by `--app <key>` on argv, else the APP environment

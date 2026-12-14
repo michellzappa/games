@@ -76,9 +76,14 @@ usage() {
   echo "Commands: prepare | product-page | create <APPLE_ID> | setup [APP_ID] | upload-screenshots [APP_ID] | publish [APP_ID] | review-details [APP_ID] | submit [APP_ID]"
 }
 
-# Every device class the apps ship. Apple requires a screenshot set for each
-# one, so iPad is not optional while TARGETED_DEVICE_FAMILY stays "1,2".
-DEVICES=(iphone69 ipad13)
+# Device classes this app ships (from appstore/<app>/app.json, defaulting to all).
+# Apple requires a screenshot set for each device class in TARGETED_DEVICE_FAMILY.
+DEVICES=()
+while IFS= read -r d; do
+  [ -n "$d" ] && DEVICES+=("$d")
+done < <(node --input-type=module -e \
+  'import { app } from "./appstore/app.mjs"; for (const d of app(process.argv[1]).devices) console.log(d);' \
+  "$APP")
 
 asc_device_type() {
   node --input-type=module -e \

@@ -47,7 +47,7 @@ xcrun simctl status_bar "$SIM_ID" override \
   --time "9:41" \
   --dataNetwork wifi --wifiMode active --wifiBars 3 \
   --cellularMode notSupported \
-  --batteryState charged --batteryLevel 100 2>/dev/null || true
+  --batteryState discharging --batteryLevel 100 2>/dev/null || true
 
 RESULT="/tmp/${APP}-appstore-${DEVICE}-${APPEARANCE}.xcresult"
 OUT="$ROOT/appstore/$APP/raw/$DEVICE/$APPEARANCE"

@@ -23,6 +23,7 @@ final class ScreenshotTests: XCTestCase {
         // everyone, which closes the case.
         app.terminate()
         launch(app, place: "2")
+        tapPrefix(app, "Houses,")
         tapPrefix(app, "Manor")
         XCTAssertTrue(app.buttons["Leave case"].waitForExistence(timeout: 10))
         Thread.sleep(forTimeInterval: 1.5)
@@ -30,6 +31,7 @@ final class ScreenshotTests: XCTestCase {
 
         app.terminate()
         launch(app, place: "all")
+        tapPrefix(app, "Houses,")
         tapPrefix(app, "Manor")
         Thread.sleep(forTimeInterval: 3.0)
         capture(app, "solved")
@@ -40,7 +42,7 @@ final class ScreenshotTests: XCTestCase {
         tapFirst(app, labels: ["How to play"])
         XCTAssertTrue(app.staticTexts["Who was where?"].waitForExistence(timeout: 5))
         for _ in 0..<3 { tapFirst(app, labels: ["Next"]) }
-        XCTAssertTrue(app.staticTexts["Reading a clue"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Clues about places"].waitForExistence(timeout: 5))
         capture(app, "tutorial")
 
         app.terminate()

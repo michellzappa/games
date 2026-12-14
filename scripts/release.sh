@@ -103,7 +103,7 @@ if [ -n "$PRODUCT_ID" ]; then
   # Apple refuses a second review screenshot; that refusal means it is there.
   if out="$(asc iap review-screenshots create --iap-id "$iap_id" --file "$shot" 2>&1)"; then
     echo "· review screenshot uploaded"
-  elif grep -q "already exists" <<<"$out"; then
+  elif grep -qE "already exists|can not be modified" <<<"$out"; then
     echo "· review screenshot present"
   else
     echo "$out"; exit 1
@@ -136,7 +136,7 @@ if grep -q "com.apple.developer.game-center" "$SCHEME/$SCHEME.entitlements" 2>/d
   asc game-center app-versions create --app-store-version-id "$version_id" --output json >/dev/null 2>&1 || true
   echo "· Game Center on for $VERSION"
 fi
-for device in $(node --input-type=module -e 'import { DEVICE_KEYS } from "./appstore/devices.mjs"; console.log(DEVICE_KEYS.join(" "))'); do
+for device in $(node --input-type=module -e 'import { app } from "./appstore/app.mjs"; console.log(app(process.argv[1]).devices.join(" "))' "$APP"); do
   type="$(node --input-type=module -e 'import { device } from "./appstore/devices.mjs"; console.log(device(process.argv[1]).ascDeviceType)' "$device")"
   asc screenshots upload --app "$APP_ID" --version "$VERSION" --path "appstore/$APP/screenshots/$device" \
     --device-type "$type" --platform IOS --replace --confirm --output json >/dev/null

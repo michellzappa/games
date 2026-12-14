@@ -54,7 +54,9 @@ function pngInfo(file) {
 // set is a submission blocker, not a warning.
 const counts = [];
 if (validateScreenshots) {
-  for (const [key, spec] of Object.entries(DEVICES)) {
+  for (const key of APP.devices) {
+    const spec = DEVICES[key];
+    if (!spec) { issues.push(`unknown device "${key}" in app.json`); continue; }
     const directory = screenshotDir(key);
     const shots = existsSync(directory)
       ? readdirSync(directory).filter((file) => file.endsWith(".png")).sort()

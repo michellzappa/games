@@ -2,7 +2,7 @@
   "product": "alibi",
   "displayName": "ALIBI",
   "storeName": "ALIBI - Murder Sudoku Puzzle",
-  "subtitle": "Daily whodunit logic grid",
+  "subtitle": "Daily Whodunit Logic Grid",
   "sku": "ALIBI",
   "bundleId": "com.centaur-labs.alibi",
   "scheme": "ALIBI",
@@ -10,6 +10,7 @@
   "screenshotModeArgument": "-ALIBIScreenshotMode",
   "appId": "6844567834",
   "version": "1.0.0",
+  "devices": ["iphone69"],
   "categories": {
     "primary": "GAMES",
     "primarySubcategoryOne": "GAMES_PUZZLE",

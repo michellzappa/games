@@ -108,10 +108,10 @@ const exists = url => new Promise(ok => { const i = new Image(); i.onload = () =
 async function loadApp() {
   const base = new URL(`appstore/${state.app}/`, root);
   const [config, appJson, md, palette] = await Promise.all([
-    fetch(new URL('product-page.json', base)).then(r => r.json()),
-    fetch(new URL('app.json', base)).then(r => r.json()),
-    fetch(new URL('appstore.md', base)).then(r => r.text()),
-    fetch(new URL('palette.json', base)).then(r => r.json()),
+    fetch(new URL('product-page.json', base), { cache: 'no-store' }).then(r => r.json()),
+    fetch(new URL('app.json', base), { cache: 'no-store' }).then(r => r.json()),
+    fetch(new URL('appstore.md', base), { cache: 'no-store' }).then(r => r.text()),
+    fetch(new URL('palette.json', base), { cache: 'no-store' }).then(r => r.json()),
   ]);
   state.palette = palette;
   state.original = config;
@@ -128,8 +128,9 @@ async function loadApp() {
 async function loadCaptures() {
   state.captures = {};
   const appearance = state.config.appearance ?? 'light';
+  const bust = Date.now();
   await Promise.all(state.config.panels.map(async p => {
-    const url = new URL(`appstore/${state.app}/raw/${state.device}/${appearance}/${p.source}`, root).href;
+    const url = new URL(`appstore/${state.app}/raw/${state.device}/${appearance}/${p.source}?t=${bust}`, root).href;
     state.captures[p.source] = await exists(url) ? url : null;
   }));
 }

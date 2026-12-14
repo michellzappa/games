@@ -115,7 +115,10 @@ async function loadApp() {
   ]);
   state.palette = palette;
   state.original = config;
-  const saved = localStorage.getItem('studio.' + state.app);
+  const baseKey = 'studio.' + state.app + '.base';
+  const disk = JSON.stringify(config);
+  const saved = localStorage.getItem(baseKey) === disk ? localStorage.getItem('studio.' + state.app) : null;
+  if (!saved) { localStorage.removeItem('studio.' + state.app); localStorage.setItem(baseKey, disk); }
   state.config = saved ? JSON.parse(saved) : structuredClone(config);
   state.appJson = appJson;
   state.listing = parseListing(md);
@@ -168,6 +171,7 @@ function frame(panel, scale) {
 }
 
 function save() {
+  localStorage.setItem('studio.' + state.app + '.base', JSON.stringify(state.original));
   localStorage.setItem('studio.' + state.app, JSON.stringify(state.config));
   $('json').textContent = JSON.stringify(state.config, null, 2);
 }
@@ -249,7 +253,8 @@ function drawPanels() {
 async function refresh(reload = true) {
   if (reload) await loadApp(); else await loadCaptures();
   $('style').value = state.config.style || state.palette.style;
-  save(); drawSearch(); drawPanels();
+  $('json').textContent = JSON.stringify(state.config, null, 2);
+  drawSearch(); drawPanels();
   history.replaceState(null, '', `?app=${state.app}&device=${state.device}`);
 }
 
@@ -257,7 +262,7 @@ $('app').addEventListener('change', e => { state.app = e.target.value; state.dro
 $('device').addEventListener('change', e => { state.device = e.target.value; refresh(false); });
 $('zoom').addEventListener('change', drawPanels);
 $('style').addEventListener('change', e => { state.config.style = e.target.value; save(); drawSearch(); drawPanels(); });
-$('reset').addEventListener('click', () => { localStorage.removeItem('studio.' + state.app); state.config = structuredClone(state.original); save(); drawSearch(); drawPanels(); });
+$('reset').addEventListener('click', () => { localStorage.removeItem('studio.' + state.app); state.config = structuredClone(state.original); $('style').value = state.config.style || state.palette.style; $('json').textContent = JSON.stringify(state.config, null, 2); drawSearch(); drawPanels(); });
 $('copy').addEventListener('click', async () => {
   await navigator.clipboard.writeText(JSON.stringify(state.config, null, 2) + '\n');
   $('status').textContent = `Copied. Paste into appstore/${state.app}/product-page.json.`;

@@ -215,9 +215,11 @@ function drawPanels() {
     edit.innerHTML = `
       <span class="tag ${screen ? '' : 'missing'}">${index + 1}. ${panel.id} · ${dropped ? 'dropped screen (not exported)' : screen ? panel.source : 'no capture: ' + panel.source}</span>
       <input type="text" class="headline" value="">
+      <input type="text" class="subline" value="" placeholder="Subline (optional)">
       <div class="line colours"></div>
       <div class="line"><span class="tag"></span><span><button class="left" title="Earlier">←</button> <button class="right" title="Later">→</button></span></div>`;
     edit.querySelector('.headline').value = panel.headline;
+    edit.querySelector('.subline').value = panel.sub ?? '';
     const redraw = () => { save(); drawPanels(); drawSearch(); };
     const colours = edit.querySelector('.colours');
     const pick = (label, key, allowNone, also) => {
@@ -229,6 +231,7 @@ function drawPanels() {
     const strays = offPalette(panel, state.palette);
     if (strays.length) edit.querySelector('.line .tag').innerHTML = `<span class="warn">Off palette: ${strays.join(', ')}</span>`;
     edit.querySelector('.headline').addEventListener('change', e => { panel.headline = e.target.value; redraw(); });
+    edit.querySelector('.subline').addEventListener('change', e => { if (e.target.value.trim()) panel.sub = e.target.value; else delete panel.sub; redraw(); });
     const move = by => { const p = state.config.panels; const j = index + by; if (j < 0 || j >= p.length) return; [p[index], p[j]] = [p[j], p[index]]; redraw(); };
     edit.querySelector('.left').addEventListener('click', () => move(-1));
     edit.querySelector('.right').addEventListener('click', () => move(1));

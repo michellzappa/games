@@ -4,11 +4,74 @@
   "appearance": "light",
   "style": "glow",
   "panels": [
-    { "id": "board", "source": "board.png", "headline": "Place every suspect. *Find the killer.*", "accent": "brick", "background": "brick", "text": "white", "emphasis": "brass", "alt": "An ALIBI house with most suspects placed and the case file below" },
-    { "id": "solved", "source": "solved.png", "headline": "Pure logic. *Never guess.*", "accent": "night", "background": "night", "text": "white", "emphasis": "brick", "alt": "A solved ALIBI case: the victim's room lit and the case closed stamp" },
-    { "id": "themed", "source": "themed.png", "headline": "Every clue *narrows the map.*", "accent": "ivy", "background": "ivy", "text": "white", "emphasis": "brass", "alt": "An ALIBI case in the space station theme" },
-    { "id": "tutorial", "source": "tutorial.png", "headline": "Learn in *two minutes.*", "accent": "brass", "background": "brass", "text": "ink", "emphasis": "white", "alt": "The ALIBI tutorial with a clue lit on the plan" },
-    { "id": "title", "source": "title.png", "headline": "One daily case. *Same for everyone.*", "accent": "ink", "background": "ink", "text": "white", "emphasis": "brass", "alt": "The ALIBI title screen with the three houses and today's case" },
-    { "id": "themes", "source": "themes.png", "headline": "Nine worlds. *No ads. Offline.*", "accent": "brick", "background": "brick", "text": "white", "emphasis": "brass", "alt": "The ALIBI theme list: country house, ski chalet, neon megablock, space station and more" }
+    {
+      "id": "board",
+      "source": "board.png",
+      "headline": "Read the alibis. *Catch the killer.*",
+      "sub": "Place every suspect on the floor plan and find who was alone with the victim.",
+      "type": { "headline": 112, "sub": 44, "copyTop": 114 },
+      "accent": "night",
+      "background": "night",
+      "text": "white",
+      "emphasis": "brass",
+      "alt": "An ALIBI house with most suspects placed and the case file below"
+    },
+    {
+      "id": "solved",
+      "source": "solved.png",
+      "headline": "Every mystery has *one true answer.*",
+      "sub": "Pure deduction, zero guessing. Stuck on a clue? Hints explain the next step.",
+      "type": { "headline": 112, "sub": 44, "copyTop": 114 },
+      "accent": "brick",
+      "background": "brick",
+      "text": "white",
+      "alt": "A solved ALIBI case: the victim's room lit and the case closed stamp"
+    },
+    {
+      "id": "themed",
+      "source": "themed.png",
+      "headline": "Follow the clues *room by room.*",
+      "sub": "Cross off impossible squares, spot clashing alibis, and watch the case click.",
+      "type": { "headline": 112, "sub": 44, "copyTop": 114 },
+      "accent": "ivy",
+      "background": "ivy",
+      "text": "white",
+      "alt": "An ALIBI case in the space station theme"
+    },
+    {
+      "id": "tutorial",
+      "source": "tutorial.png",
+      "headline": "Pick it up *in two minutes.*",
+      "sub": "An illustrated tour teaches every rule on a live plan before your first case.",
+      "type": { "headline": 112, "sub": 44, "copyTop": 114 },
+      "accent": "brass",
+      "background": "brass",
+      "text": "ink",
+      "emphasis": "black",
+      "alt": "The ALIBI tutorial with a clue lit on the plan"
+    },
+    {
+      "id": "title",
+      "source": "title.png",
+      "headline": "A fresh case *every morning.*",
+      "sub": "Everyone plays the same daily mystery in a new world. Keep your streak offline.",
+      "type": { "headline": 112, "sub": 44, "copyTop": 114 },
+      "accent": "ink",
+      "background": "ink",
+      "text": "white",
+      "emphasis": "brass",
+      "alt": "The ALIBI title screen with the three houses and today's case"
+    },
+    {
+      "id": "themes",
+      "source": "themes.png",
+      "headline": "Nine cozy worlds. *Zero ads.*",
+      "sub": "180 free cases in the Country House and Ski Chalet. Unlock seven more worlds once.",
+      "type": { "headline": 112, "sub": 44, "copyTop": 114 },
+      "accent": "brick",
+      "background": "brick",
+      "text": "white",
+      "alt": "The ALIBI theme list: country house, ski chalet, neon megablock, space station and more"
+    }
   ]
 }

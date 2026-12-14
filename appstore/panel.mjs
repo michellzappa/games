@@ -104,8 +104,10 @@ export const panelHTML = (panel, image, device, look = {}) => {
   const highlightText = panel.emphasis
     ? resolveColor(panel.emphasis, palette)
     : text === "#ffffff"
-      ? mix(background, 0.35, "#ffffff")
+      ? mix(background, 0.18, "#ffffff")
       : mix(background, 0.60, "#000000");
+  const sub = panel.sub ? `<p class="sub">${rich(panel.sub)}</p>` : "";
+  const subSize = type.sub ?? Math.round(type.headline * 0.41);
   const source = image
     ? `<img class="screen" src="${image}" alt="${esc(panel.alt)}">`
     : `<div class="missing">Missing capture<br><small>${esc(panel.source)}</small></div>`;
@@ -138,6 +140,9 @@ body { font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Helveti
 h1 { max-width:1090px; margin:0; font:700 ${type.headline}px/1.04 -apple-system, BlinkMacSystemFont, sans-serif;
   letter-spacing:-.045em; text-wrap:balance; }
 h1 em { color:${highlightText}; font-style:normal; }
+.sub { max-width:1040px; margin:24px 0 0; font:500 ${subSize}px/1.28 -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing:-.015em; opacity:.9; text-wrap:pretty; }
+.sub em { color:${highlightText}; font-style:normal; font-weight:600; }
 svg.pixel { display:block; }
 .device { position:absolute; z-index:1; left:50%; top:${screenTop}px; width:${frameWidth}px; padding:${framePadding}px;
   transform:translateX(-50%); background:#0c0d0f; border-radius:${frameRadius}px; overflow:hidden;
@@ -147,7 +152,7 @@ svg.pixel { display:block; }
   flex-direction:column; gap:18px; color:${accent}; background:#f6f6f7; font-size:34px; text-align:center; }
 .missing small { font:28px/1.2 ui-monospace, monospace; opacity:.65; }
 </style></head><body><main class="panel">
-  <section class="copy">${headline}</section>
+  <section class="copy">${headline}${sub}</section>
   <div class="device">${source}</div>
 </main></body></html>`;
 };

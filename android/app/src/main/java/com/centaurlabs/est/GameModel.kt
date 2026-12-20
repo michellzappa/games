@@ -1,5 +1,6 @@
 package com.centaurlabs.est
 
+import android.app.ActivityManager
 import android.app.Application
 import android.os.SystemClock
 import androidx.core.content.edit
@@ -18,6 +19,9 @@ class GameModel(app: Application) : AndroidViewModel(app) {
     private val prefs = app.getSharedPreferences("est", 0)
     val audio = GameAudio(app)
     override fun onCleared() { audio.release() }
+    /** The unfiltered native rating prompt (factory `standards/ratings.md`). Debug builds and test harnesses stay silent. */
+    val ratingPrompt = RatingPromptController(SharedPreferencesRatingPromptStore(app.getSharedPreferences("est_rating_prompt", 0))).also { it.noteLaunch() }
+    private val ratingSuppressed = BuildConfig.DEBUG || ActivityManager.isUserAMonkey() || ActivityManager.isRunningInUserTestHarness()
     private fun play(name: String) { if (sound) audio.play(name) }
     private val json = Json { ignoreUnknownKeys = true }
     var stats = runCatching { json.decodeFromString<PlayerStats>(prefs.getString("stats", "{}")!!) }.getOrElse { PlayerStats() }; private set
@@ -98,6 +102,7 @@ class GameModel(app: Application) : AndroidViewModel(app) {
             ?.takeIf { it.valid(System.currentTimeMillis()) }
     }.getOrNull()
     fun start(mode: Mode, daily: Boolean = false) {
+        ratingPrompt.cancelPending()
         isDaily = daily
         dailyDay = java.time.LocalDate.now(java.time.ZoneOffset.UTC).toEpochDay()
         insight = RunInsight()
@@ -105,6 +110,7 @@ class GameModel(app: Application) : AndroidViewModel(app) {
         screen = "game"; revision++; persist(); play("deal")
     }
     fun restore() {
+        ratingPrompt.cancelPending()
         isDaily = false; insight = RunInsight(); lastMatchElapsed = 0
         game = load()?.let { Game.restore(it, System.currentTimeMillis(), SystemClock::elapsedRealtime) }
         recorded = false
@@ -136,6 +142,7 @@ class GameModel(app: Application) : AndroidViewModel(app) {
     fun pause() { game?.pause(); revision++; recordFinish(); persist() }
     fun resume() { game?.resume(); revision++ }
     fun leave(discard: Boolean) {
+        ratingPrompt.cancelPending()
         pause()
         dialogOpen = false
         if (discard && !isDaily) { prefs.edit { remove("run") }; hasSave = false }
@@ -152,6 +159,9 @@ class GameModel(app: Application) : AndroidViewModel(app) {
         if (!active.finished || recorded) return
         recorded = true
         play("completion")
+        // A solo round ends only when the deck is cleared, so every finish is a win: the satisfaction moment.
+        // Party rounds run through `Party` and never reach this method.
+        ratingPrompt.recordSatisfaction(suppressed = ratingSuppressed)
         stats.rounds++; if (active.mode == Mode.FULL) stats.fullRounds++ else stats.quickRounds++
         saveStats()
         if (isDaily) {

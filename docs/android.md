@@ -70,6 +70,26 @@ TIME leaderboards (Solo 81 / Quick 27). Google receives milliseconds, unlike iOS
 centiseconds. Submit only unhinted uninterrupted completed games, with minimum
 times 18s / 4.5s. Ranking service failures must never block offline play.
 
+## Rating prompt
+
+Android follows the factory rating standard (`standards/ratings.md`). One
+unfiltered Google Play In-App Review sheet, no custom UI, no sentiment gate.
+
+- `RatingPrompt.kt` holds the pacing controller (house defaults: 3 install
+  days, 5 events, 2 active days, 60-day cooldown, 24 h quiet after an error,
+  1.5 s settle delay) and the only call to `ReviewManagerFactory`. State lives
+  in the `est_rating_prompt` SharedPreferences file. `RatingPromptTest.kt`
+  covers the pacing with an injected clock.
+- Satisfaction moment: a finished solo round, full deck, Quick 27 or the daily
+  deal (`GameModel.recordFinish`). A solo round has no loss. Party rounds never
+  count. This matches iOS (`EST/Views/SoloGameView.swift`).
+- `cancelPending()` runs when a round starts, restores or ends, and when the
+  activity leaves RESUMED, so a request never outlives the result screen.
+- `recordError()` has no call site: the offline build has no feedback
+  delivery, no nearby join and no network. A new user-facing error calls it.
+- Silent in debug builds, under a monkey and in a test harness. Play shows
+  the sheet only for an install from Play; a sideloaded APK shows nothing.
+
 ## Validation
 
 Build 185 (2026-11-01): debug and signed release APKs. Nineteen unit tests cover

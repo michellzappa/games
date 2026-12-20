@@ -8,6 +8,11 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -53,9 +58,12 @@ import androidx.core.view.WindowInsetsControllerCompat
 import android.view.WindowManager
 
 class MainActivity : ComponentActivity() {
+    private val ratingModel: GameModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        followRatingPrompts()
         setContent {
             val model: GameModel = viewModel()
             val dark = when (model.colorScheme) { 1 -> false; 2 -> true; else -> isSystemInDarkTheme() }
@@ -74,6 +82,24 @@ class MainActivity : ComponentActivity() {
                 enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
             }
             EstApp(model, dark)
+        }
+    }
+
+    /** Launches the native Play In-App Review sheet after the settle delay, only while this activity is resumed. */
+    private fun followRatingPrompts() {
+        val prompt = ratingModel.ratingPrompt
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                try {
+                    prompt.requests.collectLatest {
+                        delay(prompt.settleDelayMs)
+                        prompt.launchNativeReview(this@MainActivity)
+                    }
+                } finally {
+                    // Leaving the foreground inside the settle window drops the request.
+                    prompt.cancelPending()
+                }
+            }
         }
     }
 }

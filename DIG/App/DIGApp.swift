@@ -8,6 +8,8 @@ struct DIGApp: App {
 
     init() {
         GameIdentity.install(.dig)
+        RatingPrompt.shared.noteLaunch()
+        UserFacingError.handler = { RatingPrompt.shared.recordError() }
     }
 
     var body: some Scene {

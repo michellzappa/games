@@ -22,6 +22,8 @@ struct ALIBIApp: App {
 
     init() {
         GameIdentity.install(.alibi)
+        RatingPrompt.shared.noteLaunch()
+        UserFacingError.handler = { RatingPrompt.shared.recordError() }
         GameLook.install(.alibi)
         GameAudio.shared.configureSession()
     }

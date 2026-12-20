@@ -8,6 +8,8 @@ struct SEEPApp: App {
 
     init() {
         GameIdentity.install(.seep)
+        RatingPrompt.shared.noteLaunch()
+        UserFacingError.handler = { RatingPrompt.shared.recordError() }
     }
 
     var body: some Scene {

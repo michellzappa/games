@@ -89,8 +89,25 @@ TIDE, in grey box: `docs/tide.md`.
   `UserFacingError.report()`, and each `App` initializer installs the
   handler. The prompt stays silent in a simulator, under XCTest, on CI and in
   a screenshot run (`ESTTelemetry.isAutomatedRun`). The pacing is the house
-  default. CI runs `node vendor/factory/ratings.mjs --check`. Android has no
-  prompt yet: the Android port is not on `main`.
+  default. CI runs `node vendor/factory/ratings.mjs --check`. Android has its
+  own prompt file, `android/.../RatingPrompt.kt` (see "Android" below).
+
+- Android lives in `android/` (Kotlin, Compose, package `com.centaurlabs.est`;
+  spec in `docs/android.md`). The laptop has no JDK or Android SDK: never run
+  Gradle here. CI (`.github/workflows/android.yml`) assembles the debug APK
+  and runs the JVM unit tests; for a local check use `remote-build` on the
+  mini. It follows the same two house standards as iOS. Haptics play by name
+  through `GameHaptics.kt`, the only Android file that may call a platform
+  haptic API. The rating prompt is `RatingPrompt.kt` (pacing controller with
+  unit tests, the only file that calls Play In-App Review). `GameModel.recordFinish`
+  calls `recordSatisfaction()` once per finished solo round (full deck, Quick
+  27 or the daily deal); a party round never does. `cancelPending()` runs
+  when a round starts, restores or ends, and when the activity leaves
+  RESUMED. `MainActivity.followRatingPrompts` waits `settleDelayMs` and then
+  launches the review. The prompt stays silent in debug builds, under a
+  monkey or a test harness. Android has no network, feedback or nearby
+  surface, so no `recordError()` call site exists yet: a new error notice
+  must call it.
 
 Versioning: `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` live in
 `project.yml`. Before every agent validation/build, bump

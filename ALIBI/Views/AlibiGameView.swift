@@ -52,6 +52,8 @@ private struct AlibiPlayView: View {
     @State private var noHint = false
     @State private var showRules = false
     @State private var countedHint = false
+    /// False once the case screen is gone, so a late end card cannot ask for a rating.
+    @State private var onScreen = true
 
     private var alibi: AlibiCase { game.alibi }
 
@@ -95,6 +97,8 @@ private struct AlibiPlayView: View {
             Task {
                 try? await Task.sleep(for: .seconds(1.6))
                 withAnimation(.spring(duration: 0.5)) { showEndCard = true }
+                // The satisfaction moment: the end card of a solved case, after the stamp.
+                if onScreen { RatingPrompt.shared.recordSatisfaction() }
                 try? await Task.sleep(for: .seconds(1.4))
                 withAnimation(.easeOut(duration: 0.8)) { showConfetti = false }
             }
@@ -114,6 +118,10 @@ private struct AlibiPlayView: View {
         }
         .sheet(isPresented: $showRules) {
             AlibiRulesView(alibi: alibi) { showRules = false }
+        }
+        .onDisappear {
+            onScreen = false
+            RatingPrompt.shared.cancelPending()
         }
         .onAppear {
             game.helpLevel = AlibiHelpLevel(rawValue: helpLevelRaw) ?? .standard
@@ -246,8 +254,11 @@ private struct AlibiPlayView: View {
                 Button("Back", action: onExit)
                     .buttonStyle(.game(nextLevel == nil ? .primary : .secondary, tint: .second, size: .large))
                 if let nextLevel {
-                    Button("Next case") { onNext(nextLevel) }
-                        .buttonStyle(.game(.primary, tint: .second, size: .large))
+                    Button("Next case") {
+                        RatingPrompt.shared.cancelPending()
+                        onNext(nextLevel)
+                    }
+                    .buttonStyle(.game(.primary, tint: .second, size: .large))
                 }
             }
         }

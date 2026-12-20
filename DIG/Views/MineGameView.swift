@@ -19,7 +19,7 @@ struct MineGameView: View {
     init(level: MineLevel, onExit: @escaping () -> Void, onAgain: @escaping () -> Void) {
         self.level = level
         self.onExit = onExit
-        self.onAgain = onAgain
+        self.onAgain = { RatingPrompt.shared.cancelPending(); onAgain() }
         _game = State(initialValue: MineGame(level: level))
     }
 
@@ -60,6 +60,8 @@ struct MineGameView: View {
             if status == .won {
                 GameAudio.shared.play(.completion)
                 DIGEvent.boardWon.record()
+                // The satisfaction moment: a cleared board. A mine hit never asks.
+                RatingPrompt.shared.recordSatisfaction()
             } else {
                 GameAudio.shared.play(.mismatch)
                 DIGEvent.boardLost.record()
@@ -70,6 +72,7 @@ struct MineGameView: View {
                 _ = GameCenterManager.shared.submit(score)
             }
         }
+        .onDisappear { RatingPrompt.shared.cancelPending() }
         .onAppear {
             game.mode = flagModeDefault ? .flag : .dig
             game.openStart()

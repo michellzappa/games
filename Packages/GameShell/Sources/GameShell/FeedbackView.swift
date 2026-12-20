@@ -143,6 +143,7 @@ public struct FeedbackView: View {
                 phase = .sent
             } catch {
                 phase = .failed(error.localizedDescription)
+                UserFacingError.report()
             }
         }
     }

@@ -9,6 +9,8 @@ struct ESTApp: App {
 
     init() {
         GameIdentity.install(.est)
+        RatingPrompt.shared.noteLaunch()
+        UserFacingError.handler = { RatingPrompt.shared.recordError() }
         GameAudio.shared.configureSession()
     }
 

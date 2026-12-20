@@ -17,6 +17,11 @@ packages:
     path: Packages/GameShell
   GridKit:
     path: Packages/GridKit
+  # Rating prompt pacing (HouseKitCore) and the StoreKit call (HouseKitUI).
+  # factory standards/ratings.md. Pinned exact: bump on purpose.
+  HouseKit:
+    url: https://github.com/michellzappa/housekit
+    exactVersion: 0.3.0
 
 targets:
   EST:
@@ -27,6 +32,10 @@ targets:
     dependencies:
       - package: GameShell
       - package: GridKit
+      - package: HouseKit
+        product: HouseKitCore
+      - package: HouseKit
+        product: HouseKitUI
     settings:
       base:
         GENERATE_INFOPLIST_FILE: true
@@ -71,6 +80,10 @@ targets:
     dependencies:
       - package: GameShell
       - package: GridKit
+      - package: HouseKit
+        product: HouseKitCore
+      - package: HouseKit
+        product: HouseKitUI
     settings:
       base:
         GENERATE_INFOPLIST_FILE: true
@@ -116,6 +129,10 @@ targets:
     dependencies:
       - package: GameShell
       - package: GridKit
+      - package: HouseKit
+        product: HouseKitCore
+      - package: HouseKit
+        product: HouseKitUI
     settings:
       base:
         GENERATE_INFOPLIST_FILE: true
@@ -148,6 +165,10 @@ targets:
     dependencies:
       - package: GameShell
       - package: GridKit
+      - package: HouseKit
+        product: HouseKitCore
+      - package: HouseKit
+        product: HouseKitUI
     settings:
       base:
         GENERATE_INFOPLIST_FILE: true

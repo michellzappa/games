@@ -24,6 +24,8 @@ jobs:
           node appstore/validate.mjs --metadata-only
       - name: Haptics by name only (factory standards/haptics.md)
         run: node vendor/factory/haptics.mjs --check
+      - name: Rating prompt in a prompt file only (factory standards/ratings.md)
+        run: node vendor/factory/ratings.mjs --check
 
   ios:
     # Needs an Xcode with the iOS 26 SDK. GlassHelpers.swift calls glassEffect

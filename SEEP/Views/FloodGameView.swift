@@ -18,7 +18,11 @@ struct FloodGameView: View {
     init(level: FloodLevel, onExit: @escaping () -> Void, onNext: (() -> Void)? = nil) {
         self.level = level
         self.onExit = onExit
-        self.onNext = onNext
+        if let onNext {
+            self.onNext = { RatingPrompt.shared.cancelPending(); onNext() }
+        } else {
+            self.onNext = nil
+        }
         _game = State(initialValue: FloodGame(level: level))
     }
 
@@ -49,6 +53,8 @@ struct FloodGameView: View {
             recorded = true
             if status == .won {
                 GameAudio.shared.play(.completion)
+                // The satisfaction moment: a won board. A loss never asks.
+                RatingPrompt.shared.recordSatisfaction()
                 SEEPEvent.gameCompleted.record()
                 if case .daily = level.kind { SEEPEvent.dailyCompleted.record() }
                 if case .pack = level.kind { SEEPEvent.levelCompleted.record() }
@@ -60,6 +66,7 @@ struct FloodGameView: View {
                 _ = GameCenterManager.shared.submit(score)
             }
         }
+        .onDisappear { RatingPrompt.shared.cancelPending() }
         .onAppear {
             SEEPEvent.gameStarted.record()
             if case .daily = level.kind { SEEPEvent.dailyStarted.record() }

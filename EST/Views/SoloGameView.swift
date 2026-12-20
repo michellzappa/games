@@ -183,6 +183,7 @@ struct SoloGameView: View {
                     dailyStreak: isDaily ? DailyStore.streak() : 0,
                     leaderboardID: leaderboardID,
                     onPlayAgain: {
+                        RatingPrompt.shared.cancelPending()
                         submittedScore = false
                         hintUsed = false
                         hintedIDs = []
@@ -213,6 +214,7 @@ struct SoloGameView: View {
         }
         .onDisappear {
             engine.onAutoAdvance = nil
+            RatingPrompt.shared.cancelPending()
         }
         .onChange(of: engine.table) {
             hintedIDs = []
@@ -227,6 +229,9 @@ struct SoloGameView: View {
                 if !isDaily { SoloRunStore.clear() }
                 GameAudio.shared.play(.completion)
                 PlayerStats.shared.recordCompletedRound(variant)
+                // A solo round ends only when the deck is cleared, so every
+                // finish is a win: the satisfaction moment (ratings.md §4).
+                RatingPrompt.shared.recordSatisfaction()
                 ESTTelemetry.record(.gamesCompleted)
                 ESTTelemetry.record(isDaily
                     ? .dailyCompleted

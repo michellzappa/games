@@ -414,6 +414,7 @@ final class NearbyParty: NSObject, PartyTransport {
         guard role == .joining, !isStarted, case .connecting = joinState, peer == hostPeer else { return }
         guard attemptsLeft > 0 else {
             joinState = .failed
+            RatingPrompt.shared.recordError()
             return
         }
         resetSession()

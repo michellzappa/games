@@ -12,6 +12,7 @@
 		01CA4B48A71F5A5023CCF359 /* alibi-haunt-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = E9DEE0443500C637F9283824 /* alibi-haunt-floor-11.png */; };
 		01EE29D911D27435E02F6EE6 /* tide-anemone-urchin.png in Resources */ = {isa = PBXBuildFile; fileRef = C711B44D247766E4D02103EB /* tide-anemone-urchin.png */; };
 		029BB4BCF5AE20232C01F4CA /* alibi-floor-14.png in Resources */ = {isa = PBXBuildFile; fileRef = D97D32519186F982B27EEEFF /* alibi-floor-14.png */; };
+		04B6CFF5B6223894A72DD424 /* HouseKitCore in Frameworks */ = {isa = PBXBuildFile; productRef = 437C178AB73762495DAB1C4A /* HouseKitCore */; };
 		071004AD1A86A69D435CC149 /* SEEPTelemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5781C78C6B9D572A5318E30 /* SEEPTelemetry.swift */; };
 		071CF233773AAD8A24C0B7EC /* alibi-neon-floor-03.png in Resources */ = {isa = PBXBuildFile; fileRef = 3E45B0E6F220EC6EDB25EC2F /* alibi-neon-floor-03.png */; };
 		073E8EDE46EE601B4AF4C84D /* tide-stone-08.png in Resources */ = {isa = PBXBuildFile; fileRef = C535AB724921486BD834B2D5 /* tide-stone-08.png */; };
@@ -32,6 +33,7 @@
 		11D3C98DD99F68211AB2CA72 /* alibi-west-floor-01.png in Resources */ = {isa = PBXBuildFile; fileRef = 9A7991841E66E9EEE5E5A77B /* alibi-west-floor-01.png */; };
 		120C35426A47F8DEBB0DC611 /* alibi-space-floor-00.png in Resources */ = {isa = PBXBuildFile; fileRef = D0F927BC976514B197D1FFB8 /* alibi-space-floor-00.png */; };
 		125DC9139719C4CB8E45CE0A /* FeedbackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB2C9E562A51E177A5F5E58 /* FeedbackTests.swift */; };
+		127C8C1EDFA935482BF86F60 /* RatingPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 165568DBCC736D5E2507DEBE /* RatingPrompt.swift */; };
 		146AC7FE0CB8EC38EE2E3637 /* alibi-space-floor-14.png in Resources */ = {isa = PBXBuildFile; fileRef = 2EA2E5B9742C9121435986EB /* alibi-space-floor-14.png */; };
 		14C8B450573EA3F6E44EB2D2 /* alibi-haunt-furniture.png in Resources */ = {isa = PBXBuildFile; fileRef = E28B5582749D72CC29DE7941 /* alibi-haunt-furniture.png */; };
 		14E20FD95C4016E18C38195F /* MineExplainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3D8013FB956BB400CCAD4E /* MineExplainerView.swift */; };
@@ -45,6 +47,7 @@
 		1BD0778109A142CD46CE0099 /* TIDESettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 550A820AEE177DCF5DD5F0AF /* TIDESettingsView.swift */; };
 		1C5AE7DFCEEDCC7CBEF2FE36 /* FloodBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A413F9675BAF0D04D492D91 /* FloodBoard.swift */; };
 		1C787CFE15CEEAA67911332A /* alibi-liner-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = 7687F73DBE94A5C1B2A281FA /* alibi-liner-floor-15.png */; };
+		1E652918FD7CD65F51025D12 /* HouseKitCore in Frameworks */ = {isa = PBXBuildFile; productRef = D056AEEA74AF9309703E52F3 /* HouseKitCore */; };
 		1F26738619AC72DAAFDE040E /* tide-sand-08.png in Resources */ = {isa = PBXBuildFile; fileRef = 6FC865A1DE1E47AB14277A04 /* tide-sand-08.png */; };
 		1F28064C89227E1A6655C4D5 /* alibi-neon-floor-05.png in Resources */ = {isa = PBXBuildFile; fileRef = A66E89F77241529E6FF3F52F /* alibi-neon-floor-05.png */; };
 		1F7E088B00BAC8ADE2D38B42 /* alibi-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = 0EC1DB13E192A0A3A6D3DCA1 /* alibi-floor-15.png */; };
@@ -77,6 +80,7 @@
 		30ADAEAE97DD8C7E46EBB183 /* AlibiTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5603BD033BEB9451D415DE41 /* AlibiTheme.swift */; };
 		310A2B70F8853849C1C412AF /* DailyStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B35390654BA3AF0588032083 /* DailyStoreTests.swift */; };
 		317338094445014D0018F885 /* GameEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD3C4317BEA66F376ED22DB9 /* GameEngineTests.swift */; };
+		33224D09E2250AFD37427881 /* HouseKitUI in Frameworks */ = {isa = PBXBuildFile; productRef = 14E24F772D9DEFE2C7400460 /* HouseKitUI */; };
 		347593884784238F4D11A1E6 /* tide-creature-pearl.png in Resources */ = {isa = PBXBuildFile; fileRef = 24DB569C2E06400B6F26BF0A /* tide-creature-pearl.png */; };
 		34D5EEDF027658B338D7B528 /* TitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2477202E22AC8D7CB6C56AC /* TitleView.swift */; };
 		355BB09B6E19A90CBF40CBEF /* alibi-masque-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = D9430B285E16C5CD9EF041E8 /* alibi-masque-floor-15.png */; };
@@ -95,6 +99,7 @@
 		3F1FAED747B3DB2D9F9F20F4 /* alibi-liner-floor-02.png in Resources */ = {isa = PBXBuildFile; fileRef = B81F3BDA3FE0BD53691CFB26 /* alibi-liner-floor-02.png */; };
 		40B9637BA69A372350A2770E /* alibi-tomb-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = DB55EEACC72DC571B048497E /* alibi-tomb-floor-11.png */; };
 		42782752C46A97EBFE3E1AC3 /* alibi-haunt-floor-00.png in Resources */ = {isa = PBXBuildFile; fileRef = 2C16B7BF9972579F53EA1282 /* alibi-haunt-floor-00.png */; };
+		42DD84A8A6B1734C8DF5BA58 /* HouseKitCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8E291B4B9573E1455C4F7982 /* HouseKitCore */; };
 		4312F0F7F396FD95BB09EF23 /* DailyStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35CD7B213EFDFEEACD910A3B /* DailyStore.swift */; };
 		4389E06F922E7A7EB9ED93D9 /* alibi-haunt-floor-03.png in Resources */ = {isa = PBXBuildFile; fileRef = AD6E4D488A94CD2C18DCE60E /* alibi-haunt-floor-03.png */; };
 		455AB690FC27BD6421FE1B68 /* PlayStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76F1379D58115CE598C68C6B /* PlayStyleView.swift */; };
@@ -107,6 +112,7 @@
 		47645FA2D41C11FAEB093C6C /* alibi-neon-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = 11E30571D683EBA2DDF79B31 /* alibi-neon-floor-15.png */; };
 		489B10A38C63F44A00C720F1 /* alibi-haunt-floor-06.png in Resources */ = {isa = PBXBuildFile; fileRef = 17082946E30BB55C6AFE74C8 /* alibi-haunt-floor-06.png */; };
 		48BD7C6BA2E7A6C8D4FDB260 /* alibi-tomb-floor-10.png in Resources */ = {isa = PBXBuildFile; fileRef = C774173E74092DBCEE130433 /* alibi-tomb-floor-10.png */; };
+		4B4685234C9CF4995578DF81 /* HouseKitUI in Frameworks */ = {isa = PBXBuildFile; productRef = 7224B335C21A016C44B492D7 /* HouseKitUI */; };
 		4B7F85604E77AF0A9FDC7F91 /* alibi-haunt-floor-12.png in Resources */ = {isa = PBXBuildFile; fileRef = 399E21657C8F2EF0FE7193BF /* alibi-haunt-floor-12.png */; };
 		4C0A8911E947E1CE42E9AF30 /* GameEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDA5395FBC02CCAA2D6D1A92 /* GameEngine.swift */; };
 		4D9732A2823258C455AA0C24 /* alibi-liner-floor-04.png in Resources */ = {isa = PBXBuildFile; fileRef = 580DCE4FE02A3E4BA076EA71 /* alibi-liner-floor-04.png */; };
@@ -161,9 +167,12 @@
 		73A5DC61F68F4DCF454AB60B /* TidePoolView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62030BEE20E394361107D6C2 /* TidePoolView.swift */; };
 		73C322FD11336C7DEF2292D4 /* SEEPTitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53369896F7CC147FCABF261B /* SEEPTitleView.swift */; };
 		740F35AA9D4C267AB4619934 /* alibi-neon-floor-06.png in Resources */ = {isa = PBXBuildFile; fileRef = EFFF0297BED3F0B857383FDC /* alibi-neon-floor-06.png */; };
+		747241C4676E79C40E82E521 /* HouseKitUI in Frameworks */ = {isa = PBXBuildFile; productRef = F7BD1BD5FBFE54BDB3330254 /* HouseKitUI */; };
 		7473FD892F0BBFE431C3CD72 /* SEEPStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D529FCEA4358D6E81655BE8 /* SEEPStats.swift */; };
 		753437DDBFA94F13F0E51F7F /* alibi-tomb-floor-06.png in Resources */ = {isa = PBXBuildFile; fileRef = EC8F1A67C0261ABE39A4CCF1 /* alibi-tomb-floor-06.png */; };
 		7572C9FF33C4245181D5FE3B /* ESTIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8E3ED26E018BAA9AC59D2EB /* ESTIdentity.swift */; };
+		75E4874853BE9FE40FB9C444 /* HouseKitUI in Frameworks */ = {isa = PBXBuildFile; productRef = 66772D885FBFC2E108D3E43E /* HouseKitUI */; };
+		775B59F48AEDD2C12CA107D7 /* RatingPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34C430E08ECD4D1F053DE3D0 /* RatingPrompt.swift */; };
 		779A8D1939DD90D1CB4E2A62 /* alibi-masque-floor-09.png in Resources */ = {isa = PBXBuildFile; fileRef = 1EC9863D6CD14C7C7946589D /* alibi-masque-floor-09.png */; };
 		79A56BBA39B7FEFAF56DE38C /* TideGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B2F6308E725E32EFF0B4027 /* TideGameView.swift */; };
 		7CE0ABEACCF3E1FFC14091DF /* alibi-space-floor-15.png in Resources */ = {isa = PBXBuildFile; fileRef = 99E80F64E781741C55769561 /* alibi-space-floor-15.png */; };
@@ -217,6 +226,7 @@
 		9D622BA2F978A8B2A72BBF1D /* alibi-chalet-floor-09.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AED8845A9A5C1DC3BDDB836 /* alibi-chalet-floor-09.png */; };
 		9D78D7E23C96C6297D919030 /* alibi-chalet-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = 61D14B83C108D90A145D6AD1 /* alibi-chalet-floor-11.png */; };
 		9DAE238FB79F05523857EAF8 /* AlibiGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = C75216AADC004632035750FA /* AlibiGame.swift */; };
+		9E396DDC2FC021D5DFD7D867 /* HouseKitCore in Frameworks */ = {isa = PBXBuildFile; productRef = 090089B7B60FE51C6B72E005 /* HouseKitCore */; };
 		9ED931D7701C90A49ED5D1E2 /* tide-anemone-shrimp.png in Resources */ = {isa = PBXBuildFile; fileRef = 50F5558E384F7F50542A6173 /* tide-anemone-shrimp.png */; };
 		9F2CCBB39FE7DA9F6B3609F4 /* alibi-liner-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = DA83B1FBD80E88178C010AC9 /* alibi-liner-floor-08.png */; };
 		9F7B926FAAD9952E3088AEEB /* alibi-liner-floor-14.png in Resources */ = {isa = PBXBuildFile; fileRef = 8D5C77E7BFAEC596E8915FF2 /* alibi-liner-floor-14.png */; };
@@ -322,6 +332,7 @@
 		DE85D2148F673BB5A509EF5E /* alibi-space-floor-11.png in Resources */ = {isa = PBXBuildFile; fileRef = 4AABA0B886BC0683DEFD298B /* alibi-space-floor-11.png */; };
 		DEC82601A72C000F5E91C3BD /* AlibiSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 414E5194D539D3FA5490EB87 /* AlibiSettingsView.swift */; };
 		DFA79F7BF29E38627E869ED3 /* alibi-tomb-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = 80B867331E11E88464EB3640 /* alibi-tomb-floor-08.png */; };
+		E027DB677832E4D72F041A54 /* RatingPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4A5F31B7E0E09A3D16664C /* RatingPrompt.swift */; };
 		E044BC874302AB2D83E2F8B1 /* alibi-neon-floor-09.png in Resources */ = {isa = PBXBuildFile; fileRef = F6E296D398D5E6073AEB0890 /* alibi-neon-floor-09.png */; };
 		E098F3D6429EF8218C641740 /* ESTLeaderboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD9B8C15E0FAE232F72B6B9 /* ESTLeaderboard.swift */; };
 		E43A250FC97185351532CCD2 /* alibi-chalet-floor-08.png in Resources */ = {isa = PBXBuildFile; fileRef = 42B820FDE65E2E185D4B7A86 /* alibi-chalet-floor-08.png */; };
@@ -345,6 +356,7 @@
 		F0898AB63CB22F4CA488BBA8 /* MineSizes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 191328CD61FDF49CCE7BCFFE /* MineSizes.swift */; };
 		F185B11F27B41E1108EE6EBE /* tide-stone-01.png in Resources */ = {isa = PBXBuildFile; fileRef = 57FEB73BB86135B88A612EF5 /* tide-stone-01.png */; };
 		F23AC6552FE1853F52811510 /* alibi-floor-09.png in Resources */ = {isa = PBXBuildFile; fileRef = CCE7230B532A87FD1E64BD7C /* alibi-floor-09.png */; };
+		F26F3DF857CD6F310E5C2EB3 /* RatingPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A13E91E6DF223AAFFCC3E3D /* RatingPrompt.swift */; };
 		F3AC32891C9293DC170C1FDE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9226F61FB3F6428612516EC6 /* Assets.xcassets */; };
 		F3BFBFF0F9DB59374D400D89 /* alibi-liner-floor-01.png in Resources */ = {isa = PBXBuildFile; fileRef = 168C5B4DE33C371CBD723FB9 /* alibi-liner-floor-01.png */; };
 		F4E3BC2521A3349C5BF41B90 /* tide-sand-06.png in Resources */ = {isa = PBXBuildFile; fileRef = 68BE31FDC18477592F2A8F1A /* tide-sand-06.png */; };
@@ -430,6 +442,7 @@
 		07DD72DADC1556D11353514B /* AlibiLeaderboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiLeaderboardView.swift; sourceTree = "<group>"; };
 		09391287CCC1E06351C94511 /* TideTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideTests.swift; sourceTree = "<group>"; };
 		09FB234CBD766D6F4D9E0D78 /* AlibiCaseParts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlibiCaseParts.swift; sourceTree = "<group>"; };
+		0A13E91E6DF223AAFFCC3E3D /* RatingPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingPrompt.swift; sourceTree = "<group>"; };
 		0BFA77D13B44D23704FFEBC5 /* alibi-space-walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-walls.png"; sourceTree = "<group>"; };
 		0D7A01961B33CE03B20D49F4 /* GridKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GridKit; path = Packages/GridKit; sourceTree = SOURCE_ROOT; };
 		0EC1DB13E192A0A3A6D3DCA1 /* alibi-floor-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-15.png"; sourceTree = "<group>"; };
@@ -440,6 +453,7 @@
 		12A410B567376A0FF9FA7D29 /* tide-sand-09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-sand-09.png"; sourceTree = "<group>"; };
 		1474D5889C72EEEFF31F8679 /* TideLook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideLook.swift; sourceTree = "<group>"; };
 		14A42DF11F1691BCFC3B14F1 /* alibi-chalet-floor-12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-12.png"; sourceTree = "<group>"; };
+		165568DBCC736D5E2507DEBE /* RatingPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingPrompt.swift; sourceTree = "<group>"; };
 		168C5B4DE33C371CBD723FB9 /* alibi-liner-floor-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-liner-floor-01.png"; sourceTree = "<group>"; };
 		16EFDB671FA1F6A886409C17 /* ESTUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ESTUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		16F37FAA2DCF8DD1E0761D68 /* TutorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorialView.swift; sourceTree = "<group>"; };
@@ -487,6 +501,7 @@
 		335B7B9DE23E8D0D4EF2A107 /* ALIBIUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ALIBIUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3464557E92A54EF157465A61 /* TideTutorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideTutorialView.swift; sourceTree = "<group>"; };
 		349C9476D1BC4C722BC68964 /* MineBoard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineBoard.swift; sourceTree = "<group>"; };
+		34C430E08ECD4D1F053DE3D0 /* RatingPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingPrompt.swift; sourceTree = "<group>"; };
 		352108CCFEEBBEB6D0201A7F /* alibi-space-floor-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-space-floor-03.png"; sourceTree = "<group>"; };
 		35B5E02F1C198179DB70F9E9 /* alibi-tomb-people.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-people.png"; sourceTree = "<group>"; };
 		35B8B07B2E4ACDB6110FC67C /* alibi-chalet-floor-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-chalet-floor-10.png"; sourceTree = "<group>"; };
@@ -785,6 +800,7 @@
 		FAAC513CB48FEA598FC4A583 /* TIDELeaderboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TIDELeaderboardView.swift; sourceTree = "<group>"; };
 		FAF0D82D7C93A3C2E94C4782 /* alibi-tomb-floor-15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-tomb-floor-15.png"; sourceTree = "<group>"; };
 		FB14EFED87641D864340CC73 /* alibi-floor-10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alibi-floor-10.png"; sourceTree = "<group>"; };
+		FB4A5F31B7E0E09A3D16664C /* RatingPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingPrompt.swift; sourceTree = "<group>"; };
 		FC4E20D51EDC9EC1BF0A8CFA /* tide-anemone-shell.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "tide-anemone-shell.png"; sourceTree = "<group>"; };
 		FD3C4317BEA66F376ED22DB9 /* GameEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameEngineTests.swift; sourceTree = "<group>"; };
 		FE851EA763660F7844E9F56B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -797,6 +813,8 @@
 			files = (
 				A3748DD0447213E8B08A02FD /* GameShell in Frameworks */,
 				649CF07B59D25BDFA17A64F0 /* GridKit in Frameworks */,
+				04B6CFF5B6223894A72DD424 /* HouseKitCore in Frameworks */,
+				75E4874853BE9FE40FB9C444 /* HouseKitUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -806,6 +824,8 @@
 			files = (
 				47498A00BB03030965C9D6F5 /* GameShell in Frameworks */,
 				CD34675CC61385270B94C5F4 /* GridKit in Frameworks */,
+				42DD84A8A6B1734C8DF5BA58 /* HouseKitCore in Frameworks */,
+				33224D09E2250AFD37427881 /* HouseKitUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -815,6 +835,8 @@
 			files = (
 				017F123B3CF28498CA5C1CE9 /* GameShell in Frameworks */,
 				A128221C3C515FAFFC5677EC /* GridKit in Frameworks */,
+				1E652918FD7CD65F51025D12 /* HouseKitCore in Frameworks */,
+				4B4685234C9CF4995578DF81 /* HouseKitUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -833,6 +855,8 @@
 			files = (
 				720972D4C54B5FA44AE2A332 /* GameShell in Frameworks */,
 				26FF394A6BD3A8E6A6D32765 /* GridKit in Frameworks */,
+				9E396DDC2FC021D5DFD7D867 /* HouseKitCore in Frameworks */,
+				747241C4676E79C40E82E521 /* HouseKitUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1042,6 +1066,7 @@
 			children = (
 				CFFECB55E89D60D1B4C57ED9 /* ESTApp.swift */,
 				F8E3ED26E018BAA9AC59D2EB /* ESTIdentity.swift */,
+				0A13E91E6DF223AAFFCC3E3D /* RatingPrompt.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -1338,6 +1363,7 @@
 		C03A4EDB24D81F531B8DE369 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				FB4A5F31B7E0E09A3D16664C /* RatingPrompt.swift */,
 				801992911A81E1DBE1EED74E /* SEEPApp.swift */,
 				ECFA11ADAD05F997FB497308 /* SEEPIdentity.swift */,
 			);
@@ -1403,6 +1429,7 @@
 			isa = PBXGroup;
 			children = (
 				714BD383AAA25084F88F984F /* ALIBIApp.swift */,
+				34C430E08ECD4D1F053DE3D0 /* RatingPrompt.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -1412,6 +1439,7 @@
 			children = (
 				C01E7099460EA5B069DB4BB1 /* DIGApp.swift */,
 				E106AC72FB3B5EF957DB00F1 /* DIGIdentity.swift */,
+				165568DBCC736D5E2507DEBE /* RatingPrompt.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -1554,6 +1582,8 @@
 			packageProductDependencies = (
 				15B8170EC224B98C96A9336F /* GameShell */,
 				25915A0D103447180FD0AA3D /* GridKit */,
+				D056AEEA74AF9309703E52F3 /* HouseKitCore */,
+				7224B335C21A016C44B492D7 /* HouseKitUI */,
 			);
 			productName = DIG;
 			productReference = A8FC7F684428CCA85471E1AF /* DIG.app */;
@@ -1575,6 +1605,8 @@
 			packageProductDependencies = (
 				BDC72FF9BC0A7E4BCA44A678 /* GameShell */,
 				D0086D76F460C8F977F203BC /* GridKit */,
+				8E291B4B9573E1455C4F7982 /* HouseKitCore */,
+				14E24F772D9DEFE2C7400460 /* HouseKitUI */,
 			);
 			productName = EST;
 			productReference = 315EDDEAAD8AC89CBE742294 /* EST.app */;
@@ -1653,6 +1685,8 @@
 			packageProductDependencies = (
 				BE41C7F99FF40461482B5DB2 /* GameShell */,
 				8AD75962A56EB6AC5517A440 /* GridKit */,
+				437C178AB73762495DAB1C4A /* HouseKitCore */,
+				66772D885FBFC2E108D3E43E /* HouseKitUI */,
 			);
 			productName = ALIBI;
 			productReference = 9E0BC01E75D8440A6BF497C8 /* ALIBI.app */;
@@ -1746,6 +1780,8 @@
 			packageProductDependencies = (
 				3D879C8C385BE1FE7336BDDC /* GameShell */,
 				35FCFA880A6981551D94891E /* GridKit */,
+				090089B7B60FE51C6B72E005 /* HouseKitCore */,
+				F7BD1BD5FBFE54BDB3330254 /* HouseKitUI */,
 			);
 			productName = SEEP;
 			productReference = 37C7ADDBE35F1CE8D088AA66 /* SEEP.app */;
@@ -1815,6 +1851,7 @@
 			mainGroup = ED0D7F78296EE2E3546A6059;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				BDC0E0D932F17BC73C7C1A82 /* XCRemoteSwiftPackageReference "housekit" */,
 				51AF23CEA3613D17AFD415D6 /* XCLocalSwiftPackageReference "Packages/GameShell" */,
 				C66A4E0B4CB6D946A181472C /* XCLocalSwiftPackageReference "Packages/GridKit" */,
 			);
@@ -2132,6 +2169,7 @@
 				280223F012F3E3FB6EA4082F /* AlibiThemePickerView.swift in Sources */,
 				EE99D73A4CA1D4C8B40A76F6 /* AlibiTitleView.swift in Sources */,
 				667E8E86539A9C4E81646D54 /* AlibiTutorialView.swift in Sources */,
+				775B59F48AEDD2C12CA107D7 /* RatingPrompt.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2221,6 +2259,7 @@
 				272C76944CA31B9085571EED /* PilesView.swift in Sources */,
 				455AB690FC27BD6421FE1B68 /* PlayStyleView.swift in Sources */,
 				BD1AC9C9AE7C289DAACF9AFB /* PlayerStats.swift in Sources */,
+				F26F3DF857CD6F310E5C2EB3 /* RatingPrompt.swift in Sources */,
 				B751729340CEC69F505EB537 /* SoloGameView.swift in Sources */,
 				64C9C8127644B6F9AA91CA12 /* SoloRunStore.swift in Sources */,
 				34D5EEDF027658B338D7B528 /* TitleView.swift in Sources */,
@@ -2258,6 +2297,7 @@
 				F0898AB63CB22F4CA488BBA8 /* MineSizes.swift in Sources */,
 				54C7296F7C4C0CDFB650F5D8 /* MineSolver.swift in Sources */,
 				AE32D8211932689B7DCD6502 /* MineTutorialView.swift in Sources */,
+				127C8C1EDFA935482BF86F60 /* RatingPrompt.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2290,6 +2330,7 @@
 				E755D31CE0B809F5A275FD04 /* FloodPalette.swift in Sources */,
 				B07B6169EEC578EAFB1EC9F4 /* FloodTutorialView.swift in Sources */,
 				4619120236EE10ECECB2F9E1 /* LevelGridView.swift in Sources */,
+				E027DB677832E4D72F041A54 /* RatingPrompt.swift in Sources */,
 				C4F16DF39EC08E21D4DA2D0E /* SEEPApp.swift in Sources */,
 				18BFD6D44A715516674879BF /* SEEPIdentity.swift in Sources */,
 				66347E420E6FFE90BBBCEE7D /* SEEPLeaderboard.swift in Sources */,
@@ -3117,7 +3158,28 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		BDC0E0D932F17BC73C7C1A82 /* XCRemoteSwiftPackageReference "housekit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/michellzappa/housekit";
+			requirement = {
+				kind = exactVersion;
+				version = 0.3.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
+		090089B7B60FE51C6B72E005 /* HouseKitCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BDC0E0D932F17BC73C7C1A82 /* XCRemoteSwiftPackageReference "housekit" */;
+			productName = HouseKitCore;
+		};
+		14E24F772D9DEFE2C7400460 /* HouseKitUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BDC0E0D932F17BC73C7C1A82 /* XCRemoteSwiftPackageReference "housekit" */;
+			productName = HouseKitUI;
+		};
 		15B8170EC224B98C96A9336F /* GameShell */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = GameShell;
@@ -3138,9 +3200,29 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = GameShell;
 		};
+		437C178AB73762495DAB1C4A /* HouseKitCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BDC0E0D932F17BC73C7C1A82 /* XCRemoteSwiftPackageReference "housekit" */;
+			productName = HouseKitCore;
+		};
+		66772D885FBFC2E108D3E43E /* HouseKitUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BDC0E0D932F17BC73C7C1A82 /* XCRemoteSwiftPackageReference "housekit" */;
+			productName = HouseKitUI;
+		};
+		7224B335C21A016C44B492D7 /* HouseKitUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BDC0E0D932F17BC73C7C1A82 /* XCRemoteSwiftPackageReference "housekit" */;
+			productName = HouseKitUI;
+		};
 		8AD75962A56EB6AC5517A440 /* GridKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = GridKit;
+		};
+		8E291B4B9573E1455C4F7982 /* HouseKitCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BDC0E0D932F17BC73C7C1A82 /* XCRemoteSwiftPackageReference "housekit" */;
+			productName = HouseKitCore;
 		};
 		BDC72FF9BC0A7E4BCA44A678 /* GameShell */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -3154,9 +3236,19 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = GridKit;
 		};
+		D056AEEA74AF9309703E52F3 /* HouseKitCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BDC0E0D932F17BC73C7C1A82 /* XCRemoteSwiftPackageReference "housekit" */;
+			productName = HouseKitCore;
+		};
 		EE5323C11C9A2E77D8B8E827 /* GameShell */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = GameShell;
+		};
+		F7BD1BD5FBFE54BDB3330254 /* HouseKitUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BDC0E0D932F17BC73C7C1A82 /* XCRemoteSwiftPackageReference "housekit" */;
+			productName = HouseKitUI;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

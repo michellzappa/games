@@ -76,6 +76,22 @@ TIDE, in grey box: `docs/tide.md`.
   from the factory repo with `node ~/Dev/factory/tools/sync.mjs .`; never
   edit it here.
 
+- Rating prompts follow the factory standard (`standards/ratings.md`). Each
+  app has one `<App>/App/RatingPrompt.swift` holding `RatingPrompt.shared`,
+  a `RatingPromptController.native` from `HouseKitCore` and `HouseKitUI`
+  (`michellzappa/housekit`, pinned exact in `project.yml`). Only a file named
+  `RatingPrompt` may call a review API. A screen calls the helper by event
+  name: `recordSatisfaction()` on the post-round screen after a win (EST: a
+  finished solo round, SEEP: a won board, DIG: a cleared board, ALIBI: a
+  solved case, once the end card shows), never after a loss; `cancelPending()`
+  when the person leaves that screen; `recordError()` on a user-facing error.
+  The shell reports its own errors (feedback delivery) through
+  `UserFacingError.report()`, and each `App` initializer installs the
+  handler. The prompt stays silent in a simulator, under XCTest, on CI and in
+  a screenshot run (`ESTTelemetry.isAutomatedRun`). The pacing is the house
+  default. CI runs `node vendor/factory/ratings.mjs --check`. Android has no
+  prompt yet: the Android port is not on `main`.
+
 Versioning: `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` live in
 `project.yml`. Before every agent validation/build, bump
 `CURRENT_PROJECT_VERSION` by 1, then run `xcodegen generate`; never reuse a

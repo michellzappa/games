@@ -276,8 +276,15 @@ private fun GameScreen(model: GameModel) {
             Box(modifier, contentAlignment = Alignment.Center) {
                 CompositionLocalProvider(LocalRotation provides rotation) {
                     Board(game.table, game.selected, game.pending, game.hinted, !game.paused && !game.finished, Modifier.fillMaxSize(), mismatchIds = game.mismatchIds, mismatchToken = game.mismatchToken, animateDeals = true, collectionTarget = collectionTarget) { id ->
+                        val wasSelected = id in game.selected
+                        val mismatchBefore = game.mismatchToken
                         val matched = model.select(id)
-                        if (model.haptics) haptic.performHapticFeedback(if (matched) HapticFeedbackType.LongPress else HapticFeedbackType.TextHandleMove)
+                        if (model.haptics) GameHaptics.play(haptic, when {
+                            matched -> Haptic.Success
+                            game.mismatchToken != mismatchBefore -> Haptic.Error
+                            wasSelected -> Haptic.Off
+                            else -> Haptic.On
+                        })
                     }
                 }
                 if (game.message.startsWith("Not a set")) Text(game.message, Modifier.align(Alignment.BottomCenter).background(MaterialTheme.colorScheme.surface, RoundedCornerShape(14.dp)).padding(12.dp).semantics { liveRegion = LiveRegionMode.Polite }, fontSize = 12.sp)
